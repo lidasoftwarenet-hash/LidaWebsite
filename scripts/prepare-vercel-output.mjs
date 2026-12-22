@@ -14,9 +14,15 @@ const excludedRootEntries = new Set([
   '.vercel',
   '.vercel-output',
   '.vscode',
+  'api',
   'it-academy',
   'node_modules',
+  'package-lock.json',
+  'package.json',
+  'proxy.js',
+  'server',
   'scripts',
+  'tests',
   'vercel.json',
 ]);
 

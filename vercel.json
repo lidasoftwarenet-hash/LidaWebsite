@@ -1,6 +1,10 @@
 {
   "buildCommand": "npm --prefix it-academy ci && npm --prefix it-academy run build && node scripts/prepare-vercel-output.mjs",
   "outputDirectory": ".vercel-output",
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": ["/it-academy", "/it-academy/:path*"]
+  },
   "cleanUrls": true,
   "redirects": [
     { "source": "/lidamixplay", "destination": "/lidamixplay/", "permanent": false }
@@ -24,6 +28,18 @@
     { "source": "/cf-analytics/report", "destination": "https://cloudflareinsights.com/cdn-cgi/rum" }
   ],
   "headers": [
+    {
+      "source": "/parents",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/parents.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
     {
       "source": "/it-academy",
       "headers": [
