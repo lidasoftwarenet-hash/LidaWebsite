@@ -1,0 +1,531 @@
+{
+  "contentPackVersion": 1,
+  "chapterId": "modern-hardware",
+  "lessons": [
+    {
+      "id": "hw-usbc-thunderbolt",
+      "titleHe": "USB-C ו-Thunderbolt",
+      "descriptionHe": "להבדיל בין צורת המחבר לבין היכולות של החיבור.",
+      "contentMarkdown": "## אותו מחבר, יכולות שונות\nUSB-C הוא צורת מחבר. הוא אינו מבטיח מהירות, תמיכה במסך או טעינת מחשב. Thunderbolt 3, 4 ו-5 משתמשים במחבר הזה, אך מוסיפים דרישות ויכולות תקשורת. USB4 הוא תקן העברת נתונים, שגם הוא משתמש ב-USB-C; היכולות המדויקות תלויות במימוש.\n\n| מפרט לדוגמה | מה אפשר להסיק |\n|---|---|\n| USB-C 5 Gbps | קצב נתונים נקוב; אין הבטחה לווידאו או לטעינת מחשב |\n| USB-C עם DP Alt Mode | תמיכה בווידאו דרך DisplayPort |\n| Thunderbolt 4 | קישור עד 40 Gbps ודרישות תאימות ויכולות מחמירות יותר |\n| Thunderbolt 5 | דור חדש יותר; לא כל מחשב או כבל תומך בו |\n\nקצבי התקן הם קצבי קישור, לא מהירות העתקה מובטחת. Thunderbolt יכול לשנע נתונים ותצוגה דרך אותו חיבור; שימוש בתחנה או בהתקן עם דרישות מסוימות תלוי גם בכבל ובמחשב.\n\n## איך מזהים יכולות בפועל?\n1. מאתרים דגם מחשב מדויק ולא רק סדרת מחשבים.\n2. פותחים מפרט יצרן, בסעיף Ports / I/O.\n3. בודקים בנפרד תקן נתונים, יציאת וידאו ויכולת טעינה.\n4. משווים לדרישות התחנה והכבל. סמל ברק או DP הוא רמז, לא תחליף למפרט.\n\n## דוגמה\nבמחשב יש שני שקעי USB-C. הראשון תומך בנתונים בלבד והשני ב-Thunderbolt. דיסק USB עשוי לעבוד בשניהם, אך תחנה הדורשת Thunderbolt עשויה לעבוד במלואה רק בשני. אל תסיק ששקע פגום לפני בדיקת המפרט.",
+      "resources": [
+        {
+          "title": "Intel: Thunderbolt 4 vs USB-C",
+          "url": "https://www.intel.com/content/www/us/en/architecture-and-technology/thunderbolt/thunderbolt-4-vs-usb-c.html",
+          "type": "official-documentation",
+          "descriptionHe": "הבדלים ביכולות ובתקן."
+        },
+        {
+          "title": "Dell: Guide to Docking Stations",
+          "url": "https://www.dell.com/support/kbdoc/en-il/000124295/guide-to-dell-docking-stations",
+          "type": "official-documentation",
+          "descriptionHe": "מדריך סוגי תחנות, תאימות ואבחון."
+        }
+      ],
+      "videos": [],
+      "prompts": [
+        {
+          "id": "hw-usbc-thunderbolt-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את USB-C ו-Thunderbolt. התמקד בלהבדיל בין צורת המחבר לבין היכולות של החיבור. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-usbc-thunderbolt-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "מצא את הדגם המדויק של מחשב נייד שיש לך או דגם במפרט יצרן. רשום לכל שקע USB-C את הנתונים, הווידאו והטעינה; סמן לא ידוע במקום לנחש.",
+          "expectedResult": "טבלת יכולות לפי שקע והחלטה מנומקת האם מתאים לתחנת עגינה."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-usbc-thunderbolt-q1",
+          "type": "open-ended",
+          "question": "האם כל שקע USB-C מתאים לתחנת Thunderbolt?",
+          "answer": "לא. יש לבדוק תקן נתמך, תאימות התחנה והכבל."
+        },
+        {
+          "id": "hw-usbc-thunderbolt-q2",
+          "type": "open-ended",
+          "question": "שני שקעים נראים זהים אך רק אחד מוציא וידאו. האם זו בהכרח תקלה?",
+          "answer": "לא. ייתכן הבדל ביכולות שהיצרן הגדיר."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-power-display",
+      "titleHe": "USB Power Delivery ו-DisplayPort Alt Mode",
+      "descriptionHe": "להבין טעינה והעברת וידאו דרך USB-C ולזהות מגבלות.",
+      "contentMarkdown": "## שלוש יכולות באותו כבל\nנתונים, מתח ותצוגה הן יכולות נפרדות. אפשר שמקלדת המחוברת לתחנה תעבוד, אך המסך או הטעינה לא יעבדו.\n\n**USB Power Delivery (PD)** מאפשר למקור ולצרכן להסכים על פרופיל מתח וזרם. ההספק בפועל תלוי במטען, בכבל, בתחנה ובמחשב. לדוגמה, מחשב הדורש 90W ומקבל 65W עשוי להיטען לאט או לאבד טעינה תחת עומס. תקן PD תומך בתנאים מתאימים עד 240W עם ציוד וכבלים תואמים; אין פירוש הדבר שכל שקע מספק זאת.\n\n**DisplayPort Alt Mode** מאפשר להעביר אות DisplayPort דרך נתיבי USB-C. צריך תמיכה במקור, בכבל ובמתאם או במסך. HDMI בתחנה יכול להגיע מהמרת אות DisplayPort. בחלק מהמימושים, תצורת הנתיבים מחלקת רוחב פס בין וידאו ונתונים. מספר המסכים, רזולוציה וקצב רענון תלויים בשרשרת כולה.\n\n| תסמין | בדיקה ממוקדת |\n|---|---|\n| טעינה איטית | הספק שיוצא מהתחנה למחשב, לא רק הספק ספק הכוח |\n| אין תמונה | תמיכת DP Alt Mode/Thunderbolt או טכנולוגיית התחנה |\n| מסך עובד רק ברזולוציה נמוכה | מגבלות תחנה, כבל, GPU, רוחב פס והגדרות |\n\n## כלל עבודה\nכבל טעינה לא בהכרח מעביר וידאו או נתונים מהירים. כבל שמסומן 240W לא מבטיח מהירות נתונים גבוהה. יש תחנות DisplayLink המשתמשות בנתוני USB ובדרייבר, ולכן הן מקרה שונה מתחנות וידאו טבעיות.",
+      "resources": [
+        {
+          "title": "USB-IF: USB Power Delivery",
+          "url": "https://usb.org/usb-charger-pd",
+          "type": "official-documentation",
+          "descriptionHe": "תקן אספקת מתח וכבלים."
+        },
+        {
+          "title": "VESA: DisplayPort over USB-C",
+          "url": "https://www.displayport.org/displayport-over-usb-c/",
+          "type": "official-documentation",
+          "descriptionHe": "העברת וידאו דרך USB-C."
+        },
+        {
+          "title": "Dell: Guide to Docking Stations",
+          "url": "https://www.dell.com/support/kbdoc/en-il/000124295/guide-to-dell-docking-stations",
+          "type": "official-documentation",
+          "descriptionHe": "מדריך סוגי תחנות, תאימות ואבחון."
+        }
+      ],
+      "videos": [],
+      "prompts": [
+        {
+          "id": "hw-power-display-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את USB Power Delivery ו-DisplayPort Alt Mode. התמקד בלהבין טעינה והעברת וידאו דרך USB-C ולזהות מגבלות. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-power-display-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "בחר מפרט של תחנה ומחשב. השווה את הספק הטעינה הנדרש להספק המועבר למחשב ואת דרישות המסכים ליכולות התחנה. אין צורך לקנות ציוד.",
+          "expectedResult": "זיהוי פערי הספק ותצוגה ובחירת כבל מתאים לפי מפרט."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-power-display-q1",
+          "type": "open-ended",
+          "question": "למה ספק 100W של תחנה לא בהכרח מספק 100W למחשב?",
+          "answer": "חלק מההספק עשוי להידרש לתחנה ולציוד היקפי; יש לבדוק את ההספק למארח."
+        },
+        {
+          "id": "hw-power-display-q2",
+          "type": "open-ended",
+          "question": "האם כבל 240W מבטיח תמיכה במסך?",
+          "answer": "לא. דירוג הספק אינו דירוג וידאו או נתונים."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-dock-troubleshooting",
+      "titleHe": "תאימות כבלים, מטענים וחיבורים ואבחון Docking Stations",
+      "descriptionHe": "לבודד בעיות טעינה, מסכים וציוד היקפי בתחנת עגינה.",
+      "contentMarkdown": "## תרחיש עבודה\nעובד מחבר מחשב לתחנת עגינה. מקלדת ועכבר עובדים, אך המסך שחור והמחשב לא נטען. מכיוון שהנתונים עובדים, החיבור אינו מנותק לגמרי; עדיין ייתכן כבל, שקע או תחנה שאינם תומכים בווידאו או במתח.\n\n## סדר בדיקה\n1. תעד דגמי מחשב, תחנה, ספק כוח, כבל ומסך; שאל אם אותה תצורה עבדה בעבר.\n2. בדוק במפרט התאמה לשקע המארח, תמיכת וידאו והספק טעינה. בדוק האם התחנה דורשת דרייבר DisplayLink.\n3. חבר את המטען המתאים לתחנה, בדוק מקור קלט במסך וחיבור פיזי. נסה מסך יחיד וכבל ידוע כתקין. אל תחליף את כל הרכיבים בבת אחת.\n4. נסה חיבור מסך ישיר למחשב או תחנה תקינה אחרת. אם אפשר, נסה מחשב תקין תואם עם התחנה החשודה.\n5. בדוק הגדרות תצוגה ב-Windows, Device Manager והודעות USB-C. רק לאחר מכן בדוק דרייבר GPU, Thunderbolt/USB, קושחה ו-BIOS לפי היצרן.\n6. עדכון קושחה בתחנה או BIOS יש לבצע בהספק יציב, בהרשאה ובהתאם להוראות. לפני שינוי BIOS ודא שיש מפתח שחזור אם יש הצפנה.\n\n| תוצאת בידוד | כיוון חקירה |\n|---|---|\n| מסך עובד ישירות | תחנה, כבל מארח או תאימות |\n| תחנה נכשלת בשני מחשבים תואמים | תחנה/ספק/כבל משותף |\n| תחנה עובדת במחשב אחר | שקע, תוכנה או מגבלת המחשב המקורי |\n\nאין להחליף לוח אם רק מפני שהמסך לא נדלק. תעד מה נבדק ומה עדיין אינו ידוע.",
+      "resources": [
+        {
+          "title": "Dell: Guide to Docking Stations",
+          "url": "https://www.dell.com/support/kbdoc/en-il/000124295/guide-to-dell-docking-stations",
+          "type": "official-documentation",
+          "descriptionHe": "מדריך סוגי תחנות, תאימות ואבחון."
+        },
+        {
+          "title": "Microsoft: תיקון בעיות USB-C",
+          "url": "https://support.microsoft.com/he-il/windows/hardware/usb/fix-usb-c-problems-in-windows",
+          "type": "official-documentation",
+          "descriptionHe": "הודעות שגיאה ופתרון בעיות."
+        },
+        {
+          "title": "VESA: DisplayPort over USB-C",
+          "url": "https://www.displayport.org/displayport-over-usb-c/",
+          "type": "official-documentation",
+          "descriptionHe": "העברת וידאו דרך USB-C."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Dell: How to understand and troubleshoot docking station issues",
+          "url": "https://www.youtube.com/watch?v=XmuWJSzHCWQ",
+          "descriptionHe": "סרטון הדרכה של היצרן; עמוד הסרטון ותיאורו אותרו, לא נצפה במלואו."
+        }
+      ],
+      "prompts": [
+        {
+          "id": "hw-dock-troubleshooting-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את תאימות כבלים, מטענים וחיבורים ואבחון Docking Stations. התמקד בלבודד בעיות טעינה, מסכים וציוד היקפי בתחנת עגינה. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-dock-troubleshooting-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "אם יש תחנה זמינה, בדוק ציוד היקפי ומסך ישיר לעומת דרך התחנה. אם אין, בנה טבלת בידוד לתרחיש: USB עובד, מסך וטעינה לא. שנה גורם אחד בכל פעם.",
+          "expectedResult": "שלוש בדיקות שמבדילות בין כבל, תחנה ומחשב בלי לנחש."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-dock-troubleshooting-q1",
+          "type": "open-ended",
+          "question": "מדוע USB תקין אינו שולל בעיית כבל?",
+          "answer": "הכבל או השקע עשויים לתמוך בנתונים אך לא בווידאו או בהספק הדרוש."
+        },
+        {
+          "id": "hw-dock-troubleshooting-q2",
+          "type": "open-ended",
+          "question": "מתי תעדכן קושחה?",
+          "answer": "לאחר אימות תאימות ובדיקות פיזיות, לפי היצרן ובתנאים בטוחים."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-uefi-tpm",
+      "titleHe": "UEFI מול BIOS, TPM 2.0 ו-Secure Boot",
+      "descriptionHe": "להכיר את שלוש שכבות האתחול והאבטחה ואת דרך בדיקתן.",
+      "contentMarkdown": "## מה השתנה מאז BIOS מסורתי?\n**UEFI** הוא ממשק קושחה מודרני שמאתחל את החומרה ומטעין את מערכת ההפעלה, בדרך כלל מאזור EFI בכונן GPT. Legacy BIOS הוא שיטת אתחול ותיקה, המזוהה לרוב עם MBR. המושג BIOS משמש גם כשם יומיומי למסך ההגדרות של UEFI.\n\n**TPM 2.0** הוא רכיב אבטחה, פיזי או מבוסס קושחה, המספק יכולות קריפטוגרפיות ומדידות של מצב האתחול. הוא יכול לסייע בהגנה על מפתחות כגון אלה של BitLocker. הוא אינו אנטי-וירוס, ואינו מצפין את הכונן בעצמו.\n\n**Secure Boot** בודק את אמינות החתימות של רכיבי האתחול לפי מפתחות ומדיניות הקושחה. המטרה היא לצמצם טעינה של קוד לא מורשה לפני מערכת ההפעלה. הוא אינו מחליף EDR או הצפנה.\n\n| בדיקה ב-Windows | מה לחפש |\n|---|---|\n| `msinfo32` | BIOS Mode, Secure Boot State |\n| `tpm.msc` | מצב מוכנות ו-Specification Version |\n| Windows Security > Device security | Security processor ו-Secure Boot |\n\n## מה עושים אם אחד כבוי?\nבדוק במפרט ובמדריך היצרן אם קיימת תמיכה. TPM בקושחה עשוי להיקרא Intel PTT או AMD fTPM. אין להחליף Legacy ל-UEFI, לנקות TPM או לשנות Secure Boot באופן עיוור: המחשב עלול לא לעלות או לבקש מפתח שחזור. בדוק הצפנה וגיבוי מפתחות וקבל אישור לפני שינוי. בשיעור זה רק קוראים את המצב.",
+      "resources": [
+        {
+          "title": "Microsoft: הפעלת TPM 2.0",
+          "url": "https://support.microsoft.com/he-il/windows/security/devicesecurity/enable-tpm-2-0-on-your-pc",
+          "type": "official-documentation",
+          "descriptionHe": "זיהוי TPM והנחיות לפי יצרן."
+        },
+        {
+          "title": "Microsoft: Secure Boot",
+          "url": "https://support.microsoft.com/en-us/windows/security/secure-boot-enablement-guide",
+          "type": "official-documentation",
+          "descriptionHe": "הסבר והנחיות להפעלת Secure Boot."
+        },
+        {
+          "title": "Microsoft Learn: Windows 11 requirements",
+          "url": "https://learn.microsoft.com/en-us/Windows/whats-new/windows-11-requirements",
+          "type": "official-documentation",
+          "descriptionHe": "דרישות מערכת רשמיות."
+        }
+      ],
+      "videos": [],
+      "prompts": [
+        {
+          "id": "hw-uefi-tpm-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את UEFI מול BIOS, TPM 2.0 ו-Secure Boot. התמקד בלהכיר את שלוש שכבות האתחול והאבטחה ואת דרך בדיקתן. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-uefi-tpm-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "הרץ msinfo32 ו-tpm.msc במחשב Windows. רשום שלושה ערכים: BIOS Mode, Secure Boot State, TPM Specification Version. אל תשנה הגדרות.",
+          "expectedResult": "דוח קצר עם מצב קיים ומשמעות כל ערך."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-uefi-tpm-q1",
+          "type": "open-ended",
+          "question": "מה ההבדל בין TPM ל-Secure Boot?",
+          "answer": "TPM מספק יכולות אבטחה ומדידות; Secure Boot מאמת רכיבי אתחול לפי מדיניות הקושחה."
+        },
+        {
+          "id": "hw-uefi-tpm-q2",
+          "type": "open-ended",
+          "question": "האם נכון לנקות TPM כדי לפתור בעיית תאימות?",
+          "answer": "לא ללא אבחון ואישור. הדבר עלול להשפיע על מפתחות ונתוני אימות."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-win11-requirements",
+      "titleHe": "דרישות חומרה של Windows 11",
+      "descriptionHe": "לבצע בדיקת התאמה ל-Windows 11 בלי לנחש לפי גיל המחשב.",
+      "contentMarkdown": "## מה צריך לבדוק?\nאלה דרישות הבסיס של Windows 11, ולא המלצה לרכישת מחשב חדש:\n\n| רכיב | דרישת מינימום |\n|---|---|\n| מעבד | 64-bit תואם, לפחות 1 GHz ושתי ליבות, בהתאם לרשימות התמיכה |\n| RAM | 4 GB |\n| אחסון | התקן 64 GB לפחות |\n| קושחה | UEFI עם יכולת Secure Boot |\n| TPM | גרסה 2.0 |\n| גרפיקה | DirectX 12 ומעלה עם WDDM 2.0 |\n| תצוגה | 720p, מעל 9 אינץ', 8 ביט לכל ערוץ צבע |\n\nדרישות התקנה והגדרה ראשונית עשויות לכלול אינטרנט וחשבון Microsoft בהתאם למהדורה ולתרחיש. דרישות של גרסאות ותכונות מסוימות עשויות להיות נוספות; בדוק תיעוד עדכני.\n\n## תהליך טכנאי\n1. קבל דגם מדויק ומעבד דרך Settings > System > About או msinfo32.\n2. הרץ PC Health Check ובדוק את הסיבה אם המחשב אינו עומד בדרישות.\n3. בדוק TPM ו-Secure Boot לפי השיעור הקודם. הבחֵן בין יכולת שאינה קיימת לבין הגדרה כבויה.\n4. בדוק מעבד ברשימת התאימות המתאימה לגרסת היעד. שתי ליבות אינן מספיקות לבדן.\n5. בדוק מקום פנוי לשדרוג, דרייברים ותמיכת יצרן. 4GB RAM הם מינימום, לא יעד ביצועים מקצועי.\n\n## מסקנה מעשית\nמחשב עם 16GB RAM ו-SSD אינו בהכרח תואם. אם המעבד אינו ברשימה או TPM חסר, לא נפתרת הבעיה בהגדלת זיכרון. בסביבת עסק אין לעקוף דרישות תמיכה בלי החלטה מוסמכת.",
+      "resources": [
+        {
+          "title": "Microsoft Learn: Windows 11 requirements",
+          "url": "https://learn.microsoft.com/en-us/Windows/whats-new/windows-11-requirements",
+          "type": "official-documentation",
+          "descriptionHe": "דרישות מערכת רשמיות."
+        },
+        {
+          "title": "Microsoft: בדיקת בריאות מחשב",
+          "url": "https://support.microsoft.com/he-il/windows/experience/compatibility/how-to-use-the-pc-health-check-app",
+          "type": "official-documentation",
+          "descriptionHe": "כלי רשמי לבדיקת התאמה."
+        },
+        {
+          "title": "Microsoft: הפעלת TPM 2.0",
+          "url": "https://support.microsoft.com/he-il/windows/security/devicesecurity/enable-tpm-2-0-on-your-pc",
+          "type": "official-documentation",
+          "descriptionHe": "זיהוי TPM והנחיות לפי יצרן."
+        }
+      ],
+      "videos": [],
+      "prompts": [
+        {
+          "id": "hw-win11-requirements-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את דרישות חומרה של Windows 11. התמקד בלבצע בדיקת התאמה ל-Windows 11 בלי לנחש לפי גיל המחשב. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-win11-requirements-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "בדוק מחשב קיים באמצעות PC Health Check או מפרט מדויק. רשום תוצאה, סיבת אי-התאמה אם קיימת והאם אפשר לטפל בה בהגדרה או בחומרה.",
+          "expectedResult": "מסקנת תאימות מגובה במפרט ולא רק בגיל המחשב."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-win11-requirements-q1",
+          "type": "open-ended",
+          "question": "האם 16GB RAM ו-SSD מספיקים לקביעת תאימות?",
+          "answer": "לא; נדרשים גם מעבד תואם, TPM, UEFI ויתר הדרישות."
+        },
+        {
+          "id": "hw-win11-requirements-q2",
+          "type": "open-ended",
+          "question": "מה ההבדל בין Secure Boot capable לבין On?",
+          "answer": "הראשון מציין יכולת, השני שהמנגנון מופעל בפועל."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-disk-diagnostics",
+      "titleHe": "Resource Monitor, CrystalDiskInfo, SMART ו-NVMe Health",
+      "descriptionHe": "להבחין בין דיסק עמוס, איטיות עקב תוכנה וכשל אחסון.",
+      "contentMarkdown": "## דיסק על 100% אינו בהכרח מקולקל\nב-Task Manager אחוז הפעילות מתאר זמן שבו הכונן עסוק, לא אחוז נפח מלא. גם כמות נתונים קטנה יכולה להעסיק כונן בגלל בקשות אקראיות או זמני תגובה ארוכים.\n\nפתח `resmon` ועבור ל-Disk. בדוק איזה תהליך וקובץ מייצרים I/O, כמה נתונים נקראים ונכתבים ומה זמני התגובה. דוגמאות: סנכרון OneDrive, אנטי-וירוס, עדכון או Paging. השווה בזמן התקלה ובמצב רגיל. אין סף זמן תגובה אחד שמתאים לכל כונן ועומס.\n\n## בדיקת בריאות\nCrystalDiskInfo מציג מדדי SMART וכונני NVMe נתמכים. יש לבדוק גם את הערכים ולא רק Good/Caution/Bad.\n\n| מדד | משמעות מעשית |\n|---|---|\n| HDD: Pending/Uncorrectable sectors | חשד לבעיות קריאה; מגמה עולה מדאיגה |\n| NVMe: Critical Warning | התרעה של הבקר; לפרש לפי פרטי היצרן |\n| NVMe: Percentage Used | אומדן ניצול סיבולת הכתיבה, לא אחוז נפח תפוס |\n| Available Spare | רזרבה זמינה לעומת סף הבקר |\n| Media/Data Integrity Errors | שגיאות מדיה או שלמות נתונים; חשובה המגמה |\n\nאפשר לבדוק גם ב-PowerShell (ייתכן שיידרשו הרשאות):\n\n```powershell\nGet-PhysicalDisk | Select FriendlyName, MediaType, HealthStatus, OperationalStatus\nGet-PhysicalDisk | Get-StorageReliabilityCounter\n```\n\nבקרים מסוימים ומארזי USB אינם חושפים את כל המדדים. ערך חסר אינו בהכרח אפס, ו-Good אינו ערובה לתקינות. כאשר יש סימני כשל, קודם מגינים על הנתונים בהתאם למדיניות; לא מריצים עומסי כתיבה או בדיקות ממושכות לפני כן.",
+      "resources": [
+        {
+          "title": "CrystalDiskInfo",
+          "url": "https://crystalmark.info/en/software/CrystalDiskInfo/",
+          "type": "official-documentation",
+          "descriptionHe": "הורדה מאתר המפתח."
+        },
+        {
+          "title": "Microsoft: Storage reliability counters",
+          "url": "https://learn.microsoft.com/en-us/powershell/module/storage/get-storagereliabilitycounter?view=windowsserver2025-ps",
+          "type": "official-documentation",
+          "descriptionHe": "פקודת בדיקה ומדדים."
+        },
+        {
+          "title": "CrystalDiskInfo: General information",
+          "url": "https://crystalmark.info/en/software/crystaldiskinfo/crystaldiskinfo-general-information/",
+          "type": "official-documentation",
+          "descriptionHe": "הסבר על המידע המוצג."
+        }
+      ],
+      "videos": [],
+      "prompts": [
+        {
+          "id": "hw-disk-diagnostics-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את Resource Monitor, CrystalDiskInfo, SMART ו-NVMe Health. התמקד בלהבחין בין דיסק עמוס, איטיות עקב תוכנה וכשל אחסון. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-disk-diagnostics-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "פתח Resource Monitor בזמן עבודה רגילה, רשום שני תהליכים פעילים וזמן תגובה. בדוק CrystalDiskInfo או PowerShell ורשום דגם ומצב בריאות. אין להריץ Benchmark על כונן חשוד.",
+          "expectedResult": "הבחנה בין עומס תוכנה לבין חשד לכשל חומרה, עם נתונים שמחזקים כל מסקנה."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-disk-diagnostics-q1",
+          "type": "open-ended",
+          "question": "האם 100% Active Time ו-5MB/s סותרים זה את זה?",
+          "answer": "לא. בקשות קטנות או זמני תגובה ארוכים יכולים להעסיק את הכונן."
+        },
+        {
+          "id": "hw-disk-diagnostics-q2",
+          "type": "open-ended",
+          "question": "האם SMART Good שולל כשל?",
+          "answer": "לא. יש להתייחס גם לתסמינים, מדדים ומגמות."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-thermal-diagnostics",
+      "titleHe": "HWiNFO, טמפרטורות, תדרי מעבד, Thermal Throttling ו-Stress Tests",
+      "descriptionHe": "לזהות ירידת ביצועים עקב חום לעומת מגבלות מתח או עומס.",
+      "contentMarkdown": "## Thermal Throttling בפועל\nמעבד או GPU עשויים להקטין ביצועים כדי להישאר בגבולות טמפרטורה או צריכת חשמל. טמפרטורה גבוהה כשלעצמה אינה מוכיחה תקלה; יש לבדוק את המגבלות של הדגם ואת ההתנהגות תחת עומס.\n\nהפעל HWiNFO במצב Sensors. בדוק טמפרטורת CPU Package/Core, תדרים (רצוי Effective Clock כשזמין), ניצולת, הספק וחיווי Thermal Throttling או Power Limit. לא כל חיישן זמין בכל מחשב. רישום Min/Max/Current חשוב יותר מצילום רגעי.\n\n| תצפית תחת עומס דומה | פירוש אפשרי |\n|---|---|\n| חום עולה, תדר יורד, Thermal Throttling פעיל | מגבלת חום |\n| תדר יורד וחיווי Power Limit פעיל | מגבלת הספק, לא בהכרח קירור תקול |\n| ניצולת נמוכה ותדר יורד | יכול להיות חיסכון רגיל או המתנה למשאב אחר |\n\n## סדר עבודה\n1. מדוד מצב מנוחה ובזמן שימוש שמייצר את התלונה.\n2. השווה תדר, טמפרטורה ועומס בתחילת הפעולה ואחר כך.\n3. בדוק מצב צריכת חשמל, מטען, פתחי אוורור, מאוורר ותנאי סביבה.\n4. Stress Test קצר ומבוקר מתאים רק למחשב תקין יחסית, תחת השגחה ובאישור. עצור אם יש כיבוי, חריגה ממגבלות היצרן או סימן חריג. אין צורך להגיע בכוונה לכשל.\n5. תעד את המדדים לפני ואחרי שינוי יחיד. אם דרוש פירוק, פעל לפי מדריך השירות.\n\nאין ערך טמפרטורה אוניברסלי שמגדיר תקלה. חפש Tjunction/TjMax או מגבלות רשמיות לדגם המעבד. HWiNFO החינמי מיועד לשימוש לא מסחרי; בעבודה עסקית יש לבדוק רישוי.",
+      "resources": [
+        {
+          "title": "HWiNFO: Download",
+          "url": "https://www.hwinfo.com/download/",
+          "type": "official-documentation",
+          "descriptionHe": "כלי ניטור והורדה רשמית."
+        },
+        {
+          "title": "Intel: Processor temperature",
+          "url": "https://www.intel.com/content/www/us/en/support/articles/000005597/processors.html",
+          "type": "official-documentation",
+          "descriptionHe": "הסבר מגבלות טמפרטורה ו-Throttling."
+        },
+        {
+          "title": "HWiNFO: Licenses",
+          "url": "https://www.hwinfo.com/licenses/",
+          "type": "official-documentation",
+          "descriptionHe": "תנאי שימוש."
+        }
+      ],
+      "videos": [],
+      "prompts": [
+        {
+          "id": "hw-thermal-diagnostics-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את HWiNFO, טמפרטורות, תדרי מעבד, Thermal Throttling ו-Stress Tests. התמקד בלזהות ירידת ביצועים עקב חום לעומת מגבלות מתח או עומס. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-thermal-diagnostics-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "במחשב אישי תקין פתח HWiNFO ורשום מדדים במנוחה ובמהלך משימה רגילה של כמה דקות. השווה תדר אפקטיבי, טמפרטורה וניצולת. אין חובה לבצע Stress Test.",
+          "expectedResult": "דוח לפני/אחרי עם הבחנה בין חום, מגבלת הספק ועומס רגיל."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-thermal-diagnostics-q1",
+          "type": "open-ended",
+          "question": "מעבד חם אבל ללא ירידה בביצועים או חיווי חום. האם מוכחת תקלה?",
+          "answer": "לא; צריך להשוות למגבלות הדגם ולהתנהגות בפועל."
+        },
+        {
+          "id": "hw-thermal-diagnostics-q2",
+          "type": "open-ended",
+          "question": "למה למדוד גם תדר וגם ניצולת?",
+          "answer": "תדר נמוך במנוחה תקין; ירידה תחת עומס דומה יכולה להעיד על מגבלה."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-oem-diagnostics",
+      "titleHe": "כלי דיאגנוסטיקה של Dell, HP ו-Lenovo וקודי LED ו-POST",
+      "descriptionHe": "להשתמש באבחון יצרן טרם עליית Windows ולפרש קודי תקלה.",
+      "contentMarkdown": "## למה כלי יצרן חשוב?\nכאשר Windows אינו עולה, כלי Preboot או UEFI מאפשר לבדוק רכיבים בלי להסתמך על מערכת ההפעלה המותקנת. הם מסייעים בבידוד, אך בדיקה שעברה אינה שוללת תקלה לסירוגין.\n\n| יצרן | כלי | דרך גישה נפוצה (תלויה בדגם) |\n|---|---|---|\n| Dell | SupportAssist Pre-Boot / ePSA | F12 > Diagnostics |\n| HP | PC Hardware Diagnostics UEFI | F2 בעת האתחול |\n| Lenovo | Lenovo Diagnostics UEFI / Bootable | תפריט אבחון או USB לפי הדגם |\n\n## דרך עבודה\n1. זהה דגם ומספר שירות אם נדרש. פתח הוראות יצרן לאותו דגם.\n2. בדוק אם המחשב מגיע ל-POST או אם קיימים הבהובים/צפצופים. תעד צבעים, סדר וכמות וחפש בטבלה הרשמית. משמעות קוד אינה אחידה בין יצרנים או דגמים.\n3. אם כלי האבחון זמין, הרץ Quick Test, ולאחר מכן בדיקה ממוקדת לרכיב החשוד. בדיקות ממושכות רק כאשר הן מתאימות למצב ולנתונים.\n4. שמור את תוצאת הבדיקה וקוד השגיאה, ואת תנאי השחזור. אם התקלה חוזרת רק אחרי התחממות, בדיקה קצרה שעברה אינה מספיקה.\n\n## דוגמה\nמחשב Dell מהבהב בשני צבעים. אל תנחש לפי מספר הבהובים בלבד. חפש את מדריך ה-Latitude המדויק, וודא שהקוד מתאים לדור המחשב. אם מדובר בזיכרון, בדוק גם האם הוא ניתן להחלפה או מולחם. מסך שחור לבדו אינו מוכיח שגיאת זיכרון.",
+      "resources": [
+        {
+          "title": "Dell: Preboot Diagnostics",
+          "url": "https://www.dell.com/support/kbdoc/en-il/000181163/how-to-enter-the-built-in-diagnostics-32-bit-diagnostics-supportassist-epsa-epsa-and-psa",
+          "type": "official-documentation",
+          "descriptionHe": "אבחון טרם אתחול."
+        },
+        {
+          "title": "HP: Hardware Diagnostics",
+          "url": "https://support.hp.com/us-en/help/hp-pc-hardware-diagnostics",
+          "type": "official-documentation",
+          "descriptionHe": "כלי UEFI ו-Windows."
+        },
+        {
+          "title": "Lenovo: Diagnostic Solutions",
+          "url": "https://support.lenovo.com/il/he/solutions/diagnose",
+          "type": "official-documentation",
+          "descriptionHe": "כלים רשמיים."
+        },
+        {
+          "title": "Dell: Latitude LED codes",
+          "url": "https://www.dell.com/support/kbdoc/en-in/000131044/diagnostic-and-battery-indicators-for-dell-latitude-laptops-and-tablets",
+          "type": "official-documentation",
+          "descriptionHe": "דוגמה לטבלאות קודים לפי דגם."
+        }
+      ],
+      "videos": [
+        {
+          "title": "Dell: Introducing the ePSA Diagnostic Tool",
+          "url": "https://www.youtube.com/watch?v=Q3glLuUAOWQ",
+          "descriptionHe": "סרטון הדרכה של היצרן; עמוד הסרטון ותיאורו אותרו, לא נצפה במלואו."
+        }
+      ],
+      "prompts": [
+        {
+          "id": "hw-oem-diagnostics-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את כלי דיאגנוסטיקה של Dell, HP ו-Lenovo וקודי LED ו-POST. התמקד בלהשתמש באבחון יצרן טרם עליית Windows ולפרש קודי תקלה. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-oem-diagnostics-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "מצא הוראות אבחון לדגם שלך. אם מדובר במחשב אישי תקין ואתה יכול לאתחל בבטחה, פתח אבחון והריץ בדיקה קצרה לא הרסנית. אחרת תרגל בעזרת המדריך בלבד.",
+          "expectedResult": "דרך כניסה לכלי, סוג בדיקה ודרך תיעוד קוד תקלה."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-oem-diagnostics-q1",
+          "type": "open-ended",
+          "question": "למה להשתמש ב-UEFI Diagnostics ולא רק בכלי Windows?",
+          "answer": "הוא יכול לפעול גם כש-Windows אינו עולה ומסייע להפריד בין שכבות."
+        },
+        {
+          "id": "hw-oem-diagnostics-q2",
+          "type": "open-ended",
+          "question": "בדיקת זיכרון קצרה עברה; האם זה שולל תקלה לסירוגין?",
+          "answer": "לא. יש לשקול בדיקה ממוקדת וממושכת לפי התסמינים."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "hw-battery-memory",
+      "titleHe": "Battery Report ומגבלות שדרוג זיכרון מולחם",
+      "descriptionHe": "לתרגל Battery Report ולהבין מגבלות שדרוג בזיכרון מולחם.",
+      "contentMarkdown": "## Battery Report: רענון מעשי קצר\nאת עקרון התבלות הסוללה אתה כבר מכיר. כאן המטרה היא להפיק דוח בפועל ולפרש נתונים בלי להסתמך רק על תחושה.\n\n```powershell\npowercfg /batteryreport\n```\n\nהפקודה מציגה את נתיב קובץ ה-HTML. פתח אותו מקומית והשווה Design Capacity ל-Full Charge Capacity. לדוגמה, 36,000 מול 60,000 mWh הם 60% מהקיבולת המקורית. זה אומדן קיבולת ולא הבטחה לזמן עבודה. בדוק גם היסטוריה, שימוש אחרון ו-Cycle Count אם קיים. דוח עשוי לכלול נתונים חסרים או מדידה לא מדויקת. צריכת חשמל גבוהה יכולה להסביר זמן עבודה קצר גם עם סוללה תקינה יחסית.\n\n## זיכרון מולחם\nמחשבים ניידים מודרניים מסוימים כוללים RAM מולחם ללוח ללא חריץ, ואחרים משלבים זיכרון מולחם ו-SO-DIMM או חריצים בלבד. אי אפשר להסיק את אפשרויות השדרוג רק מהסוג DDR או מכמות הזיכרון במנהל המשימות.\n\n| תצורה במפרט | משמעות |\n|---|---|\n| Soldered, no slots | אין שדרוג RAM רגיל |\n| Soldered + one SO-DIMM | ייתכן שדרוג דרך החריץ לפי מגבלות הדגם |\n| Two SO-DIMM slots | יש לבדוק קיבולת מקסימלית וסוג נתמך |\n\nדוגמה: מפרט ThinkPad T14 Gen 4 Intel כולל תצורות שונות, חלקן עם חריץ DDR4 נוסף וחלקן עם LPDDR5x מולחם בלבד. יש לזהות תת-דגם לפני הזמנת רכיב. לא נדרש כאן לימוד מחדש של החלפת זיכרון.",
+      "resources": [
+        {
+          "title": "Microsoft: Battery report",
+          "url": "https://support.microsoft.com/en-gb/windows/experience/power-battery/caring-for-your-battery-in-windows",
+          "type": "official-documentation",
+          "descriptionHe": "הפקת דוח ושימוש בסוללה."
+        },
+        {
+          "title": "Microsoft: Powercfg options",
+          "url": "https://learn.microsoft.com/en-gb/windows-hardware/design/device-experiences/powercfg-command-line-options",
+          "type": "official-documentation",
+          "descriptionHe": "תחביר פקודות."
+        },
+        {
+          "title": "Lenovo PSREF: ThinkPad T14 Gen 4 Intel",
+          "url": "https://psref.lenovo.com/Product/ThinkPad/ThinkPad_T14_Gen_4_Intel?tab=spec",
+          "type": "official-documentation",
+          "descriptionHe": "דוגמה לתצורות זיכרון שונות באותה סדרה."
+        }
+      ],
+      "videos": [],
+      "prompts": [
+        {
+          "id": "hw-battery-memory-ai",
+          "titleHe": "תרגול מודרך עם AI",
+          "content": "אני איש IT מנוסה המשלים פערים. למד אותי בעברית את Battery Report ומגבלות שדרוג זיכרון מולחם. התמקד בלתרגל Battery Report ולהבין מגבלות שדרוג בזיכרון מולחם. תן תרחיש עבודה מעשי אחד, המתן לתשובתי, בדוק את החשיבה שלי ותן משוב. אפשר שימוש בתיעוד; אין צורך בשינון פקודות."
+        }
+      ],
+      "exercises": [
+        {
+          "id": "hw-battery-memory-lab",
+          "titleHe": "תרגול מעשי",
+          "instructions": "במחשב נייד הפק דוח סוללה וחשב יחס קיבולת. מצא במפרט יצרן האם הזיכרון מולחם ואם יש חריצים. במחשב שולחני השתמש במפרט דוגמה בלבד.",
+          "expectedResult": "יחס קיבולת מחושב והחלטת שדרוג RAM מבוססת מפרט."
+        }
+      ],
+      "assessments": [
+        {
+          "id": "hw-battery-memory-q1",
+          "type": "open-ended",
+          "question": "Full Charge 36Wh מול Design 60Wh: מה היחס?",
+          "answer": "60%; לא בהכרח 60% מזמן העבודה המקורי באותו יום."
+        },
+        {
+          "id": "hw-battery-memory-q2",
+          "type": "open-ended",
+          "question": "האם ניתן לשדרג LPDDR5x רק בגלל שהמחשב תומך ב-32GB בתצורות אחרות?",
+          "answer": "לא. בדוק אם הזיכרון מולחם ואם יש חריץ בדגם בפועל."
+        }
+      ],
+      "images": []
+    }
+  ]
+}

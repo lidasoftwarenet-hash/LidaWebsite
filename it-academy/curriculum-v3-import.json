@@ -1,0 +1,1270 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-18T00:00:00.000Z",
+  "chapters": [
+    {
+      "id": "modern-hardware",
+      "order": 1,
+      "titleHe": "חומרה מודרנית",
+      "titleEn": "Modern Hardware",
+      "icon": "Cpu",
+      "subchapters": [
+        {
+          "id": "hw-storage",
+          "chapterId": "modern-hardware",
+          "order": 1,
+          "title": "טכנולוגיות אחסון",
+          "lessons": [
+            {
+              "id": "hw-storage-interfaces",
+              "subchapterId": "hw-storage",
+              "order": 1,
+              "title": "SSD, SATA, M.2, NVMe ו-PCIe: ממשק, פרוטוקול ותצורה פיזית",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "hw-storage-compatibility",
+              "subchapterId": "hw-storage",
+              "order": 2,
+              "title": "בדיקת תאימות כוננים למחשב",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "hw-connectivity",
+          "chapterId": "modern-hardware",
+          "order": 2,
+          "title": "חיבורים ותחנות עגינה",
+          "lessons": [
+            {
+              "id": "hw-usbc-thunderbolt",
+              "subchapterId": "hw-connectivity",
+              "order": 1,
+              "title": "USB-C ו-Thunderbolt",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "hw-power-display",
+              "subchapterId": "hw-connectivity",
+              "order": 2,
+              "title": "USB Power Delivery ו-DisplayPort Alt Mode",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "hw-dock-troubleshooting",
+              "subchapterId": "hw-connectivity",
+              "order": 3,
+              "title": "תאימות כבלים, מטענים וחיבורים ואבחון Docking Stations",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "hw-boot-security",
+          "chapterId": "modern-hardware",
+          "order": 3,
+          "title": "אתחול ואבטחת חומרה",
+          "lessons": [
+            {
+              "id": "hw-uefi-tpm",
+              "subchapterId": "hw-boot-security",
+              "order": 1,
+              "title": "UEFI מול BIOS, TPM 2.0 ו-Secure Boot",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "hw-win11-requirements",
+              "subchapterId": "hw-boot-security",
+              "order": 2,
+              "title": "דרישות חומרה של Windows 11",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "hw-diagnostics",
+          "chapterId": "modern-hardware",
+          "order": 4,
+          "title": "דיאגנוסטיקה מודרנית",
+          "lessons": [
+            {
+              "id": "hw-disk-diagnostics",
+              "subchapterId": "hw-diagnostics",
+              "order": 1,
+              "title": "Resource Monitor, CrystalDiskInfo, SMART ו-NVMe Health",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "hw-thermal-diagnostics",
+              "subchapterId": "hw-diagnostics",
+              "order": 2,
+              "title": "HWiNFO, טמפרטורות, תדרי מעבד, Thermal Throttling ו-Stress Tests",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "hw-oem-diagnostics",
+              "subchapterId": "hw-diagnostics",
+              "order": 3,
+              "title": "כלי דיאגנוסטיקה של Dell, HP ו-Lenovo וקודי LED ו-POST",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "hw-battery-memory",
+              "subchapterId": "hw-diagnostics",
+              "order": 4,
+              "title": "Battery Report ומגבלות שדרוג זיכרון מולחם",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-troubleshooting",
+      "order": 2,
+      "titleHe": "Windows 11 ואבחון תקלות",
+      "titleEn": "Windows Troubleshooting",
+      "icon": "Monitor",
+      "subchapters": [
+        {
+          "id": "win-recovery",
+          "chapterId": "windows-troubleshooting",
+          "order": 1,
+          "title": "שחזור ותיקון Windows",
+          "lessons": [
+            {
+              "id": "win-winre",
+              "subchapterId": "win-recovery",
+              "order": 1,
+              "title": "WinRE, Startup Repair, System Restore והסרת עדכון בעייתי",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "win-sfc-dism",
+              "subchapterId": "win-recovery",
+              "order": 2,
+              "title": "SFC ו-DISM",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "win-bitlocker",
+          "chapterId": "windows-troubleshooting",
+          "order": 2,
+          "title": "BitLocker",
+          "lessons": [
+            {
+              "id": "win-bitlocker-recovery",
+              "subchapterId": "win-bitlocker",
+              "order": 1,
+              "title": "הצפנת כוננים, Recovery Key ואיתור מפתחות שחזור ארגוניים",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "win-bitlocker-boot",
+              "subchapterId": "win-bitlocker",
+              "order": 2,
+              "title": "הקשר בין TPM, UEFI ו-BitLocker וטיפול במחשב מוצפן שאינו עולה",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "win-profiles-files",
+          "chapterId": "windows-troubleshooting",
+          "order": 3,
+          "title": "פרופילי משתמשים ושחזור קבצים",
+          "lessons": [
+            {
+              "id": "win-temp-profile",
+              "subchapterId": "win-profiles-files",
+              "order": 1,
+              "title": "Temporary Profile: אבחון, שחזור והעברת נתונים מבוקרת",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "win-file-recovery",
+              "subchapterId": "win-profiles-files",
+              "order": 2,
+              "title": "File History, Previous Versions וכלי שחזור קבצים: שימוש בטוח",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "win-diagnostics",
+          "chapterId": "windows-troubleshooting",
+          "order": 4,
+          "title": "אבחון תקלות מערכת",
+          "lessons": [
+            {
+              "id": "win-event-reliability",
+              "subchapterId": "win-diagnostics",
+              "order": 1,
+              "title": "Event Viewer מתקדם, Reliability Monitor ו-Kernel-Power Event 41",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "win-crash-analysis",
+              "subchapterId": "win-diagnostics",
+              "order": 2,
+              "title": "BSOD, Minidump ו-WinDbg ברמת טכנאי",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "win-drivers-startup",
+          "chapterId": "windows-troubleshooting",
+          "order": 5,
+          "title": "ניהול תוכנות ודרייברים",
+          "lessons": [
+            {
+              "id": "win-driver-rollback",
+              "subchapterId": "win-drivers-startup",
+              "order": 1,
+              "title": "Driver Rollback",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "win-clean-boot",
+              "subchapterId": "win-drivers-startup",
+              "order": 2,
+              "title": "Startup Apps, MSConfig, Clean Boot ו-Sysinternals Autoruns",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "win-device-prep",
+          "chapterId": "windows-troubleshooting",
+          "order": 6,
+          "title": "הכנת מחשב מודרני",
+          "lessons": [
+            {
+              "id": "win-install-workflow",
+              "subchapterId": "win-device-prep",
+              "order": 1,
+              "title": "Media Creation Tool, OOBE ויישום בדיקת תאימות",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "win-post-install",
+              "subchapterId": "win-device-prep",
+              "order": 2,
+              "title": "עדכונים, אקטיבציה ובדיקות לאחר התקנה",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "order": 3,
+      "titleHe": "תקשורת ורשתות",
+      "titleEn": "Networking",
+      "icon": "Network",
+      "subchapters": [
+        {
+          "id": "net-vpn",
+          "chapterId": "networking",
+          "order": 1,
+          "title": "VPN",
+          "lessons": [
+            {
+              "id": "net-vpn-routing",
+              "subchapterId": "net-vpn",
+              "order": 1,
+              "title": "גישה למשאבים ארגוניים, Routing, Split Tunneling ו-Split DNS",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "net-vpn-smb",
+              "subchapterId": "net-vpn",
+              "order": 2,
+              "title": "SMB, פורט 445 ואבחון חסימות Firewall",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "net-vlan",
+          "chapterId": "networking",
+          "order": 2,
+          "title": "VLAN",
+          "lessons": [
+            {
+              "id": "net-vlan-ports",
+              "subchapterId": "net-vlan",
+              "order": 1,
+              "title": "Access Port ו-Trunk Port",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "net-inter-vlan",
+              "subchapterId": "net-vlan",
+              "order": 2,
+              "title": "Inter-VLAN Routing, Router ו-Layer 3 Switch ואבחון תקשורת בין VLANs",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "net-print",
+          "chapterId": "networking",
+          "order": 3,
+          "title": "מדפסות רשת",
+          "lessons": [
+            {
+              "id": "net-print-troubleshooting",
+              "subchapterId": "net-print",
+              "order": 1,
+              "title": "Print Spooler, Print Server, TCP/IP Printer Ports ותור הדפסה תקוע",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "net-wifi",
+          "chapterId": "networking",
+          "order": 4,
+          "title": "כלי אבחון Wi-Fi",
+          "lessons": [
+            {
+              "id": "net-wifi-diagnostics",
+              "subchapterId": "net-wifi",
+              "order": 1,
+              "title": "Wireless Network Report, netsh wlan, קליטה, דרייברים ו-Power Management",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "active-directory",
+      "order": 4,
+      "titleHe": "Active Directory ו-GPO",
+      "titleEn": "Active Directory & GPO",
+      "icon": "Users",
+      "subchapters": [
+        {
+          "id": "ad-lockout",
+          "chapterId": "active-directory",
+          "order": 1,
+          "title": "Account Lockout",
+          "lessons": [
+            {
+              "id": "ad-lockout-diagnostics",
+              "subchapterId": "ad-lockout",
+              "order": 1,
+              "title": "נעילות חוזרות, Credential Manager, סיסמאות ישנות, שירותים ו-Scheduled Tasks",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "ad-lockout-event",
+              "subchapterId": "ad-lockout",
+              "order": 2,
+              "title": "חקירת Event ID 4740",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "ad-gpo",
+          "chapterId": "active-directory",
+          "order": 2,
+          "title": "אבחון Group Policy",
+          "lessons": [
+            {
+              "id": "ad-gpo-tools",
+              "subchapterId": "ad-gpo",
+              "order": 1,
+              "title": "gpupdate, gpresult ואבחון מדיניות שאינה מוחלת",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "ad-gpo-scope",
+              "subchapterId": "ad-gpo",
+              "order": 2,
+              "title": "OU מול Security Groups, Security Filtering ו-Group Policy Inheritance",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "ad-trust",
+          "chapterId": "active-directory",
+          "order": 3,
+          "title": "תיקון Domain Trust",
+          "lessons": [
+            {
+              "id": "ad-secure-channel",
+              "subchapterId": "ad-trust",
+              "order": 1,
+              "title": "תיקון Secure Channel ללא ניתוק מהדומיין: Test-ComputerSecureChannel -Repair",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entra-id",
+      "order": 5,
+      "titleHe": "Microsoft Entra ID",
+      "titleEn": "Microsoft Entra ID",
+      "icon": "CloudCog",
+      "subchapters": [
+        {
+          "id": "entra-foundations",
+          "chapterId": "entra-id",
+          "order": 1,
+          "title": "יסודות Entra ID",
+          "lessons": [
+            {
+              "id": "entra-ad-comparison",
+              "subchapterId": "entra-foundations",
+              "order": 1,
+              "title": "מהו Entra ID וההבדלים מול Active Directory מקומי",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "entra-identities",
+              "subchapterId": "entra-foundations",
+              "order": 2,
+              "title": "משתמשים, קבוצות, זהויות והרשאות בענן",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "entra-devices",
+          "chapterId": "entra-id",
+          "order": 2,
+          "title": "זהות תחנות עבודה",
+          "lessons": [
+            {
+              "id": "entra-device-join",
+              "subchapterId": "entra-devices",
+              "order": 1,
+              "title": "Entra Joined, Entra Registered ו-Hybrid Join",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "entra-auth",
+          "chapterId": "entra-id",
+          "order": 3,
+          "title": "אימות וגישה",
+          "lessons": [
+            {
+              "id": "entra-mfa-sso",
+              "subchapterId": "entra-auth",
+              "order": 1,
+              "title": "MFA ו-Single Sign-On",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "entra-conditional-access",
+              "subchapterId": "entra-auth",
+              "order": 2,
+              "title": "Conditional Access",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "entra-password-reset",
+              "subchapterId": "entra-auth",
+              "order": 3,
+              "title": "איפוס סיסמאות",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "entra-support",
+          "chapterId": "entra-id",
+          "order": 4,
+          "title": "אבחון תקלות התחברות",
+          "lessons": [
+            {
+              "id": "entra-signin-logs",
+              "subchapterId": "entra-support",
+              "order": 1,
+              "title": "אבחון התחברות ו-Sign-in Logs",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "entra-dsregcmd",
+              "subchapterId": "entra-support",
+              "order": 2,
+              "title": "בדיקת מצב תחנה באמצעות dsregcmd /status",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-365",
+      "order": 6,
+      "titleHe": "Microsoft 365",
+      "titleEn": "Microsoft 365",
+      "icon": "Grid3x3",
+      "subchapters": [
+        {
+          "id": "m365-admin",
+          "chapterId": "microsoft-365",
+          "order": 1,
+          "title": "ניהול סביבת Microsoft 365",
+          "lessons": [
+            {
+              "id": "m365-admin-center",
+              "subchapterId": "m365-admin",
+              "order": 1,
+              "title": "מבנה הסביבה ו-Microsoft 365 Admin Center",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "m365-users-licenses",
+              "subchapterId": "m365-admin",
+              "order": 2,
+              "title": "משתמשים ורישיונות",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "m365-mail",
+          "chapterId": "microsoft-365",
+          "order": 2,
+          "title": "דואר ארגוני",
+          "lessons": [
+            {
+              "id": "m365-exchange-outlook",
+              "subchapterId": "m365-mail",
+              "order": 1,
+              "title": "Exchange Online ו-Outlook ברמת תמיכה",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "m365-shared-mailboxes",
+              "subchapterId": "m365-mail",
+              "order": 2,
+              "title": "Shared Mailboxes",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "m365-collaboration",
+          "chapterId": "microsoft-365",
+          "order": 3,
+          "title": "שיתוף פעולה וקבצים",
+          "lessons": [
+            {
+              "id": "m365-teams",
+              "subchapterId": "m365-collaboration",
+              "order": 1,
+              "title": "Microsoft Teams ברמת תמיכה",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "m365-onedrive",
+              "subchapterId": "m365-collaboration",
+              "order": 2,
+              "title": "OneDrive: סנכרון, שחזור קבצים וגרסאות",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "m365-sharepoint",
+              "subchapterId": "m365-collaboration",
+              "order": 3,
+              "title": "SharePoint, שיתופים והרשאות",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "m365-support",
+          "chapterId": "microsoft-365",
+          "order": 4,
+          "title": "אבחון שירותים",
+          "lessons": [
+            {
+              "id": "m365-app-signin",
+              "subchapterId": "m365-support",
+              "order": 1,
+              "title": "אבחון התחברות ליישומי Microsoft 365 תוך יישום Entra ID",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "m365-service-health",
+              "subchapterId": "m365-support",
+              "order": 2,
+              "title": "Microsoft 365 Service Health",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intune-autopilot",
+      "order": 7,
+      "titleHe": "Microsoft Intune ו-Windows Autopilot",
+      "titleEn": "Microsoft Intune & Windows Autopilot",
+      "icon": "Smartphone",
+      "subchapters": [
+        {
+          "id": "intune-management",
+          "chapterId": "intune-autopilot",
+          "order": 1,
+          "title": "Intune",
+          "lessons": [
+            {
+              "id": "intune-mdm",
+              "subchapterId": "intune-management",
+              "order": 1,
+              "title": "Mobile Device Management ו-Endpoint Management",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "intune-enrollment",
+              "subchapterId": "intune-management",
+              "order": 2,
+              "title": "Device Enrollment ו-Company Portal",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "intune-policies",
+              "subchapterId": "intune-management",
+              "order": 3,
+              "title": "Configuration Profiles ו-Compliance Policies",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "intune-apps",
+              "subchapterId": "intune-management",
+              "order": 4,
+              "title": "הפצת תוכנות: חבילות, שיוך, זיהוי הצלחה, לוגים וניסיון חוזר",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "intune-updates",
+              "subchapterId": "intune-management",
+              "order": 5,
+              "title": "Windows Update Rings ויישום פיילוט",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "intune-remote-actions",
+              "subchapterId": "intune-management",
+              "order": 6,
+              "title": "ניהול מרחוק: Sync, Restart, Retire ו-Wipe",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "intune-troubleshooting",
+              "subchapterId": "intune-management",
+              "order": 7,
+              "title": "אבחון תקלות Enrollment ומדיניות שאינה מוחלת",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "intune-autopilot-sub",
+          "chapterId": "intune-autopilot",
+          "order": 2,
+          "title": "Windows Autopilot",
+          "lessons": [
+            {
+              "id": "autopilot-provisioning",
+              "subchapterId": "intune-autopilot-sub",
+              "order": 1,
+              "title": "הכנת מחשב לעובד, Cloud Provisioning ו-Autopilot Profiles",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "autopilot-esp",
+              "subchapterId": "intune-autopilot-sub",
+              "order": 2,
+              "title": "Enrollment Status Page והקשר בין Entra ID, Intune ו-Autopilot",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "autopilot-reset",
+              "subchapterId": "intune-autopilot-sub",
+              "order": 3,
+              "title": "Autopilot Reset והכנת מחשב לשימוש חוזר",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "intune-lab",
+          "chapterId": "intune-autopilot",
+          "order": 3,
+          "title": "תרגול משולב",
+          "lessons": [
+            {
+              "id": "intune-integrated-lab",
+              "subchapterId": "intune-lab",
+              "order": 1,
+              "title": "תרגול: משתמש בענן, צירוף מחשב, החלת מדיניות, התקנת תוכנות וטיפול ב-Noncompliance",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "endpoint-security",
+      "order": 8,
+      "titleHe": "אבטחת תחנות קצה",
+      "titleEn": "Endpoint Security",
+      "icon": "ShieldCheck",
+      "subchapters": [
+        {
+          "id": "sec-edr",
+          "chapterId": "endpoint-security",
+          "order": 1,
+          "title": "הגנת תחנות ותגובה לאירוע",
+          "lessons": [
+            {
+              "id": "sec-antivirus-edr",
+              "subchapterId": "sec-edr",
+              "order": 1,
+              "title": "Antivirus מול EDR ויכולות Microsoft Defender for Endpoint",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "sec-incident-response",
+              "subchapterId": "sec-edr",
+              "order": 2,
+              "title": "טיפול באירוע ארגוני, שימור ראיות ותיאום מול Security",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "sec-lost-device",
+              "subchapterId": "sec-edr",
+              "order": 3,
+              "title": "תרחיש מחשב שאבד: דיווח, שלילת Sessions ו-Tokens, חסימת גישה, אימות הצפנה ו-Wipe באישור",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "sec-privileges",
+          "chapterId": "endpoint-security",
+          "order": 2,
+          "title": "ניהול הרשאות מקומיות",
+          "lessons": [
+            {
+              "id": "sec-laps",
+              "subchapterId": "sec-privileges",
+              "order": 1,
+              "title": "Windows LAPS: סיסמה מקומית ייחודית, החלפה אוטומטית וגישה מורשית",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "sec-epm",
+              "subchapterId": "sec-privileges",
+              "order": 2,
+              "title": "Endpoint Privilege Management והעלאת הרשאות מבוקרת",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rmm-powershell",
+      "order": 9,
+      "titleHe": "כלי עבודה ואוטומציה",
+      "titleEn": "RMM & PowerShell",
+      "icon": "Terminal",
+      "subchapters": [
+        {
+          "id": "tools-rmm",
+          "chapterId": "rmm-powershell",
+          "order": 1,
+          "title": "התנסות במערכת RMM אחת",
+          "lessons": [
+            {
+              "id": "tools-rmm-practice",
+              "subchapterId": "tools-rmm",
+              "order": 1,
+              "title": "תרגול RMM: התחברות מורשית, ניטור, התראות, מלאי ועדכונים",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "tools-powershell",
+          "chapterId": "rmm-powershell",
+          "order": 2,
+          "title": "PowerShell Remoting",
+          "lessons": [
+            {
+              "id": "tools-ps-remoting",
+              "subchapterId": "tools-powershell",
+              "order": 1,
+              "title": "איסוף נתוני תחנות מרחוק: הרשאות, תוצאות, שגיאות וייצוא מרוכז",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practical-scenarios",
+      "order": 10,
+      "titleHe": "תרגול מסכם",
+      "titleEn": "Practical Scenarios",
+      "icon": "ClipboardList",
+      "subchapters": [
+        {
+          "id": "final-practice",
+          "chapterId": "practical-scenarios",
+          "order": 1,
+          "title": "תרחישי שירות משולבים",
+          "lessons": [
+            {
+              "id": "final-integrated-practice",
+              "subchapterId": "final-practice",
+              "order": 1,
+              "title": "תרגול מסכם של פרקים 1–9: אבחון, פתרון או הסלמה, אימות ותיעוד",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

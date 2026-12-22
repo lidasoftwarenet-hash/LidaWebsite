@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm --prefix it-academy ci && npm --prefix it-academy run build && node scripts/prepare-vercel-output.mjs",
+  "outputDirectory": ".vercel-output",
   "cleanUrls": true,
   "redirects": [
     { "source": "/lidamixplay", "destination": "/lidamixplay/", "permanent": false }

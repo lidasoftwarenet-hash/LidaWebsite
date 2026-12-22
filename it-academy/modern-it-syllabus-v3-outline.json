@@ -1,0 +1,689 @@
+{
+  "syllabusVersion": "3.0",
+  "chapters": [
+    {
+      "order": 1,
+      "titleHe": "חומרה מודרנית",
+      "titleEn": "Modern Hardware",
+      "sections": [
+        {
+          "id": "hw-storage",
+          "order": 1,
+          "titleHe": "טכנולוגיות אחסון",
+          "titleEn": "Storage Technologies",
+          "lessons": [
+            {
+              "id": "hw-storage-interfaces",
+              "order": 1,
+              "titleHe": "SSD, SATA, M.2, NVMe ו-PCIe: ממשק, פרוטוקול ותצורה פיזית"
+            },
+            {
+              "id": "hw-storage-compatibility",
+              "order": 2,
+              "titleHe": "בדיקת תאימות כוננים למחשב"
+            }
+          ]
+        },
+        {
+          "id": "hw-connectivity",
+          "order": 2,
+          "titleHe": "חיבורים ותחנות עגינה",
+          "titleEn": "Connectivity and Docking",
+          "lessons": [
+            {
+              "id": "hw-usbc-thunderbolt",
+              "order": 1,
+              "titleHe": "USB-C ו-Thunderbolt"
+            },
+            {
+              "id": "hw-power-display",
+              "order": 2,
+              "titleHe": "USB Power Delivery ו-DisplayPort Alt Mode"
+            },
+            {
+              "id": "hw-dock-troubleshooting",
+              "order": 3,
+              "titleHe": "תאימות כבלים, מטענים וחיבורים ואבחון Docking Stations"
+            }
+          ]
+        },
+        {
+          "id": "hw-boot-security",
+          "order": 3,
+          "titleHe": "אתחול ואבטחת חומרה",
+          "titleEn": "Boot and Hardware Security",
+          "lessons": [
+            {
+              "id": "hw-uefi-tpm",
+              "order": 1,
+              "titleHe": "UEFI מול BIOS, TPM 2.0 ו-Secure Boot"
+            },
+            {
+              "id": "hw-win11-requirements",
+              "order": 2,
+              "titleHe": "דרישות חומרה של Windows 11"
+            }
+          ]
+        },
+        {
+          "id": "hw-diagnostics",
+          "order": 4,
+          "titleHe": "דיאגנוסטיקה מודרנית",
+          "titleEn": "Modern Diagnostics",
+          "lessons": [
+            {
+              "id": "hw-disk-diagnostics",
+              "order": 1,
+              "titleHe": "Resource Monitor, CrystalDiskInfo, SMART ו-NVMe Health"
+            },
+            {
+              "id": "hw-thermal-diagnostics",
+              "order": 2,
+              "titleHe": "HWiNFO, טמפרטורות, תדרי מעבד, Thermal Throttling ו-Stress Tests"
+            },
+            {
+              "id": "hw-oem-diagnostics",
+              "order": 3,
+              "titleHe": "כלי דיאגנוסטיקה של Dell, HP ו-Lenovo וקודי LED ו-POST"
+            },
+            {
+              "id": "hw-battery-memory",
+              "order": 4,
+              "titleHe": "Battery Report ומגבלות שדרוג זיכרון מולחם"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "titleHe": "Windows 11 ואבחון תקלות",
+      "titleEn": "Windows Troubleshooting",
+      "sections": [
+        {
+          "id": "win-recovery",
+          "order": 1,
+          "titleHe": "שחזור ותיקון Windows",
+          "titleEn": "Windows Recovery",
+          "lessons": [
+            {
+              "id": "win-winre",
+              "order": 1,
+              "titleHe": "WinRE, Startup Repair, System Restore והסרת עדכון בעייתי"
+            },
+            {
+              "id": "win-sfc-dism",
+              "order": 2,
+              "titleHe": "SFC ו-DISM"
+            }
+          ]
+        },
+        {
+          "id": "win-bitlocker",
+          "order": 2,
+          "titleHe": "BitLocker",
+          "titleEn": "BitLocker",
+          "lessons": [
+            {
+              "id": "win-bitlocker-recovery",
+              "order": 1,
+              "titleHe": "הצפנת כוננים, Recovery Key ואיתור מפתחות שחזור ארגוניים"
+            },
+            {
+              "id": "win-bitlocker-boot",
+              "order": 2,
+              "titleHe": "הקשר בין TPM, UEFI ו-BitLocker וטיפול במחשב מוצפן שאינו עולה"
+            }
+          ]
+        },
+        {
+          "id": "win-profiles-files",
+          "order": 3,
+          "titleHe": "פרופילי משתמשים ושחזור קבצים",
+          "titleEn": "Profiles and File Recovery",
+          "lessons": [
+            {
+              "id": "win-temp-profile",
+              "order": 1,
+              "titleHe": "Temporary Profile: אבחון, שחזור והעברת נתונים מבוקרת"
+            },
+            {
+              "id": "win-file-recovery",
+              "order": 2,
+              "titleHe": "File History, Previous Versions וכלי שחזור קבצים: שימוש בטוח"
+            }
+          ]
+        },
+        {
+          "id": "win-diagnostics",
+          "order": 4,
+          "titleHe": "אבחון תקלות מערכת",
+          "titleEn": "System Diagnostics",
+          "lessons": [
+            {
+              "id": "win-event-reliability",
+              "order": 1,
+              "titleHe": "Event Viewer מתקדם, Reliability Monitor ו-Kernel-Power Event 41"
+            },
+            {
+              "id": "win-crash-analysis",
+              "order": 2,
+              "titleHe": "BSOD, Minidump ו-WinDbg ברמת טכנאי"
+            }
+          ]
+        },
+        {
+          "id": "win-drivers-startup",
+          "order": 5,
+          "titleHe": "ניהול תוכנות ודרייברים",
+          "titleEn": "Drivers and Startup",
+          "lessons": [
+            {
+              "id": "win-driver-rollback",
+              "order": 1,
+              "titleHe": "Driver Rollback"
+            },
+            {
+              "id": "win-clean-boot",
+              "order": 2,
+              "titleHe": "Startup Apps, MSConfig, Clean Boot ו-Sysinternals Autoruns"
+            }
+          ]
+        },
+        {
+          "id": "win-device-prep",
+          "order": 6,
+          "titleHe": "הכנת מחשב מודרני",
+          "titleEn": "Modern Device Preparation",
+          "lessons": [
+            {
+              "id": "win-install-workflow",
+              "order": 1,
+              "titleHe": "Media Creation Tool, OOBE ויישום בדיקת תאימות"
+            },
+            {
+              "id": "win-post-install",
+              "order": 2,
+              "titleHe": "עדכונים, אקטיבציה ובדיקות לאחר התקנה"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "titleHe": "תקשורת ורשתות",
+      "titleEn": "Networking",
+      "sections": [
+        {
+          "id": "net-vpn",
+          "order": 1,
+          "titleHe": "VPN",
+          "titleEn": "VPN",
+          "lessons": [
+            {
+              "id": "net-vpn-routing",
+              "order": 1,
+              "titleHe": "גישה למשאבים ארגוניים, Routing, Split Tunneling ו-Split DNS"
+            },
+            {
+              "id": "net-vpn-smb",
+              "order": 2,
+              "titleHe": "SMB, פורט 445 ואבחון חסימות Firewall"
+            }
+          ]
+        },
+        {
+          "id": "net-vlan",
+          "order": 2,
+          "titleHe": "VLAN",
+          "titleEn": "VLAN",
+          "lessons": [
+            {
+              "id": "net-vlan-ports",
+              "order": 1,
+              "titleHe": "Access Port ו-Trunk Port"
+            },
+            {
+              "id": "net-inter-vlan",
+              "order": 2,
+              "titleHe": "Inter-VLAN Routing, Router ו-Layer 3 Switch ואבחון תקשורת בין VLANs"
+            }
+          ]
+        },
+        {
+          "id": "net-print",
+          "order": 3,
+          "titleHe": "מדפסות רשת",
+          "titleEn": "Network Printing",
+          "lessons": [
+            {
+              "id": "net-print-troubleshooting",
+              "order": 1,
+              "titleHe": "Print Spooler, Print Server, TCP/IP Printer Ports ותור הדפסה תקוע"
+            }
+          ]
+        },
+        {
+          "id": "net-wifi",
+          "order": 4,
+          "titleHe": "כלי אבחון Wi-Fi",
+          "titleEn": "Wi-Fi Diagnostics",
+          "lessons": [
+            {
+              "id": "net-wifi-diagnostics",
+              "order": 1,
+              "titleHe": "Wireless Network Report, netsh wlan, קליטה, דרייברים ו-Power Management"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "titleHe": "Active Directory ו-GPO",
+      "titleEn": "Active Directory and GPO",
+      "sections": [
+        {
+          "id": "ad-lockout",
+          "order": 1,
+          "titleHe": "Account Lockout",
+          "titleEn": "Account Lockout",
+          "lessons": [
+            {
+              "id": "ad-lockout-diagnostics",
+              "order": 1,
+              "titleHe": "נעילות חוזרות, Credential Manager, סיסמאות ישנות, שירותים ו-Scheduled Tasks"
+            },
+            {
+              "id": "ad-lockout-event",
+              "order": 2,
+              "titleHe": "חקירת Event ID 4740"
+            }
+          ]
+        },
+        {
+          "id": "ad-gpo",
+          "order": 2,
+          "titleHe": "אבחון Group Policy",
+          "titleEn": "Group Policy Troubleshooting",
+          "lessons": [
+            {
+              "id": "ad-gpo-tools",
+              "order": 1,
+              "titleHe": "gpupdate, gpresult ואבחון מדיניות שאינה מוחלת"
+            },
+            {
+              "id": "ad-gpo-scope",
+              "order": 2,
+              "titleHe": "OU מול Security Groups, Security Filtering ו-Group Policy Inheritance"
+            }
+          ]
+        },
+        {
+          "id": "ad-trust",
+          "order": 3,
+          "titleHe": "תיקון Domain Trust",
+          "titleEn": "Domain Trust Repair",
+          "lessons": [
+            {
+              "id": "ad-secure-channel",
+              "order": 1,
+              "titleHe": "תיקון Secure Channel ללא ניתוק מהדומיין: Test-ComputerSecureChannel -Repair"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "titleHe": "Microsoft Entra ID",
+      "titleEn": "Microsoft Entra ID",
+      "sections": [
+        {
+          "id": "entra-foundations",
+          "order": 1,
+          "titleHe": "יסודות Entra ID",
+          "titleEn": "Entra ID Foundations",
+          "lessons": [
+            {
+              "id": "entra-ad-comparison",
+              "order": 1,
+              "titleHe": "מהו Entra ID וההבדלים מול Active Directory מקומי"
+            },
+            {
+              "id": "entra-identities",
+              "order": 2,
+              "titleHe": "משתמשים, קבוצות, זהויות והרשאות בענן"
+            }
+          ]
+        },
+        {
+          "id": "entra-devices",
+          "order": 2,
+          "titleHe": "זהות תחנות עבודה",
+          "titleEn": "Device Identity",
+          "lessons": [
+            {
+              "id": "entra-device-join",
+              "order": 1,
+              "titleHe": "Entra Joined, Entra Registered ו-Hybrid Join"
+            }
+          ]
+        },
+        {
+          "id": "entra-auth",
+          "order": 3,
+          "titleHe": "אימות וגישה",
+          "titleEn": "Authentication and Access",
+          "lessons": [
+            {
+              "id": "entra-mfa-sso",
+              "order": 1,
+              "titleHe": "MFA ו-Single Sign-On"
+            },
+            {
+              "id": "entra-conditional-access",
+              "order": 2,
+              "titleHe": "Conditional Access"
+            },
+            {
+              "id": "entra-password-reset",
+              "order": 3,
+              "titleHe": "איפוס סיסמאות"
+            }
+          ]
+        },
+        {
+          "id": "entra-support",
+          "order": 4,
+          "titleHe": "אבחון תקלות התחברות",
+          "titleEn": "Identity Troubleshooting",
+          "lessons": [
+            {
+              "id": "entra-signin-logs",
+              "order": 1,
+              "titleHe": "אבחון התחברות ו-Sign-in Logs"
+            },
+            {
+              "id": "entra-dsregcmd",
+              "order": 2,
+              "titleHe": "בדיקת מצב תחנה באמצעות dsregcmd /status"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "titleHe": "Microsoft 365",
+      "titleEn": "Microsoft 365",
+      "sections": [
+        {
+          "id": "m365-admin",
+          "order": 1,
+          "titleHe": "ניהול סביבת Microsoft 365",
+          "titleEn": "Microsoft 365 Administration",
+          "lessons": [
+            {
+              "id": "m365-admin-center",
+              "order": 1,
+              "titleHe": "מבנה הסביבה ו-Microsoft 365 Admin Center"
+            },
+            {
+              "id": "m365-users-licenses",
+              "order": 2,
+              "titleHe": "משתמשים ורישיונות"
+            }
+          ]
+        },
+        {
+          "id": "m365-mail",
+          "order": 2,
+          "titleHe": "דואר ארגוני",
+          "titleEn": "Enterprise Email",
+          "lessons": [
+            {
+              "id": "m365-exchange-outlook",
+              "order": 1,
+              "titleHe": "Exchange Online ו-Outlook ברמת תמיכה"
+            },
+            {
+              "id": "m365-shared-mailboxes",
+              "order": 2,
+              "titleHe": "Shared Mailboxes"
+            }
+          ]
+        },
+        {
+          "id": "m365-collaboration",
+          "order": 3,
+          "titleHe": "שיתוף פעולה וקבצים",
+          "titleEn": "Collaboration and Files",
+          "lessons": [
+            {
+              "id": "m365-teams",
+              "order": 1,
+              "titleHe": "Microsoft Teams ברמת תמיכה"
+            },
+            {
+              "id": "m365-onedrive",
+              "order": 2,
+              "titleHe": "OneDrive: סנכרון, שחזור קבצים וגרסאות"
+            },
+            {
+              "id": "m365-sharepoint",
+              "order": 3,
+              "titleHe": "SharePoint, שיתופים והרשאות"
+            }
+          ]
+        },
+        {
+          "id": "m365-support",
+          "order": 4,
+          "titleHe": "אבחון שירותים",
+          "titleEn": "Service Troubleshooting",
+          "lessons": [
+            {
+              "id": "m365-app-signin",
+              "order": 1,
+              "titleHe": "אבחון התחברות ליישומי Microsoft 365 תוך יישום Entra ID"
+            },
+            {
+              "id": "m365-service-health",
+              "order": 2,
+              "titleHe": "Microsoft 365 Service Health"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "titleHe": "Microsoft Intune ו-Windows Autopilot",
+      "titleEn": "Microsoft Intune and Windows Autopilot",
+      "sections": [
+        {
+          "id": "intune-management",
+          "order": 1,
+          "titleHe": "Intune",
+          "titleEn": "Intune",
+          "lessons": [
+            {
+              "id": "intune-mdm",
+              "order": 1,
+              "titleHe": "Mobile Device Management ו-Endpoint Management"
+            },
+            {
+              "id": "intune-enrollment",
+              "order": 2,
+              "titleHe": "Device Enrollment ו-Company Portal"
+            },
+            {
+              "id": "intune-policies",
+              "order": 3,
+              "titleHe": "Configuration Profiles ו-Compliance Policies"
+            },
+            {
+              "id": "intune-apps",
+              "order": 4,
+              "titleHe": "הפצת תוכנות: חבילות, שיוך, זיהוי הצלחה, לוגים וניסיון חוזר"
+            },
+            {
+              "id": "intune-updates",
+              "order": 5,
+              "titleHe": "Windows Update Rings ויישום פיילוט"
+            },
+            {
+              "id": "intune-remote-actions",
+              "order": 6,
+              "titleHe": "ניהול מרחוק: Sync, Restart, Retire ו-Wipe"
+            },
+            {
+              "id": "intune-troubleshooting",
+              "order": 7,
+              "titleHe": "אבחון תקלות Enrollment ומדיניות שאינה מוחלת"
+            }
+          ]
+        },
+        {
+          "id": "intune-autopilot",
+          "order": 2,
+          "titleHe": "Windows Autopilot",
+          "titleEn": "Windows Autopilot",
+          "lessons": [
+            {
+              "id": "autopilot-provisioning",
+              "order": 1,
+              "titleHe": "הכנת מחשב לעובד, Cloud Provisioning ו-Autopilot Profiles"
+            },
+            {
+              "id": "autopilot-esp",
+              "order": 2,
+              "titleHe": "Enrollment Status Page והקשר בין Entra ID, Intune ו-Autopilot"
+            },
+            {
+              "id": "autopilot-reset",
+              "order": 3,
+              "titleHe": "Autopilot Reset והכנת מחשב לשימוש חוזר"
+            }
+          ]
+        },
+        {
+          "id": "intune-lab",
+          "order": 3,
+          "titleHe": "תרגול משולב",
+          "titleEn": "Integrated Lab",
+          "lessons": [
+            {
+              "id": "intune-integrated-lab",
+              "order": 1,
+              "titleHe": "תרגול: משתמש בענן, צירוף מחשב, החלת מדיניות, התקנת תוכנות וטיפול ב-Noncompliance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "titleHe": "אבטחת תחנות קצה",
+      "titleEn": "Endpoint Security",
+      "sections": [
+        {
+          "id": "sec-edr",
+          "order": 1,
+          "titleHe": "הגנת תחנות ותגובה לאירוע",
+          "titleEn": "Endpoint Protection and Incident Response",
+          "lessons": [
+            {
+              "id": "sec-antivirus-edr",
+              "order": 1,
+              "titleHe": "Antivirus מול EDR ויכולות Microsoft Defender for Endpoint"
+            },
+            {
+              "id": "sec-incident-response",
+              "order": 2,
+              "titleHe": "טיפול באירוע ארגוני, שימור ראיות ותיאום מול Security"
+            },
+            {
+              "id": "sec-lost-device",
+              "order": 3,
+              "titleHe": "תרחיש מחשב שאבד: דיווח, שלילת Sessions ו-Tokens, חסימת גישה, אימות הצפנה ו-Wipe באישור"
+            }
+          ]
+        },
+        {
+          "id": "sec-privileges",
+          "order": 2,
+          "titleHe": "ניהול הרשאות מקומיות",
+          "titleEn": "Local Privilege Management",
+          "lessons": [
+            {
+              "id": "sec-laps",
+              "order": 1,
+              "titleHe": "Windows LAPS: סיסמה מקומית ייחודית, החלפה אוטומטית וגישה מורשית"
+            },
+            {
+              "id": "sec-epm",
+              "order": 2,
+              "titleHe": "Endpoint Privilege Management והעלאת הרשאות מבוקרת"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 9,
+      "titleHe": "כלי עבודה ואוטומציה",
+      "titleEn": "RMM and PowerShell",
+      "sections": [
+        {
+          "id": "tools-rmm",
+          "order": 1,
+          "titleHe": "התנסות במערכת RMM אחת",
+          "titleEn": "RMM Hands-on Practice",
+          "lessons": [
+            {
+              "id": "tools-rmm-practice",
+              "order": 1,
+              "titleHe": "תרגול RMM: התחברות מורשית, ניטור, התראות, מלאי ועדכונים"
+            }
+          ]
+        },
+        {
+          "id": "tools-powershell",
+          "order": 2,
+          "titleHe": "PowerShell Remoting",
+          "titleEn": "PowerShell Remoting",
+          "lessons": [
+            {
+              "id": "tools-ps-remoting",
+              "order": 1,
+              "titleHe": "איסוף נתוני תחנות מרחוק: הרשאות, תוצאות, שגיאות וייצוא מרוכז"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "titleHe": "תרגול מסכם",
+      "titleEn": "Practical Scenarios",
+      "sections": [
+        {
+          "id": "final-practice",
+          "order": 1,
+          "titleHe": "תרחישי שירות משולבים",
+          "titleEn": "Integrated Support Scenarios",
+          "lessons": [
+            {
+              "id": "final-integrated-practice",
+              "order": 1,
+              "titleHe": "תרגול מסכם של פרקים 1–9: אבחון, פתרון או הסלמה, אימות ותיעוד"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

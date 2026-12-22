@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-18T00:00:00.000Z",
+  "chapters": [
+    {
+      "id": "modern-hardware",
+      "order": 1,
+      "titleHe": "חומרה מודרנית",
+      "titleEn": "Modern Hardware",
+      "icon": "Cpu",
+      "subchapters": [
+        {
+          "id": "hw-sub-processors",
+          "chapterId": "modern-hardware",
+          "order": 1,
+          "title": "מעבדים וזיכרון",
+          "lessons": [
+            {
+              "id": "hw-cpu-intro",
+              "subchapterId": "hw-sub-processors",
+              "order": 1,
+              "title": "מבוא למעבדים מודרניים",
+              "description": "ארכיטקטורת CPU, ליבות, threads, ו-cache",
+
+              "content": "## כותרת\n\nהכנס כאן את תוכן השיעור בפורמט Markdown.\n\n### דוגמה לקוד\n\n```powershell\n# הכנס פקודה כאן\n```\n\n### דוגמה לטבלה\n\n| עמודה א | עמודה ב |\n|---------|----------|\n| ערך     | ערך      |\n",
+
+              "videos": [
+                {
+                  "id": "hw-cpu-vid-1",
+                  "title": "כותרת הסרטון",
+                  "url": "https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID",
+                  "description": "תיאור קצר של הסרטון.",
+                  "durationMinutes": 15
+                }
+              ],
+
+              "resources": [
+                {
+                  "id": "hw-cpu-res-docs",
+                  "title": "שם המשאב",
+                  "url": "https://learn.microsoft.com/REPLACE_WITH_PATH",
+                  "type": "documentation",
+                  "description": "תיאור קצר של המשאב."
+                },
+                {
+                  "id": "hw-cpu-res-article",
+                  "title": "שם המאמר",
+                  "url": "https://REPLACE_WITH_URL",
+                  "type": "article",
+                  "description": "תיאור קצר."
+                },
+                {
+                  "id": "hw-cpu-res-udemy",
+                  "title": "שם הקורס ב-Udemy",
+                  "url": "https://www.udemy.com/course/REPLACE_WITH_COURSE_SLUG/",
+                  "type": "course",
+                  "description": "תיאור קצר של הקורס."
+                },
+                {
+                  "id": "hw-cpu-res-download",
+                  "title": "שם הקובץ להורדה",
+                  "url": "https://REPLACE_WITH_URL",
+                  "type": "download",
+                  "description": "תיאור קצר."
+                }
+              ],
+
+              "prompts": [
+                {
+                  "id": "hw-cpu-prompt-1",
+                  "title": "כותרת הפרומפט",
+                  "description": "תיאור קצר של מה שהפרומפט עושה.",
+                  "promptText": "Replace this with the full prompt text in English or Hebrew.\n\nThe text will be copied exactly as written when the user clicks Copy."
+                }
+              ],
+
+              "exercises": [
+                {
+                  "id": "hw-cpu-ex-1",
+                  "title": "כותרת התרגיל",
+                  "instructions": "הכנס כאן את הוראות התרגיל.",
+                  "requirements": "הכנס כאן את הדרישות המוקדמות.",
+                  "expectedResults": "הכנס כאן את התוצאות הצפויות."
+                }
+              ],
+
+              "assessments": [
+                {
+                  "id": "hw-cpu-asses-open-1",
+                  "type": "open",
+                  "question": "הכנס כאן שאלה פתוחה.",
+                  "answer": "הכנס כאן תשובה מודל (אופציונלי — ניתן להשמיט).",
+                  "explanation": "הכנס כאן הסבר נוסף (אופציונלי)."
+                },
+                {
+                  "id": "hw-cpu-asses-mc-1",
+                  "type": "multiple-choice",
+                  "question": "הכנס כאן שאלת רב-ברירה.",
+                  "choices": [
+                    "אפשרות א",
+                    "אפשרות ב",
+                    "אפשרות ג",
+                    "אפשרות ד"
+                  ],
+                  "answer": "אפשרות ב",
+                  "explanation": "הסבר מדוע אפשרות ב נכונה (אופציונלי)."
+                },
+                {
+                  "id": "hw-cpu-asses-scenario-1",
+                  "type": "scenario",
+                  "question": "תאר כאן תרחיש לפתרון תקלה.",
+                  "answer": "הכנס כאן את פתרון התרחיש (אופציונלי).",
+                  "explanation": "הסבר נוסף (אופציונלי)."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

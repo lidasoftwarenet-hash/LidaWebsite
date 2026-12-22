@@ -1,0 +1,663 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-19T00:00:00.000Z",
+  "chapters": [
+    {
+      "id": "macos-support",
+      "order": 11,
+      "titleHe": "macOS ותמיכה ארגונית",
+      "titleEn": "macOS & Enterprise Support",
+      "icon": "Apple",
+      "subchapters": [
+        {
+          "id": "macos-foundations",
+          "chapterId": "macos-support",
+          "order": 1,
+          "title": "היכרות עם סביבת Mac",
+          "lessons": [
+            {
+              "id": "macos-architecture",
+              "subchapterId": "macos-foundations",
+              "order": 1,
+              "title": "Apple Silicon, Intel and macOS",
+              "description": "היכרות עם החומרה, מבנה מערכת ההפעלה ותאימות תוכנה.",
+              "content": "## מה שונה ממחשב Windows?\nmacOS היא מערכת הפעלה מבוססת Unix. הידע שלך ב-Linux עוזר בהבנת ה-Terminal, הרשאות ותהליכים, אבל מנגנוני האתחול, ניהול היישומים והאבטחה שונים. אין צורך ללמוד מחדש את יסודות מערכת ההפעלה.\n\n| רכיב | Intel Mac | Apple Silicon Mac |\n|---|---|---|\n| ארכיטקטורה | x86-64 | ARM64 |\n| סוג מעבד | Intel | מערכת על שבב של Apple (SoC) |\n| תאימות אפליקציות | בינארי Intel | Apple Silicon או Universal; חלק מיישומי Intel דרך Rosetta |\n| כניסה לאפשרויות אתחול | מקשי אתחול לפי המודל | לחיצה ממושכת על כפתור ההפעלה כשהמחשב כבוי |\n\nבמחשבי Apple Silicon זיכרון Unified Memory משותף לרכיבי המערכת. ברוב הדגמים המודרניים אי אפשר לשדרג RAM או אחסון כמו במחשב PC רגיל; בדוק את הדגם המדויק ולא רק את שם המשפחה. Rosetta מאפשרת להריץ יישומי Intel נתמכים על Apple Silicon, אך אינה פתרון גורף לדרייברים, רכיבי kernel או כל תוכנה. Apple מציינת מגבלות תמיכה בגרסאות עתידיות; בדוק את התיעוד העדכני לפני המלצה על תוכנה ישנה.\n\n## הכרת תחנה תוך שתי דקות\n- Apple menu > About This Mac: דגם, Chip או Processor וגרסת מערכת.\n- System Settings > General > About: פרטים נוספים; System Report פותח פירוט התקנים, USB, רשת ואחסון.\n- Finder: מנהל קבצים; Applications: יישומים; Utilities: כלי אבחון; System Settings: הגדרות.\n- תיקיות נפוצות: `/Applications`, `/Users`, `~/Library`, `/Library`. אל תמחק קבצי Library באופן גורף.\n\nפקודות קריאה בלבד ב-Terminal:\n```bash\nsw_vers\nsystem_profiler SPHardwareDataType\nuname -m\n```\n`uname -m` מתאר את ארכיטקטורת סביבת ההרצה ויכול להראות x86_64 בתהליך מתורגם; לצורך זיהוי החומרה עצמה העדף About This Mac או System Information. אל תשתף מספרים סידוריים או מזהים מחוץ לארגון.\n\n## תרחיש\nיישום ישן עבד על Mac Intel אך לא על מחשב Apple Silicon חדש. בדוק גרסת macOS, סוג היישום ב-Finder > Get Info, דרישות היצרן, זמינות גרסה Universal/ARM ותלות בהרחבות. רק אם היצרן תומך בכך, שקול Rosetta דרך המנגנון הרשמי. אל תבטל מנגנוני אבטחה כדי לגרום ליישום לעבוד.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-architecture-res-1",
+                  "title": "Apple: Mac computers with Apple silicon",
+                  "url": "https://support.apple.com/en-us/116943",
+                  "type": "documentation",
+                  "description": "זיהוי משפחות מחשבים המבוססות על Apple Silicon."
+                },
+                {
+                  "id": "macos-architecture-res-2",
+                  "title": "Apple: Using Intel-based apps on Apple silicon",
+                  "url": "https://support.apple.com/en-us/102527",
+                  "type": "documentation",
+                  "description": "Rosetta, זיהוי סוג האפליקציה ותמיכה לפי גרסה."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-architecture-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את Apple Silicon, Intel ו-macOS. השווה Windows ו-Linux מול macOS, ובנה תרחיש תאימות יישום על Apple Silicon. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-architecture-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "ב-Mac זמין פתח About This Mac ו-System Information והריץ את פקודות הקריאה. ללא Mac, השווה שני כרטיסי מלאי פיקטיביים: Intel x86-64 ו-Apple Silicon ARM64, עם אפליקציה ישנה מסוג Intel בלבד. כתוב מה תבדוק לפני התקנה.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "כרטיס מלאי הכולל דגם, ארכיטקטורה, גרסת מערכת והחלטת תאימות מנומקת."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-architecture-q1",
+                  "type": "open",
+                  "question": "האם Rosetta הופכת כל תוכנת Intel לתואמת?",
+                  "answer": "לא. היא מיועדת ליישומי Intel נתמכים, ולא מבטיחה תאימות לרכיבי מערכת, דרייברים או כל תוכנה."
+                },
+                {
+                  "id": "macos-architecture-q2",
+                  "type": "open",
+                  "question": "איך תזהה את סוג המעבד בפועל?",
+                  "answer": "About This Mac או System Information; אין להסתמך רק על uname בתהליך מתורגם."
+                }
+              ]
+            },
+            {
+              "id": "macos-users-apps",
+              "subchapterId": "macos-foundations",
+              "order": 2,
+              "title": "משתמשים, הרשאות והתקנת תוכנות",
+              "description": "הבנת החשבון המקומי, פורמטי ההתקנה והבדלי הרשאות.",
+              "content": "## חשבונות והרשאות\nב-System Settings > Users & Groups ניתן לנהל חשבונות מקומיים. Standard User מיועד לעבודה שוטפת; Administrator יכול לאשר שינויים והתקנות מסוימות. גם Administrator אינו רשאי אוטומטית לגשת לכל המידע או לשנות כל רכיב במערכת. חשבון ארגוני של Entra, חשבון מקומי ו-Apple Account אינם אותו דבר.\n\nב-Terminal, `id` מציג את זהות המשתמש וקבוצותיו, ו-`ls -le` מציג הרשאות ו-ACL עבור קבצים. ב-Finder אפשר להשתמש ב-Get Info > Sharing & Permissions. תן הרשאה מינימלית לתיקייה הדרושה; אל תשתמש ב-chmod גורף על תיקיית משתמש או מערכת.\n\n## התקנת אפליקציות\n| פורמט | שימוש מקובל |\n|---|---|\n| `.app` | חבילת יישום; לעיתים מעתיקים ל-Applications |\n| `.dmg` | תמונת דיסק שנפתחת ככונן זמני; יכולה להכיל APP או PKG |\n| `.pkg` | חבילת התקנה שמפעילה Installer ועשויה להתקין רכיבים נוספים |\n| App Store | הפצה וניהול דרך Apple |\n| MDM / Self Service | התקנת תוכנה ארגונית מאושרת לפי שיוך |\n\nפתיחת DMG אינה בהכרח התקנה. בהסרה, יש יישומים שניתן להעביר לאשפה ואחרים דורשים uninstaller של היצרן, במיוחד VPN, אבטחה ורכיבי רקע. אין למחוק ידנית שירותים או פרופילים מנוהלים ללא נוהל.\n\n## בדיקות תמיכה\n1. ודא שהיישום מאושר, גרסתו תואמת ומקורו מוכר.\n2. בדוק האם המשתמש Standard, האם האפליקציה מופיעה ב-Company Portal או Self Service, והאם ההתקנה דורשת אישור ארגוני.\n3. אם התקנה נכשלת, שמור הודעת שגיאה, זמן, גרסה ומידע על מקור החבילה. בדוק Console ודיווח MDM.\n4. אמת פתיחה ותפקוד בחשבון המשתמש עצמו.\n\nGatekeeper, TCC ו-SIP נלמדים בשיעור האבטחה. אין לפתור כל שגיאת הרשאה בהפיכת המשתמש ל-Administrator.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-users-apps-res-1",
+                  "title": "Apple: Add a user or group",
+                  "url": "https://support.apple.com/en-ie/guide/mac-help/mchl3e281fc9/27/mac/27",
+                  "type": "documentation",
+                  "description": "סוגי חשבונות מקומיים וניהולם."
+                },
+                {
+                  "id": "macos-users-apps-res-2",
+                  "title": "Apple: Install and uninstall apps",
+                  "url": "https://support.apple.com/en-ie/guide/mac-help/mh35835/27/mac/27",
+                  "type": "documentation",
+                  "description": "התקנה והסרה של תוכנה ממקור מאושר."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-users-apps-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את משתמשים, הרשאות והתקנת תוכנות. תן מקרים של התקנת יישומים והרשאות, ובקש ממני לבחור דרך מאובטחת. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-users-apps-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "במעבדה, בדוק סוג משתמש ופתח Get Info לאפליקציה מוכרת. תכנן התקנת APP או PKG מאושרים עבור Standard User באמצעות מנגנון ארגוני. ללא Mac, כתוב את רצף הבדיקות עבור משתמש שמבקש להתקין VPN.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "הבחנה בין פתיחת DMG להתקנה, בדיקת התאמה והרשאות, אימות ללא הרחבת הרשאות קבועה."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-users-apps-q1",
+                  "type": "open",
+                  "question": "מה ההבדל בין DMG ל-PKG?",
+                  "answer": "DMG היא תמונת דיסק; PKG היא חבילת התקנה. DMG יכול להכיל PKG או APP."
+                },
+                {
+                  "id": "macos-users-apps-q2",
+                  "type": "open",
+                  "question": "האם לתת Administrator קבוע כדי לפתור התקנה?",
+                  "answer": "לא כברירת מחדל; הפצה מאושרת או elevation בהתאם לנוהל."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "macos-troubleshooting",
+          "chapterId": "macos-support",
+          "order": 2,
+          "title": "אבחון וטיפול בתקלות",
+          "lessons": [
+            {
+              "id": "macos-performance",
+              "subchapterId": "macos-troubleshooting",
+              "order": 1,
+              "title": "Activity Monitor, Console וביצועים",
+              "description": "תרגול מדדי עומס וחקירת לוגים בכלי macOS.",
+              "content": "## כלי האבחון\nActivity Monitor (Applications > Utilities) מקביל בחלקו ל-Task Manager ו-Resource Monitor. אפשר למיין תהליכים לפי CPU, Memory, Energy, Disk ו-Network. Console משמש לקריאת לוגים ודוחות קריסה; הוא לא תחליף למדידת ביצועים בזמן אמת.\n\n| מדד | איך לפרש |\n|---|---|\n| CPU | תהליך יכול להציג מעל 100% כאשר הוא משתמש במספר ליבות; חפש עומס מתמשך ביחס לפעולה |\n| Memory Pressure | מדד מרכזי: משקלל משאבי זיכרון, דחיסה ו-swap; לא מסתמכים רק על RAM פנוי |\n| Swap Used | שימוש בדיסק לצורכי זיכרון; כשלעצמו אינו מוכיח בעיה, חשוב לבחון לאורך זמן |\n| Disk / Network | פעילות מצטברת וקצב לפי המדד; בדוק אם תהליך גיבוי או סנכרון מסביר את האיטיות |\n| Energy | שימוש יחסי באנרגיה; שימושי לתלונות סוללה |\n\n## שיטה מעשית\n- הגדר מתי האיטיות מתרחשת, האם כללית או רק באפליקציה מסוימת.\n- מיין תהליכים ובדוק Memory Pressure, שטח אחסון פנוי, פעילות דיסק ורשת בזמן התקלה.\n- השווה בזמן מנוחה ובזמן שחזור התקלה. שים לב ל-Login Items ולפעילות רקע ב-System Settings.\n- ב-Console סנן לפי שם תהליך, זמן או הודעת שגיאה; חפש קשר לתלונה. אל תניח שכל Error הוא סיבת התקלה.\n- במקרה של אפליקציה תקועה, נסה סגירה רגילה; Force Quit עשוי לאבד עבודה שלא נשמרה. אל תהרוג שירותי מערכת באקראי.\n\nפקודות לקריאה בלבד (לא חובה לשנן):\n```bash\ntop -l 1\ndf -h\nvm_stat\n```\n`vm_stat` מציג דפים וסטטיסטיקות זיכרון, לא בהכרח ערכים בבתים; להחלטה ראשונית נוח יותר להשתמש ב-Memory Pressure. יש להגן על מידע אישי בלוגים לפני שליחה לצוות אחר.\n\n## דוגמה\nMac מרגיש איטי למרות זיכרון פנוי נמוך. לחץ הזיכרון ירוק, CPU נמוך, אך הדיסק פעיל בזמן סנכרון. לא מחליפים מחשב על סמך RAM פנוי: בודקים תהליך סנכרון, מקום פנוי והאם האיטיות חולפת לאחר סיום הפעולה.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-performance-res-1",
+                  "title": "Apple: Activity Monitor CPU",
+                  "url": "https://support.apple.com/my-mm/guide/activity-monitor/actmntr43452/mac",
+                  "type": "documentation",
+                  "description": "מדידת פעילות CPU."
+                },
+                {
+                  "id": "macos-performance-res-2",
+                  "title": "Apple: Activity Monitor memory",
+                  "url": "https://support.apple.com/en-au/guide/activity-monitor/-actmntr1004/mac",
+                  "type": "documentation",
+                  "description": "פירוש Memory Pressure ושימוש בזיכרון."
+                },
+                {
+                  "id": "macos-performance-res-3",
+                  "title": "Apple: Console logs",
+                  "url": "https://support.apple.com/guide/console/find-log-messages-and-activities-cnslbf30b61a/mac",
+                  "type": "documentation",
+                  "description": "סינון וחיפוש הודעות לוג."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-performance-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את Activity Monitor, Console וביצועים. תרגל איתי פירוש Memory Pressure ונתוני CPU מדומים, והבדל בין מדד לבין סיבת שורש. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-performance-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "פתח Activity Monitor, מדוד מנוחה ואז הפעל יישום מוכר וראה שינוי. אתר דוח רלוונטי ב-Console בלי לייצא מידע רגיש. ללא Mac, נתח מקרה: Memory Pressure ירוק, CPU 180% בתהליך Sync, כתיבה לדיסק גבוהה.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "מסקנה מבוססת מדדים וממצא שניתן לבדוק, בלי להרוג תהליכים לא מזוהים."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-performance-q1",
+                  "type": "open",
+                  "question": "האם RAM פנוי נמוך מוכיח מחסור בזיכרון?",
+                  "answer": "לא. בודקים Memory Pressure, דחיסה, swap, מגמה ותסמינים."
+                },
+                {
+                  "id": "macos-performance-q2",
+                  "type": "open",
+                  "question": "מה תעשה עם הודעת Error בלוג?",
+                  "answer": "תצליב זמן, תהליך ותסמין, ותנסה לשחזר לפני ייחוס התקלה להודעה."
+                }
+              ]
+            },
+            {
+              "id": "macos-networking",
+              "subchapterId": "macos-troubleshooting",
+              "order": 2,
+              "title": "רשתות, VPN, SMB וציוד היקפי",
+              "description": "יישום הידע הקיים ברשתות בעזרת כלי macOS ובדיקות ציוד.",
+              "content": "## היכן בודקים במק?\nהעקרונות של IP, DNS, DHCP ו-VLAN לא השתנו. ההשלמה היא הכלים ומיקום ההגדרות. ב-System Settings > Network ניתן לבדוק Wi-Fi, Ethernet ו-VPN לפי הגרסה והלקוח. בדוק ממשק פעיל, כתובת IP, DNS, Gateway, פרופיל VPN והרשאות. אל תשנה DNS ארגוני לשרת ציבורי כדי לעקוף בעיית גישה למשאב פנימי.\n\nפקודות קריאה ואבחון בלבד:\n```bash\nnetworksetup -listallhardwareports\nscutil --dns\nroute -n get default\nping -c 3 server.example.test\nnc -vz server.example.test 445\n```\nהשם בדוגמה פיקטיבי; החלף בשרת מעבדה מורשה. פינג תקין אינו מוכיח ש-SMB עובד, ובדיקת TCP אינה מוכיחה הרשאות לשיתוף. `scutil --dns` שימושי להבנת resolvers ו-Split DNS ב-VPN. `route` מציג נתיב ברירת מחדל, לא בהכרח נתיב למשאב מסוים.\n\n## התחברות לשיתוף Windows\nב-Finder בחר Go > Connect to Server (Command-K) והזן `smb://server.example.test/share`. בדוק שם שרת, DNS, TCP 445, הרשאות משתמש והגדרות VPN. אם המחשב מגיע לשרת לפי IP אך לא לפי שם, חקור DNS; אם החיבור קיים אך נשללת גישה, בדוק זהות, הרשאות ודרישות אבטחה. אל תשמור סיסמאות בחיבור או בשורת הפקודה.\n\n## מסכים, Dock ומדפסות\n- System Information: בדוק האם ההתקן מזוהה ב-USB או Thunderbolt.\n- System Settings > Displays: בדוק זיהוי מסך, רזולוציה וחיבור. מספר מסכים נתמך משתנה בין דגמי Mac; לא כל Dock תומך בכל שילוב מסכים.\n- Printers & Scanners: בדוק תור, דרייבר או AirPrint, מדפסת ונתיב רשת.\n- חיבור USB-C אינו מבטיח תמונה או טעינה. השתמש בידע מפרק 1; אין צורך ללמוד אותו שוב.\n\n## דוגמה\nמשתמש Mac עובד באינטרנט אך לא מגיע לשיתוף החברה בזמן VPN. השווה DNS ונתיב לשרת, נסה חיבור SMB מאושר ובדוק אם אותו משתמש מצליח בתחנה אחרת. אל תבטל Firewall או בקרת גישה כפתרון קבוע.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-networking-res-1",
+                  "title": "Apple: Connect to shared computers and servers",
+                  "url": "https://support.apple.com/guide/mac-help/connect-mac-shared-computers-servers-mchlp1140/mac",
+                  "type": "documentation",
+                  "description": "חיבור Finder לשרתים ושיתופים."
+                },
+                {
+                  "id": "macos-networking-res-2",
+                  "title": "Apple: Server address formats",
+                  "url": "https://support.apple.com/guide/mac-help/servers-shared-computers-connect-mac-mchlp3015/mac",
+                  "type": "documentation",
+                  "description": "תחביר SMB ופרוטוקולים נתמכים."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-networking-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את רשתות, VPN, SMB וציוד היקפי. הצג תרחיש VPN/SMB אחד ותרחיש Dock אחד, בדגש על בדיקות macOS ולא חזרה על יסודות רשת. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-networking-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "במעבדה בדוק את הממשקים ו-DNS, והתחבר לשיתוף בדיקה מורשה. ללא Mac, נתח פלט פיקטיבי: כתובת VPN תקינה, שם שרת לא נפתר, TCP 445 לכתובת שרת המעבדה מצליח. הוסף בדיקת Dock שלא מזהה מסך שני.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "הפרדה בין DNS, קישוריות, הרשאה ותאימות חומרה, עם בדיקות ממוקדות."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-networking-q1",
+                  "type": "open",
+                  "question": "מה מלמדת הצלחה של TCP 445?",
+                  "answer": "שהקישור ליציאת TCP אפשרי; לא שהיא מוכיחה הרשאה או הצלחת SMB."
+                },
+                {
+                  "id": "macos-networking-q2",
+                  "type": "open",
+                  "question": "מדוע לא כל Mac עם USB-C תומך באותו מספר מסכים?",
+                  "answer": "מגבלות דגם, שבב, ממשק ותחנת עגינה שונות; בודקים מפרט מדויק."
+                }
+              ]
+            },
+            {
+              "id": "macos-recovery",
+              "subchapterId": "macos-troubleshooting",
+              "order": 3,
+              "title": "Recovery, Safe Mode, Disk Utility ו-Time Machine",
+              "description": "אבחון אתחול ושחזור מידע ללא פעולות הרסניות.",
+              "content": "## לפני תיקון\nכמו ב-Windows, חשוב להבדיל בין תקלה באתחול, תקלה באפליקציה ותקלה באחסון. רשום את הדגם, סוג המעבד, סימפטום, שינוי אחרון, סטטוס גיבוי ו-FileVault. אל תתחיל ב-Erase. במחשב ארגוני ודא הרשאה, זמינות מפתח שחזור ונוהל.\n\n| מצב | Apple Silicon | Intel |\n|---|---|---|\n| Recovery | כיבוי, לחיצה ממושכת על כפתור ההפעלה עד אפשרויות אתחול, Options > Continue | הפעלה עם Command-R (לפי דגם ותנאים) |\n| Safe Mode | אפשרויות אתחול, בחירת דיסק, Shift תוך בחירת Continue in Safe Mode | הפעלה תוך לחיצה על Shift |\n\nSafe Mode מסייע לבודד חלק מרכיבי האתחול והמטמונים; הצלחה בו אינה אבחנה סופית. Recovery דומה ל-WinRE במטרה, אך הכלים שונים.\n\n## Disk Utility ו-APFS\nAPFS משתמש ב-containers וב-volumes. ב-Disk Utility בחר View > Show All Devices כדי להבין את המבנה. First Aid בודק ומנסה לתקן מבני מערכת קבצים; הוא אינו כלי לגיבוי או תיקון פיזי. כאשר יש חשד לכשל חומרה, העדף הגנת המידע והסלמה; תיקון על כונן פגום עלול להיות מסוכן. בהתאם להנחיות Apple, אם נדרש, בדוק volumes ואז containers ואז התקן האחסון.\n\n## שחזור וגיבוי\nTime Machine מגבה קבצים וגרסאות לאורך זמן, בכפוף להגדרות ולזמינות היעד. בדוק מועד גיבוי מוצלח, ונסה שחזור קובץ בודד ליעד בדיקה לפני מהלך גדול. Migration Assistant מסייע בהעברת נתונים למחשב חדש. סנכרון iCloud אינו תחליף לגיבוי עצמאי מלא.\n\nReinstall macOS מתוך Recovery בדרך כלל מיועד להתקנה מחדש בלי למחוק נתוני משתמש, אך עדיין ודא גיבוי והרשאות. Erase and reinstall מוחק נתונים. במחשב מנוהל ייתכן ש-Activation Lock או חובת ADE ישפיעו על הכנה מחדש; אין לעקוף אותם.\n\n## תרחיש\nMac אינו עולה לאחר עדכון. קבע ארכיטקטורה, נסה Safe Mode אם מתאים, אסוף סימנים, בדוק Recovery וגיבוי; אם החשד באחסון, בדוק Disk Utility לפי נוהל. בחר תיקון לא הרסני לפני התקנה מחדש, והסלם אם אין גיבוי או שהכונן נכשל.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-recovery-res-1",
+                  "title": "Apple: macOS Recovery",
+                  "url": "https://support.apple.com/en-us/102518",
+                  "type": "documentation",
+                  "description": "כניסה ל-Recovery לפי סוג המעבד."
+                },
+                {
+                  "id": "macos-recovery-res-2",
+                  "title": "Apple: Safe Mode",
+                  "url": "https://support.apple.com/guide/mac-help/start-up-your-mac-in-safe-mode-mh21245/mac?linkId=100000265579671",
+                  "type": "documentation",
+                  "description": "שלבי Safe Mode."
+                },
+                {
+                  "id": "macos-recovery-res-3",
+                  "title": "Apple: Disk Utility repair",
+                  "url": "https://support.apple.com/en-euro/102611",
+                  "type": "documentation",
+                  "description": "First Aid ומבנה אחסון."
+                },
+                {
+                  "id": "macos-recovery-res-4",
+                  "title": "Apple: Time Machine",
+                  "url": "https://support.apple.com/en-il/104984",
+                  "type": "documentation",
+                  "description": "גיבוי ושחזור קבצים."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-recovery-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את Recovery, Safe Mode, Disk Utility ו-Time Machine. תן תרחיש Mac שאינו עולה ובקש ממני לבחור בין Safe Mode, Recovery, First Aid ושחזור, בלי לבצע מחיקה. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-recovery-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "אם יש Mac מורשה, בדוק גרסה ומצב גיבוי, פתח Disk Utility ללא מחיקה או תיקון כונן ייצור, ואתר אפשרות שחזור קובץ בדיקה. ללא Mac, תכנן טיפול בשני מחשבים, Intel ו-Apple Silicon, שאינם עולים לאחר עדכון.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "רצף פעולות לפי ארכיטקטורה, אימות גיבוי ופעולות לא הרסניות."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-recovery-q1",
+                  "type": "open",
+                  "question": "מה ההבדל בין Safe Mode ל-Recovery?",
+                  "answer": "Safe Mode מאתחל את macOS במצב מוגבל; Recovery מספק סביבת תיקון ושחזור נפרדת."
+                },
+                {
+                  "id": "macos-recovery-q2",
+                  "type": "open",
+                  "question": "האם First Aid או Reinstall מהווים גיבוי?",
+                  "answer": "לא. First Aid מתקן מבני אחסון והתקנה מחדש מתקינה מערכת; יש לוודא גיבוי בנפרד."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "macos-security",
+          "chapterId": "macos-support",
+          "order": 3,
+          "title": "אבטחת macOS",
+          "lessons": [
+            {
+              "id": "macos-filevault",
+              "subchapterId": "macos-security",
+              "order": 1,
+              "title": "FileVault ומפתחות שחזור",
+              "description": "הצפנת אחסון במק והליך שחזור ארגוני, בהשוואה ל-BitLocker.",
+              "content": "## מה עושה FileVault?\nFileVault מגן על מידע המאוחסן בכונן באמצעות הצפנה ומנגנון פתיחה מורשה. בדגמי Apple Silicon ובדגמים עם T2 האחסון הפנימי כולל הצפנת חומרה; הפעלת FileVault מוסיפה הגנה הקושרת פתיחת נתונים לאימות המשתמש. זה אינו אותו מנגנון כמו BitLocker, אף שהמטרה דומה. ההגנה על מחשב שכבר פתוח שונה מהגנה על מידע במחשב כבוי.\n\nב-System Settings > Privacy & Security > FileVault אפשר לבדוק את המצב. פקודת קריאה:\n```bash\nfdesetup status\n```\nבמחשב מנוהל בדוק גם סטטוס מדיניות והאם Personal Recovery Key (PRK) נשמר במערכת הניהול המורשית. אל תעתיק מפתח לשיחה, לכרטיס תמיכה או לקובץ לא מוצפן. בדיקת סטטוס מקומית אינה מוכיחה שהמפתח נשמר בפורטל.\n\n## מה כדאי להכיר ברמת טכנאי?\n- משתמש מורשה לפתיחת FileVault אינו בהכרח כל משתמש במחשב. Secure Token, Bootstrap Token ו-volume ownership הם מושגי תמיכה והקצאת יכולות; הם אינם סיסמת משתמש או PRK.\n- בארגון ניתן להגדיר הצפנה, escrow של מפתח אישי ושינוי מפתח לפי מדיניות MDM. תמיכה תלויה בגרסה ובאופן הרישום.\n- מפתח FileVault שונה מסיסמת Apple Account ומ-Activation Lock. איפוס סיסמת ענן אינו בהכרח פותח את הדיסק.\n\n## תהליך טיפול\nכאשר משתמש לא מצליח לפתוח את המחשב: אמת בעלות והרשאה, זהה אם מדובר בכניסה למערכת או במסך פתיחת דיסק, בדוק סטטוס הצפנה ונתוני המכשיר בפורטל, ופעל לפי הליך השחזור הרשמי. השתמש במפתח רק דרך ערוץ מאושר ובמידת הצורך החלף אותו לפי מדיניות הארגון. אם אין מפתח או הרשאה מתאימים, הסלם; אין להבטיח שחזור מידע מוצפן.\n\nבמחשב שאבד, הפעל נוהל אובדן מפרק 8: שלילת גישה, אימות מצב הצפנה, החלטת Security לגבי פעולות מרחוק. העובדה שהמחשב מוצפן אינה מוכיחה שמצב החשבון בטוח.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-filevault-res-1",
+                  "title": "Apple: Manage FileVault with device management",
+                  "url": "https://support.apple.com/guide/deployment/manage-filevault-with-device-management-dep0a2cb7686/1/web/1.0",
+                  "type": "documentation",
+                  "description": "ניהול הצפנה ומפתחות שחזור."
+                },
+                {
+                  "id": "macos-filevault-res-2",
+                  "title": "Microsoft: FileVault in Intune",
+                  "url": "https://learn.microsoft.com/intune/device-configuration/endpoint-security/encrypt-filevault-macos",
+                  "type": "documentation",
+                  "description": "מדיניות, escrow וניטור הצפנה."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-filevault-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את FileVault ומפתחות שחזור. הצג תרחיש FileVault עם פער בין פורטל למחשב ותרגל איתי בחירה בפעולות בטוחות. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-filevault-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "בדוק סטטוס FileVault בלבד במחשב ניסוי; אל תפעיל או תשנה אותו. בסימולציה, Mac מדווח מוצפן אך הפורטל אינו מציג מפתח שחזור זמין. תכנן כיצד תוודא התאמה בין המכשיר, המדיניות והרשאה למפתח.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "הבנת ההפרדה בין מצב הצפנה, הרשאת משתמש ויכולת שחזור ארגונית."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-filevault-q1",
+                  "type": "open",
+                  "question": "האם FileVault On מבטיח שמפתח השחזור שמור ב-MDM?",
+                  "answer": "לא. יש לאמת escrow ויכולת אחזור מורשית בנפרד."
+                },
+                {
+                  "id": "macos-filevault-q2",
+                  "type": "open",
+                  "question": "מה ההבדל בין מפתח שחזור לסיסמת Entra?",
+                  "answer": "המפתח משמש לשחזור גישה לאחסון המוצפן; סיסמת Entra משמשת לזהות בענן ואינה תחליף אוטומטי למפתח."
+                }
+              ]
+            },
+            {
+              "id": "macos-system-security",
+              "subchapterId": "macos-security",
+              "order": 2,
+              "title": "Gatekeeper, SIP והרשאות פרטיות",
+              "description": "הבנת שכבות האבטחה שמסבירות חסימות תוכנה ותקלות תמיכה.",
+              "content": "## שלוש שכבות שונות\n| מנגנון | תפקיד |\n|---|---|\n| Gatekeeper | בדיקות אמון בתוכנה, בין השאר חתימה ו-notarization לפי מדיניות והקשר |\n| SIP | הגבלת שינוי משאבי מערכת מוגנים, גם עבור תהליכים בעלי הרשאות גבוהות |\n| TCC / Privacy | שליטה בגישה למידע וליכולות כמו מצלמה, מיקרופון, קבצים והקלטת מסך |\n\nXProtect מוסיף מנגנוני זיהוי נוזקות מובנים. מנגנוני Apple אינם תחליף בהכרח ל-EDR ארגוני. אישור Administrator אינו מבטל SIP או כל החלטת פרטיות. כאשר תוכנה נחסמת, לזהות תחילה איזו שכבה אחראית.\n\n## למה תוכנת תמיכה מציגה מסך שחור?\nלעיתים חסרה לתוכנת השליטה הרשאת Screen Recording (השם המדויק משתנה בגרסאות macOS). כדי לשלוט בקלט ייתכן שדרושה Accessibility. גישה לקבצים מסוימים עשויה לדרוש Full Disk Access בהתאם לצורך. אלה הרשאות שונות. ב-System Settings > Privacy & Security בדוק את קטגוריית ההרשאה ואת היישום המדויק. אין להעניק את כולן כברירת מחדל.\n\nבארגון, MDM יכול להגדיר חלק מהרשאות הפרטיות באמצעות PPPC (Privacy Preferences Policy Control). חלק מההרשאות עדיין מחייבות הסכמה או פעולה של המשתמש לפי סוג ההרשאה והגרסה. אין להבטיח שניתן לאשר הכל מרחוק.\n\n## סדר בדיקות\n1. קבל את הודעת השגיאה המדויקת, גרסת היישום וגרסת macOS.\n2. בדוק מקור מאושר, תאימות וחתימה באמצעות תיעוד היצרן. אם יש חסימת אמון, פנה להפצה תקינה או לצוות אבטחה.\n3. אם התוכנה נפתחת אבל רכיב אינו עובד, בדוק את הרשאות הפרטיות הרלוונטיות ופרופילי הניהול.\n4. לאחר אישור מורשה, בדוק שוב את הפעולה; ייתכן שצריך להפעיל מחדש את היישום.\n\nפקודת `csrutil status` מציגה סטטוס SIP לקריאה בלבד. אל תבטל SIP, Gatekeeper או מנגנוני פרטיות כפתרון כללי. כאשר תמיכה דורשת שינוי רגיש, הסלם לפי נוהל.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-system-security-res-1",
+                  "title": "Apple: Gatekeeper and runtime protection",
+                  "url": "https://support.apple.com/en-lamr/guide/security-pdf/sec5599b66df/1/web/1",
+                  "type": "documentation",
+                  "description": "מנגנון האמון בתוכנות."
+                },
+                {
+                  "id": "macos-system-security-res-2",
+                  "title": "Apple: System Integrity Protection",
+                  "url": "https://support.apple.com/guide/security-pdf/system-integrity-protection-secb7ea06b49/1/web/1",
+                  "type": "documentation",
+                  "description": "הגנה על רכיבי מערכת."
+                },
+                {
+                  "id": "macos-system-security-res-3",
+                  "title": "Apple: Mac device management payloads",
+                  "url": "https://support.apple.com/guide/deployment/payload-list-for-mac-dep01d95140c/1",
+                  "type": "documentation",
+                  "description": "פרופילי אבטחה ו-PPPC."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-system-security-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את Gatekeeper, SIP והרשאות פרטיות. תן תרחיש חסימת יישום, תרחיש גישה למצלמה ותרחיש מסך שחור; בקש לזהות את שכבת האבטחה. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-system-security-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "פתח Privacy & Security במחשב מעבדה ובדוק אילו קטגוריות קיימות בלי לשנותן. ללא Mac, נתח מקרה שבו תוכנת תמיכה מאושרת מתחברת אך אינה מציגה מסך. כתוב אילו הרשאות יש לבדוק ובאיזה שלב נדרש אישור המשתמש.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "זיהוי המנגנון המתאים ללא כיבוי הגנות או הרחבת הרשאות לא נחוצה."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-system-security-q1",
+                  "type": "open",
+                  "question": "מה ההבדל בין Gatekeeper ל-SIP?",
+                  "answer": "Gatekeeper בודק אמון בתוכנה; SIP מגן על רכיבי מערכת מפני שינויים גם בהרשאות גבוהות."
+                },
+                {
+                  "id": "macos-system-security-q2",
+                  "type": "open",
+                  "question": "מה תבדוק כשהתחברות מרחוק מצליחה אך אין תמונת מסך?",
+                  "answer": "הרשאת לכידת מסך עבור היישום המתאים, מדיניות PPPC, גרסת היישום והצורך באישור משתמש."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "macos-enterprise",
+          "chapterId": "macos-support",
+          "order": 4,
+          "title": "ניהול מחשבי Mac בארגון",
+          "lessons": [
+            {
+              "id": "macos-mdm",
+              "subchapterId": "macos-enterprise",
+              "order": 1,
+              "title": "Apple Business Manager, ADE ו-MDM",
+              "description": "הבנת מסלול ההצטרפות וניהול Mac ארגוני.",
+              "content": "## שלושה רכיבים, שלושה תפקידים\n| רכיב | תפקיד |\n|---|---|\n| Apple Business Manager (ABM) / Apple Business | רישום נכסי Apple, הקצאת מכשירים לשירות ניהול ופעולות ארגוניות נוספות |\n| Automated Device Enrollment (ADE) | תהליך שמכוון מכשיר ארגוני לשירות ניהול במהלך Setup Assistant |\n| MDM | שירות ניהול שמחיל תצורה, מפיץ תוכנות, אוסף מידע ושולח פעולות נתמכות |\n\nבתיעוד Apple העדכני מופיע השם Apple Business לצד השם הוותיק ABM. חשוב להכיר את שניהם, משום שארגונים וחומרי הדרכה עשויים להשתמש בשמות שונים. Apple Business כולל גם יכולות ניהול מובנות; כאשר הארגון משתמש ב-Intune או Jamf, הוא מקצה את המכשירים לשירות המתאים. אין לבלבל בין שיוך נכס לבין רישום שהושלם במחשב.\n\n## מה קורה מהרכישה עד לעובד?\n1. מכשיר כשיר נרשם בארגון דרך ערוץ רכישה מתאים או תהליך Apple Configurator נתמך.\n2. הארגון מקצה אותו לשירות MDM ומוודא שיחסי האמון, האישורים וה-token תקינים.\n3. שירות MDM מסנכרן את המכשיר ומשייך פרופיל ADE לפי מדיניות הארגון.\n4. בעת Setup Assistant, המכשיר מתחבר לרשת ועובר enrollment לפי ההגדרה.\n5. שירות הניהול מחיל פרופילים, אפליקציות, אבטחה ורושם סטטוס. בודקים את המכשיר ואת גישת העובד בפועל.\n\nADE דומה בתוצאה המבוקשת ל-Windows Autopilot, אך הוא אינו Autopilot ואינו משתמש באותם מנגנונים. APNs (Apple Push Notification service) מסייע בתקשורת ובהפעלת ערוץ ניהול; אם יש בעיית אישור או רשת, פקודות MDM עלולות לא להגיע. פרופיל תצורה מגדיר מדיניות, ואינו בהכרח אפליקציה או סקריפט.\n\n## תקלה טיפוסית\nMac חדש אינו מציג Remote Management בזמן ההכנה. בדוק רישום ומספר סידורי בערוץ מאושר, שיוך לשירות, סנכרון ופרופיל ADE, זמינות רשת והאם המכשיר כבר עבר Setup Assistant. במחשב ארגוני אין לבצע איפוס או ניסיון עקיפת enrollment ללא אישור. Activation Lock הוא מנגנון נפרד; טיפול בו נעשה לפי בעלות ונוהל מורשים.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-mdm-res-1",
+                  "title": "Apple: Automated Device Enrollment",
+                  "url": "https://support.apple.com/guide/deployment/automated-device-enrollment-management-dep73069dd57/1/web/1.0",
+                  "type": "documentation",
+                  "description": "עקרונות ADE ודרישות enrollment."
+                },
+                {
+                  "id": "macos-mdm-res-2",
+                  "title": "Apple: Device management services in Apple Business",
+                  "url": "https://support.apple.com/en-euro/guide/business/axm659f6bd48/web",
+                  "type": "documentation",
+                  "description": "שיוך מכשירים לשירותי ניהול."
+                },
+                {
+                  "id": "macos-mdm-res-3",
+                  "title": "Microsoft: ADE setup for macOS",
+                  "url": "https://learn.microsoft.com/en-us/intune/device-enrollment/apple/setup-automated-macos",
+                  "type": "documentation",
+                  "description": "הגדרת ADE ב-Intune."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-mdm-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את Apple Business Manager, ADE ו-MDM. הסבר לי את מסלול ADE בהשוואה ל-Autopilot, ואז תרגל איתי מכשיר שלא נרשם. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-mdm-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "צייר מסלול של Mac חדש: נכס ב-Apple Business, שיוך MDM, פרופיל, Setup Assistant, מדיניות ויישומים. בסימולציה, המכשיר מופיע ב-Apple Business אך אינו מופיע ב-MDM. סמן נקודות בדיקה לפני מסירה לעובד.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "תרשים ותהליך בדיקות שמבדילים בין רישום נכס, הקצאה, enrollment ויישום מדיניות."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-mdm-q1",
+                  "type": "open",
+                  "question": "האם Mac שמופיע ב-Apple Business כבר מנוהל?",
+                  "answer": "לא בהכרח. יש לוודא הקצאה, סנכרון, enrollment ומצב תקשורת עם שירות הניהול."
+                },
+                {
+                  "id": "macos-mdm-q2",
+                  "type": "open",
+                  "question": "מה ההבדל בין ADE ל-MDM?",
+                  "answer": "ADE הוא מנגנון הצטרפות אוטומטית; MDM הוא שירות הניהול השוטף."
+                }
+              ]
+            },
+            {
+              "id": "macos-intune-jamf",
+              "subchapterId": "macos-enterprise",
+              "order": 2,
+              "title": "Intune and Jamf",
+              "description": "תרגול ניהול מכשירי macOS והבנת הבדלי כלי הניהול.",
+              "content": "## מה כבר מוכר ומה חדש?\nכבר למדת Intune, enrollment, profiles, applications ו-compliance בסביבת Windows. ב-macOS משתמשים באותם עקרונות ניהול, אך סוגי פרופילים, חבילות, הרשאות ויכולות פלטפורמה שונים. Jamf Pro הוא כלי המתמקד בניהול סביבת Apple, עם אפשרויות inventory, profiles, policies והפצת יישומים. אין צורך ללמוד שני מוצרים לעומק; התמקד ב-Intune והכר את המונחים של Jamf.\n\n| משימה | Intune | Jamf Pro |\n|---|---|---|\n| מלאי תחנות | Devices / device details | Inventory / computer records |\n| תצורה | Configuration profiles / Settings catalog | Configuration profiles |\n| תוכנות | macOS apps, שיוך וסטטוס התקנה | Apps, packages, policies ו-Self Service לפי ההגדרה |\n| שירות עצמי | Company Portal כאשר נתמך | Self Service לפי גרסה והגדרה |\n| מצב אבטחה | Compliance ו-endpoint security | מלאי, מדיניות ואינטגרציות בהתאם למוצר ורישוי |\n\nהמוצרים אינם זהים, ושמות המסכים והיכולות משתנים. אין להניח שמחשב יכול להיות מנוהל בו זמנית על ידי שני שרתי MDM עצמאיים; בודקים ארכיטקטורה נתמכת והגדרת הארגון.\n\n## תהליך טיפול באפליקציה חסרה\n1. מצא את המחשב ברשומות הניהול, בדוק enrollment, last check-in, משתמש ומערכת הפעלה.\n2. בדוק שיוך אפליקציה, scope/קבוצות, התאמה לארכיטקטורה, סוג חבילה ודרישות התקנה.\n3. אם יש דיווח שגיאה, חקור פרטים מקומיים ובפורטל; בדוק האם המשתמש צריך לאשר פעולה.\n4. בצע sync או ניסיון חוזר רק בהתאם להרשאה. אמת התקנה בפועל והפעלה תחת המשתמש. אל תסיק הצלחה רק מקיום חבילה בפורטל.\n\n## פרופילים, עדכונים ופעולות מרחוק\nSettings catalog / configuration profiles יכולים לקבוע הגדרות נתמכות. ניהול עדכונים מושפע מגרסת מערכת ומיכולות Apple, לרבות declarative device management במצבים נתמכים. תהליך פיילוט כבר מוכר לך. פעולות כמו Lock, Retire או Wipe שונות לפי פלטפורמה ובעלות; בדוק תיעוד ונוהל לפני שימוש. אין לבצע פעולות הרסניות במעבדה על מחשב עם מידע אמיתי.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-intune-jamf-res-1",
+                  "title": "Microsoft: macOS deployment guide",
+                  "url": "https://learn.microsoft.com/en-us/intune/fundamentals/platform-guide-macos",
+                  "type": "documentation",
+                  "description": "מפת דרכים לניהול, אפליקציות ואבטחה."
+                },
+                {
+                  "id": "macos-intune-jamf-res-2",
+                  "title": "Microsoft: macOS enrollment",
+                  "url": "https://learn.microsoft.com/en-us/mem/intune-service/enrollment/macos-enroll",
+                  "type": "documentation",
+                  "description": "שיטות רישום ותנאים."
+                },
+                {
+                  "id": "macos-intune-jamf-res-3",
+                  "title": "Jamf: macOS onboarding",
+                  "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-11.26.0/Configuring_macOS_Onboarding?contentId=pDPoqdNswP72jzQgHOJObg",
+                  "type": "documentation",
+                  "description": "דוגמה להפצת פרופילים ואפליקציות ב-Jamf."
+                },
+                {
+                  "id": "macos-intune-jamf-res-4",
+                  "title": "Jamf: Policy triggers",
+                  "url": "https://learn.jamf.com/r/en-US/jamf-pro-documentation-current/Triggers_for_Policies",
+                  "type": "documentation",
+                  "description": "היכרות עם הפעלת policies."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-intune-jamf-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את ניהול באמצעות Intune והיכרות עם Jamf. הדמה תקלה ב-Intune וב-Jamf עם אותם סימפטומים ובקש ממני לתאר את הבדיקות המקבילות. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-intune-jamf-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "אם יש tenant מורשה, אתר Mac ניסוי ובדוק פרטי מכשיר, last check-in ושיוך אפליקציה ללא שינוי. ללא tenant, נתח רשומה פיקטיבית: Mac ARM64 enrolled, last check-in לפני יומיים, אפליקציה PKG מופיעה לקבוצת Windows בלבד. כתוב פעולות ונתונים שצריך לאמת.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "הבחנה בין רישום, דיווח, שיוך ותאימות, והבנת תפקיד Jamf מול Intune."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-intune-jamf-q1",
+                  "type": "open",
+                  "question": "האם שיוך אפליקציה לקבוצה מבטיח התקנה?",
+                  "answer": "לא. צריך לבדוק התאמה לפלטפורמה, רישום, תקשורת, חבילה, תנאים ותוצאת התקנה."
+                },
+                {
+                  "id": "macos-intune-jamf-q2",
+                  "type": "open",
+                  "question": "למה אין צורך ללמוד מחדש את כל Intune?",
+                  "answer": "עקרונות הניהול כבר מוכרים; הפער הוא מימוש, יכולות והגדרות של macOS."
+                }
+              ]
+            },
+            {
+              "id": "macos-identity",
+              "subchapterId": "macos-enterprise",
+              "order": 3,
+              "title": "Entra ID, Platform SSO and Compliance",
+              "description": "הבנת החיבור בין חשבון Mac, זהות ענן, ניהול וגישה מותנית.",
+              "content": "## ארבע שכבות שלא כדאי לערבב\n- חשבון מקומי במק: מאפשר כניסה למערכת בהתאם להגדרות המקומיות.\n- Microsoft Entra ID: זהות ארגונית, אימות והרשאות לשירותים בענן.\n- Platform SSO: שילוב נתמך ב-macOS בין זהות ארגונית ומנגנוני כניסה/SSO בהתאם לפרופיל ולשיטת האימות שהארגון בחר.\n- Intune Compliance + Conditional Access: הערכת מצב המכשיר ויישום תנאי גישה למשאבים, בהתאם למדיניות ולרישוי.\n\nPlatform SSO אינו Domain Join מסורתי, ואינו רק תוסף לדפדפן. בהתאם לגרסת macOS, לסוג enrollment ולמדיניות, עשויים להופיע תהליכי רישום משתמש או מכשיר, שילוב בזמן Setup Assistant ושיטות אימות שונות, למשל password, Secure Enclave או smart card כאשר נתמך. אין להניח שסיסמת הענן פותחת תמיד FileVault או שכניסת SSO מוצלחת מוכיחה שהמכשיר compliant.\n\n## תרחיש תמיכה\nעובד מצליח להתחבר ל-Mac אבל Microsoft 365 מציג הודעה שהמכשיר אינו עומד בדרישות.\n1. ודא שמדובר במכשיר ובחשבון הנכונים. בדוק אם הכניסה המקומית מצליחה והאם הבעיה מוגבלת לשירות בענן.\n2. בדוק האם המכשיר enrolled, מדווח ונמצא ברשומת Entra המתאימה. בדוק Platform SSO registration לפי ההגדרה, לא רק קיום Company Portal.\n3. בדוק את תוצאת ה-Compliance ואת התנאי שנכשל, כגון גרסה מינימלית או מצב FileVault. Last check-in ישן יכול להסביר פער בין מצב מקומי לפורטל.\n4. ב-Entra Sign-in Logs, בדוק זמן, יישום, מזהה מכשיר ותוצאת Conditional Access בהתאם להרשאות. הבחין בין בעיית אימות, רישום, מצב מכשיר ומדיניות.\n5. בצע תיקון ממוקד בהתאם לנוהל, המתן לדיווח החדש לפי הצורך ואמת כניסה בפועל. אין לכבות מדיניות Conditional Access כדי לפתור קריאה בודדת.\n\n## מתי מסלימים?\nאם קיימת אי התאמה בין סיסמה מקומית, סיסמת ענן ופתיחת FileVault, אין לאפס חשבון או לשנות מדיניות באקראי. פעל לפי מסלול האימות שנבחר בארגון והליך שחזור מורשה. אם אין רישוי או tenant, אפשר ללמוד את זרימת ההחלטות בסימולציה, אך היא אינה תחליף להתנסות בפורטל אמיתי.",
+              "videos": [],
+              "resources": [
+                {
+                  "id": "macos-identity-res-1",
+                  "title": "Microsoft: Configure Platform SSO for macOS",
+                  "url": "https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/configure-platform-sso-macos",
+                  "type": "documentation",
+                  "description": "הגדרה, תנאים ושיטות אימות."
+                },
+                {
+                  "id": "macos-identity-res-2",
+                  "title": "Microsoft: macOS compliance settings",
+                  "url": "https://learn.microsoft.com/en-us/intune/device-security/compliance/ref-macos-settings",
+                  "type": "documentation",
+                  "description": "הגדרות תאימות נתמכות."
+                },
+                {
+                  "id": "macos-identity-res-3",
+                  "title": "Microsoft: macOS endpoints end-to-end",
+                  "url": "https://learn.microsoft.com/en-us/intune/solutions/end-to-end-guides/macos-endpoints-get-started",
+                  "type": "documentation",
+                  "description": "הקשר בין רישום, אבטחה וניהול."
+                }
+              ],
+              "prompts": [
+                {
+                  "id": "macos-identity-ai",
+                  "title": "לימוד וסימולציה עם AI",
+                  "description": "תרגול מודרך לפי נושא השיעור",
+                  "promptText": "אני איש IT מנוסה הלומד תמיכה ב-macOS. למד אותי בעברית את Entra ID, Platform SSO ו-Compliance. הצג תקלות שונות של כניסה מקומית, Platform SSO, FileVault, Compliance ו-Conditional Access, ובקש ממני לזהות את השכבה. הצג מקרה אחד בכל פעם והמתן לתשובתי. בדוק חשיבה ואבחון, לא שינון. ציין תלות בגרסת macOS, במודל ובמדיניות. אם אין Mac או סביבת MDM, השתמש בסימולציה עם נתונים פיקטיביים בלבד. אל תבקש סיסמאות או מפתחות שחזור ואל תציע עקיפת אבטחה."
+                }
+              ],
+              "exercises": [
+                {
+                  "id": "macos-identity-lab",
+                  "title": "תרגול מעשי או סימולציה",
+                  "instructions": "בסימולציה: Mac enrolled, המשתמש נכנס מקומית, Platform SSO רשום, Compliance נכשל על גרסת מערכת, ו-Conditional Access חוסם Microsoft 365. כתוב סדר בדיקות וטיפול, כולל בדיקת הפורטל לאחר עדכון מאושר. אם יש סביבת ניסוי, אתר את שלושת הסטטוסים לקריאה בלבד.",
+                  "requirements": "מחשב Mac בבעלותך או סביבת מעבדה מורשית; אם אין גישה, השתמש בתרחיש סימולציה. לפעולות MDM נדרשים סביבת ניסוי ורישוי מתאים. אין לשנות מדיניות, למחוק או להצפין מחשב ייצור.",
+                  "expectedResults": "יכולת לזהות את השכבה שנכשלה ולהציע תיקון בלי לעקוף מדיניות."
+                }
+              ],
+              "assessments": [
+                {
+                  "id": "macos-identity-q1",
+                  "type": "open",
+                  "question": "האם Platform SSO מבטיח גישה לכל יישום ארגוני?",
+                  "answer": "לא. הרשאות, אימות, רישום, Compliance ו-Conditional Access עדיין משפיעים."
+                },
+                {
+                  "id": "macos-identity-q2",
+                  "type": "open",
+                  "question": "מה תבדוק כשהמכשיר נראה תקין מקומית אך מסומן noncompliant?",
+                  "answer": "את תנאי התאימות שנכשל, last check-in, מזהה המכשיר, המדיניות ולוגי הכניסה; אחר כך תיקון ואימות."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

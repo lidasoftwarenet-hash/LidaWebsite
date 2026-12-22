@@ -1,0 +1,177 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-19T00:00:00.000Z",
+  "chapters": [
+    {
+      "id": "macos-support",
+      "order": 11,
+      "titleHe": "macOS ותמיכה ארגונית",
+      "titleEn": "macOS & Enterprise Support",
+      "icon": "Apple",
+      "subchapters": [
+        {
+          "id": "macos-foundations",
+          "chapterId": "macos-support",
+          "order": 1,
+          "title": "היכרות עם סביבת Mac",
+          "lessons": [
+            {
+              "id": "macos-architecture",
+              "subchapterId": "macos-foundations",
+              "order": 1,
+              "title": "Apple Silicon, Intel and macOS",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "macos-users-apps",
+              "subchapterId": "macos-foundations",
+              "order": 2,
+              "title": "משתמשים, הרשאות והתקנת תוכנות",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "macos-troubleshooting",
+          "chapterId": "macos-support",
+          "order": 2,
+          "title": "אבחון וטיפול בתקלות",
+          "lessons": [
+            {
+              "id": "macos-performance",
+              "subchapterId": "macos-troubleshooting",
+              "order": 1,
+              "title": "Activity Monitor, Console וביצועים",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "macos-networking",
+              "subchapterId": "macos-troubleshooting",
+              "order": 2,
+              "title": "רשתות, VPN, SMB וציוד היקפי",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "macos-recovery",
+              "subchapterId": "macos-troubleshooting",
+              "order": 3,
+              "title": "Recovery, Safe Mode, Disk Utility ו-Time Machine",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "macos-security",
+          "chapterId": "macos-support",
+          "order": 3,
+          "title": "אבטחת macOS",
+          "lessons": [
+            {
+              "id": "macos-filevault",
+              "subchapterId": "macos-security",
+              "order": 1,
+              "title": "FileVault ומפתחות שחזור",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "macos-system-security",
+              "subchapterId": "macos-security",
+              "order": 2,
+              "title": "Gatekeeper, SIP והרשאות פרטיות",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        },
+        {
+          "id": "macos-enterprise",
+          "chapterId": "macos-support",
+          "order": 4,
+          "title": "ניהול מחשבי Mac בארגון",
+          "lessons": [
+            {
+              "id": "macos-mdm",
+              "subchapterId": "macos-enterprise",
+              "order": 1,
+              "title": "Apple Business Manager, ADE ו-MDM",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "macos-intune-jamf",
+              "subchapterId": "macos-enterprise",
+              "order": 2,
+              "title": "Intune and Jamf",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            },
+            {
+              "id": "macos-identity",
+              "subchapterId": "macos-enterprise",
+              "order": 3,
+              "title": "Entra ID, Platform SSO and Compliance",
+              "description": "",
+              "content": "",
+              "videos": [],
+              "resources": [],
+              "prompts": [],
+              "exercises": [],
+              "assessments": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
