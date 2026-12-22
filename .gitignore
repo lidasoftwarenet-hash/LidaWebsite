@@ -2,3 +2,6 @@
 .idea/vcs.xml
 .idea/modules.xml
 .idea/LidaWebsite.iml
+.vercel/
+.vercel-output/
+node_modules/

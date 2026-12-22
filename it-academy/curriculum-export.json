@@ -1,0 +1,86 @@
+{
+  "version": 1,
+  "exportedAt": "2026-12-18T00:00:00.000Z",
+  "chapters": [
+    {
+      "id": "modern-hardware",
+      "order": 1,
+      "titleHe": "חומרה מודרנית",
+      "titleEn": "Modern Hardware",
+      "icon": "Cpu",
+      "subchapters": []
+    },
+    {
+      "id": "windows-troubleshooting",
+      "order": 2,
+      "titleHe": "Windows 11 ואבחון תקלות",
+      "titleEn": "Windows Troubleshooting",
+      "icon": "Monitor",
+      "subchapters": []
+    },
+    {
+      "id": "networking",
+      "order": 3,
+      "titleHe": "תקשורת ורשתות",
+      "titleEn": "Networking",
+      "icon": "Network",
+      "subchapters": []
+    },
+    {
+      "id": "active-directory",
+      "order": 4,
+      "titleHe": "Active Directory ו-GPO",
+      "titleEn": "Active Directory & GPO",
+      "icon": "Users",
+      "subchapters": []
+    },
+    {
+      "id": "entra-id",
+      "order": 5,
+      "titleHe": "Microsoft Entra ID",
+      "titleEn": "Microsoft Entra ID",
+      "icon": "CloudCog",
+      "subchapters": []
+    },
+    {
+      "id": "microsoft-365",
+      "order": 6,
+      "titleHe": "Microsoft 365",
+      "titleEn": "Microsoft 365",
+      "icon": "Grid3x3",
+      "subchapters": []
+    },
+    {
+      "id": "intune-autopilot",
+      "order": 7,
+      "titleHe": "Microsoft Intune ו-Windows Autopilot",
+      "titleEn": "Microsoft Intune & Windows Autopilot",
+      "icon": "Smartphone",
+      "subchapters": []
+    },
+    {
+      "id": "endpoint-security",
+      "order": 8,
+      "titleHe": "אבטחת תחנות קצה",
+      "titleEn": "Endpoint Security",
+      "icon": "ShieldCheck",
+      "subchapters": []
+    },
+    {
+      "id": "rmm-powershell",
+      "order": 9,
+      "titleHe": "כלי עבודה ואוטומציה",
+      "titleEn": "RMM & PowerShell",
+      "icon": "Terminal",
+      "subchapters": []
+    },
+    {
+      "id": "practical-scenarios",
+      "order": 10,
+      "titleHe": "תרגול מסכם",
+      "titleEn": "Practical Scenarios",
+      "icon": "ClipboardList",
+      "subchapters": []
+    }
+  ]
+}

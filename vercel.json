@@ -1,9 +1,25 @@
 {
+  "buildCommand": "npm --prefix it-academy ci && npm --prefix it-academy run build && node scripts/prepare-vercel-output.mjs",
+  "outputDirectory": ".vercel-output",
+  "proxy": {
+    "entrypoint": "proxy.js",
+    "matcher": ["/it-academy", "/it-academy/:path*"]
+  },
   "cleanUrls": true,
   "redirects": [
     { "source": "/lidamixplay", "destination": "/lidamixplay/", "permanent": false }
   ],
   "rewrites": [
+    { "source": "/it-academy", "destination": "/it-academy/index" },
+    { "source": "/it-academy/", "destination": "/it-academy/index" },
+    { "source": "/it-academy/play", "destination": "/it-academy/index" },
+    { "source": "/it-academy/play/:path*", "destination": "/it-academy/index" },
+    { "source": "/it-academy/media", "destination": "/it-academy/index" },
+    { "source": "/it-academy/work", "destination": "/it-academy/index" },
+    { "source": "/it-academy/work/:path*", "destination": "/it-academy/index" },
+    { "source": "/it-academy/profile", "destination": "/it-academy/index" },
+    { "source": "/it-academy/chapter/:path*", "destination": "/it-academy/index" },
+    { "source": "/it-academy/import-export", "destination": "/it-academy/index" },
     { "source": "/lidamixplay/", "destination": "/lida-mix-play/index.html" },
     { "source": "/lidamixplay/:path*", "destination": "/lida-mix-play/:path*" },
     { "source": "/hennews2409", "destination": "/news/index" },
@@ -12,6 +28,36 @@
     { "source": "/cf-analytics/report", "destination": "https://cloudflareinsights.com/cdn-cgi/rum" }
   ],
   "headers": [
+    {
+      "source": "/parents",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/parents.html",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/it-academy",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/it-academy/",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/it-academy/:path*",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
     {
       "source": "/hennews2409",
       "headers": [

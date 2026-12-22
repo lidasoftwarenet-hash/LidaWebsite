@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+html {
+  direction: rtl;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Heebo', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+code, pre, kbd, .ltr {
+  direction: ltr;
+  unicode-bidi: embed;
+  font-family: 'JetBrains Mono', 'Cascadia Code', 'Consolas', monospace;
+}
+
+/* Sidebar: dark scrollbar */
+.sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.08) transparent;
+}
+
+/* Main content: warm scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(214 211 209) transparent;
+}
+
+.dark * {
+  scrollbar-color: rgb(68 64 60) transparent;
+}
+
+.prose-rtl {
+  direction: rtl;
+  text-align: right;
+}
+
+.prose-rtl pre,
+.prose-rtl code {
+  direction: ltr;
+  text-align: left;
+}
+
+.prose-rtl h1,
+.prose-rtl h2,
+.prose-rtl h3,
+.prose-rtl h4,
+.prose-rtl h5,
+.prose-rtl h6 {
+  text-align: right;
+}
+
+/* Dot-pattern overlay for hero sections */
+.bg-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.08) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Grid pattern for hero */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ─── Keyframes ─────────────────────────────────────────────────── */
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes progress-enter {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes ring-draw {
+  from { stroke-dashoffset: var(--ring-circumference); }
+  to   { stroke-dashoffset: var(--ring-offset); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
+
+/* ─── Animation utility classes ─────────────────────────────────── */
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.3s ease-out both;
+  }
+
+  .stagger-card {
+    animation: card-enter 0.45s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+
+  .animate-progress {
+    animation: progress-enter 0.75s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  .page-enter {
+    animation: fade-up 0.35s ease-out both;
+  }
+}
+
+/* ─── Flashcard 3D flip ──────────────────────────────────────────── */
+
+.flashcard-container {
+  perspective: 1200px;
+}
+
+.flashcard-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.flashcard-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flashcard-face,
+.flashcard-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+}
+
+/* ─── Reduced motion ─────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .stagger-card,
+  .animate-progress,
+  .page-enter,
+  .animate-glow-pulse,
+  .animate-float,
+  .animate-coming-soon,
+  .shimmer-effect,
+  .animate-level-up-pop,
+  .animate-achievement-slide,
+  .animate-xp-toast-in,
+  .animate-xp-toast-out,
+  .animate-ring-spin,
+  .animate-countdown-pop,
+  .animate-combo-enter,
+  .animate-score-bump,
+  .animate-answer-correct,
+  .animate-answer-wrong {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+
+  .flashcard-inner,
+  .flashcard-inner.is-flipped {
+    transition: none;
+  }
+
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* ─── Premium dark scrollbar ─────────────────────────────────────── */
+
+.dark * {
+  scrollbar-color: rgb(20 30 50) transparent;
+  scrollbar-width: thin;
+}
+
+/* ─── Circuit board grid pattern ─────────────────────────────────── */
+
+.bg-circuit {
+  background-image:
+    linear-gradient(rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(6, 182, 212, 0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 182, 212, 0.015) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+}
+
+.bg-circuit-violet {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(139, 92, 246, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.02) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+}
+
+.bg-circuit-emerald {
+  background-image:
+    linear-gradient(rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(16, 185, 129, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 185, 129, 0.02) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+  background-position: -1px -1px, -1px -1px, -1px -1px, -1px -1px;
+}
+
+/* ─── Text glow effects ───────────────────────────────────────────── */
+
+.text-glow-cyan {
+  text-shadow: 0 0 24px rgba(6, 182, 212, 0.55), 0 0 48px rgba(6, 182, 212, 0.25);
+}
+
+.text-glow-blue {
+  text-shadow: 0 0 24px rgba(59, 130, 246, 0.5), 0 0 48px rgba(59, 130, 246, 0.2);
+}
+
+.text-glow-violet {
+  text-shadow: 0 0 24px rgba(139, 92, 246, 0.55), 0 0 48px rgba(139, 92, 246, 0.25);
+}
+
+.text-glow-emerald {
+  text-shadow: 0 0 24px rgba(16, 185, 129, 0.55), 0 0 48px rgba(16, 185, 129, 0.25);
+}
+
+/* ─── Box glow effects ────────────────────────────────────────────── */
+
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.25), 0 0 40px rgba(6, 182, 212, 0.1), inset 0 0 20px rgba(6, 182, 212, 0.05);
+}
+
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.25), 0 0 40px rgba(59, 130, 246, 0.1), inset 0 0 20px rgba(59, 130, 246, 0.05);
+}
+
+.glow-violet {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.25), 0 0 40px rgba(139, 92, 246, 0.1), inset 0 0 20px rgba(139, 92, 246, 0.05);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.25), 0 0 40px rgba(16, 185, 129, 0.1), inset 0 0 20px rgba(16, 185, 129, 0.05);
+}
+
+/* ─── Premium keyframes ───────────────────────────────────────────── */
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+
+@keyframes shimmer-slide {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes coming-soon-pulse {
+  0%, 100% { opacity: 0.65; }
+  50%       { opacity: 1; }
+}
+
+@keyframes hub-enter {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes level-up-pop {
+  0%   { opacity: 0; transform: scale(0.7); }
+  60%  { opacity: 1; transform: scale(1.06); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes achievement-slide-in {
+  from { opacity: 0; transform: translateY(20px) scale(0.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes xp-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes xp-toast-out {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes ring-spin {
+  from { stroke-dashoffset: var(--ring-circumference); }
+  to   { stroke-dashoffset: var(--ring-offset); }
+}
+
+@keyframes confetti-pop {
+  0%   { opacity: 1; transform: scale(0) rotate(0deg); }
+  60%  { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  100% { opacity: 0; transform: scale(0.8) rotate(360deg); }
+}
+
+@keyframes countdown-pop {
+  0%   { opacity: 0; transform: scale(2.5); }
+  30%  { opacity: 1; transform: scale(1); }
+  70%  { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes combo-enter {
+  0%   { opacity: 0; transform: translateY(-8px) scale(0.8); }
+  60%  { opacity: 1; transform: translateY(2px) scale(1.05); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes score-bump {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@keyframes answer-correct {
+  0%   { background-color: transparent; }
+  40%  { background-color: rgba(16, 185, 129, 0.2); }
+  100% { background-color: transparent; }
+}
+
+@keyframes answer-wrong {
+  0%, 100% { transform: translateX(0); }
+  20%        { transform: translateX(-6px); }
+  40%        { transform: translateX(6px); }
+  60%        { transform: translateX(-4px); }
+  80%        { transform: translateX(4px); }
+}
+
+/* ─── Premium animation utilities ───────────────────────────────── */
+
+@layer utilities {
+  .animate-glow-pulse {
+    animation: glow-pulse 2.5s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .animate-coming-soon {
+    animation: coming-soon-pulse 2s ease-in-out infinite;
+  }
+
+  .shimmer-effect {
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer-slide 2.5s linear infinite;
+  }
+
+  .hub-enter {
+    animation: hub-enter 0.5s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+
+  .animate-level-up-pop {
+    animation: level-up-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  .animate-achievement-slide {
+    animation: achievement-slide-in 0.4s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+
+  .animate-xp-toast-in {
+    animation: xp-toast-in 0.3s ease-out both;
+  }
+
+  .animate-xp-toast-out {
+    animation: xp-toast-out 0.3s ease-in forwards;
+  }
+
+  .animate-ring-spin {
+    animation: ring-spin 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  }
+
+  .animate-countdown-pop {
+    animation: countdown-pop 0.9s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+
+  .animate-combo-enter {
+    animation: combo-enter 0.3s cubic-bezier(0.25, 1, 0.5, 1) both;
+  }
+
+  .animate-score-bump {
+    animation: score-bump 0.25s ease-out both;
+  }
+
+  .animate-answer-correct {
+    animation: answer-correct 0.5s ease-out both;
+  }
+
+  .animate-answer-wrong {
+    animation: answer-wrong 0.4s ease-out both;
+  }
+}

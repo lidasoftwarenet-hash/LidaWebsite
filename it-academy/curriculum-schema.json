@@ -1,0 +1,358 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$comment": "Modern IT Academy — curriculum import/export schema (version 1)",
+
+  "type": "object",
+  "required": ["version", "chapters"],
+  "additionalProperties": false,
+
+  "properties": {
+
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "$comment": "Schema version. Must be 1. The application validates this before accepting an import."
+    },
+
+    "exportedAt": {
+      "type": "string",
+      "format": "date-time",
+      "$comment": "ISO 8601 timestamp set automatically on export. Optional on import — the application ignores it."
+    },
+
+    "chapters": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Chapter" }
+    }
+
+  },
+
+  "$defs": {
+
+    "Chapter": {
+      "type": "object",
+      "required": ["id", "order", "titleHe", "titleEn", "icon", "subchapters"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string",
+          "$comment": "Stable slug used as the primary key. Must be unique across all chapters. The application uses this ID to match incoming chapters against existing ones during a merge import. Never change an id once content has been created under it — doing so will disconnect existing progress and notes.",
+          "examples": ["modern-hardware", "networking", "active-directory"]
+        },
+
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "$comment": "Display order on the dashboard and sidebar. Must be a positive integer. The application does not enforce uniqueness — duplicates are allowed but will render in an arbitrary order."
+        },
+
+        "titleHe": {
+          "type": "string",
+          "$comment": "Chapter title in Hebrew. Displayed as the primary heading throughout the UI."
+        },
+
+        "titleEn": {
+          "type": "string",
+          "$comment": "Chapter subtitle in English. Displayed under the Hebrew title and used as a secondary reference."
+        },
+
+        "icon": {
+          "type": "string",
+          "$comment": "Lucide icon name rendered on the chapter card and sidebar. Must be one of the supported names listed below. Any unrecognised name falls back to 'BookOpen'.",
+          "enum": [
+            "Cpu", "Monitor", "Network", "Users", "CloudCog", "Grid3x3",
+            "Smartphone", "ShieldCheck", "Terminal", "ClipboardList",
+            "BookOpen", "Layers", "Settings", "BarChart3"
+          ]
+        },
+
+        "subchapters": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Subchapter" },
+          "$comment": "Ordered list of subchapters within this chapter. May be empty."
+        }
+
+      }
+    },
+
+    "Subchapter": {
+      "type": "object",
+      "required": ["id", "chapterId", "order", "title", "lessons"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string",
+          "$comment": "Stable slug unique within the curriculum. Used as a reference by child lessons."
+        },
+
+        "chapterId": {
+          "type": "string",
+          "$comment": "Must match the id of the parent Chapter. The application does not re-validate this during import, but inconsistencies will cause navigation errors."
+        },
+
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+
+        "title": {
+          "type": "string",
+          "$comment": "Subchapter heading displayed above the lesson list."
+        },
+
+        "lessons": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Lesson" },
+          "$comment": "Ordered list of lessons within this subchapter. May be empty."
+        }
+
+      }
+    },
+
+    "Lesson": {
+      "type": "object",
+      "required": ["id", "subchapterId", "order", "title", "description", "content", "videos", "resources", "prompts", "exercises", "assessments"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string",
+          "$comment": "Stable slug unique across the entire curriculum. This ID is the key used to store and retrieve personal notes (lessonNotes), lesson statuses (lessonStatuses), exercise completions (exerciseCompletions), bookmarks, and recently-opened history. Never change a lesson id once a user has interacted with it."
+        },
+
+        "subchapterId": {
+          "type": "string",
+          "$comment": "Must match the id of the parent Subchapter."
+        },
+
+        "order": {
+          "type": "integer",
+          "minimum": 1
+        },
+
+        "title": {
+          "type": "string",
+          "$comment": "Lesson title shown in the sidebar, chapter page, and lesson header."
+        },
+
+        "description": {
+          "type": "string",
+          "$comment": "One-line description shown under the title and in search results. May be empty string."
+        },
+
+        "content": {
+          "type": "string",
+          "$comment": "Full lesson body in GitHub-Flavored Markdown (GFM). The application renders this using react-markdown with remark-gfm. Supports: headings, paragraphs, bold, italic, tables, ordered and unordered lists, blockquotes, fenced code blocks with language identifiers, inline code, horizontal rules, and links. Code blocks and inline code are always rendered LTR with a monospace font regardless of the surrounding RTL context. Images are supported via standard Markdown image syntax (see note on images below). May be empty string.",
+          "examples": [
+            "## כותרת\n\nטקסט בעברית עם **הדגשה** ו*נטייה*.\n\n```powershell\nGet-Process | Where-Object { $_.CPU -gt 100 }\n```\n\n| עמודה א | עמודה ב |\n|---------|----------|\n| ערך 1   | ערך 2    |\n"
+          ]
+        },
+
+        "videos": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/VideoResource" }
+        },
+
+        "resources": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ExternalResource" }
+        },
+
+        "prompts": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/AIPrompt" }
+        },
+
+        "exercises": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Exercise" }
+        },
+
+        "assessments": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Assessment" }
+        }
+
+      }
+    },
+
+    "VideoResource": {
+      "type": "object",
+      "required": ["id", "title", "url", "description"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string",
+          "$comment": "Unique within the lesson. Used for internal reference only — no user data is keyed on video IDs."
+        },
+
+        "title": {
+          "type": "string"
+        },
+
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "$comment": "Full YouTube URL. Both formats are supported for embedded playback: https://www.youtube.com/watch?v=VIDEO_ID and https://youtu.be/VIDEO_ID. Non-YouTube URLs are stored and linked but not embedded."
+        },
+
+        "description": {
+          "type": "string",
+          "$comment": "Short description shown beneath the video. May be empty string."
+        },
+
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 1,
+          "$comment": "Optional video length in whole minutes. Displayed as an informational label."
+        }
+
+      }
+    },
+
+    "ExternalResource": {
+      "type": "object",
+      "required": ["id", "title", "url", "type", "description"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string"
+        },
+
+        "title": {
+          "type": "string"
+        },
+
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+
+        "type": {
+          "type": "string",
+          "enum": ["documentation", "article", "course", "download", "other"],
+          "$comment": "Controls the colour badge shown next to the resource title. Use 'course' for Udemy and other paid courses. Use 'documentation' for official Microsoft Docs, TechNet, and similar references. Use 'download' for files, PDFs, and tools."
+        },
+
+        "description": {
+          "type": "string",
+          "$comment": "One or two sentences describing the resource. May be empty string."
+        }
+
+      }
+    },
+
+    "AIPrompt": {
+      "type": "object",
+      "required": ["id", "title", "description", "promptText"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string"
+        },
+
+        "title": {
+          "type": "string",
+          "$comment": "Short label for the prompt card."
+        },
+
+        "description": {
+          "type": "string",
+          "$comment": "One sentence explaining what the prompt does. May be empty string."
+        },
+
+        "promptText": {
+          "type": "string",
+          "$comment": "The full prompt text that is copied to the clipboard when the user clicks the Copy button. Write it in English or Hebrew as appropriate. The application renders this in a monospace LTR block. There is no length limit, but prompts longer than roughly 2000 characters become difficult to read in the UI."
+        }
+
+      }
+    },
+
+    "Exercise": {
+      "type": "object",
+      "required": ["id", "title", "instructions", "requirements", "expectedResults"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string",
+          "$comment": "Stable ID keyed in exerciseCompletions in the learning state. Changing this ID after a user has marked an exercise complete will lose that completion status."
+        },
+
+        "title": {
+          "type": "string"
+        },
+
+        "instructions": {
+          "type": "string",
+          "$comment": "Step-by-step instructions. Plain text. May be empty string."
+        },
+
+        "requirements": {
+          "type": "string",
+          "$comment": "Prerequisites and environment requirements. Plain text. May be empty string."
+        },
+
+        "expectedResults": {
+          "type": "string",
+          "$comment": "What a correct outcome looks like. Plain text. May be empty string."
+        }
+
+      }
+    },
+
+    "Assessment": {
+      "type": "object",
+      "required": ["id", "type", "question"],
+      "additionalProperties": false,
+      "properties": {
+
+        "id": {
+          "type": "string"
+        },
+
+        "type": {
+          "type": "string",
+          "enum": ["open", "multiple-choice", "scenario"],
+          "$comment": "open: a free-text question with no fixed answer. multiple-choice: requires the choices array. scenario: a practical troubleshooting situation described in the question field."
+        },
+
+        "question": {
+          "type": "string",
+          "$comment": "The question or scenario description. Plain text."
+        },
+
+        "choices": {
+          "type": "array",
+          "items": { "type": "string" },
+          "minItems": 2,
+          "$comment": "Required when type is 'multiple-choice'. Each string is one answer option. The UI labels them A, B, C, D automatically. Omit or set to null for other types."
+        },
+
+        "answer": {
+          "type": "string",
+          "$comment": "Optional. The correct answer or key point. Shown only when the user clicks 'Reveal Answer'. For multiple-choice, write the full text of the correct option (e.g. 'Group Policy Object'). For open questions, write a model answer or key bullet points."
+        },
+
+        "explanation": {
+          "type": "string",
+          "$comment": "Optional. Additional explanation shown alongside the answer. Use this for context, reasoning, or references to official documentation."
+        }
+
+      }
+    }
+
+  },
+
+  "$comments": {
+    "images": "Markdown image syntax (![alt](url)) is fully supported in the content field. For images hosted externally, use a full HTTPS URL. For local images, the application does not currently serve a static asset folder, so externally hosted images (GitHub, Imgur, or any public CDN) are the recommended approach for this phase.",
+    "id-generation": "IDs must be unique strings. The recommended format is a lowercase hyphenated slug describing the content, for example: 'hw-cpu-intro', 'net-dns-lesson-1'. Avoid spaces, Hebrew characters, and special characters in IDs. If generating IDs programmatically, a UUID or a timestamp-based slug both work.",
+    "ordering": "The order field controls display order within its parent container. Values do not need to be contiguous — gaps are allowed. The application sorts by this value when rendering."
+  }
+}
