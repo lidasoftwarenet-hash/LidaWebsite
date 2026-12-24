@@ -82,7 +82,7 @@ export function ScenarioSelector({ onSelect }: ScenarioSelectorProps) {
             <Zap size={12} />
             Troubleshooting Challenge
           </div>
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-2xl sm:text-3xl font-black text-white mb-1">בחר תרחיש</h1>
               <p className="text-slate-400 text-sm">{allScenarios.length} תרחישים זמינים — 3 רמות קושי</p>

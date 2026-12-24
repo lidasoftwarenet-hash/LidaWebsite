@@ -527,7 +527,7 @@ export function ModernITRadio() {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 onClick={() => importInputRef.current?.click()}
                 className="flex items-center gap-2 px-3 py-2 rounded-xl text-sm text-slate-400 hover:text-white hover:bg-white/[0.06] border border-white/[0.08] transition-all"
@@ -586,7 +586,7 @@ export function ModernITRadio() {
       <div className="max-w-6xl mx-auto px-6 py-6">
 
         {/* Tab bar */}
-        <div className="flex items-center gap-1 mb-6 border-b border-white/[0.07] pb-0">
+        <div className="flex overflow-x-auto whitespace-nowrap items-center gap-1 mb-6 border-b border-white/[0.07] pb-0">
           {([
             { id: 'all', label: 'הכל', icon: <Radio size={13} /> },
             { id: 'favorites', label: 'מועדפים', icon: <Heart size={13} /> },
@@ -596,7 +596,7 @@ export function ModernITRadio() {
             <button
               key={tab.id}
               onClick={() => setMainTab(tab.id)}
-              className={`flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium transition-all relative ${
+              className={`shrink-0 flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium transition-all relative ${
                 mainTab === tab.id
                   ? 'text-teal-400'
                   : 'text-slate-500 hover:text-slate-200'
@@ -646,7 +646,7 @@ export function ModernITRadio() {
             {filteredTracks.length === 0 ? (
               <EmptyState onUpload={() => setShowUpload(true)} hasFilters={!!(categoryFilter || chapterFilter)} />
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                 {filteredTracks.map(track => (
                   <TrackCard
                     key={track.id}
@@ -672,7 +672,7 @@ export function ModernITRadio() {
                 <p className="text-sm mt-1">לחץ על ♥ על כרטיס פרק כדי להוסיף למועדפים</p>
               </div>
             ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+              <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                 {favoriteTracks.map(track => (
                   <TrackCard
                     key={track.id}
@@ -751,7 +751,7 @@ export function ModernITRadio() {
                 {selectedPlaylistTracks.length === 0 ? (
                   <p className="text-sm text-slate-500 py-6 text-center">הפלייליסט ריק. הוסף פרקים דרך תפריט הפרק.</p>
                 ) : (
-                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+                  <div className="grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
                     {selectedPlaylistTracks.map(track => (
                       <TrackCard
                         key={track.id}

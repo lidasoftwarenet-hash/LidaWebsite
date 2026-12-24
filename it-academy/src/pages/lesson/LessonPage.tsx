@@ -49,6 +49,16 @@ export function LessonPage() {
   const location = useLocation();
   const [activeTab, setActiveTab] = useState<TabId>('content');
 
+  const [size, setSize] = useState(() => {
+    const stored = Number(localStorage.getItem('mit-reader-size'));
+    return stored >= 16 && stored <= 26 ? stored : 18;
+  });
+  const [focus, setFocus] = useState(() => localStorage.getItem('mit-reader-focus') === 'true');
+  useEffect(() => {
+    localStorage.setItem('mit-reader-size', String(size));
+    localStorage.setItem('mit-reader-focus', String(focus));
+  }, [size, focus]);
+
   const entry = lessonId ? findLessonById(curriculum.chapters, lessonId) : null;
   const { prev, next } = lessonId ? getAdjacentLessons(curriculum.chapters, lessonId) : { prev: null, next: null };
 
@@ -97,7 +107,8 @@ export function LessonPage() {
   }
 
   return (
-    <div className="page-enter">
+    <div className="lesson page-enter" data-focus={focus && activeTab === 'content' && !editMode}
+      style={{ '--reading-size': size + 'px' } as React.CSSProperties}>
       {/* ── Lesson hero bar ──────────────────────────────────────────── */}
       <div className={`relative bg-gradient-to-r ${accent.progressFrom} ${accent.progressTo} overflow-hidden`}>
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 to-black/70" />
@@ -117,10 +128,10 @@ export function LessonPage() {
           </nav>
 
           {/* Title row */}
-          <div className="flex items-start justify-between gap-4">
+          <div className="flex max-sm:flex-col items-start justify-between gap-4">
             <div className="flex-1 min-w-0">
               <p className="text-white/50 text-xs font-medium mb-1">{subchapter.title}</p>
-              <h1 className="text-2xl font-black text-white leading-tight mb-1">{lesson.title}</h1>
+              <h1 dir="auto" className="text-2xl font-black text-white leading-tight mb-1 text-right">{lesson.title}</h1>
               {lesson.description && (
                 <p className="text-white/60 text-sm font-light">{lesson.description}</p>
               )}
@@ -150,7 +161,7 @@ export function LessonPage() {
               <select
                 value={status}
                 onChange={e => setLessonStatus(lesson.id, e.target.value as LessonStatus)}
-                className="text-xs rounded-xl bg-white/10 border border-white/15 text-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/30 transition-colors cursor-pointer backdrop-blur-sm"
+                aria-label="מצב לימוד" className="text-xs rounded-xl bg-white/10 border border-white/15 text-white px-3 py-2 focus:outline-none focus:ring-2 focus:ring-white/30 transition-colors cursor-pointer backdrop-blur-sm"
               >
                 {STATUS_OPTIONS.map(opt => (
                   <option key={opt.value} value={opt.value} className="bg-slate-900 text-white">{opt.label}</option>
@@ -162,9 +173,9 @@ export function LessonPage() {
       </div>
 
       {/* ── Tabs + content ───────────────────────────────────────────── */}
-      <div className="max-w-4xl mx-auto px-6 py-6">
+      <div className="lesson-body max-w-4xl mx-auto px-6 py-6">
         <div className="bg-white dark:bg-slate-900/80 rounded-2xl border border-slate-200 dark:border-slate-700/60 overflow-hidden mb-5 shadow-sm">
-          <div className="flex overflow-x-auto border-b border-slate-100 dark:border-slate-700/40">
+          <div className="lesson-tabs flex overflow-x-auto border-b border-slate-100 dark:border-slate-700/40">
             {TABS.map(tab => (
               <button
                 key={tab.id}
@@ -186,7 +197,19 @@ export function LessonPage() {
             ))}
           </div>
 
-          <div className="p-5">
+          {activeTab === 'content' && !editMode && (
+            <div className="reader-tools flex items-center justify-between px-3 text-sm text-blue-600 dark:text-cyan-300">
+              <button aria-pressed={focus} onClick={() => setFocus(!focus)}>
+                <BookOpen size={17} />{focus ? 'יציאה מקריאה' : 'מצב קריאה'}
+              </button>
+              <div className="flex items-center" dir="ltr">
+                <button aria-label="הקטנת טקסט" disabled={size <= 16} onClick={() => setSize(size - 2)}>A−</button>
+                <output>{size}</output>
+                <button aria-label="הגדלת טקסט" disabled={size >= 26} onClick={() => setSize(size + 2)}>A+</button>
+              </div>
+            </div>
+          )}
+          <div className="lesson-panel p-5">
             {activeTab === 'content' && <LessonContentTab lesson={lesson} editMode={editMode} />}
             {activeTab === 'videos' && <LessonVideosTab lesson={lesson} editMode={editMode} />}
             {activeTab === 'audio' && (
@@ -207,7 +230,7 @@ export function LessonPage() {
         </div>
 
         {/* Prev / Next */}
-        <div className="flex items-center justify-between gap-4">
+        <div className="lesson-links flex items-center justify-between gap-4">
           {prev ? (
             <button
               onClick={() => navigateToLesson(prev)}

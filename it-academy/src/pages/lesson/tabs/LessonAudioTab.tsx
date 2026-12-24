@@ -83,7 +83,7 @@ export function LessonAudioTab({ lesson, editMode, chapterId, chapterTitleHe }: 
           {editMode && (
             <button
               onClick={() => handleDelete(audio)}
-              className="absolute top-3 left-10 p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10 transition-colors"
+              className="max-sm:static sm:absolute sm:top-3 sm:left-14 p-1.5 rounded-lg text-rose-400 hover:bg-rose-500/10 transition-colors"
               title="מחק"
             >
               <Trash2 size={13} />

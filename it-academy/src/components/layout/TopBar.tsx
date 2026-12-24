@@ -1,4 +1,4 @@
-import { Search, Sun, Moon, PanelLeftOpen, PanelLeftClose, Pencil, X } from 'lucide-react';
+import { Menu, Search, Sun, Moon, PanelLeftOpen, PanelLeftClose, Pencil, X } from 'lucide-react';
 import { useUIStore } from '../../store/uiStore';
 import { Button } from '../ui/Button';
 
@@ -8,11 +8,12 @@ export function TopBar() {
   return (
     <header className="h-14 flex items-center gap-3 px-5 border-b dark:border-white/[0.05] border-slate-800/60 dark:bg-[#060a11]/95 bg-slate-900/95 backdrop-blur-md flex-shrink-0 z-10">
       <button
-        onClick={toggleSidebar}
+        aria-expanded={sidebarOpen} onClick={toggleSidebar}
         className="p-2 rounded-lg dark:text-slate-500 text-slate-400 dark:hover:bg-white/[0.06] hover:bg-white/[0.1] transition-colors"
         title={sidebarOpen ? 'סגור תפריט' : 'פתח תפריט'}
       >
-        {sidebarOpen ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}
+        <Menu className="lg:hidden" size={22} />
+        <span className="hidden lg:block">{sidebarOpen ? <PanelLeftClose size={17} /> : <PanelLeftOpen size={17} />}</span>
       </button>
 
       <div className="flex-1" />
@@ -29,7 +30,7 @@ export function TopBar() {
 
       <button
         onClick={() => setSearchOpen(true)}
-        className="sm:hidden p-2 rounded-lg dark:text-slate-500 text-slate-400 dark:hover:bg-white/[0.06] hover:bg-white/[0.1] transition-colors"
+        aria-label="חיפוש" className="sm:hidden p-2 rounded-lg dark:text-slate-500 text-slate-400 dark:hover:bg-white/[0.06] hover:bg-white/[0.1] transition-colors"
       >
         <Search size={17} />
       </button>

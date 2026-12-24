@@ -82,6 +82,7 @@ export function TrackCard({ track, playlists, onEdit, onDelete, contextIds }: Tr
         {/* Play overlay */}
         <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
           <button
+            aria-label={track.title}
             onClick={handlePlay}
             className="w-12 h-12 rounded-full bg-white shadow-xl flex items-center justify-center translate-y-2 group-hover:translate-y-0 transition-transform duration-200 hover:scale-105 active:scale-95"
           >
@@ -141,7 +142,7 @@ export function TrackCard({ track, playlists, onEdit, onDelete, contextIds }: Tr
             </button>
 
             {menuOpen && !showPlaylistPicker && (
-              <div className="absolute left-0 bottom-7 bg-[#111827] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-50 w-40">
+              <div className="absolute left-0 bottom-full max-h-48 overflow-y-auto bg-[#111827] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-50 w-40 max-w-[calc(100vw-5rem)]">
                 <button
                   onClick={(e) => { e.stopPropagation(); setShowPlaylistPicker(true); setMenuOpen(false); }}
                   className="w-full text-right text-xs text-slate-300 hover:text-white hover:bg-white/[0.06] px-3 py-2 rounded-lg flex items-center gap-2 transition-colors"
@@ -168,7 +169,7 @@ export function TrackCard({ track, playlists, onEdit, onDelete, contextIds }: Tr
             )}
 
             {showPlaylistPicker && (
-              <div className="absolute left-0 bottom-7 bg-[#111827] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-50 w-44">
+              <div className="absolute left-0 bottom-full max-h-48 overflow-y-auto bg-[#111827] border border-white/[0.1] rounded-xl shadow-2xl p-1 z-50 w-44 max-w-[calc(100vw-5rem)]">
                 <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 py-1.5">
                   הוסף לפלייליסט
                 </p>
