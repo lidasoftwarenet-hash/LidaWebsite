@@ -10,14 +10,14 @@ import { Icon } from '../../lib/icons';
 import { ProgressBar } from '../ui/ProgressBar';
 import { getRankForLevel, getXPProgressToNextLevel } from '../../data/progression/ranks';
 import {
-  ChevronDown, ChevronLeft, Home, Download,
+  X, ChevronDown, ChevronLeft, Home, Download,
   BookOpen, Gamepad2, Briefcase, Trophy, FlaskConical, Lock, Headphones,
 } from 'lucide-react';
 import { useState } from 'react';
 
 export function Sidebar() {
   const { curriculum } = useCurriculumStore();
-  const { sidebarOpen } = useUIStore();
+  const { sidebarOpen, toggleSidebar } = useUIStore();
   const { lessonStatuses } = useLearningStore();
   const { currentLevel, totalXP } = useProgressionStore();
   const params = useParams();
@@ -43,6 +43,7 @@ export function Sidebar() {
       {/* ── Logo ──────────────────────────────────────────────────────── */}
       <div className="px-5 py-5 border-b dark:border-white/[0.05] border-white/[0.08]">
         <div className="flex items-center gap-3">
+          <button className="lg:hidden text-white" aria-label="סגור תפריט" onClick={toggleSidebar}><X /></button>
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 flex-shrink-0">
             <BookOpen size={17} className="text-white" />
           </div>
@@ -121,6 +122,7 @@ export function Sidebar() {
                 </NavLink>
                 {chapter.subchapters.length > 0 && (
                   <button
+                    aria-expanded={isExpanded} aria-label={chapter.titleHe}
                     onClick={() => toggleChapter(chapter.id)}
                     className="p-0.5 rounded text-slate-600 hover:text-slate-400 transition-colors"
                   >

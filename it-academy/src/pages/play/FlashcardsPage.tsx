@@ -243,7 +243,13 @@ function SessionView({
   return (
     <div className="animate-fade-up space-y-5">
       {/* 3D Flip Card */}
-      <div className="flashcard-container h-72 cursor-pointer" onClick={onFlip}>
+      <div role="button" tabIndex={0} aria-pressed={isFlipped} className="flashcard-container cursor-pointer" onClick={onFlip}
+        onKeyDown={event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            onFlip();
+          }
+        }}>
         <div className={`flashcard-inner h-full ${isFlipped ? 'is-flipped' : ''}`}>
           {/* Front */}
           <div className="flashcard-face bg-white/[0.04] border border-white/[0.1] rounded-2xl p-6 flex flex-col items-center justify-center text-center">
@@ -275,7 +281,7 @@ function SessionView({
 
       {/* Rating buttons */}
       {isFlipped && (
-        <div className="grid grid-cols-4 gap-2 animate-fade-up">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 animate-fade-up">
           {RATING_CONFIG.map(({ rating, labelHe, colorClass, bgClass, borderClass }) => (
             <button
               key={rating}
@@ -324,7 +330,7 @@ function SummaryView({
         <p className="text-white font-black text-2xl">{results.length} כרטיסים נסקרו</p>
       </div>
 
-      <div className="grid grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {RATING_CONFIG.map(({ rating, labelHe, colorClass, bgClass, borderClass }) => (
           <div key={rating} className={`text-center p-4 rounded-xl border ${bgClass} ${borderClass}`}>
             <p className={`text-2xl font-black ${colorClass}`}>{counts[rating] ?? 0}</p>

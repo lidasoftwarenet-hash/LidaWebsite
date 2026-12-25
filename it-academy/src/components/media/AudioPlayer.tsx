@@ -295,7 +295,7 @@ export function AudioPlayer({ audio, lessonId, lessonTitle, chapterId, chapterTi
         )}
 
         {/* Seek bar */}
-        <div className="mb-2">
+        <div className="relative py-3">
           <div className="relative h-1.5 bg-white/[0.08] rounded-full mb-1 overflow-hidden">
             <div
               className="absolute inset-y-0 right-0 bg-teal-500 rounded-full transition-all duration-100"
@@ -309,13 +309,12 @@ export function AudioPlayer({ audio, lessonId, lessonTitle, chapterId, chapterTi
             value={currentTime}
             onChange={handleSeek}
             disabled={!duration || !!loadError}
-            className="absolute opacity-0 w-full cursor-pointer"
-            style={{ marginTop: '-10px', height: '20px' }}
+            dir="ltr" aria-label="מיקום בהקלטה" className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
           />
         </div>
 
         {/* Time + controls row */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {/* Play/Pause */}
           <button
             onClick={togglePlay}
@@ -341,7 +340,7 @@ export function AudioPlayer({ audio, lessonId, lessonTitle, chapterId, chapterTi
           </span>
 
           {/* Speed selector */}
-          <div className="flex items-center gap-0.5">
+          <div className="flex flex-wrap items-center gap-0.5">
             {SPEED_OPTIONS.map(speed => (
               <button
                 key={speed}

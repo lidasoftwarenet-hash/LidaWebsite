@@ -67,7 +67,7 @@ export function ChapterPage() {
     : null;
 
   return (
-    <div className="page-enter">
+    <div className="chapter page-enter">
       {/* ── Chapter hero ───────────────────────────────────────────── */}
       <div className="relative h-52 overflow-hidden">
         {/* Gradient fallback */}
@@ -201,7 +201,7 @@ export function ChapterPage() {
                     return (
                       <li key={lesson.id}>
                         <div
-                          className="flex items-center gap-4 px-5 py-3.5 group hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
+                          className="lesson-row flex items-center gap-4 px-5 py-3.5 group hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors cursor-pointer"
                           onClick={() => navigate(`/chapter/${chapter.id}/lesson/${lesson.id}`)}
                         >
                           {/* Lesson number */}

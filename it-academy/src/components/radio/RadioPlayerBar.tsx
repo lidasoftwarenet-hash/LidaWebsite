@@ -169,7 +169,7 @@ export function RadioPlayerBar() {
   const progress = duration > 0 ? (currentTime / duration) * 100 : 0;
 
   return (
-    <div className="flex-shrink-0 border-t border-white/[0.07] bg-[#07090f]/95 backdrop-blur-xl">
+    <div className="radio-bar flex-shrink-0 border-t border-white/[0.07] bg-[#07090f]/95 backdrop-blur-xl">
       <audio
         ref={audioRef}
         onTimeUpdate={() => setCurrentTime(audioRef.current?.currentTime ?? 0)}
@@ -193,13 +193,13 @@ export function RadioPlayerBar() {
           style={{ width: `${progress}%` }}
         />
         <input
-          type="range"
+          dir="ltr" aria-label="מיקום ברצועה" type="range"
           min={0}
           max={duration || 0}
           value={currentTime}
           onChange={handleSeek}
           disabled={!duration}
-          className="absolute inset-0 w-full opacity-0 cursor-pointer"
+          className="absolute left-0 top-1/2 -translate-y-1/2 h-6 w-full opacity-0 cursor-pointer"
           style={{ height: '100%' }}
         />
       </div>
@@ -234,6 +234,9 @@ export function RadioPlayerBar() {
             <p className="text-sm font-semibold text-white truncate">{track.title}</p>
             <p className={`text-[11px] font-medium truncate ${categoryMeta.textColor}`}>{categoryMeta.labelHe}</p>
           </div>
+          <select aria-label="מהירות השמעה" className="md:hidden mr-auto rounded-lg bg-slate-800 text-white px-1" dir="ltr" value={speed} onChange={e => setSpeed(Number(e.target.value))}>
+            {SPEED_OPTIONS.map(rate => <option key={rate} value={rate}>{rate}×</option>)}
+          </select>
         </div>
 
         {/* Controls */}

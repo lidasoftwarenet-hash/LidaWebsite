@@ -83,18 +83,18 @@ export function TicketDetail({
   return (
     <div className="min-h-full dark:bg-[#070b14] bg-slate-50 flex flex-col" dir="rtl">
       {/* Header */}
-      <div className="dark:bg-[#060a11]/90 bg-white border-b dark:border-white/[0.05] border-slate-200 px-4 py-3 flex items-center gap-3">
+      <div className="dark:bg-[#060a11]/90 bg-white border-b dark:border-white/[0.05] border-slate-200 px-4 py-3 flex max-sm:flex-wrap items-center gap-3">
         <button
           onClick={onBack}
           className="p-1.5 rounded-lg dark:text-slate-500 text-slate-400 dark:hover:text-slate-300 dark:hover:bg-white/[0.06] hover:bg-slate-100 transition-colors flex-shrink-0"
         >
           <ArrowRight size={15} />
         </button>
-        <div className="flex items-center gap-2 flex-1 min-w-0">
+        <div className="flex max-sm:order-last max-sm:basis-full max-sm:flex-wrap items-center gap-2 flex-1 min-w-0">
           <span className="text-xs font-mono dark:text-slate-500 text-slate-400 flex-shrink-0">{ticket.ticketNumber}</span>
           <span className="text-sm font-semibold dark:text-white text-slate-800 truncate">{ticket.subjectHe}</span>
         </div>
-        <div className="flex gap-1 flex-shrink-0">
+        <div className="flex mr-auto gap-1 flex-shrink-0">
           <button
             onClick={() => setView('chat')}
             className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-colors ${view === 'chat' ? 'dark:bg-cyan-500/15 bg-cyan-100 dark:text-cyan-400 text-cyan-700' : 'dark:text-slate-500 text-slate-400 dark:hover:text-slate-300'}`}
@@ -376,7 +376,7 @@ function ToolsView({ scenario, ticket, activeActionId, activeOutput, outputStyle
               </div>
               <span className={`text-[10px] font-medium truncate ${outputStyle!.headerColor}`}>{activeOutput.title}</span>
             </div>
-            <div className="flex-1 overflow-y-auto p-3 font-mono text-[10px] leading-relaxed" dir="ltr">
+            <div className="flex-1 overflow-y-auto p-3 font-mono text-xs leading-relaxed" dir="ltr">
               {activeOutput.lines.map((line, index) => {
                 const isHighlighted = activeOutput.highlightLines?.includes(index);
                 return (

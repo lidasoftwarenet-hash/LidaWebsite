@@ -68,7 +68,7 @@ function SkillNode({ chapterId }: { chapterId: string }) {
       ) : (
         <Lock size={10} className="text-slate-700" />
       )}
-      <p className="text-[10px] text-slate-500 text-center leading-tight line-clamp-2">{chapter.titleHe}</p>
+      <p className="text-[10px] text-slate-500 text-center leading-tight lg:line-clamp-2">{chapter.titleHe}</p>
     </div>
   );
 }
@@ -96,7 +96,7 @@ function AchievementCard({ achievementId, unlocked }: { achievementId: string; u
       className={`relative bg-white/[0.02] border rounded-xl p-3 flex items-start gap-2.5 transition-all duration-150
         ${unlocked
           ? 'border-white/[0.1] hover:border-white/[0.15]'
-          : 'border-white/[0.04] opacity-50'}`}
+          : 'border-white/[0.04] max-lg:opacity-100 lg:opacity-50'}`}
     >
       <div
         className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 border
@@ -117,7 +117,7 @@ function AchievementCard({ achievementId, unlocked }: { achievementId: string; u
             +{achievement.xpReward}
           </span>
         </div>
-        <p className={`text-[10px] mt-0.5 leading-tight ${unlocked ? 'text-slate-400' : 'text-slate-700'}`}>
+        <p className={`text-xs mt-0.5 leading-tight ${unlocked ? 'text-slate-400' : 'text-slate-400'}`}>
           {achievement.descriptionHe}
         </p>
       </div>

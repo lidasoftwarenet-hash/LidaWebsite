@@ -1,18 +1,20 @@
+import { lazy } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AppLayout } from './components/layout/AppLayout';
 import { DashboardPage } from './pages/dashboard/DashboardPage';
-import { ChapterPage } from './pages/chapter/ChapterPage';
-import { LessonPage } from './pages/lesson/LessonPage';
-import { ImportExportPage } from './pages/import-export/ImportExportPage';
-import { PlayPage } from './pages/play/PlayPage';
-import { TroubleshootingPage } from './pages/play/TroubleshootingPage';
-import { DailyChallengePage } from './pages/play/DailyChallengePage';
-import { FlashcardsPage } from './pages/play/FlashcardsPage';
-import { BattleModePage } from './pages/play/BattleModePage';
-import { ModernITRadio } from './pages/media/ModernITRadio';
-import { WorkPage } from './pages/work/WorkPage';
-import { HelpdeskSimulatorPage } from './pages/work/HelpdeskSimulatorPage';
-import { ProfilePage } from './pages/profile/ProfilePage';
+
+const ChapterPage = lazy(() => import('./pages/chapter/ChapterPage').then(module => ({ default: module.ChapterPage })));
+const LessonPage = lazy(() => import('./pages/lesson/LessonPage').then(module => ({ default: module.LessonPage })));
+const ImportExportPage = lazy(() => import('./pages/import-export/ImportExportPage').then(module => ({ default: module.ImportExportPage })));
+const PlayPage = lazy(() => import('./pages/play/PlayPage').then(module => ({ default: module.PlayPage })));
+const TroubleshootingPage = lazy(() => import('./pages/play/TroubleshootingPage').then(module => ({ default: module.TroubleshootingPage })));
+const DailyChallengePage = lazy(() => import('./pages/play/DailyChallengePage').then(module => ({ default: module.DailyChallengePage })));
+const FlashcardsPage = lazy(() => import('./pages/play/FlashcardsPage').then(module => ({ default: module.FlashcardsPage })));
+const BattleModePage = lazy(() => import('./pages/play/BattleModePage').then(module => ({ default: module.BattleModePage })));
+const ModernITRadio = lazy(() => import('./pages/media/ModernITRadio').then(module => ({ default: module.ModernITRadio })));
+const WorkPage = lazy(() => import('./pages/work/WorkPage').then(module => ({ default: module.WorkPage })));
+const HelpdeskSimulatorPage = lazy(() => import('./pages/work/HelpdeskSimulatorPage').then(module => ({ default: module.HelpdeskSimulatorPage })));
+const ProfilePage = lazy(() => import('./pages/profile/ProfilePage').then(module => ({ default: module.ProfilePage })));
 
 const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 

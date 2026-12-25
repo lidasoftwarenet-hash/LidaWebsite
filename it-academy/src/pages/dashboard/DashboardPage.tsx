@@ -93,7 +93,7 @@ function StatCard({ value, label, color }: { value: number; label: string; color
     slate: 'text-slate-400',
   };
   return (
-    <div className="bg-white/[0.05] dark:bg-white/[0.04] border border-white/[0.08] dark:border-white/[0.06] rounded-2xl px-5 py-3.5 backdrop-blur-sm">
+    <div className="bg-white/[0.05] dark:bg-white/[0.04] border border-white/[0.08] dark:border-white/[0.06] rounded-2xl px-2 sm:px-5 py-3.5 backdrop-blur-sm">
       <div className={`font-black text-2xl leading-none tabular-nums text-white ${colorMap[color]}`}>{value}</div>
       <div className="text-slate-500 text-xs mt-1">{label}</div>
     </div>
@@ -315,17 +315,17 @@ export function DashboardPage() {
             {greeting()} · Modern IT Academy
           </div>
 
-          <div className="flex items-start justify-between gap-8 mb-10">
+          <div className="flex items-start justify-between gap-8 mb-5 sm:mb-10">
             <div className="flex-1 min-w-0">
               <h1 className="text-4xl sm:text-5xl font-black text-white leading-none tracking-tight mb-2">
                 IT Academy
                 <span className="dark:text-cyan-400 text-blue-300 text-glow-cyan"> Pro</span>
               </h1>
-              <p className="dark:text-slate-400 text-slate-300 text-lg mb-8">
+              <p className="dark:text-slate-400 text-slate-300 text-lg mb-4 sm:mb-8">
                 פלטפורמת הלמידה המתקדמת לאנשי IT מקצועיים
               </p>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                 <StatCard value={overall.completedChapters} label="פרקים הושלמו" color="blue" />
                 <StatCard value={overall.completedLessons} label="שיעורים הושלמו" color="cyan" />
                 <StatCard

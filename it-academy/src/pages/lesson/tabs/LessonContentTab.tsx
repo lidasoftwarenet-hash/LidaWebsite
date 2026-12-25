@@ -102,22 +102,13 @@ function MarkdownContent({ content }: { content: string }) {
           ul: ({ children }) => <ul className="list-disc list-inside space-y-1 mb-3 text-slate-700 dark:text-slate-300">{children}</ul>,
           ol: ({ children }) => <ol className="list-decimal list-inside space-y-1 mb-3 text-slate-700 dark:text-slate-300">{children}</ol>,
           li: ({ children }) => <li className="leading-relaxed">{children}</li>,
-          code: ({ className, children }) => {
-            const isBlock = className?.includes('language-');
-            if (isBlock) {
-              return (
-                <pre className="ltr bg-slate-900 dark:bg-slate-950 text-slate-100 rounded-xl p-4 overflow-x-auto text-sm mb-4">
-                  <code className="ltr">{children}</code>
-                </pre>
-              );
-            }
-            return <code className="ltr bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 px-1.5 py-0.5 rounded text-sm">{children}</code>;
-          },
+          pre: ({ children }) => <pre dir="ltr" tabIndex={0} className="bg-slate-950 text-slate-100 rounded-xl p-4 overflow-x-auto mb-4">{children}</pre>,
+          code: ({ children }) => <code dir="ltr">{children}</code>,
           blockquote: ({ children }) => (
             <blockquote className="border-r-4 border-blue-400 pr-4 my-3 text-slate-600 dark:text-slate-400 italic">{children}</blockquote>
           ),
           table: ({ children }) => (
-            <div className="overflow-x-auto mb-4">
+            <div tabIndex={0} className="overflow-x-auto mb-4">
               <table className="w-full border-collapse text-sm">{children}</table>
             </div>
           ),
