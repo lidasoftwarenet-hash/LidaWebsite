@@ -1,650 +1,222 @@
-// --- DATA STORE ---
-// Last updated: September 2026 | Sources: OpenAI, Anthropic, Google, Mistral, DeepSeek, xAI, Meta official docs
-const db = [
-    // ═══════════════════════════════
-    //  ACTIVE MODELS
-    // ═══════════════════════════════
+// Import { models, verified } from this module. All prices are USD per million
+// text tokens. A null value or an absent tag is not a negative capability claim.
+export const verified = '2026-12-28';
 
-    // ── OpenAI ──────────────────────
-    {
-        id: "gpt-6-astra",
-        name: "GPT-6 Astra",
-        provider: "OpenAI",
-        status: "active",
-        context: "1M",
-        priceIn: 10.00,
-        priceOut: 50.00,
-        speed: 65,
-        intelligence: 100,
-        pros: ["OpenAI's frontier flagship (Sep 2026)", "1M token context window", "Computer operator & agentic workflows", "Deep research & software engineering"],
-        cons: ["Most expensive model at $10/$50 per MTok", "Slower generation due to scale", "Stricter safety constraints than prev. models"],
-        apiUrl: "https://api.openai.com/v1/chat/completions"
-    },
-    {
-        id: "gpt-5-6-sol",
-        name: "GPT-5.6 Sol",
-        provider: "OpenAI",
-        status: "active",
-        context: "256k",
-        priceIn: 4.00,
-        priceOut: 20.00,
-        speed: 75,
-        intelligence: 99,
-        pros: ["Frontier reasoning & agentic tasks", "Multimodal native", "Deep coding capability", "Promo pricing through Nov 21, 2026 ($4/$20)"],
-        cons: ["Superseded by GPT-6 Astra at top tier", "Slower than lower tiers", "High demand at peak times"],
-        apiUrl: "https://api.openai.com/v1/chat/completions"
-    },
-    {
-        id: "gpt-5-6-terra",
-        name: "GPT-5.6 Terra",
-        provider: "OpenAI",
-        status: "active",
-        context: "256k",
-        priceIn: 2.00,
-        priceOut: 12.00,
-        speed: 84,
-        intelligence: 96,
-        pros: ["GPT-5.6 at mid-tier cost", "Strong reasoning & coding", "Competitive with previous flagships", "Prompt caching support"],
-        cons: ["Sol outperforms on hardest tasks", "256k context vs GPT-6 Astra's 1M"],
-        apiUrl: "https://api.openai.com/v1/chat/completions"
-    },
-    {
-        id: "gpt-5-6-luna",
-        name: "GPT-5.6 Luna",
-        provider: "OpenAI",
-        status: "active",
-        context: "256k",
-        priceIn: 0.20,
-        priceOut: 1.20,
-        speed: 91,
-        intelligence: 91,
-        pros: ["Ultra-affordable at $0.20/M input (80% price cut)", "Fast latency", "Great for high-volume pipelines", "Strong instruction following"],
-        cons: ["Less capable than Sol/Terra on complex tasks", "Thinking limited vs full Sol"],
-        apiUrl: "https://api.openai.com/v1/chat/completions"
-    },
+function entry(provider, name, apiId, context, maxOutput, rates, features, sources, options = {}) {
+    const [input, output, cached] = rates ?? [null, null, null];
+    return {
+        id: apiId, apiId, provider, name, status: 'GA', verified, sources,
+        context, maxOutput, input, output, cached, features: features.split(' ').filter(Boolean),
+        ...options
+    };
+}
 
+const oa = 'https://developers.openai.com/api/docs/';
+const an = 'https://platform.claude.com/docs/en/';
+const gg = 'https://ai.google.dev/gemini-api/docs/';
+const mi = 'https://docs.mistral.ai/models/';
+const ds = 'https://api-docs.deepseek.com/';
+const x = 'https://docs.x.ai/developers/';
+const q = 'https://www.alibabacloud.com/help/en/model-studio/';
+const groq = 'https://console.groq.com/docs/';
+const kimi = 'https://platform.kimi.ai/docs/';
+const mini = 'https://platform.minimax.io/docs/';
+const co = 'https://docs.cohere.com/docs/models';
+const standard = 'reasoning tools structured image';
 
-    // ── Anthropic ───────────────────
-    {
-        id: "claude-fable-5-1",
-        name: "Claude Fable 5.1",
-        provider: "Anthropic",
-        status: "active",
-        context: "1M",
-        priceIn: 10.00,
-        priceOut: 50.00,
-        speed: 60,
-        intelligence: 100,
-        pros: ["Anthropic's latest frontier model (Sep 2026)", "1M token context window", "Exceptional agentic & long-running tasks", "75% cheaper cache reads vs Fable 5"],
-        cons: ["Premium pricing ($10/$50 per MTok)", "Slower generation speed", "Overkill for routine tasks"],
-        apiUrl: "https://api.anthropic.com/v1/messages"
-    },
-    {
-        id: "claude-opus-5",
-        name: "Claude Opus 5",
-        provider: "Anthropic",
-        status: "active",
-        context: "1M",
-        priceIn: 5.00,
-        priceOut: 25.00,
-        speed: 68,
-        intelligence: 97,
-        pros: ["1M token context at half of Fable 5.1 cost", "Flagship for agentic coding", "128k max output tokens", "Claude Code optimized"],
-        cons: ["High cost for standard chatbot use", "Slower than Sonnet models"],
-        apiUrl: "https://api.anthropic.com/v1/messages"
-    },
-    {
-        id: "claude-sonnet-5",
-        name: "Claude Sonnet 5",
-        provider: "Anthropic",
-        status: "active",
-        context: "200k",
-        priceIn: 2.00,
-        priceOut: 10.00,
-        speed: 78,
-        intelligence: 96,
-        pros: ["Best price/performance in Anthropic lineup", "Excellent coding & analysis", "Low hallucination rate", "Fast enough for prod workloads"],
-        cons: ["200k context only (vs Opus 1M)", "No extended reasoning like Fable 5.1"],
-        apiUrl: "https://api.anthropic.com/v1/messages"
-    },
-    {
-        id: "claude-sonnet-4.6",
-        name: "Claude Sonnet 4.6",
-        provider: "Anthropic",
-        status: "active",
-        context: "200k",
-        priceIn: 3.00,
-        priceOut: 15.00,
-        speed: 75,
-        intelligence: 94,
-        pros: ["Proven stable workhorse", "200k context window", "Reliable for enterprise workloads", "Broad platform availability"],
-        cons: ["More expensive than Sonnet 5 at intro pricing", "Not the latest generation"],
-        apiUrl: "https://api.anthropic.com/v1/messages"
-    },
-    {
-        id: "claude-haiku-4.5",
-        name: "Claude Haiku 4.5",
-        provider: "Anthropic",
-        status: "active",
-        context: "200k",
-        priceIn: 1.00,
-        priceOut: 5.00,
-        speed: 93,
-        intelligence: 85,
-        pros: ["Fastest Anthropic model", "200k context window", "Cost-effective for chatbots & classification", "Strong tool use"],
-        cons: ["Lower reasoning ceiling than Sonnet", "Not suited for complex agentic multi-step flows"],
-        apiUrl: "https://api.anthropic.com/v1/messages"
-    },
+function gpt(version, tier, rates, tags = '') {
+    const id = 'gpt-' + version + '-' + tier.toLowerCase();
+    const older = version === '5.6';
+    return entry('OpenAI', 'GPT-' + version + ' ' + tier, id, 1050000, 128000, rates,
+        standard + ' ' + tags, [oa+'models/'+id, oa+'pricing', oa+'deprecations', oa+'changelog'], {
+            endpoint: 'https://api.openai.com/v1/responses', protocol: 'responses',
+            maxInput: ['6.3', '6.2'].includes(version) ? 922000 : null,
+            tier: { above: 272000, input: rates[0]*2, output: rates[1]*1.5,
+                cached: older ? null : rates[2]*2 }
+        });
+}
 
-    // ── Google ───────────────────────
-    {
-        id: "gemini-3-8-flash",
-        name: "Gemini 3.8 Flash",
-        provider: "Google",
-        status: "active",
-        context: "1M",
-        priceIn: 0.75,
-        priceOut: 3.75,
-        speed: 94,
-        intelligence: 95,
-        pros: ["Google's latest workhorse model (Sep 2026)", "1M token context window", "Selectable thinking levels (low/medium/high)", "Introductory pricing through Dec 31, 2026"],
-        cons: ["Price rises to $1.50/$7.50 Jan 1, 2027", "Thinking tokens included in output billing", "Lower ceiling than Gemini 3.1 Pro"],
-        apiUrl: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
-    },
-    {
-        id: "gemini-3-1-pro",
-        name: "Gemini 3.1 Pro",
-        provider: "Google",
-        status: "active",
-        context: "1M",
-        priceIn: 2.00,
-        priceOut: 12.00,
-        speed: 72,
-        intelligence: 96,
-        pros: ["Top multimodal understanding", "Best vibe-coding & agentic capabilities", "Deep Google ecosystem integration", "Code generation leader"],
-        cons: ["Premium pricing tier", "Latency can vary under high load"],
-        apiUrl: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-pro-preview:generateContent"
-    },
-    {
-        id: "gemini-3-1-flash-lite",
-        name: "Gemini 3.1 Flash-Lite",
-        provider: "Google",
-        status: "active",
-        context: "1M",
-        priceIn: 0.25,
-        priceOut: 1.50,
-        speed: 97,
-        intelligence: 83,
-        pros: ["Ultra-low cost for high-volume agentic tasks", "1M context at minimal price", "Great for translation & data processing", "Free tier available"],
-        cons: ["Lower intelligence ceiling", "Not suited for complex reasoning"],
-        apiUrl: "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent"
-    },
+function claude(series, version, rates, tags = '', options = {}) {
+    const id = 'claude-' + series.toLowerCase() + '-' + version.replace('.', '-') +
+        (version === '4.5' ? '-20251001' : '');
+    const small = version === '4.5';
+    return entry('Anthropic', 'Claude '+series+' '+version, id, small ? 200000 : 1000000,
+        small ? 64000 : 128000, rates, standard+' '+tags,
+        ['about-claude/models/overview', 'about-claude/pricing', 'about-claude/model-deprecations',
+            'release-notes/overview', 'build-with-claude/vision', 'build-with-claude/structured-outputs',
+            'agents-and-tools/tool-use/overview'].map(path => an+path), {
+            endpoint: 'https://api.anthropic.com/v1/messages', protocol: 'messages', ...options
+        });
+}
 
+function gemini(name, id, rates, tags, options = {}) {
+    return entry('Google', 'Gemini '+name, id, 1048576, 65536, rates,
+        standard+' audio video pdf '+tags, [gg+'models/'+id, gg+'pricing', gg+'changelog', gg+'openai'], {
+            endpoint: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+            ...options
+        });
+}
+const longDecode = { extendedOutput: 1048576, note: '65,536 standard. Long decode shares the 1,048,576 token window.' };
+const flash = {
+    future: { from: '2027-01-01', input: 1.5, output: 7.5, cached: 0.15 },
+    note: 'Introductory rates end December 31, 2026.'
+};
 
-    // ── Meta (Open Source) ──────────
-    {
-        id: "llama-4-maverick",
-        name: "Llama 4 Maverick",
-        provider: "Meta (via Groq/Together)",
-        status: "active",
-        context: "1M",
-        priceIn: 0.50,
-        priceOut: 0.77,
-        speed: 88,
-        intelligence: 93,
-        pros: ["Open-weights MoE powerhouse", "Rivals proprietary frontier models", "Flexible self-hosting", "128 expert architecture"],
-        cons: ["Heavy hardware requirements for self-hosting", "Context quality degrades at extremes"],
-        apiUrl: "https://api.groq.com/openai/v1/chat/completions"
-    },
-    {
-        id: "llama-4-scout",
-        name: "Llama 4 Scout",
-        provider: "Meta (via Groq/Together)",
-        status: "active",
-        context: "10M",
-        priceIn: 0.11,
-        priceOut: 0.34,
-        speed: 93,
-        intelligence: 86,
-        pros: ["10M token context (world record)", "Ultra-cheap inference", "Efficient MoE architecture", "Open weights"],
-        cons: ["Lower raw reasoning than Maverick", "Self-hosting requires significant VRAM"],
-        apiUrl: "https://api.groq.com/openai/v1/chat/completions"
-    },
+function seek(name, id, rates, tags) {
+    return entry('DeepSeek', name, id, 1000000, 384000, rates, 'reasoning tools json coding agents weights '+tags,
+        [ds+'quick_start/pricing', ds+'updates/', 'https://huggingface.co/deepseek-ai/'+name], {
+            endpoint: 'https://api.deepseek.com/chat/completions',
+            offPeakFactor: 0.5, note: 'Peak rates on weekdays 01–04 and 06–10 UTC except Chinese public holidays. JSON mode.'
+        });
+}
 
-    // ── Mistral AI ──────────────────
-    {
-        id: "mistral-medium-3-5",
-        name: "Mistral Medium 3.5",
-        provider: "Mistral AI",
-        status: "active",
-        context: "256k",
-        priceIn: 1.50,
-        priceOut: 7.50,
-        speed: 82,
-        intelligence: 93,
-        pros: ["Balanced flagship for general-purpose tasks", "256k context window", "Strong coding & reasoning", "GDPR-compliant European AI"],
-        cons: ["Mid-tier pricing for mid-tier capability", "Smaller ecosystem vs OpenAI/Anthropic"],
-        apiUrl: "https://api.mistral.ai/v1/chat/completions"
-    },
-    {
-        id: "mistral-small-4",
-        name: "Mistral Small 4",
-        provider: "Mistral AI",
-        status: "active",
-        context: "128k",
-        priceIn: 0.15,
-        priceOut: 0.60,
-        speed: 94,
-        intelligence: 86,
-        pros: ["Extremely competitive price at $0.15/M input", "Fast latency", "Great for high-volume classification & chatbots", "50% batch discount available"],
-        cons: ["Limited context vs Large 3", "Less capable on complex multi-step tasks"],
-        apiUrl: "https://api.mistral.ai/v1/chat/completions"
-    },
-    {
-        id: "mistral-large-3",
-        name: "Mistral Large 3",
-        provider: "Mistral AI",
-        status: "active",
-        context: "256k",
-        priceIn: 0.50,
-        priceOut: 1.50,
-        speed: 88,
-        intelligence: 92,
-        pros: ["Best Mistral value flagship", "Massive 256k context", "Strong coding & tool use", "GDPR-compliant by design"],
-        cons: ["Smaller ecosystem than OpenAI/Anthropic", "Less agentic tooling vs Mistral Medium 3.5"],
-        apiUrl: "https://api.mistral.ai/v1/chat/completions"
-    },
-    {
-        id: "codestral-2",
-        name: "Codestral 2",
-        provider: "Mistral AI",
-        status: "active",
-        context: "128k",
-        priceIn: 0.30,
-        priceOut: 0.90,
-        speed: 93,
-        intelligence: 90,
-        pros: ["Code-specialist at ultra-low cost", "Fast FIM (fill-in-the-middle) support", "128k context for large codebases", "Outperforms models 3x its cost on code"],
-        cons: ["Primarily code-focused", "Less general-purpose than Large models"],
-        apiUrl: "https://api.mistral.ai/v1/chat/completions"
-    },
+function grok(version, cached, tags = '') {
+    const id = 'grok-'+version;
+    return entry('xAI', 'Grok '+version, id, 500000, null, [2,6,cached], standard+' '+tags,
+        [x+'models/'+id, x+'pricing', x+'quickstart'], {
+            endpoint: 'https://api.grok.com/v1/responses', protocol: 'responses',
+            tier: { above: 199999, input: 4, output: 12, cached: cached*2 },
+            note: 'Long rate estimated at 200k total tokens.', tierIncludesOutput: true
+        });
+}
 
-    // ── DeepSeek ────────────────────
-    {
-        id: "deepseek-v4-1-flash",
-        name: "DeepSeek V4.1 Flash",
-        provider: "DeepSeek",
-        status: "active",
-        context: "128k",
-        priceIn: 0.10,
-        priceOut: 0.20,
-        speed: 90,
-        intelligence: 93,
-        pros: ["Latest DeepSeek release (Sep 2026)", "~4x cheaper agent memory costs", "Frontier-class reasoning at minimal price", "Open weights available"],
-        cons: ["Data privacy concerns (Chinese origin)", "Peak-hour pricing applies", "API stability varies"],
-        apiUrl: "https://api.deepseek.com/chat/completions"
-    },
-    {
-        id: "deepseek-v4-flash",
-        name: "DeepSeek V4 Flash",
-        provider: "DeepSeek",
-        status: "active",
-        context: "128k",
-        priceIn: 0.14,
-        priceOut: 0.28,
-        speed: 87,
-        intelligence: 92,
-        pros: ["Unbeatable price-to-performance ratio", "Open weights available", "Integrated thinking mode", "Rivals frontier models on many benchmarks"],
-        cons: ["Data privacy concerns (Chinese origin)", "Peak-hour pricing applies", "API stability varies"],
-        apiUrl: "https://api.deepseek.com/chat/completions"
-    },
-    {
-        id: "deepseek-v4-pro",
-        name: "DeepSeek V4 Pro",
-        provider: "DeepSeek",
-        status: "active",
-        context: "128k",
-        priceIn: 0.44,
-        priceOut: 0.87,
-        speed: 78,
-        intelligence: 95,
-        pros: ["Frontier-class reasoning at fraction of proprietary cost", "MoE architecture", "Extended thinking mode", "Open weights"],
-        cons: ["Data privacy & geopolitical concerns", "Peak-hour 2x pricing surge", "Context limited vs Anthropic/Google"],
-        apiUrl: "https://api.deepseek.com/chat/completions"
-    },
+function qwen(name, input, output, tags, options = {}) {
+    return entry('Qwen', name, name.toLowerCase(), 1000000, 128000,
+        [input, output, null], 'reasoning tools structured '+tags,
+        [q+'text-generation-model', q+'model-pricing', q+'models', q+'compatibility-of-openai-with-dashscope'], {
+            host: 'Alibaba Cloud International',
+            endpoint: 'https://{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1/chat/completions',
+            ...options
+        });
+}
 
-    // ── xAI ─────────────────────────
-    {
-        id: "grok-4-6",
-        name: "Grok 4.6",
-        provider: "xAI",
-        status: "active",
-        context: "500k",
-        priceIn: 2.00,
-        priceOut: 6.00,
-        speed: 82,
-        intelligence: 97,
-        pros: ["xAI's current flagship (Aug 2026)", "1.5T param MoE architecture", "Optimized for agentic coding & visual work", "Available on Bedrock, Azure Foundry, GitHub Copilot"],
-        cons: ["Context smaller than Grok 4.1 Fast 2M variant", "Ecosystem still maturing vs OpenAI/Anthropic"],
-        apiUrl: "https://api.x.ai/v1/chat/completions"
-    },
-    {
-        id: "grok-4-5",
-        name: "Grok 4.5",
-        provider: "xAI",
-        status: "active",
-        context: "500k",
-        priceIn: 2.00,
-        priceOut: 6.00,
-        speed: 80,
-        intelligence: 96,
-        pros: ["Developer-focused (Cursor-trained)", "500k context window", "Strong coding & agentic tasks", "V9 foundation — 1.5T parameter scale"],
-        cons: ["Superseded by Grok 4.6 as primary flagship", "Context smaller than Grok 4.1 Fast variant"],
-        apiUrl: "https://api.x.ai/v1/chat/completions"
-    },
-    {
-        id: "grok-4-1-fast",
-        name: "Grok 4.1 Fast",
-        provider: "xAI",
-        status: "active",
-        context: "2M",
-        priceIn: 0.20,
-        priceOut: 0.50,
-        speed: 96,
-        intelligence: 88,
-        pros: ["Massive 2M context at ultra-low cost", "$0.20/M input — extremely budget-friendly", "Built for high-throughput pipelines", "Fast response times"],
-        cons: ["Less capable than Grok 4.5 on complex tasks", "Not suited for frontier reasoning"],
-        apiUrl: "https://api.x.ai/v1/chat/completions"
-    },
+function mistral(name, id, slug, context, max, rates, tags, status = 'GA') {
+    return entry('Mistral', 'Mistral '+name, id, context, max, rates,
+        'reasoning tools structured weights '+tags, [mi+slug, mi, 'https://docs.mistral.ai/inference/pricing'], {
+            status, endpoint: 'https://api.mistral.ai/v1/chat/completions'
+        });
+}
 
-    // ── Alibaba Cloud (Qwen) ─────────
-    {
-        id: "qwen3-7-max",
-        name: "Qwen3.7-Max",
-        provider: "Alibaba Cloud",
-        status: "active",
-        context: "1M",
-        priceIn: 1.25,
-        priceOut: 3.75,
-        speed: 78,
-        intelligence: 95,
-        pros: ["Alibaba's flagship reasoning model", "1M token context window", "Hybrid thinking mode (on/off)", "Competitive with frontier models on benchmarks"],
-        cons: ["Data sovereignty concerns", "International pricing higher than Chinese mainland", "Ecosystem primarily Chinese-centric"],
-        apiUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1"
-    },
-    {
-        id: "qwen3-7-plus",
-        name: "Qwen3.7-Plus",
-        provider: "Alibaba Cloud",
-        status: "active",
-        context: "1M",
-        priceIn: 0.32,
-        priceOut: 1.28,
-        speed: 89,
-        intelligence: 90,
-        pros: ["1M context at very low cost", "Strong balance of speed & capability", "Hybrid thinking mode", "OpenAI-compatible API"],
-        cons: ["Data sovereignty concerns", "Less ecosystem support outside of China"],
-        apiUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1"
-    },
+function llama(name, id, context) {
+    return entry('Meta', 'Llama 4 '+name, null, context, null, null, 'weights image tools coding agents',
+        ['https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/',
+            'https://github.com/meta-llama/llama-models/blob/main/models/llama4/MODEL_CARD.md'],
+        { id, host: 'Self-hosted', note: 'Llama 4 Community License. Output limits and costs depend on deployment.' });
+}
 
-    // ── Cohere ───────────────────────
-    {
-        id: "command-a-plus",
-        name: "Command A+",
-        provider: "Cohere",
-        status: "active",
-        context: "128k",
-        priceIn: 2.50,
-        priceOut: 10.00,
-        speed: 84,
-        intelligence: 92,
-        pros: ["Cohere's flagship MoE model (May 2026)", "Best-in-class RAG with built-in citations", "Multimodal vision input support", "Enterprise-grade on 1x B200 or 2x H100 GPUs"],
-        cons: ["Specialized for enterprise/RAG; weaker as generalist", "Pricing rivals frontier models"],
-        apiUrl: "https://api.cohere.com/v2/chat"
-    },
+function oss(size, rates, throughput) {
+    const id = 'openai/gpt-oss-'+size+'b';
+    return entry('OpenAI', 'GPT-OSS '+size+'B', id, 131072, 65536, rates,
+        size === 20 ? 'weights reasoning agents coding tools structured fast' : 'weights reasoning agents coding tools structured', [groq+'model/'+id, groq+'models', groq+'openai'],
+        { host: 'Groq', throughput, endpoint: 'https://api.groq.com/openai/v1/chat/completions' });
+}
 
-    // ── Specialized ─────────────────
-    {
-        id: "perplexity-sonar",
-        name: "Perplexity Sonar",
-        provider: "Perplexity",
-        status: "active",
-        context: "128k",
-        priceIn: 1.00,
-        priceOut: 1.00,
-        speed: 91,
-        intelligence: 92,
-        pros: ["Real-time web search baked in", "Fact-grounded answers with citations", "Great for research assistants", "Fast responses"],
-        cons: ["Search-focused design", "Variable reasoning depth", "Less suited for pure generation tasks"],
-        apiUrl: "https://api.perplexity.ai/chat/completions"
-    },
+// Historical identifiers are for migration only. Do not reuse current replacement rates.
+function archive(provider, name, id, status, source, note) {
+    return entry(provider, name, id, null, null, null, '', provider === 'Mistral' && source !== mi ? [source, mi] : [source], { status, note });
+}
 
+export const models = [
+    { ...gpt('6.3','Astra',[8,40,.4],'coding agents audio'), note: 'Video understanding uses the video_read tool.' },
+    gpt('6.2','Sol',[2,10,.1],'coding agents'),
+    gpt('6.1','Terra',[1,5,.05]),
+    gpt('6','Luna',[.1,.5,.01]),
+    gpt('6.2','Astra',[8,40,.4],'coding agents'),
+    gpt('6.1','Sol',[2,10,.1],'coding agents'),
+    gpt('6','Sol',[2,10,.2],'coding agents'),
+    gpt('6','Astra',[10,50,1],'coding agents'),
+    gpt('5.6','Sol',[5,30,.5]),
+    gpt('5.6','Terra',[2,12,.2]),
+    { ...gpt('5.6','Luna',[.2,1.2,.02]), note: 'Confirm access in the API model list for your account.' },
 
-    // ═══════════════════════════════
-    //  GRAVEYARD (DEPRECATED)
-    // ═══════════════════════════════
-    {
-        id: "claude-fable-5",
-        name: "Claude Fable 5",
-        provider: "Anthropic",
-        status: "legacy",
-        context: "1M",
-        priceIn: 10.00,
-        priceOut: 50.00,
-        speed: 60,
-        intelligence: 99,
-        pros: ["Was Anthropic's frontier flagship (Q2 2026)", "1M token context window"],
-        cons: ["Superseded by Claude Fable 5.1 (Sep 2026)", "Higher cache read costs than 5.1"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "claude-opus-4-8",
-        name: "Claude Opus 4.8",
-        provider: "Anthropic",
-        status: "legacy",
-        context: "1M",
-        priceIn: 5.00,
-        priceOut: 25.00,
-        speed: 68,
-        intelligence: 97,
-        pros: ["Was flagship for agentic coding", "1M token context"],
-        cons: ["Superseded by Claude Opus 5 (Jul 2026)", "Migrate to Opus 5 for new projects"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gemini-3-5-flash",
-        name: "Gemini 3.5 Flash",
-        provider: "Google",
-        status: "legacy",
-        context: "1M",
-        priceIn: 1.50,
-        priceOut: 9.00,
-        speed: 92,
-        intelligence: 94,
-        pros: ["Was Google's leading Flash model (May 2026)", "1M token context"],
-        cons: ["Superseded by Gemini 3.8 Flash (Sep 2026)", "Lifecycle end: May 19, 2027 or later"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gpt-5",
-        name: "GPT-5",
-        provider: "OpenAI",
-        status: "legacy",
-        context: "256k",
-        priceIn: 5.00,
-        priceOut: 15.00,
-        speed: 80,
-        intelligence: 98,
-        pros: ["Was OpenAI's flagship in early 2026", "Strong multimodal & reasoning"],
-        cons: ["Superseded by GPT-5.6 family (Sol/Terra/Luna)", "No longer recommended for new integrations"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gpt-4.1",
-        name: "GPT-4.1",
-        provider: "OpenAI",
-        status: "legacy",
-        context: "1M",
-        priceIn: 2.00,
-        priceOut: 8.00,
-        speed: 88,
-        intelligence: 95,
-        pros: ["Had massive 1M token context", "Best-in-class instruction following at launch"],
-        cons: ["Retired from ChatGPT Feb 2026", "API shutdown Oct 2026 — migrate to GPT-5.6"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gpt-4.1-mini",
-        name: "GPT-4.1 Mini",
-        provider: "OpenAI",
-        status: "legacy",
-        context: "1M",
-        priceIn: 0.40,
-        priceOut: 1.60,
-        speed: 95,
-        intelligence: 88,
-        pros: ["Was a fast, affordable 1M context model"],
-        cons: ["Retired Feb 2026 alongside GPT-4.1", "API fully shut down — use GPT-5.6 Luna instead"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "o4-mini",
-        name: "o4-mini",
-        provider: "OpenAI",
-        status: "legacy",
-        context: "200k",
-        priceIn: 1.10,
-        priceOut: 4.40,
-        speed: 50,
-        intelligence: 97,
-        pros: ["Was a strong affordable reasoning model", "Top math & science benchmark scores"],
-        cons: ["Retired from ChatGPT Feb 2026", "API shutdown Oct 23, 2026"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gemini-2-5-pro",
-        name: "Gemini 2.5 Pro",
-        provider: "Google",
-        status: "legacy",
-        context: "2M",
-        priceIn: 2.50,
-        priceOut: 10.00,
-        speed: 70,
-        intelligence: 95,
-        pros: ["Had massive 2M context window", "Strong multimodal & reasoning in its era"],
-        cons: ["Retirement scheduled Oct 16, 2026", "Replaced by Gemini 3.1 Pro"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gemini-2-5-flash",
-        name: "Gemini 2.5 Flash",
-        provider: "Google",
-        status: "legacy",
-        context: "1M",
-        priceIn: 0.10,
-        priceOut: 0.40,
-        speed: 96,
-        intelligence: 86,
-        pros: ["Was one of cheapest major models", "Hybrid reasoning with thinking budgets"],
-        cons: ["Retirement scheduled Oct 16, 2026", "Migrate to Gemini 3.5 Flash or 3.1 Flash-Lite"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "ibm-granite-3",
-        name: "IBM Granite 3",
-        provider: "IBM Watson",
-        status: "legacy",
-        context: "128k",
-        priceIn: 1.50,
-        priceOut: 1.50,
-        speed: 80,
-        intelligence: 88,
-        pros: ["Was enterprise-grade for IT automation", "Fully open source with transparent training data"],
-        cons: ["Superseded by IBM Granite 4.1 (April 2026)", "Granite 4.1 has 512k context vs 128k"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "command-r-plus",
-        name: "Command R+",
-        provider: "Cohere",
-        status: "legacy",
-        context: "128k",
-        priceIn: 3.00,
-        priceOut: 15.00,
-        speed: 85,
-        intelligence: 90,
-        pros: ["Was best-in-class for RAG pipelines", "Built-in citation generation"],
-        cons: ["Superseded by Command A+ (May 2026)", "Higher cost than its successor"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "claude-3-5-sonnet",
-        name: "Claude 3.5 Sonnet",
-        provider: "Anthropic",
-        status: "legacy",
-        context: "200k",
-        priceIn: 3.00,
-        priceOut: 15.00,
-        speed: 75,
-        intelligence: 95,
-        pros: ["Was best-in-class for coding in 2025", "Huge 200k context"],
-        cons: ["Officially retired 2026", "Replaced by Sonnet 5 and Opus 4.8"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gpt-4o",
-        name: "GPT-4o",
-        provider: "OpenAI",
-        status: "legacy",
-        context: "128k",
-        priceIn: 2.50,
-        priceOut: 10.00,
-        speed: 90,
-        intelligence: 93,
-        pros: ["Was extremely fast & multimodal", "Dominated 2024-2025 benchmarks"],
-        cons: ["Retired from ChatGPT Feb 2026", "Fully succeeded by GPT-4.1 and GPT-5.6 series"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "mistral-large-2",
-        name: "Mistral Large 2",
-        provider: "Mistral AI",
-        status: "legacy",
-        context: "128k",
-        priceIn: 2.00,
-        priceOut: 6.00,
-        speed: 80,
-        intelligence: 90,
-        pros: ["Was strong European option", "128k context & good coding"],
-        cons: ["Superseded by Mistral Large 3 (better & cheaper)", "No longer recommended for new projects"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "gpt-3.5-turbo",
-        name: "GPT-3.5 Turbo",
-        provider: "OpenAI",
-        status: "legacy",
-        context: "16k",
-        priceIn: 0.50,
-        priceOut: 1.50,
-        speed: 95,
-        intelligence: 70,
-        pros: ["Was the industry standard in 2023-2024", "Extremely fast"],
-        cons: ["Superseded entirely", "High hallucination rate", "Tiny context window"],
-        apiUrl: "DEPRECATED"
-    },
-    {
-        id: "claude-2",
-        name: "Claude 2.1",
-        provider: "Anthropic",
-        status: "legacy",
-        context: "200k",
-        priceIn: 8.00,
-        priceOut: 24.00,
-        speed: 40,
-        intelligence: 80,
-        pros: ["Was first model with 200k context", "Pioneered long-context AI"],
-        cons: ["Very lazy output quality", "Extremely expensive", "Fully superseded"],
-        apiUrl: "DEPRECATED"
-    }
+    claude('Fable','5.2',[8,40,.2],'agents'),
+    claude('Opus','5.6',[4,20,.2],'coding agents'),
+    claude('Sonnet','5.6',[2,10,.1],'coding agents fast'),
+    claude('Haiku','5.5',[.1,.5,.01],'fast',{ tier: { above: 100000, input: .5, output: 2.5, cached: .05 } }),
+    claude('Opus','5.5',[4,20,.2],'coding agents'),
+    claude('Sonnet','5.5',[2,10,.1]),
+    claude('Fable','5.1',[10,50,.25],'coding agents'),
+    claude('Fable','5',[10,50,1]),
+    claude('Opus','5',[5,25,.5]),
+    claude('Opus','4.8',[5,25,.5]),
+    claude('Sonnet','5',[2,10,.2]),
+    claude('Sonnet','4.6',[3,15,.3]),
+    claude('Haiku','4.5',[1,5,.1]),
+
+    gemini('Carbon','gemini-4-carbon',[4,20,.2],'coding agents',longDecode),
+    gemini('Neon','gemini-4-neon',[3,15,.15],'coding fast',longDecode),
+    gemini('Helium','gemini-helium',[1.5,7.5,.075],'agents fast',longDecode),
+    gemini('3.8 Flash','gemini-3.8-flash',[.75,3.75,.075],'coding agents fast',flash),
+    gemini('3.6 Flash','gemini-3.6-flash',[.75,3.75,.075],'coding agents fast',flash),
+    gemini('3.5 Flash-Lite','gemini-3.5-flash-lite',[.3,2.5,.03],'fast'),
+    gemini('3.1 Flash-Lite','gemini-3.1-flash-lite',[.25,1.5,.025],'agents fast'),
+    gemini('3.1 Pro Preview','gemini-3.1-pro-preview',[2,12,.2],'coding agents',
+        { status: 'Preview', tier: { above: 200000, input: 4, output: 18, cached: .4 } }),
+
+    seek('DeepSeek-V4.1-Flash-1214','deepseek-flash',[.3,1.2,.006],'image'),
+    seek('DeepSeek-V4-Pro-0813','deepseek-v4-pro',[1.32,3.96,.044],''),
+    grok('4.7',.5,'coding agents'),
+    grok('4.6',.5),
+    grok('4.5',.3),
+
+    qwen('Qwen4-Max',1.5,4.5,'coding image video',{ maxOutput: 131072, extendedOutput: 262144,
+        note: 'Non-thinking output limit shown. Thinking plus output can reach 262,144.' }),
+    qwen('Qwen4-35B-A3B',.06,.36,'weights agents',{ maxOutput: null,
+        sources: [q+'text-generation-model', q+'model-pricing','https://huggingface.co/Qwen/Qwen4-35B-A3B'] }),
+    qwen('Qwen3.8-Flash',.15,.47,'fast image video'),
+    qwen('Qwen3.7-Plus',.4,1.6,'image video',{ tier: { above: 256000, input: 1.2, output: 4.8, cached: null },
+        note: 'List price before temporary discounts.' }),
+    qwen('Qwen3.8-Max',2,6,'image video'),
+    qwen('Qwen3.7-Max',2.5,7.5,'',{ maxOutput: null }),
+
+    mistral('5 Flash','mistral-5-flash','mistral-5-flash',1000000,256000,[.21,.6,.025],'coding agents image','Preview'),
+    mistral('5 Nano','mistral-5-nano','mistral-5-nano',1000000,256000,[.105,.3,.0125],'fast agents image coding','Preview'),
+    mistral('Large 4','mistral-large-4-0','mistral-large-4-0',1000000,null,[.7,2.1,.07],'coding agents image'),
+    mistral('Small 4','mistral-small-2603','mistral-small-4-0-26-03',256000,null,[.15,.6,null],'coding image'),
+    entry('Z.ai','GLM-5.4','zai-glm-5-4',1000000,128000,[1.4,4.4,.18],'reasoning agents tools structured coding',
+        [mi+'zai-glm-5-4','https://docs.mistral.ai/inference/pricing'], {
+            host: 'Mistral', endpoint: 'https://api.mistral.ai/v1/chat/completions',
+            note: 'Mistral lists text input only in the modality table. Image support is unclear.'
+        }),
+    llama('Scout','llama-4-scout',10000000),
+    llama('Maverick','llama-4-maverick',1000000),
+    oss(120,[.33,.71,.17],500),
+    oss(20,[.17,.36,.09],1000),
+    ...[false,true].map(fast => {
+        const id = fast ? 'MiniMax-M4-Highspeed' : 'MiniMax-M4';
+        return entry('MiniMax',id,id,1000000,256000,fast ? [1.6,6.2,.1] : [.8,3.1,.05],
+            'reasoning tools image video coding '+(fast ? 'fast' : 'weights'),
+            [mini+'guides/text-models-matrix', mini+'guides/pricing-paygo', mini+'guides/models-intro', mini+'api-reference/text-chat'],
+            { endpoint: 'https://api.minimax.io/v1/chat/completions', note: 'Standard global hosting. Thinking counts toward output.' });
+    }),
+    entry('Moonshot AI','Kimi K3.2 Flash','kimi-k3.2-flash',1048576,null,[.3,1.2,.006],
+        'fast reasoning tools coding agents image video',
+        [kimi+'guide/kimi-k3-2-flash-quickstart', kimi+'models', kimi+'pricing/chat'],
+        { endpoint: 'https://api.moonshot.ai/v1/chat/completions', note: 'Requires a funded account. Cache writes billed separately.' }),
+    entry('Moonshot AI','Kimi K3.1 Pro','kimi-k3.1-pro',1048576,null,null,'reasoning tools coding agents image',
+        [kimi+'guide/kimi-k3-1-pro-quickstart', kimi+'models', kimi+'pricing/chat'],
+        { endpoint: 'https://api.moonshot.ai/v1/chat/completions', note: 'Requires a top-up of at least $1.' }),
+    entry('Cohere','Command A+','command-a-plus-05-2026',128000,64000,null,'reasoning agents image fast',[co,'https://docs.cohere.com/docs/command-a-plus'],
+        { endpoint: 'https://api.cohere.com/v2/chat', note: 'Free within key rate limits. Check quotas before estimating production cost.' }),
+    entry('Cohere','Command A','command-a-03-2025',256000,8000,[2.5,10,null],'agents tools rag',[co,'https://docs.cohere.com/docs/command-a'],
+        { endpoint: 'https://api.cohere.com/v2/chat' }),
+    entry('Cohere','Command R+ (08-2024)','command-r-plus-08-2024',128000,4000,[2.5,10,null],'',[co,'https://cohere.com/pricing'],
+        { endpoint: 'https://api.cohere.com/v2/chat' }),
+
+    ...['gpt-4.1','gpt-4.1-mini','gpt-4o'].map(id => archive('OpenAI',id.replace('gpt','GPT'),id,
+        'Deprecated',oa+'deprecations','Scheduled shutdown January 14, 2027.')),
+    ...['gpt-5','gpt-3.5-turbo','o4-mini'].map(id => archive('OpenAI',id.replace('gpt','GPT'),id,
+        'Retired',oa+'deprecations','API shutdown in 2026.')),
+    archive('Cohere','Command R+','command-r-plus','Deprecated',co,'Alias for command-r-plus-04-2024. Use the separate August 2024 version.'),
+    archive('Anthropic','Claude 3.5 Sonnet','claude-3-5-sonnet-20241022','Retired',an+'about-claude/model-deprecations','Retired October 28, 2025.'),
+    archive('Anthropic','Claude 2.1','claude-2.1','Retired',an+'about-claude/model-deprecations','Retired July 21, 2025.'),
+    archive('DeepSeek','DeepSeek V4 Flash','deepseek-v4-flash','Retired',ds+'quick_start/pricing','Alias routes to deepseek-flash.'),
+    archive('Google','Gemini 2.5 Flash','gemini-2.5-flash','Deprecated',gg+'deprecations','Routes to Gemini 3.5 Flash-Lite.'),
+    archive('Google','Gemini 2.5 Pro','gemini-2.5-pro','Deprecated',gg+'deprecations','Routes to Gemini 3.8 Flash.'),
+    archive('Perplexity','Perplexity Sonar','sonar','Retired','https://docs.perplexity.ai/docs/agent-api/migrate-from-sonar/overview',
+        'Support ended September 27, 2026. Some requests still route to the Agent API.'),
+    archive('Mistral','Mistral Large 2.0','mistral-large-2407','Retired',mi,'Retired March 30, 2025.'),
+    archive('Mistral','Mistral Large 3','mistral-large-2512','Deprecated',mi+'mistral-large-3-25-12','Retirement scheduled April 30, 2027. Use Mistral Large 4.'),
+    archive('Mistral','Mistral Medium 3.5','mistral-medium-3-5','Deprecated',mi+'mistral-medium-3-5-26-04','Retirement scheduled April 30, 2027. Use Mistral Large 4.'),
+    archive('Mistral','Codestral 25.08','codestral-2508','Deprecated',mi+'codestral-25-08','Retirement scheduled December 31, 2026.')
 ];
