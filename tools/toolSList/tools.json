@@ -18,7 +18,7 @@
     "id": "ai-status",
     "category": "AI & Coding Assistants",
     "name": "AI API Status Dashboard",
-    "description": "Real-time monitoring dashboard for 8 major AI APIs ,  OpenAI, Anthropic, Gemini, Mistral, Groq, DeepSeek, Perplexity, xAI. Auto-refreshes every 60 seconds from official status feeds.",
+    "description": "Real-time monitoring dashboard for 9 major AI APIs — OpenAI, Anthropic, Gemini, Mistral, Groq, DeepSeek, Perplexity, xAI, and Cohere. Status data refreshes once every two days from official status feeds.",
     "useCase": "Know before your users do when an AI API goes down. Live status, 90-day history, and a mission-control UX.",
     "url": "../../tools/ai-status/index.html",
     "tags": [
@@ -109,7 +109,7 @@
     "id": "claude-code",
     "category": "AI & Coding Assistants",
     "name": "Claude Code",
-    "description": "Anthropic's official terminal-based agentic coding assistant. Edits files, runs commands, and autonomously completes multi-step engineering tasks using Claude 4.",
+    "description": "Anthropic's official terminal-based agentic coding assistant. Edits files, runs commands, and autonomously completes multi-step engineering tasks using frontier Claude models.",
     "useCase": "Running long autonomous coding tasks, complex refactors, and architectural work directly from your terminal with full repo context.",
     "url": "https://claude.ai/code",
     "tags": [
@@ -1040,8 +1040,8 @@
   {
     "id": "chatgpt-openai",
     "category": "AI & Productivity Tools",
-    "name": "ChatGPT (GPT-5)",
-    "description": "The pioneer in large language models, providing advanced reasoning and generation across all domains.",
+    "name": "ChatGPT",
+    "description": "OpenAI's flagship conversational AI, powered by the GPT-6 model family. Provides advanced reasoning, coding, analysis, and content generation across all domains.",
     "useCase": "Everything from complex brain-storming to data analysis and content generation.",
     "url": "https://chatgpt.com/",
     "tags": [
@@ -1881,7 +1881,7 @@
     "id": "gemini-cli",
     "category": "AI & Coding Assistants",
     "name": "Gemini CLI",
-    "description": "Google's open-source AI terminal agent powered by Gemini 2.5 Pro. Free tier includes 60 requests/minute. Supports Google Search grounding, file operations, shell commands, and MCP extensions.",
+    "description": "Google's open-source AI terminal agent powered by Gemini models. Free tier includes 60 requests/minute. Supports Google Search grounding, file operations, shell commands, and MCP extensions.",
     "useCase": "Terminal-first AI development, research, and automation using Google's Gemini models without leaving the command line.",
     "url": "https://github.com/google-gemini/gemini-cli",
     "tags": [
@@ -1979,6 +1979,681 @@
       "avatar",
       "video",
       "dubbing"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "langchain",
+    "category": "Agent Frameworks",
+    "name": "LangChain",
+    "description": "The most widely-used framework for building LLM-powered applications. Provides chains, agents, memory, and integrations with 100+ LLMs, vector stores, and tools.",
+    "useCase": "Building production LLM applications with composable chains, retrieval-augmented generation, and multi-step AI agents.",
+    "url": "https://www.langchain.com",
+    "tags": [
+      "llm",
+      "agents",
+      "rag",
+      "python"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "langgraph",
+    "category": "Agent Frameworks",
+    "name": "LangGraph",
+    "description": "A graph-based orchestration library from the LangChain team for building stateful, multi-actor AI agents with cycles, branching, and human-in-the-loop controls.",
+    "useCase": "Designing complex agentic workflows with explicit state management, parallel execution, and reliable human-in-the-loop checkpointing.",
+    "url": "https://langchain-ai.github.io/langgraph/",
+    "tags": [
+      "agents",
+      "orchestration",
+      "stateful",
+      "python"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "llamaindex",
+    "category": "Agent Frameworks",
+    "name": "LlamaIndex",
+    "description": "A data framework for connecting custom data sources to LLMs. Excels at RAG pipelines, structured data extraction, and building knowledge assistants over enterprise data.",
+    "useCase": "Indexing and querying large private document collections, databases, and APIs with LLMs through production-grade RAG pipelines.",
+    "url": "https://www.llamaindex.ai",
+    "tags": [
+      "rag",
+      "data",
+      "llm",
+      "python"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "crewai",
+    "category": "Agent Frameworks",
+    "name": "CrewAI",
+    "description": "A framework for orchestrating role-playing, autonomous AI agents that collaborate as a crew to tackle complex tasks. Agents have defined roles, goals, and tool access.",
+    "useCase": "Automating multi-step research, content creation, and analysis workflows using teams of specialized AI agents.",
+    "url": "https://www.crewai.com",
+    "tags": [
+      "agents",
+      "multi-agent",
+      "automation",
+      "python"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "microsoft-autogen",
+    "category": "Agent Frameworks",
+    "name": "Microsoft AutoGen",
+    "description": "Microsoft's open-source framework for building multi-agent AI systems where agents converse to solve tasks. Supports tool use, code execution, and human feedback loops.",
+    "useCase": "Building multi-agent systems for code generation, debugging, and task automation where agents collaborate through conversation.",
+    "url": "https://microsoft.github.io/autogen/",
+    "tags": [
+      "agents",
+      "multi-agent",
+      "microsoft",
+      "python"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "pydantic-ai",
+    "category": "Agent Frameworks",
+    "name": "Pydantic AI",
+    "description": "A Python agent framework from the Pydantic team. Uses Pydantic models for validated, type-safe LLM interactions, structured outputs, and agent tool definitions.",
+    "useCase": "Building production-grade AI agents with strict type validation, structured LLM outputs, and clean Python-first APIs.",
+    "url": "https://ai.pydantic.dev",
+    "tags": [
+      "agents",
+      "pydantic",
+      "type-safe",
+      "python"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "dify",
+    "category": "Agent Frameworks",
+    "name": "Dify",
+    "description": "An open-source LLM app development platform with a visual workflow builder, RAG pipeline, model management, and observability tools. Self-host or use the cloud.",
+    "useCase": "Building and deploying LLM workflows, chatbots, and AI agents without code using a visual canvas and built-in RAG.",
+    "url": "https://dify.ai",
+    "tags": [
+      "llm",
+      "no-code",
+      "rag",
+      "open-source"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "flowise",
+    "category": "Agent Frameworks",
+    "name": "Flowise",
+    "description": "An open-source drag-and-drop UI for building LLM flows and AI agents using LangChain components. Supports embeddings, vector stores, chat models, and tool integrations.",
+    "useCase": "Prototyping and deploying LLM-powered chatbots and agent workflows with a no-code visual canvas.",
+    "url": "https://flowiseai.com",
+    "tags": [
+      "no-code",
+      "langchain",
+      "visual",
+      "open-source"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "langfuse",
+    "category": "LLM Evaluation & Observability",
+    "name": "Langfuse",
+    "description": "Open-source LLM observability and evaluation platform. Traces every LLM call, scores outputs, tracks costs, and provides prompt management with A/B testing.",
+    "useCase": "Debugging LLM applications, measuring quality regressions, and iterating on prompts with full trace visibility and evaluation scores.",
+    "url": "https://langfuse.com",
+    "tags": [
+      "observability",
+      "tracing",
+      "evaluation",
+      "open-source"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "langsmith",
+    "category": "LLM Evaluation & Observability",
+    "name": "LangSmith",
+    "description": "LangChain's unified platform for LLM application observability, testing, and evaluation. Traces chains and agents, runs automated evals, and manages datasets.",
+    "useCase": "Monitoring LangChain-based applications in production, running regression tests on prompt changes, and debugging agent failures.",
+    "url": "https://smith.langchain.com",
+    "tags": [
+      "observability",
+      "langchain",
+      "evaluation",
+      "testing"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "braintrust",
+    "category": "LLM Evaluation & Observability",
+    "name": "Braintrust",
+    "description": "An end-to-end AI product development platform for evaluating, logging, and improving LLM applications. Supports CI-integrated evals, human review, and prompt versioning.",
+    "useCase": "Running continuous evaluation pipelines on LLM outputs, tracking quality over time, and managing prompt experiments across teams.",
+    "url": "https://www.braintrustdata.com",
+    "tags": [
+      "evaluation",
+      "evals",
+      "logging",
+      "ci"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "helicone",
+    "category": "LLM Evaluation & Observability",
+    "name": "Helicone",
+    "description": "A one-line integration for logging, monitoring, and debugging LLM API calls. Tracks cost, latency, rate limits, and errors across OpenAI, Anthropic, and other providers.",
+    "useCase": "Getting instant visibility into LLM API usage, costs, and errors with minimal setup through a simple proxy layer.",
+    "url": "https://www.helicone.ai",
+    "tags": [
+      "monitoring",
+      "logging",
+      "cost-tracking",
+      "proxy"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "weights-and-biases",
+    "category": "LLM Evaluation & Observability",
+    "name": "Weights & Biases",
+    "description": "The leading MLOps platform for tracking experiments, versioning models, and evaluating LLM applications. Weave product provides LLM tracing and evaluation tooling.",
+    "useCase": "Tracking LLM fine-tuning experiments, comparing model runs, and evaluating production AI systems with structured evals and traces.",
+    "url": "https://wandb.ai",
+    "tags": [
+      "mlops",
+      "experiment-tracking",
+      "evaluation",
+      "monitoring"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "pinecone",
+    "category": "RAG & Vector Databases",
+    "name": "Pinecone",
+    "description": "A fully managed vector database built for production AI applications. Supports high-dimensional similarity search with serverless scaling, metadata filtering, and hybrid search.",
+    "useCase": "Storing and retrieving embeddings at scale for semantic search, RAG pipelines, and recommendation systems.",
+    "url": "https://www.pinecone.io",
+    "tags": [
+      "vector-db",
+      "embeddings",
+      "rag",
+      "managed"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "weaviate",
+    "category": "RAG & Vector Databases",
+    "name": "Weaviate",
+    "description": "An open-source AI-native vector database with built-in vectorization, hybrid search, and graph-based object relationships. Available self-hosted or as a managed cloud service.",
+    "useCase": "Building RAG applications and semantic search systems that need hybrid vector + keyword search and graph traversal.",
+    "url": "https://weaviate.io",
+    "tags": [
+      "vector-db",
+      "open-source",
+      "hybrid-search",
+      "rag"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "qdrant",
+    "category": "RAG & Vector Databases",
+    "name": "Qdrant",
+    "description": "A high-performance open-source vector database written in Rust. Supports payload filtering, sparse and dense vectors, quantization, and a managed cloud offering.",
+    "useCase": "Running fast, filtered similarity searches over large embedding collections in self-hosted or cloud environments.",
+    "url": "https://qdrant.tech",
+    "tags": [
+      "vector-db",
+      "rust",
+      "open-source",
+      "embeddings"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "chroma",
+    "category": "RAG & Vector Databases",
+    "name": "Chroma",
+    "description": "An open-source AI-native embedding database designed for simplicity. Runs in-process for prototyping or as a persistent server. First-class LangChain and LlamaIndex support.",
+    "useCase": "Quickly prototyping and deploying RAG applications with minimal infrastructure overhead.",
+    "url": "https://www.trychroma.com",
+    "tags": [
+      "vector-db",
+      "embeddings",
+      "open-source",
+      "rag"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "pgvector",
+    "category": "RAG & Vector Databases",
+    "name": "pgvector",
+    "description": "An open-source PostgreSQL extension that adds vector similarity search. Store and query embeddings directly alongside relational data without a separate vector store.",
+    "useCase": "Adding semantic search and RAG capabilities to existing PostgreSQL databases without introducing a new infrastructure dependency.",
+    "url": "https://github.com/pgvector/pgvector",
+    "tags": [
+      "postgresql",
+      "vector-db",
+      "embeddings",
+      "open-source"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "ollama",
+    "category": "Local AI & Open Models",
+    "name": "Ollama",
+    "description": "Run open-source LLMs locally with a single command. Supports Llama, Qwen, Mistral, Gemma, DeepSeek, and 100+ models. Provides an OpenAI-compatible local API.",
+    "useCase": "Running LLMs privately on local hardware for development, offline use, and experiments without API costs or data privacy concerns.",
+    "url": "https://ollama.com",
+    "tags": [
+      "local-llm",
+      "open-source",
+      "llama",
+      "privacy"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "lm-studio",
+    "category": "Local AI & Open Models",
+    "name": "LM Studio",
+    "description": "A desktop application for discovering, downloading, and running local LLMs. Provides a chat UI, an OpenAI-compatible local server, and hardware acceleration support.",
+    "useCase": "Running and testing local open-source models with a polished GUI, without any command-line setup.",
+    "url": "https://lmstudio.ai",
+    "tags": [
+      "local-llm",
+      "desktop",
+      "open-source",
+      "gui"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "open-webui",
+    "category": "Local AI & Open Models",
+    "name": "Open WebUI",
+    "description": "A self-hosted, feature-rich web UI for interacting with Ollama and OpenAI-compatible APIs. Supports multi-model chat, RAG, image generation, voice, and plugin extensions.",
+    "useCase": "Deploying a full-featured ChatGPT-like interface on private infrastructure connected to local or remote LLMs.",
+    "url": "https://openwebui.com",
+    "tags": [
+      "local-llm",
+      "self-hosted",
+      "ollama",
+      "open-source"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "jan",
+    "category": "Local AI & Open Models",
+    "name": "Jan",
+    "description": "An open-source, offline-first AI assistant desktop app. Runs models locally using llama.cpp, with a clean chat interface, extension support, and an OpenAI-compatible API server.",
+    "useCase": "Using a private, offline AI assistant for daily tasks without sending data to external servers.",
+    "url": "https://jan.ai",
+    "tags": [
+      "local-llm",
+      "desktop",
+      "privacy",
+      "open-source"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "fastapi",
+    "category": "Backend Frameworks",
+    "name": "FastAPI",
+    "description": "A modern, high-performance Python web framework for building APIs. Auto-generates OpenAPI docs, uses Python type hints for validation, and is built on Starlette and Pydantic.",
+    "useCase": "Building REST and async APIs for AI backends, data services, and microservices with automatic documentation and validation.",
+    "url": "https://fastapi.tiangolo.com",
+    "tags": [
+      "python",
+      "api",
+      "async",
+      "openapi"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "nestjs",
+    "category": "Backend Frameworks",
+    "name": "NestJS",
+    "description": "A progressive Node.js framework for building scalable server-side applications using TypeScript. Heavily inspired by Angular, with built-in support for modules, DI, and decorators.",
+    "useCase": "Building structured, maintainable enterprise Node.js backends and microservices with strong TypeScript support.",
+    "url": "https://nestjs.com",
+    "tags": [
+      "nodejs",
+      "typescript",
+      "microservices",
+      "rest"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "expressjs",
+    "category": "Backend Frameworks",
+    "name": "Express.js",
+    "description": "The minimal, unopinionated Node.js web framework. Fast routing, middleware support, and a vast ecosystem make it the foundation of countless Node.js applications.",
+    "useCase": "Building REST APIs, web servers, and backend services in Node.js with maximum flexibility and control.",
+    "url": "https://expressjs.com",
+    "tags": [
+      "nodejs",
+      "rest",
+      "middleware",
+      "javascript"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "hono",
+    "category": "Backend Frameworks",
+    "name": "Hono",
+    "description": "An ultrafast, lightweight web framework for the edge. Runs on Cloudflare Workers, Deno, Bun, and Node.js with a clean router API and zero dependencies.",
+    "useCase": "Building fast, edge-deployed APIs and middleware that run on Cloudflare Workers or Bun with minimal overhead.",
+    "url": "https://hono.dev",
+    "tags": [
+      "edge",
+      "typescript",
+      "cloudflare",
+      "lightweight"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "trpc",
+    "category": "Backend Frameworks",
+    "name": "tRPC",
+    "description": "End-to-end type-safe APIs for TypeScript full-stack apps. No code generation, no schema files — your API types are inferred directly from your server router.",
+    "useCase": "Building type-safe full-stack applications where server and client share TypeScript types without a REST or GraphQL layer.",
+    "url": "https://trpc.io",
+    "tags": [
+      "typescript",
+      "fullstack",
+      "type-safe",
+      "nodejs"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "spring-boot",
+    "category": "Backend Frameworks",
+    "name": "Spring Boot",
+    "description": "The leading Java framework for building production-ready microservices and enterprise applications. Convention-over-configuration setup with auto-configured Spring components.",
+    "useCase": "Building robust, enterprise-grade Java REST APIs and microservices with battle-tested security, data, and cloud integrations.",
+    "url": "https://spring.io/projects/spring-boot",
+    "tags": [
+      "java",
+      "microservices",
+      "rest",
+      "enterprise"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "gin",
+    "category": "Backend Frameworks",
+    "name": "Gin",
+    "description": "A high-performance Go web framework with a martini-like API. Features fast routing, middleware support, JSON validation, and excellent performance benchmarks.",
+    "useCase": "Building high-performance REST APIs and microservices in Go with minimal overhead and fast routing.",
+    "url": "https://gin-gonic.com",
+    "tags": [
+      "go",
+      "rest",
+      "performance",
+      "microservices"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "nextjs",
+    "category": "Frontend Frameworks",
+    "name": "Next.js",
+    "description": "The React framework for production. Supports hybrid static and server rendering, file-based routing, API routes, Server Components, and edge deployments.",
+    "useCase": "Building full-stack web applications with React that need SSR, SSG, or hybrid rendering for performance and SEO.",
+    "url": "https://nextjs.org",
+    "tags": [
+      "react",
+      "ssr",
+      "fullstack",
+      "typescript"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "react",
+    "category": "Frontend Frameworks",
+    "name": "React",
+    "description": "The most popular JavaScript library for building user interfaces. Component-based, declarative, with a vast ecosystem and first-class TypeScript support.",
+    "useCase": "Building complex, interactive web UIs with a component model and large ecosystem of libraries and tooling.",
+    "url": "https://react.dev",
+    "tags": [
+      "ui",
+      "javascript",
+      "components",
+      "typescript"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "vuejs",
+    "category": "Frontend Frameworks",
+    "name": "Vue.js",
+    "description": "A progressive JavaScript framework for building web UIs. Approachable, performant, and versatile with the Composition API, single-file components, and an official ecosystem.",
+    "useCase": "Building web applications and interactive UIs with an approachable, incrementally adoptable framework.",
+    "url": "https://vuejs.org",
+    "tags": [
+      "ui",
+      "javascript",
+      "components",
+      "spa"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "vite",
+    "category": "Frontend Frameworks",
+    "name": "Vite",
+    "description": "A next-generation frontend build tool that provides instant dev server startup via native ESM, hot module replacement, and fast optimized production builds.",
+    "useCase": "Starting and building modern frontend projects with React, Vue, or Svelte with the fastest possible dev experience.",
+    "url": "https://vite.dev",
+    "tags": [
+      "build-tool",
+      "bundler",
+      "esm",
+      "fast"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "astro",
+    "category": "Frontend Frameworks",
+    "name": "Astro",
+    "description": "A web framework optimized for content-driven websites. Ships zero JavaScript by default using the Islands Architecture, with support for React, Vue, Svelte, and more.",
+    "useCase": "Building fast, content-rich websites, blogs, and documentation sites that need maximum performance and minimal JavaScript.",
+    "url": "https://astro.build",
+    "tags": [
+      "static-site",
+      "performance",
+      "islands",
+      "content"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "sveltekit",
+    "category": "Frontend Frameworks",
+    "name": "SvelteKit",
+    "description": "The official full-stack framework for Svelte. Provides file-based routing, SSR, server-side data loading, and adapters for deploying to any platform.",
+    "useCase": "Building full-stack web applications with Svelte's compile-time reactivity and SvelteKit's integrated routing and SSR.",
+    "url": "https://kit.svelte.dev",
+    "tags": [
+      "svelte",
+      "fullstack",
+      "ssr",
+      "typescript"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "nuxt",
+    "category": "Frontend Frameworks",
+    "name": "Nuxt",
+    "description": "The intuitive full-stack framework for Vue.js. Provides file-based routing, SSR, SSG, auto-imports, server routes, and a module ecosystem for rapid development.",
+    "useCase": "Building full-stack Vue.js applications with SSR, SSG, and an opinionated structure that accelerates development.",
+    "url": "https://nuxt.com",
+    "tags": [
+      "vue",
+      "fullstack",
+      "ssr",
+      "typescript"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "prisma",
+    "category": "Databases & ORMs",
+    "name": "Prisma",
+    "description": "A next-generation Node.js and TypeScript ORM with a schema-first workflow, auto-generated type-safe client, and built-in migrations. Supports PostgreSQL, MySQL, SQLite, and more.",
+    "useCase": "Building type-safe database access layers in TypeScript Node.js applications with auto-completion and schema-driven migrations.",
+    "url": "https://www.prisma.io",
+    "tags": [
+      "orm",
+      "typescript",
+      "postgresql",
+      "nodejs"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "redis",
+    "category": "Databases & ORMs",
+    "name": "Redis",
+    "description": "An open-source, in-memory data store used as a database, cache, and message broker. Supports strings, hashes, lists, sets, sorted sets, streams, and pub/sub.",
+    "useCase": "Caching API responses, managing sessions, rate limiting, real-time leaderboards, and pub/sub messaging.",
+    "url": "https://redis.io",
+    "tags": [
+      "cache",
+      "in-memory",
+      "nosql",
+      "pubsub"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "mongodb",
+    "category": "Databases & ORMs",
+    "name": "MongoDB",
+    "description": "The leading NoSQL document database. Stores JSON-like BSON documents with a flexible schema, horizontal scaling, aggregation pipelines, and Atlas cloud hosting.",
+    "useCase": "Building applications that need flexible document storage, rapid iteration, and horizontal scaling without a fixed schema.",
+    "url": "https://www.mongodb.com",
+    "tags": [
+      "nosql",
+      "document-db",
+      "json",
+      "atlas"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "postgresql",
+    "category": "Databases & ORMs",
+    "name": "PostgreSQL",
+    "description": "The world's most advanced open-source relational database. ACID-compliant with rich SQL support, JSONB, full-text search, extensions ecosystem, and strong community.",
+    "useCase": "Building reliable, transactional backends that need a powerful relational database with complex queries and data integrity.",
+    "url": "https://www.postgresql.org",
+    "tags": [
+      "sql",
+      "relational",
+      "open-source",
+      "acid"
+    ],
+    "pricing": "Free"
+  },
+  {
+    "id": "turso",
+    "category": "Databases & ORMs",
+    "name": "Turso",
+    "description": "An edge-native SQLite database platform built on libSQL. Provides low-latency distributed SQLite replicas, branching, and embedded replicas for local-first applications.",
+    "useCase": "Deploying SQLite to the edge with globally distributed replicas and ultra-low latency reads for serverless and edge applications.",
+    "url": "https://turso.tech",
+    "tags": [
+      "sqlite",
+      "edge",
+      "distributed",
+      "serverless"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "linear",
+    "category": "Developer Productivity",
+    "name": "Linear",
+    "description": "A purpose-built project management tool for software teams. Fast keyboard-driven UI, cycle-based planning, automatic workflows, and deep GitHub and Slack integrations.",
+    "useCase": "Managing software sprints, bug tracking, and feature development with a fast, opinionated tool designed for engineering teams.",
+    "url": "https://linear.app",
+    "tags": [
+      "project-management",
+      "issues",
+      "sprints",
+      "teams"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "github-actions",
+    "category": "Developer Productivity",
+    "name": "GitHub Actions",
+    "description": "GitHub's built-in CI/CD and automation platform. Define workflows as YAML files in your repo to build, test, and deploy on push, PR, schedule, or any GitHub event.",
+    "useCase": "Automating CI/CD pipelines, running tests on pull requests, and deploying applications without leaving GitHub.",
+    "url": "https://github.com/features/actions",
+    "tags": [
+      "ci-cd",
+      "automation",
+      "github",
+      "devops"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "raycast",
+    "category": "Developer Productivity",
+    "name": "Raycast",
+    "description": "A blazing-fast, extensible macOS launcher for developers. Search files, run scripts, manage GitHub PRs, control apps, and use AI commands — all from a single keyboard shortcut.",
+    "useCase": "Replacing macOS Spotlight with a developer-centric launcher that integrates with GitHub, Jira, Slack, and 1000+ tools.",
+    "url": "https://www.raycast.com",
+    "tags": [
+      "macos",
+      "launcher",
+      "productivity",
+      "automation"
+    ],
+    "pricing": "Freemium"
+  },
+  {
+    "id": "gitlens",
+    "category": "Developer Productivity",
+    "name": "GitLens",
+    "description": "The most powerful Git extension for VS Code. Adds inline blame annotations, code authorship, rich history views, interactive rebase, and workspace visualization.",
+    "useCase": "Understanding code history and authorship, navigating Git history, and collaborating on complex repos directly in VS Code.",
+    "url": "https://www.gitkraken.com/gitlens",
+    "tags": [
+      "git",
+      "vscode",
+      "blame",
+      "history"
     ],
     "pricing": "Freemium"
   }

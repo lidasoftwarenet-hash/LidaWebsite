@@ -10,7 +10,7 @@
   <meta name="description"
     content="A developer news aggregator pulling top technology stories from major news sources so you can read them without leaving the page." />
   <meta name="keywords"
-    content="developer news, AI news, tech news, Hacker News, programming, open source, LLM news, machine learning, web development, software engineering, GitHub trending, TechCrunch, developer tools" />
+    content="developer news, AI news, tech news, Hacker News, programming, open source, LLM news, machine learning, web development, software engineering, GitHub trending, TechCrunch, developer tools, MCP, model context protocol, agentic AI, Claude Code, RAG, AI agents, DevOps, cloud, security" />
   <meta name="author" content="LiDa Software" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.lidasoftware.online/dev-news.html" />
@@ -29,7 +29,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Developer News Feed | LiDa Software" />
   <meta name="twitter:description"
-    content="Top dev and AI stories from 8 sources — Hacker News, TechCrunch, The Verge, Ars Technica, Wired, DEV.to, GitHub Trending and Reddit. Auto-refreshes every 30 minutes." />
+    content="Top dev and AI stories from 9 sources — Hacker News, Lobste.rs, DEV.to, GitHub Trending, TechCrunch, The Verge, Ars Technica, Wired and Reddit. MCP, agents, AI tools, cloud, security. Auto-refreshes every 30 minutes." />
   <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png" />
 
   <!-- JSON-LD Structured Data -->
@@ -39,7 +39,7 @@
     "@type": "WebApplication",
     "name": "Dev & AI News Feed",
     "url": "https://www.lidasoftware.online/dev-news.html",
-    "description": "Live news aggregator for developers — pulls top stories from Hacker News, TechCrunch, The Verge, Ars Technica, Wired, DEV.to, GitHub Trending and Reddit. Updated every 30 minutes.",
+    "description": "Live news aggregator for developers — pulls top stories from Hacker News, Lobste.rs, DEV.to, GitHub Trending, TechCrunch, The Verge, Ars Technica, Wired and Reddit. Covers AI, MCP, agents, cloud, security, and open source. Updated every 30 minutes.",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "All",
     "author": {
@@ -487,6 +487,12 @@
       color: #f97316;
       border-color: rgba(249, 115, 22, .22);
       background: rgba(249, 115, 22, .07);
+    }
+
+    .source-lobsters {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, .22);
+      background: rgba(248, 113, 113, .07);
     }
 
     /* Live pulse on badge */
@@ -1314,15 +1320,15 @@
       pointer-events: none;
     }
 
-
-    padding: 13px 36px;
-    border-top: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(0, 0, 0, 0.2);
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-shrink: 0;
-    flex-wrap: wrap;
+    .am-footer {
+      padding: 13px 36px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(0, 0, 0, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
     .am-domain {
@@ -1475,8 +1481,7 @@
   <!-- HERO -->
   <div class="hero">
     <h1>What Developers Are Reading Right Now</h1>
-    <p class="hero-sub">Top stories from Hacker News filtered for AI, LLMs, dev tools, and open source. Click any story
-      to read it here.</p>
+    <p class="hero-sub">Top stories from Hacker News, Lobste.rs, DEV.to, GitHub Trending, and 5 live sources — filtered for AI, MCP, agents, dev tools, cloud, and open source. Click any story to read it here.</p>
   </div>
 
   <!-- TICKER -->
@@ -1491,7 +1496,7 @@
       <button class="filter-tab active" data-filter="all">All</button>
       <button class="filter-tab" data-filter="ai">AI &amp; LLMs</button>
       <button class="filter-tab" data-filter="tools">Dev Tools</button>
-      <button class="filter-tab" data-filter="openai">OpenAI</button>
+      <button class="filter-tab" data-filter="agents">Agents &amp; MCP</button>
       <button class="filter-tab" data-filter="oss">Open Source</button>
       <button class="filter-tab" data-filter="web">Web Dev</button>
       <button class="filter-tab" data-filter="security">Security</button>
@@ -1580,6 +1585,11 @@
             <span class="source-item-name">Reddit</span>
             <span class="source-item-tag" style="color:#f97316">Live</span>
           </a>
+          <a href="https://lobste.rs" target="_blank" rel="noopener" class="source-item">
+            <span class="source-dot" style="background:#f87171"></span>
+            <span class="source-item-name">Lobste.rs</span>
+            <span class="source-item-tag">Daily</span>
+          </a>
         </div>
       </div>
 
@@ -1629,8 +1639,7 @@
           About
         </div>
         <p style="font-size:12px;color:var(--muted);line-height:1.65">
-          Stories pulled from Hacker News, filtered for AI &amp; dev relevance, cached 2h. Click any card to read
-          without leaving this page.
+          Stories from 9 sources — HN, Lobste.rs, DEV.to, GitHub Trending, TechCrunch, The Verge, Ars Technica, Wired, and Reddit — filtered for developer relevance. Daily sources cached 24h, live sources refresh every 30 min. Click any card to read without leaving this page.
         </p>
         <div
           style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--dim)">
@@ -1714,29 +1723,80 @@
 
   <script>
     /* ── Constants ── */
-    const CACHE_KEY = 'lida_devnews_v4';
-    const CACHE_KEY_LIVE = 'lida_devnews_live_v4';
-    const CACHE_TTL = 24 * 60 * 60 * 1000; // daily: HN, DEV.to, GitHub
+    const CACHE_KEY = 'lida_devnews_v5';
+    const CACHE_KEY_LIVE = 'lida_devnews_live_v5';
+    const CACHE_TTL = 24 * 60 * 60 * 1000; // daily: HN, DEV.to, GitHub, Lobste.rs
     const CACHE_TTL_LIVE = 30 * 60 * 1000;       // 30 min: RSS feeds, Reddit
     const PAGE_SIZE = 20;
 
     const FILTER_KEYWORDS = {
       all: null,
-      ai: ['ai', 'llm', 'gpt', 'claude', 'gemini', 'openai', 'anthropic', 'machine learning', 'neural', 'deep learning', 'model', 'agent', 'mistral', 'groq', 'deepseek', 'ollama', 'inference', 'transformer'],
-      tools: ['tool', 'cli', 'vscode', 'extension', 'plugin', 'framework', 'library', 'sdk', 'developer', 'devtools', 'ide', 'copilot', 'cursor', 'github', 'terminal'],
-      openai: ['openai', 'chatgpt', 'gpt-4', 'gpt-5', 'o3', 'o4', 'sora', 'whisper', 'dall-e', 'dalle'],
-      oss: ['open source', 'open-source', 'github', 'gitlab', 'apache', 'mit license', 'foss', 'free software', 'hugging face', 'open weights'],
-      web: ['javascript', 'typescript', 'react', 'vue', 'svelte', 'node', 'deno', 'bun', 'css', 'html', 'webassembly', 'wasm', 'browser', 'frontend', 'backend', 'web dev'],
-      security: ['security', 'vulnerability', 'exploit', 'breach', 'hack', 'cve', 'zero-day', 'malware', 'ransomware', 'phishing', 'cryptography'],
+      ai: [
+        'ai', 'llm', 'gpt', 'claude', 'gemini', 'openai', 'anthropic', 'machine learning',
+        'neural', 'deep learning', 'model', 'mistral', 'groq', 'deepseek', 'ollama',
+        'inference', 'transformer', 'rag', 'retrieval augmented', 'embedding', 'vector database',
+        'fine-tun', 'quantiz', 'multimodal', 'diffusion', 'generative', 'foundation model',
+        'llama', 'grok', 'cohere', 'perplexity', 'hugging face', 'vllm',
+        'context engineering', 'prompt engineering', 'evals', 'llm evaluation', 'ai safety',
+        'stable diffusion', 'image generation', 'text to image', 'speech model',
+      ],
+      tools: [
+        'tool', 'cli', 'vscode', 'extension', 'plugin', 'framework', 'library', 'sdk',
+        'developer', 'devtools', 'ide', 'copilot', 'cursor', 'github', 'terminal',
+        'windsurf', 'codeium', 'tabnine', 'jetbrains', 'neovim', 'vim',
+        'npm', 'bun', 'pnpm', 'cargo', 'homebrew', 'package manager',
+        'linter', 'formatter', 'eslint', 'prettier', 'ruff', 'biome', 'debugger',
+      ],
+      agents: [
+        'mcp', 'model context protocol', 'claude code', 'openai codex', 'gemini cli',
+        'ai agent', 'agentic', 'autonomous agent', 'coding agent', 'ai coding',
+        'context engineering', 'tool use', 'function calling', 'multi-agent',
+        'langchain', 'langgraph', 'crewai', 'autogen', 'smolagents',
+        'devin', 'cursor', 'windsurf', 'copilot workspace', 'computer use',
+        'openai', 'chatgpt', 'gpt-4', 'gpt-5', 'o3', 'o4', 'sora', 'whisper', 'dall-e',
+      ],
+      oss: [
+        'open source', 'open-source', 'github', 'gitlab', 'apache', 'mit license', 'foss',
+        'free software', 'hugging face', 'open weights', 'open model', 'llama', 'mistral',
+        'gguf', 'ollama', 'community', 'contributor', 'maintainer',
+      ],
+      web: [
+        'javascript', 'typescript', 'react', 'vue', 'svelte', 'node', 'deno', 'bun',
+        'css', 'html', 'webassembly', 'wasm', 'browser', 'frontend', 'backend', 'web dev',
+        'next.js', 'nextjs', 'remix', 'astro', 'nuxt', 'angular', 'htmx', 'web component',
+        'websocket', 'pwa', 'service worker',
+      ],
+      security: [
+        'security', 'vulnerability', 'exploit', 'breach', 'hack', 'cve', 'zero-day',
+        'malware', 'ransomware', 'phishing', 'cryptography', 'encryption', 'authentication',
+        'oauth', 'jwt', 'xss', 'sql injection', 'supply chain', 'sbom', 'pen test',
+        'ai safety', 'adversarial', 'jailbreak', 'prompt injection', 'data leak',
+      ],
     };
 
     const RELEVANCE_KEYWORDS = [
-      'ai', 'llm', 'gpt', 'claude', 'gemini', 'openai', 'anthropic',
-      'machine learning', 'neural', 'ml ', 'deep learning',
-      'javascript', 'typescript', 'python', 'rust', 'developer',
-      'api', 'open source', 'github', 'tool', 'framework', 'model',
-      'agent', 'copilot', 'cursor', 'coding', 'programming', 'software',
-      'database', 'security', 'cloud', 'docker', 'kubernetes', 'devops',
+      // AI & LLMs
+      'ai', 'llm', 'gpt', 'claude', 'gemini', 'openai', 'anthropic', 'mistral', 'groq',
+      'deepseek', 'ollama', 'llama', 'grok', 'cohere', 'perplexity', 'hugging face',
+      'machine learning', 'neural', 'deep learning', 'inference', 'transformer',
+      'rag', 'retrieval', 'embedding', 'vector', 'multimodal', 'diffusion',
+      // AI Dev Tools
+      'mcp', 'model context protocol', 'agentic', 'codex', 'claude code', 'copilot',
+      'cursor', 'windsurf', 'devin', 'coding agent', 'context engineering', 'agent',
+      // Programming Languages
+      'javascript', 'typescript', 'python', 'rust', 'golang', 'kotlin',
+      'swift', 'c++', 'ruby', 'scala', 'elixir', 'wasm',
+      // Web & Dev
+      'react', 'vue', 'svelte', 'angular', 'next.js', 'nextjs', 'browser', 'frontend', 'backend',
+      'api', 'sdk', 'framework', 'library', 'cli', 'tool', 'devtools',
+      'node', 'deno', 'bun', 'npm', 'git', 'github', 'open source',
+      // Developer broadly
+      'developer', 'coding', 'programming', 'software', 'model',
+      // Infrastructure
+      'database', 'postgres', 'mongodb', 'redis', 'sql', 'nosql',
+      'security', 'vulnerability', 'cloud', 'aws', 'azure', 'gcp',
+      'docker', 'kubernetes', 'devops', 'terraform', 'linux',
+      'microservice', 'serverless', 'container', 'ci/cd',
     ];
 
     let allStories = [];
@@ -1758,17 +1818,41 @@
     function getDomain(url) {
       try { return new URL(url).hostname.replace('www.', ''); } catch { return 'ycombinator.com'; }
     }
+    function normalizeUrl(url) {
+      if (!url) return null;
+      try {
+        const u = new URL(url);
+        return (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '').toLowerCase();
+      } catch { return null; }
+    }
     function getTag(title) {
       const t = title.toLowerCase();
-      if (['openai', 'chatgpt', 'gpt'].some(k => t.includes(k))) return 'OpenAI';
+      // AI Coding Agents & Tools (most specific — check first)
+      if (['mcp', 'model context protocol', 'claude code', 'agentic', 'codex', 'coding agent', 'ai agent', 'multi-agent'].some(k => t.includes(k))) return 'Agents';
+      // AI Providers
+      if (['openai', 'chatgpt', 'gpt-', ' gpt '].some(k => t.includes(k))) return 'OpenAI';
       if (['claude', 'anthropic'].some(k => t.includes(k))) return 'Anthropic';
-      if (['gemini', 'google ai', 'bard'].some(k => t.includes(k))) return 'Google AI';
-      if (['llm', 'large language', 'ai model', 'artificial intelligence'].some(k => t.includes(k))) return 'AI';
+      if (['gemini', 'google ai', 'google deepmind'].some(k => t.includes(k))) return 'Google AI';
+      if (['mistral'].some(k => t.includes(k))) return 'Mistral';
+      if (['deepseek'].some(k => t.includes(k))) return 'DeepSeek';
+      if (['grok', ' xai', 'x.ai'].some(k => t.includes(k))) return 'xAI';
+      if (['llama', 'ollama', 'hugging face', 'open weight', 'gguf', 'vllm'].some(k => t.includes(k))) return 'Open LLM';
+      // General AI
+      if (['llm', 'large language', 'ai model', 'artificial intelligence', 'rag', 'retrieval', 'embedding', 'fine-tun', 'multimodal', 'diffusion'].some(k => t.includes(k))) return 'AI';
+      // Languages
       if (t.includes('rust')) return 'Rust';
       if (t.includes('python')) return 'Python';
+      if (['typescript', ' ts '].some(k => t.includes(k))) return 'TypeScript';
+      if (['golang', 'go lang'].some(k => t.includes(k))) return 'Go';
+      // Databases
+      if (['postgres', 'postgresql', 'mongodb', 'redis', 'mysql', 'sqlite', 'vector db', 'vector database', 'qdrant', 'pinecone', 'weaviate'].some(k => t.includes(k))) return 'Database';
+      // Infrastructure
+      if (['kubernetes', 'k8s', 'docker', 'container'].some(k => t.includes(k))) return 'DevOps';
+      if (['aws', 'azure', 'google cloud', 'gcp', 'serverless', 'cloud native'].some(k => t.includes(k))) return 'Cloud';
+      // Web & OSS
       if (['open source', 'open-source'].some(k => t.includes(k))) return 'OSS';
-      if (['security', 'exploit', 'vulnerability', 'cve'].some(k => t.includes(k))) return 'Security';
-      if (['react', 'vue', 'svelte', 'angular'].some(k => t.includes(k))) return 'Frontend';
+      if (['security', 'exploit', 'vulnerability', 'cve', 'breach'].some(k => t.includes(k))) return 'Security';
+      if (['react', 'vue', 'svelte', 'angular', 'next.js', 'htmx'].some(k => t.includes(k))) return 'Frontend';
       return null;
     }
     function isRelevant(title) {
@@ -1810,6 +1894,7 @@
         hn: { cls: 'source-hn', label: 'HN', live: false },
         devto: { cls: 'source-devto', label: 'DEV', live: false },
         github: { cls: 'source-gh', label: 'GitHub', live: false },
+        lobsters: { cls: 'source-lobsters', label: 'Lobste.rs', live: false },
         verge: { cls: 'source-verge', label: 'The Verge', live: true },
         techcrunch: { cls: 'source-techcrunch', label: 'TechCrunch', live: true },
         ars: { cls: 'source-ars', label: 'Ars', live: true },
@@ -1934,13 +2019,15 @@
 
     /* ── Fetch helpers ── */
     async function fetchStory(id) {
-      try { const r = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`); return await r.json(); }
-      catch { return null; }
+      try {
+        const r = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, { signal: AbortSignal.timeout(5000) });
+        return await r.json();
+      } catch { return null; }
     }
 
     async function fetchHN(endpoint) {
       try {
-        const r = await fetch(`https://hacker-news.firebaseio.com/v0/${endpoint}.json`);
+        const r = await fetch(`https://hacker-news.firebaseio.com/v0/${endpoint}.json`, { signal: AbortSignal.timeout(8000) });
         const ids = await r.json();
         const batch = await Promise.all(ids.slice(0, 60).map(fetchStory));
         return batch.filter(Boolean).filter(s => s.title && s.score > 5).map(s => ({
@@ -1981,6 +2068,23 @@
       } catch { return []; }
     }
 
+    async function fetchLobsters() {
+      try {
+        const r = await fetch('https://lobste.rs/hottest.json', { signal: AbortSignal.timeout(8000) });
+        const stories = await r.json();
+        if (!Array.isArray(stories)) return [];
+        return stories.slice(0, 25).map(s => ({
+          id: `lobsters-${s.short_id}`,
+          title: s.title,
+          url: s.url || `https://lobste.rs/s/${s.short_id}`,
+          score: s.score || 0,
+          time: Math.floor(new Date(s.created_at).getTime() / 1000),
+          descendants: s.comment_count || 0,
+          source: 'lobsters',
+        })).filter(s => s.title && s.time > 0);
+      } catch { return []; }
+    }
+
     // RSS via rss2json (free, CORS-open, no key needed for basic use)
     async function fetchRSS(feedUrl, sourceKey) {
       try {
@@ -2002,7 +2106,10 @@
     async function fetchReddit(subreddit) {
       try {
         const r = await fetch(`https://www.reddit.com/r/${subreddit}/hot.json?limit=20`, {
-          headers: { 'Accept': 'application/json' },
+          headers: {
+            'Accept': 'application/json',
+            'User-Agent': 'LidaDevNews/2.0 (https://www.lidasoftware.online/dev-news.html)',
+          },
           signal: AbortSignal.timeout(8000),
         });
         const data = await r.json();
@@ -2038,12 +2145,18 @@
         } catch { }
       }
       if (!dailyStories.length) {
-        const [hnTop, hnBest, devto, github] = await Promise.all([
-          fetchHN('topstories'), fetchHN('beststories'), fetchDevTo(), fetchGithubTrending(),
+        const [hnTop, hnBest, devto, github, lobsters] = await Promise.all([
+          fetchHN('topstories'), fetchHN('beststories'), fetchDevTo(), fetchGithubTrending(), fetchLobsters(),
         ]);
         const seenIds = new Set();
-        for (const s of [...hnTop, ...hnBest, ...devto, ...github]) {
-          if (!seenIds.has(s.id)) { seenIds.add(s.id); dailyStories.push(s); }
+        const seenUrls = new Set();
+        for (const s of [...hnTop, ...hnBest, ...devto, ...github, ...lobsters]) {
+          const normUrl = normalizeUrl(s.url);
+          if (!seenIds.has(s.id) && (!normUrl || !seenUrls.has(normUrl))) {
+            seenIds.add(s.id);
+            if (normUrl) seenUrls.add(normUrl);
+            dailyStories.push(s);
+          }
         }
         cacheTs = Date.now();
         try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: cacheTs, stories: dailyStories })); } catch { }
@@ -2060,17 +2173,24 @@
         } catch { }
       }
       if (!liveStories.length) {
-        const [verge, techcrunch, ars, wired, redditProg, redditML] = await Promise.all([
+        const [verge, techcrunch, ars, wired, redditProg, redditML, redditLocalLLM] = await Promise.all([
           fetchRSS('https://www.theverge.com/rss/index.xml', 'verge'),
           fetchRSS('https://techcrunch.com/feed/', 'techcrunch'),
           fetchRSS('https://feeds.arstechnica.com/arstechnica/technology', 'ars'),
           fetchRSS('https://www.wired.com/feed/rss', 'wired'),
           fetchReddit('programming'),
           fetchReddit('MachineLearning'),
+          fetchReddit('LocalLLaMA'),
         ]);
         const seenLive = new Set();
-        for (const s of [...verge, ...techcrunch, ...ars, ...wired, ...redditProg, ...redditML]) {
-          if (!seenLive.has(s.id)) { seenLive.add(s.id); liveStories.push(s); }
+        const seenLiveUrls = new Set();
+        for (const s of [...verge, ...techcrunch, ...ars, ...wired, ...redditProg, ...redditML, ...redditLocalLLM]) {
+          const normUrl = normalizeUrl(s.url);
+          if (!seenLive.has(s.id) && (!normUrl || !seenLiveUrls.has(normUrl))) {
+            seenLive.add(s.id);
+            if (normUrl) seenLiveUrls.add(normUrl);
+            liveStories.push(s);
+          }
         }
         try { localStorage.setItem(CACHE_KEY_LIVE, JSON.stringify({ ts: Date.now(), stories: liveStories })); } catch { }
       }
@@ -2085,9 +2205,15 @@
 
       const allMerged = [...liveStories, ...dailyStories];
       const seenFinal = new Set();
+      const seenFinalUrls = new Set();
       const deduped = [];
       for (const s of allMerged) {
-        if (!seenFinal.has(s.id)) { seenFinal.add(s.id); deduped.push(s); }
+        const normUrl = normalizeUrl(s.url);
+        if (!seenFinal.has(s.id) && (!normUrl || !seenFinalUrls.has(normUrl))) {
+          seenFinal.add(s.id);
+          if (normUrl) seenFinalUrls.add(normUrl);
+          deduped.push(s);
+        }
       }
 
       let relevant = deduped.filter(s => isRelevant(s.title));
@@ -2144,7 +2270,8 @@
       // Header
       const srcMapM = {
         hn: { cls: 'source-hn', label: 'HN' }, devto: { cls: 'source-devto', label: 'DEV' },
-        github: { cls: 'source-gh', label: 'GitHub' }, verge: { cls: 'source-verge', label: 'The Verge' },
+        github: { cls: 'source-gh', label: 'GitHub' }, lobsters: { cls: 'source-lobsters', label: 'Lobste.rs' },
+        verge: { cls: 'source-verge', label: 'The Verge' },
         techcrunch: { cls: 'source-techcrunch', label: 'TechCrunch' }, ars: { cls: 'source-ars', label: 'Ars' },
         wired: { cls: 'source-wired', label: 'Wired' }, reddit: { cls: 'source-reddit', label: 'Reddit' },
       };
@@ -2172,16 +2299,23 @@
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h12M2 8h8M2 12h10"/></svg>
         <strong id="amReadTime">${readTime(item.title)}</strong>
       </span>
+      ${item.source === 'hn' ? `
       <a href="${hnUrl}" target="_blank" rel="noopener" class="am-hn-link" style="margin-left:auto">
         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M5 2h5v5"/></svg>
         HN discussion
-      </a>`;
+      </a>` : ''}`;
 
       // Footer
       document.getElementById('amDomain').textContent = domain;
       document.getElementById('amExtBtn').href = articleUrl;
       document.getElementById('amOpenBtn').href = articleUrl;
-      document.getElementById('amHnLink').href = hnUrl;
+      const amHnLink = document.getElementById('amHnLink');
+      if (item.source === 'hn') {
+        amHnLink.href = hnUrl;
+        amHnLink.style.display = '';
+      } else {
+        amHnLink.style.display = 'none';
+      }
       document.getElementById('amCopyBtn').onclick = () => {
         navigator.clipboard.writeText(articleUrl).then(() => showToast('Link copied ✓'));
       };

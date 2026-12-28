@@ -17,35 +17,35 @@ function handleLogoError(img) {
 const PROVIDERS = [
   {
     id: 'openai', backendId: 'openai',
-    name: 'OpenAI', models: 'GPT-5 · GPT-4o · o3',
+    name: 'OpenAI', models: 'GPT-6.3 · GPT-6.2 · GPT-6.1',
     icon: '⚡', siSlug: 'openai', logoDomain: 'openai.com',
     iconBg: 'rgba(16,163,127,0.12)', color: '#10a37f',
     statusPage: 'https://status.openai.com',
     apiKeyUrl: 'https://platform.openai.com/api-keys',
     uptime90: 99.5, typicalLatency: '380',
-    contextWindow: '128K',
+    contextWindow: '1M',
     freeTier: 'limited',
     dataSource: 'Official public status API',
-    tagline: 'The industry benchmark. GPT-5 sets the standard for reasoning, code, and multimodal tasks.',
-    features: ['Vision', 'Function Calling', 'Web Search', 'Code Interpreter'],
+    tagline: 'The frontier benchmark. GPT-6.3 Astra leads in reasoning, coding, audio, and video understanding.',
+    features: ['Vision', 'Function Calling', 'Web Search', 'Audio', 'Code Interpreter'],
   },
   {
     id: 'anthropic', backendId: 'anthropic',
-    name: 'Anthropic', models: 'Claude 4 Sonnet · Opus · Haiku',
+    name: 'Anthropic', models: 'Claude Fable 5.2 · Opus 5.6 · Haiku 5.5',
     icon: '🔶', siSlug: 'anthropic', logoDomain: 'anthropic.com',
     iconBg: 'rgba(217,119,6,0.12)', color: '#d97706',
     statusPage: 'https://status.anthropic.com',
     apiKeyUrl: 'https://console.anthropic.com/',
     uptime90: 99.72, typicalLatency: '510',
-    contextWindow: '200K',
+    contextWindow: '1M',
     freeTier: 'limited',
     dataSource: 'Official public status API',
-    tagline: 'Gold standard for long documents, coding, and safety-first AI. Best extended thinking model.',
-    features: ['Computer Use', 'Extended Thinking', 'Vision', 'Function Calling'],
+    tagline: 'Gold standard for long documents, agentic coding, and safety-first AI. Fable 5.2 leads in extended thinking.',
+    features: ['Computer Use', 'Extended Thinking', 'Vision', 'Function Calling', 'Agents'],
   },
   {
     id: 'google', backendId: 'gemini',
-    name: 'Gemini', models: 'Gemini 2.5 Pro · Flash · Ultra',
+    name: 'Gemini', models: 'Gemini 4 Carbon · 4 Neon · 3.8 Flash',
     icon: '🌐', siSlug: 'googlegemini', logoDomain: 'gemini.google.com',
     iconBg: 'rgba(66,133,244,0.12)', color: '#4285f4',
     statusPage: 'https://status.cloud.google.com',
@@ -54,26 +54,26 @@ const PROVIDERS = [
     contextWindow: '1M',
     freeTier: true,
     dataSource: 'Google Cloud incidents feed',
-    tagline: 'Industry-leading 1M token context. Grounded in real-time Google Search. Best free tier.',
-    features: ['1M Context', 'Google Search', 'Vision', 'Code Execution'],
+    tagline: 'Gemini 4 Carbon leads in long-context AI with native video, audio, and PDF support. Best free tier.',
+    features: ['1M Context', 'Google Search', 'Vision', 'Video', 'Audio', 'PDF'],
   },
   {
     id: 'mistral', backendId: 'mistral',
-    name: 'Mistral AI', models: 'Mistral Large 2 · Mixtral · NeMo',
+    name: 'Mistral AI', models: 'Mistral Large 4 · Small 4 · 5 Flash',
     icon: '🌊', siSlug: 'mistralai', logoDomain: 'mistral.ai',
     iconBg: 'rgba(249,115,22,0.12)', color: '#f97316',
     statusPage: 'https://status.mistral.ai',
     apiKeyUrl: 'https://console.mistral.ai/',
     uptime90: 99.78, typicalLatency: '370',
-    contextWindow: '128K',
+    contextWindow: '1M',
     freeTier: true,
     dataSource: 'Public status page only (no machine-readable API)',
-    tagline: 'European privacy-first AI. Open-source roots with enterprise-grade performance and speed.',
-    features: ['Open Source', 'Function Calling', 'JSON Mode', 'Vision (Pixtral)'],
+    tagline: 'European privacy-first AI. Large 4 brings 1M context, vision, and image support with open-weight roots.',
+    features: ['Open Weights', 'Function Calling', 'Vision', 'Image (Large 4)', '1M Context'],
   },
   {
     id: 'groq', backendId: 'groq',
-    name: 'Groq', models: 'Llama 3.3 70B · Mixtral · Gemma',
+    name: 'Groq', models: 'GPT-OSS 120B · GPT-OSS 20B',
     icon: '🚀', siSlug: 'groq', logoDomain: 'groq.com',
     iconBg: 'rgba(124,58,237,0.12)', color: '#7c3aed',
     statusPage: 'https://status.groq.com',
@@ -82,26 +82,26 @@ const PROVIDERS = [
     contextWindow: '128K',
     freeTier: true,
     dataSource: 'Public status page only (no machine-readable API)',
-    tagline: 'LPU hardware delivers 10× faster inference than GPU cloud. The speed king of LLM APIs.',
-    features: ['Ultra-Fast LPU', 'Open Models', 'Function Calling', 'Audio'],
+    tagline: 'LPU hardware delivers 500–1000 tokens/sec throughput. Hosts GPT-OSS open-weight models at record speeds.',
+    features: ['Ultra-Fast LPU', 'Open Models', 'Function Calling', 'Reasoning'],
   },
   {
     id: 'deepseek', backendId: 'deepseek',
-    name: 'DeepSeek', models: 'DeepSeek V3 · R1 (reasoning)',
+    name: 'DeepSeek', models: 'V4.1-Flash · V4-Pro',
     icon: '🔵', siSlug: 'deepseek', logoDomain: 'deepseek.com',
     iconBg: 'rgba(37,99,235,0.12)', color: '#2563eb',
     statusPage: 'https://status.deepseek.com',
     apiKeyUrl: 'https://platform.deepseek.com/',
     uptime90: 99.1, typicalLatency: '610',
-    contextWindow: '64K',
+    contextWindow: '1M',
     freeTier: true,
     dataSource: 'Official public status API',
-    tagline: 'Best cost-per-token on the market. R1 matches frontier reasoning at a fraction of the cost.',
-    features: ['Reasoning (R1)', 'Low Cost', 'Open Weights', 'Function Calling'],
+    tagline: 'Best cost-per-token with 1M context. V4.1-Flash adds image support; V4-Pro leads in reasoning tasks.',
+    features: ['Reasoning', 'Low Cost', 'Open Weights', 'Vision (Flash)', '1M Context'],
   },
   {
     id: 'perplexity', backendId: 'perplexity',
-    name: 'Perplexity', models: 'Sonar Pro · Sonar · Sonar Huge',
+    name: 'Perplexity', models: 'Sonar Pro · Deep Research',
     icon: '🔍', siSlug: 'perplexity', logoDomain: 'perplexity.ai',
     iconBg: 'rgba(32,178,170,0.12)', color: '#20b2aa',
     statusPage: 'https://status.perplexity.ai',
@@ -110,22 +110,36 @@ const PROVIDERS = [
     contextWindow: '300K',
     freeTier: true,
     dataSource: 'Public status page only (no machine-readable API)',
-    tagline: 'Real-time web search built into every response. Always up-to-date with inline citations.',
-    features: ['Real-time Search', 'Citations', 'Vision', 'Online Mode'],
+    tagline: 'Real-time web search built into every response. Deep Research enables multi-step online queries.',
+    features: ['Real-time Search', 'Citations', 'Deep Research', 'Online Mode'],
   },
   {
     id: 'xai', backendId: 'xai',
-    name: 'xAI (Grok)', models: 'Grok 3 · Grok 2 Vision',
+    name: 'xAI (Grok)', models: 'Grok 4.7 · Grok 4.6 · Grok 4.5',
     icon: '✕', siSlug: 'xai', logoDomain: 'x.ai',
     iconBg: 'rgba(255,255,255,0.06)', color: '#e2e8f0',
     statusPage: 'https://status.x.ai',
     apiKeyUrl: 'https://console.x.ai/',
     uptime90: 99.5, typicalLatency: '490',
-    contextWindow: '131K',
+    contextWindow: '500K',
     freeTier: false,
     dataSource: 'Official public status API',
-    tagline: 'Live X/Twitter data access. Grok 3 matches frontier reasoning with real-time web grounding.',
-    features: ['X/Twitter Data', 'Vision', 'Reasoning', 'Live Web'],
+    tagline: 'Live X/Twitter data access. Grok 4.7 leads in coding and agents with long-context reasoning.',
+    features: ['X/Twitter Data', 'Vision', 'Reasoning', 'Live Web', 'Agents'],
+  },
+  {
+    id: 'cohere', backendId: 'cohere',
+    name: 'Cohere', models: 'Command A+ · Command A',
+    icon: '◈', siSlug: 'cohere', logoDomain: 'cohere.com',
+    iconBg: 'rgba(39,110,241,0.12)', color: '#276ef1',
+    statusPage: 'https://status.cohere.com',
+    apiKeyUrl: 'https://dashboard.cohere.com/api-keys',
+    uptime90: 99.6, typicalLatency: '420',
+    contextWindow: '256K',
+    freeTier: true,
+    dataSource: 'Official public status API',
+    tagline: 'Enterprise-grade RAG, retrieval, and agent AI. Command A+ offers reasoning with free-tier API access.',
+    features: ['RAG', 'Agents', 'Tools', 'Reasoning', 'Free within limits'],
   },
 ];
 
@@ -157,10 +171,21 @@ const CACHE_TTL = 48 * 60 * 60 * 1000; // 48 hours
 ══════════════════════════════════════════════════════ */
 async function fetchBackend(url, retry = true) {
   try {
-    const res = await fetch(url, { cache: 'no-store' });
+    const res = await fetch(url, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000),  // 10 s hard timeout per request
+    });
+    if (res.status === 429) {
+      showToast('⚠ Status API rate limited — using cached data');
+      return null;
+    }
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (e) {
+    // AbortError / TimeoutError: request timed out — return null silently
+    if (e.name === 'TimeoutError' || e.name === 'AbortError') {
+      return null;
+    }
     // CORS / network block detection: fetch throws TypeError with no response
     if (e instanceof TypeError && retry) {
       await new Promise(r => setTimeout(r, 1500));
@@ -551,6 +576,14 @@ async function refreshAll(isManual = false) {
       if (historyObj !== null) {
         state.history = historyObj;
       }
+      // Any provider still in "checking" after the backend response was processed
+      // is not yet tracked by the backend. Mark it unknown rather than leaving it
+      // stuck in the loading state.
+      PROVIDERS.forEach(p => {
+        if (state.statuses[p.id]?.state === 'checking') {
+          state.statuses[p.id] = { state: 'unknown', label: 'Not monitored' };
+        }
+      });
       saveCache();
       if (isManual) showToast('Status refreshed');
     }
@@ -736,7 +769,7 @@ function _buildChips() {
   const shortNames = {
     openai: 'GPT', anthropic: 'CLDE', google: 'GEMN',
     mistral: 'MSTR', groq: 'GROQ', deepseek: 'DSKP',
-    perplexity: 'PPLX', xai: 'XAI'
+    perplexity: 'PPLX', xai: 'XAI', cohere: 'COHR',
   };
 
   wrap.innerHTML = PROVIDERS.map(p => {

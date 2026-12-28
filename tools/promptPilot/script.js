@@ -221,6 +221,205 @@ const templateConfigs = {
             successMetrics: { placeholder: "e.g., 30% of DAU adopt within 30 days, CSAT improves by 0.3 points, support ticket volume for this pain drops 20%" },
             stakeholders: { placeholder: "e.g., Product owner, engineering lead, UX designer, legal (for data features), customer success" }
         }
+    },
+
+    // ===== AGENTS & AUTOMATION TEMPLATES =====
+
+    'claude-code': {
+        fieldOverrides: {
+            projectName: { label: "Project / Repository Name", placeholder: "e.g., payments-api, frontend-monorepo" },
+            projectType: { label: "Session Type", placeholder: "e.g., Feature implementation, Bug fix, Refactoring, Codebase exploration" },
+            technology: { label: "Tech Stack & Build Commands", placeholder: "e.g., Node.js + TypeScript, npm run build, npm test, npm run lint" },
+            teamSize: { label: "Scope Boundary", placeholder: "e.g., Only touch src/payments/, do not modify migrations/" },
+            context: { label: "Project Layout & Conventions", placeholder: "Key directories, naming conventions, import aliases, module structure. What Claude needs to understand to navigate the repo." },
+            currentProblem: { label: "Task Instructions", placeholder: "What should Claude Code do? Be specific: which files, what behavior to add/change/fix, what the expected result is." },
+            desiredOutcome: { label: "Completion Criteria", placeholder: "What does 'done' look like? Which tests should pass? What behavior should be observable? What files should be changed?" },
+            technicalConstraints: { label: "Hard Restrictions", placeholder: "e.g., Do NOT modify package.json, do not change public API signatures, do not create new files outside src/" },
+            mustHave: { label: "Verification Steps", placeholder: "e.g., Run npm test, run npm run build, check that existing E2E tests pass, no TypeScript errors" },
+            successMetrics: { label: "Acceptance Criteria", placeholder: "e.g., All existing tests pass, new feature works in manual test, TypeScript compiles with zero errors" }
+        }
+    },
+
+    'agent-skills': {
+        fieldOverrides: {
+            projectName: { label: "Skill Name", placeholder: "e.g., security-review, deploy, run-tests, generate-pr-summary" },
+            projectType: { label: "Skill Trigger", placeholder: "e.g., /security-review, /deploy staging, invoked from CLAUDE.md on PR review" },
+            technology: { label: "Tools & Commands Available", placeholder: "e.g., gh CLI, npm scripts, eslint, semgrep, git" },
+            context: { label: "Project Context for Skill", placeholder: "What does Claude need to know to execute this skill? Project conventions, file structure, test commands." },
+            currentProblem: { label: "Skill Procedure", placeholder: "Step-by-step instructions the skill should follow. What files to read, what commands to run, what to analyze, what to output." },
+            desiredOutcome: { label: "Skill Output", placeholder: "What should the skill produce? A report? A commit? A PR comment? A list of findings? Be specific about format." },
+            technicalConstraints: { label: "Skill Boundaries", placeholder: "e.g., Read-only — do not commit changes, never push to main, only report findings" },
+            mustHave: { label: "Required Skill Behaviors", placeholder: "e.g., Always check for security issues, always run linter first, always confirm before destructive actions" }
+        }
+    },
+
+    'subagent': {
+        fieldOverrides: {
+            projectName: { label: "Subagent Name", placeholder: "e.g., test-runner, code-reviewer, documentation-writer, security-scanner" },
+            projectType: { label: "Subagent Role", placeholder: "e.g., Runs and reports test results, Performs isolated code review, Generates API documentation" },
+            technology: { label: "Tools & Access", placeholder: "e.g., Read access to src/, can run npm test, can use gh CLI for PR comments" },
+            context: { label: "Coordination Context", placeholder: "Who orchestrates this subagent? What context does it receive? What does it hand back to the orchestrator?" },
+            currentProblem: { label: "Subagent Task", placeholder: "What specific, bounded task does this subagent perform? Define the input it receives and the action it takes." },
+            desiredOutcome: { label: "Subagent Output", placeholder: "Exact output format: structured JSON, markdown report, file diffs, test results. What the orchestrator reads from this subagent." },
+            technicalConstraints: { label: "Subagent Restrictions", placeholder: "e.g., Cannot modify source files, cannot commit, cannot access production systems, isolated context only" },
+            mustHave: { label: "Completion Signal", placeholder: "How does the orchestrator know the subagent is done? A specific final message, a file written, an exit code?" }
+        }
+    },
+
+    'mcp-server': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., github-projects-mcp, internal-docs-mcp, jira-mcp" },
+            projectType: { placeholder: "e.g., stdio MCP server, Streamable HTTP MCP server, authenticated MCP server" },
+            technology: { placeholder: "e.g., TypeScript + Node.js, Python + FastMCP, Go; resources, tools, and/or prompts exposed" },
+            context: { placeholder: "What external system does this server connect to? What authentication does it require? What does the client (Claude Code) need to call it for?" },
+            currentProblem: { label: "MCP Server Capability", placeholder: "What tools, resources, or prompts does this server expose? What API or data source does it wrap? What does the client need to accomplish through it?" },
+            desiredOutcome: { label: "Integration Goals", placeholder: "What can Claude do with this server that it could not do without it? What workflows does it unlock?" },
+            technicalConstraints: { placeholder: "e.g., Auth via OAuth 2.1, must handle rate limits, all tool calls must be idempotent, response time < 2s" },
+            mustHave: { placeholder: "Required capabilities: tool definitions with JSON Schema params, error handling with MCP error codes, schema validation, logging" }
+        }
+    },
+
+    'context-engineering': {
+        fieldOverrides: {
+            projectName: { label: "Agent or Pipeline Name", placeholder: "e.g., Customer Support Agent, Code Review Pipeline, Document Analysis System" },
+            projectType: { label: "Context Challenge", placeholder: "e.g., Context window overflow, retrieval quality too low, agent losing track of state, expensive token usage" },
+            technology: { label: "Model & Framework", placeholder: "e.g., Claude Sonnet (200k context), GPT-4o (128k), LangGraph, LlamaIndex, custom agent loop" },
+            context: { label: "Current Context Composition", placeholder: "What is currently in the context? System prompt size, documents, conversation history, tool results, examples. What is the context budget?" },
+            currentProblem: { label: "Context Engineering Problem", placeholder: "What is going wrong? Agent forgetting earlier steps? Context overflow? Irrelevant documents retrieved? RAG chunks too large or too small? Missing key information at decision points?" },
+            desiredOutcome: { label: "Context Design Goals", placeholder: "What should the agent know, see, and remember at each decision point? What is the target context budget? What should be loaded JIT vs always present?" },
+            technicalConstraints: { placeholder: "e.g., Max 32k tokens per request, must use prompt caching, retrieval latency < 500ms, no PII in context" },
+            mustHave: { placeholder: "Context design requirements: prompt cache strategy, retrieval pipeline, memory management, context compression, evaluation metrics for context quality" }
+        }
+    },
+
+    'multi-agent': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Automated PR Review System, Content Pipeline, Code Generation Workflow" },
+            projectType: { placeholder: "e.g., Orchestrator-subagent, Peer agents with shared state, Sequential pipeline, Parallel specialist agents" },
+            technology: { placeholder: "e.g., Claude Code subagents, LangGraph multi-agent, CrewAI, AutoGen, Anthropic Agent SDK, custom orchestration" },
+            context: { placeholder: "What is the overall workflow this replaces or augments? What are the inputs and expected final outputs? What human oversight is required?" },
+            currentProblem: { label: "Workflow to Automate", placeholder: "What multi-step task needs to be decomposed into agents? What are the natural handoff points? Where does specialist knowledge matter most?" },
+            desiredOutcome: { label: "Multi-Agent Goals", placeholder: "What does the full system produce? What quality gates exist between agents? How is conflict between agents resolved? What is the final deliverable?" },
+            technicalConstraints: { placeholder: "e.g., Max 4 agents per workflow, each agent max 50k tokens context, human checkpoint before any external action, all inter-agent messages must be structured JSON" },
+            mustHave: { placeholder: "Agent role definitions, inter-agent communication schema, validation/critic agent, error propagation strategy, human-in-the-loop checkpoints, structured output from each agent" }
+        }
+    },
+
+    'bug-investigation': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Checkout Service Payment Failure, Memory Leak in Worker Process" },
+            projectType: { placeholder: "e.g., Production bug, Flaky test, Performance regression, Security vulnerability, Data inconsistency" },
+            technology: { placeholder: "e.g., Node.js, PostgreSQL, Redis, Kubernetes, OpenTelemetry traces, Datadog logs" },
+            context: { placeholder: "When did it start? What changed recently (deploys, config, traffic patterns)? What are the error messages, stack traces, or anomalous metrics? Who reported it?" },
+            currentProblem: { label: "Bug Description", placeholder: "Exact symptom: what fails, when, how often, with what error. Include relevant logs, traces, or stack traces. What is the user/system impact?" },
+            desiredOutcome: { label: "Investigation Goals", placeholder: "Root cause identification, reproduction steps, fix options with trade-offs, regression test to prevent recurrence, rollback plan if fix is risky" },
+            technicalConstraints: { placeholder: "e.g., Cannot restart production, fix must be zero-downtime, must not change database schema, root cause only — no scope creep" },
+            mustHave: { placeholder: "Root cause analysis, reproduction case, fix recommendation with risk assessment, regression test, post-mortem action item" }
+        }
+    },
+
+    'repo-analysis': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Legacy E-commerce Monolith, Acquired Startup Codebase" },
+            projectType: { placeholder: "e.g., Architecture audit, Tech debt assessment, Security review, Onboarding guide, Migration planning" },
+            technology: { placeholder: "e.g., Java Spring Boot, React, MySQL, Kubernetes; estimated LOC and age" },
+            context: { placeholder: "Why is this analysis needed? New team member onboarding? Acquisition due diligence? Migration planning? Production reliability issues? Recent security incident?" },
+            currentProblem: { label: "Analysis Focus", placeholder: "What specifically needs to be understood? Architecture patterns, coupling, test coverage, security posture, dead code, dependency health, deployment complexity, undocumented assumptions?" },
+            desiredOutcome: { label: "Analysis Output", placeholder: "What decisions does this analysis inform? Architecture migration? Rewrite vs refactor? Staffing? A specific report format or audience?" },
+            technicalConstraints: { placeholder: "e.g., Read-only access, cannot run production queries, must complete within 2 hours of analysis time, focus only on backend services" },
+            mustHave: { placeholder: "Architecture diagram, key coupling hotspots, top 5 risks, test coverage assessment, recommended next steps in priority order" }
+        }
+    },
+
+    'test-generation': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Payment Service Unit Tests, API Integration Test Suite" },
+            projectType: { placeholder: "e.g., Unit tests, Integration tests, E2E tests, Contract tests, Property-based tests" },
+            technology: { placeholder: "e.g., Vitest, Jest, Playwright, Cypress, Pact, k6, Supertest" },
+            context: { placeholder: "What code needs test coverage? Paste the function/module or describe it. What is the current coverage? What production bugs would tests have caught?" },
+            currentProblem: { label: "Testing Gap", placeholder: "Which code paths are untested? What failure modes are uncovered? Which edge cases cause production issues? What level of coverage is needed?" },
+            desiredOutcome: { label: "Test Generation Goals", placeholder: "Generated test file with: happy path tests, edge cases, error handling tests, boundary conditions. Format and framework to use." },
+            technicalConstraints: { placeholder: "e.g., Must use existing test helpers, cannot hit real database (use in-memory), must run under 5s, mock all external HTTP calls" },
+            mustHave: { placeholder: "Happy path tests, negative/error tests, boundary value tests, mock strategy for external dependencies, test naming that describes behavior" },
+            successMetrics: { placeholder: "e.g., 90% branch coverage on target module, all public methods tested, all error paths exercised, tests run in isolation" }
+        }
+    },
+
+    'structured-output': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Invoice Extraction, PR Categorization, Sentiment Analysis API" },
+            projectType: { placeholder: "e.g., Data extraction, Classification, Transformation, Summarization with schema" },
+            technology: { placeholder: "e.g., OpenAI strict mode + JSON Schema, Anthropic native schema, Zod schema + TypeScript, Pydantic + Python" },
+            context: { placeholder: "What data is being processed? What is the input (documents, text, images)? What downstream system consumes the structured output?" },
+            currentProblem: { label: "Schema Design Challenge", placeholder: "What information needs to be extracted or classified? What fields are required vs optional? What are the valid values for enum fields? What makes the extraction ambiguous?" },
+            desiredOutcome: { label: "Output Schema Goals", placeholder: "Define the JSON Schema or Pydantic/Zod model shape. What guarantees do you need about the output? How will the consuming system use it?" },
+            technicalConstraints: { placeholder: "e.g., Must use OpenAI strict mode, schema cannot exceed 100 fields, all required fields must be non-null, enum values must match database foreign keys" },
+            mustHave: { placeholder: "JSON Schema definition, field-level extraction instructions, handling for missing/ambiguous data, validation strategy, example input and expected output" }
+        }
+    },
+
+    'copilot-instructions': {
+        fieldOverrides: {
+            projectName: { label: "Repository / Workspace Name", placeholder: "e.g., payments-service, frontend-app, data-platform" },
+            projectType: { label: "Instructions Scope", placeholder: "e.g., .github/copilot-instructions.md, VS Code workspace instructions, repository-level guidelines" },
+            technology: { label: "Tech Stack & Conventions", placeholder: "e.g., TypeScript + React, Python + FastAPI, Go; coding standards, naming conventions, test framework" },
+            context: { label: "Project Architecture Notes", placeholder: "What does Copilot need to understand to give relevant suggestions? Module structure, key patterns, what to avoid, design decisions." },
+            currentProblem: { label: "Copilot Guidance Needed", placeholder: "What behaviors should Copilot prioritize? What mistakes does it make in this codebase? What context-specific rules should guide its completions?" },
+            desiredOutcome: { label: "Instructions Goals", placeholder: "Well-formed copilot-instructions.md that improves suggestion accuracy, enforces project conventions, and helps onboard new developers via AI." },
+            mustHave: { placeholder: "Project purpose, tech stack, key conventions, what to do and what to avoid, test requirements, security guidelines" }
+        }
+    },
+
+    'codex': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Feature branch implementation, automated refactoring task" },
+            projectType: { placeholder: "e.g., Automated coding task, agentic implementation, code migration, test writing" },
+            technology: { placeholder: "e.g., Python, TypeScript, Go; target framework and test runner" },
+            context: { label: "Repository Context", placeholder: "What does Codex need to know about the repository? File structure, entry points, test commands, CI configuration." },
+            currentProblem: { label: "Coding Task", placeholder: "What should Codex implement? Provide the GitHub issue, feature spec, or task description. Include links to relevant files or existing code." },
+            desiredOutcome: { label: "Expected Implementation", placeholder: "What code should be produced? New files, modified functions, test coverage requirements, PR description format." },
+            technicalConstraints: { placeholder: "e.g., Follow existing code style, do not modify migration files, all tests must pass, TypeScript strict mode" },
+            mustHave: { placeholder: "Implementation matching the spec, all existing tests pass, new tests for new code, no lint errors, meaningful commit message" }
+        }
+    },
+
+    'agent-eval': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Customer Support Agent Evaluation, Code Review Agent Benchmark" },
+            projectType: { placeholder: "e.g., Automated eval suite, LLM-as-judge framework, human eval rubric, benchmark dataset" },
+            technology: { placeholder: "e.g., RAGAS, LangSmith Evals, Braintrust, custom eval harness, Python pytest" },
+            context: { placeholder: "What agent behavior needs to be evaluated? What failure modes have been observed in production or testing? What is the agent's task and expected behavior?" },
+            currentProblem: { label: "Evaluation Gap", placeholder: "What is currently unmeasured? Quality of tool calls? Accuracy of final answers? Hallucination rate? Task completion rate? Latency? Cost per successful task?" },
+            desiredOutcome: { label: "Eval Framework Goals", placeholder: "A repeatable eval suite with: test cases, scoring criteria, LLM-as-judge prompts or heuristic checks, regression test for known failures, dashboard metrics" },
+            technicalConstraints: { placeholder: "e.g., Eval must run in CI, max $5 per eval run, cannot use production data (must synthesize), results must be deterministic" },
+            mustHave: { placeholder: "Test case dataset, scoring rubric, automated runner, baseline metrics, regression suite for known failure cases, eval report format" }
+        }
+    },
+
+    'rag-dev': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., Internal Knowledge Base RAG, Document Q&A System" },
+            projectType: { placeholder: "e.g., Naive RAG, Advanced RAG with reranking, Hybrid search (BM25 + semantic), Agentic RAG" },
+            technology: { placeholder: "e.g., LlamaIndex, LangChain, Weaviate, Pinecone, pgvector, Cohere Rerank, OpenAI embeddings" },
+            context: { placeholder: "What documents will be indexed? File types, volume, update frequency. What queries will users ask? What is the latency and accuracy bar? Current retrieval approach?" },
+            currentProblem: { label: "RAG Engineering Challenge", placeholder: "What is failing? Low retrieval precision? Context overflow? Hallucination when no relevant chunk found? Stale documents? Multi-hop queries failing? Expensive re-embedding?" },
+            desiredOutcome: { label: "RAG Implementation Goals", placeholder: "Retrieval accuracy target (RAGAS score), latency p95, chunking strategy, embedding model choice, reranking pipeline, evaluation framework, query routing" },
+            technicalConstraints: { placeholder: "e.g., Max 8k tokens per request, documents must stay on-prem, no cloud vector DB, must support 10k documents, real-time indexing required" },
+            mustHave: { placeholder: "Chunking strategy with rationale, embedding model selection, vector store setup, retrieval evaluation (RAGAS or custom), source citation in responses, fallback for no-match queries" }
+        }
+    },
+
+    'auto-code-review': {
+        fieldOverrides: {
+            projectName: { placeholder: "e.g., AI PR Review Pipeline, Automated Security Scan on Merge" },
+            projectType: { placeholder: "e.g., GitHub Actions AI review, Pre-commit hook analysis, CI quality gate, Automated PR comment generation" },
+            technology: { placeholder: "e.g., Claude API, GitHub Actions, Semgrep, ESLint, SonarQube, Reviewdog" },
+            context: { placeholder: "What is the current review process? How many PRs per day? What categories of issues do human reviewers most commonly catch? What is the false-positive tolerance?" },
+            currentProblem: { label: "Review Automation Goal", placeholder: "What categories of review should be automated? Security vulnerabilities, style violations, missing tests, logic errors, documentation gaps, dependency risks?" },
+            desiredOutcome: { label: "Automated Review Output", placeholder: "PR comments with severity classification, inline suggestions, summary report, pass/fail gate for critical findings, escalation to human reviewer for complex issues" },
+            technicalConstraints: { placeholder: "e.g., Review must complete in <2 minutes, max 100k tokens per PR, must not block merges for style issues, false-positive rate < 10% for security findings" },
+            mustHave: { placeholder: "Issue classification (critical/major/minor), inline PR comments, severity-based CI gate, review summary, human escalation trigger, false-positive suppression mechanism" }
+        }
     }
 };
 
@@ -431,11 +630,165 @@ const prompts = [
         difficulty: "beginner",
         icon: "article",
         template: "product-prd"
+    },
+
+    // ===== AGENTS & AUTOMATION TEMPLATES =====
+
+    {
+        id: 24,
+        title: "Claude Code Instructions",
+        description: "Write precise, effective instructions for a Claude Code session — task scope, file boundaries, verification steps, and hard restrictions that keep the agent on track.",
+        category: "agents",
+        difficulty: "beginner",
+        icon: "terminal",
+        template: "claude-code",
+        modelType: "coding-agent"
+    },
+    {
+        id: 25,
+        title: "Agent Skill (SKILL.md)",
+        description: "Define a reusable Claude Code skill — step-by-step procedure, tool permissions, expected output format, and boundaries for a named slash command.",
+        category: "agents",
+        difficulty: "intermediate",
+        icon: "construction",
+        template: "agent-skills",
+        modelType: "coding-agent"
+    },
+    {
+        id: 26,
+        title: "Subagent Definition",
+        description: "Design a Claude Code subagent — isolated role, input contract, action boundaries, output schema, and coordination pattern with the orchestrator.",
+        category: "agents",
+        difficulty: "intermediate",
+        icon: "hub",
+        template: "subagent",
+        modelType: "autonomous-agent"
+    },
+    {
+        id: 27,
+        title: "MCP Server Development",
+        description: "Build a Model Context Protocol server — tools, resources, and prompts exposed over stdio or Streamable HTTP, with authentication and error handling.",
+        category: "agents",
+        difficulty: "advanced",
+        icon: "electrical_services",
+        template: "mcp-server",
+        modelType: "tool-enabled"
+    },
+    {
+        id: 28,
+        title: "Context Engineering",
+        description: "Design the information architecture for an AI agent — what it knows, retrieves, and remembers at each decision point, optimized for accuracy and token budget.",
+        category: "prompts",
+        difficulty: "advanced",
+        icon: "layers",
+        template: "context-engineering",
+        modelType: "standard-llm"
+    },
+    {
+        id: 29,
+        title: "Multi-Agent Workflow",
+        description: "Architect a multi-agent system with specialist roles, structured inter-agent communication, validation agents, and human-in-the-loop checkpoints.",
+        category: "agents",
+        difficulty: "advanced",
+        icon: "account_tree",
+        template: "multi-agent",
+        modelType: "autonomous-agent"
+    },
+    {
+        id: 30,
+        title: "Bug Investigation",
+        description: "Systematic root cause analysis for production bugs — from symptoms and evidence through root cause, reproduction case, and fix options with risk assessment.",
+        category: "development",
+        difficulty: "intermediate",
+        icon: "search",
+        template: "bug-investigation",
+        modelType: "reasoning"
+    },
+    {
+        id: 31,
+        title: "Repository Analysis",
+        description: "Get a thorough codebase audit covering architecture, coupling hotspots, tech debt, security posture, and a prioritized roadmap of recommended improvements.",
+        category: "development",
+        difficulty: "intermediate",
+        icon: "manage_search",
+        template: "repo-analysis",
+        modelType: "standard-llm"
+    },
+    {
+        id: 32,
+        title: "Test Generation",
+        description: "Generate a complete test suite for a function or module — happy path, edge cases, error handling, boundary conditions, and mocking strategy.",
+        category: "testing",
+        difficulty: "intermediate",
+        icon: "science",
+        template: "test-generation",
+        modelType: "coding-agent"
+    },
+    {
+        id: 33,
+        title: "Structured Output Design",
+        description: "Design a JSON Schema contract for LLM-powered data extraction or classification — field definitions, enum values, handling for ambiguous inputs, and validation strategy.",
+        category: "prompts",
+        difficulty: "intermediate",
+        icon: "data_object",
+        template: "structured-output",
+        modelType: "structured-output"
+    },
+    {
+        id: 34,
+        title: "GitHub Copilot Instructions",
+        description: "Write a repository-level copilot-instructions.md that improves suggestion accuracy, enforces project conventions, and captures architecture decisions for AI assistance.",
+        category: "agents",
+        difficulty: "beginner",
+        icon: "code",
+        template: "copilot-instructions",
+        modelType: "coding-agent"
+    },
+    {
+        id: 35,
+        title: "OpenAI Codex Task",
+        description: "Craft a precise task specification for Codex or GPT-5 Turbo agentic coding — repository context, implementation requirements, test expectations, and verification steps.",
+        category: "agents",
+        difficulty: "intermediate",
+        icon: "auto_fix_high",
+        template: "codex",
+        modelType: "coding-agent"
+    },
+    {
+        id: 36,
+        title: "AI Agent Evaluation",
+        description: "Build an evaluation framework for AI agents — test dataset design, LLM-as-judge prompts, scoring rubrics, regression suite, and CI integration for continuous monitoring.",
+        category: "ai",
+        difficulty: "advanced",
+        icon: "fact_check",
+        template: "agent-eval",
+        modelType: "standard-llm"
+    },
+    {
+        id: 37,
+        title: "RAG Development",
+        description: "Engineer a production-ready RAG pipeline — chunking strategy, embedding model selection, hybrid search, reranking, evaluation with RAGAS, and fallback handling.",
+        category: "ai",
+        difficulty: "advanced",
+        icon: "storage",
+        template: "rag-dev",
+        modelType: "standard-llm"
+    },
+    {
+        id: 38,
+        title: "Automated Code Review",
+        description: "Design an AI-powered code review pipeline with severity classification, inline PR comments, CI quality gates, and human escalation triggers for complex issues.",
+        category: "development",
+        difficulty: "intermediate",
+        icon: "rate_review",
+        template: "auto-code-review",
+        modelType: "tool-enabled"
     }
 ];
 
 const categories = [
     { id: "all", name: "All Prompts", icon: "apps" },
+    { id: "agents", name: "Agents & Automation", icon: "terminal" },
     { id: "ai", name: "AI Development", icon: "smart_toy" },
     { id: "prompts", name: "Prompt Engineering", icon: "psychology" },
     { id: "planning", name: "Planning", icon: "event_note" },
@@ -514,6 +867,23 @@ const followupSuggestions = {
             text: "Add a 'what if' scenario analysis",
             action: "\n\n---\n\n**CONTEXT REQUEST:** Run 3 'what if' scenarios against the solution described above: (1) What if the load is 10× the expected volume? (2) What if a key dependency is unavailable? (3) What if the team halves in size mid-project? For each scenario, describe the impact and how the solution should adapt."
         }
+    ],
+    agent: [
+        {
+            icon: "policy",
+            text: "Add human-in-the-loop checkpoints",
+            action: "\n\n---\n\n**AGENT REFINEMENT:** Identify the highest-risk decision points in the above task and add explicit human-in-the-loop checkpoints. For each checkpoint: (1) What condition triggers it, (2) What information the agent presents to the human, (3) What actions are blocked until approval, (4) What the agent does if no response within a timeout."
+        },
+        {
+            icon: "error_outline",
+            text: "Define failure recovery behaviors",
+            action: "\n\n---\n\n**AGENT REFINEMENT:** For the agent task above, define explicit failure handling: (1) What errors should cause the agent to stop and report vs. retry vs. skip, (2) How the agent communicates an unexpected state to the user, (3) What partial work should be preserved on failure, (4) What constitutes an unrecoverable error requiring human intervention."
+        },
+        {
+            icon: "checklist",
+            text: "Add verification steps",
+            action: "\n\n---\n\n**AGENT REFINEMENT:** Add a self-verification section to the above agent task. The agent should check its own work before reporting completion: (1) List the specific assertions it should verify, (2) What commands or checks to run, (3) What constitutes a passing vs. failing verification, (4) What to do if verification fails."
+        }
     ]
 };
 
@@ -569,21 +939,21 @@ const platformSelectorBtn = document.getElementById("platformSelectorBtn");
 const platformDropdown = document.getElementById("platformDropdown");
 const selectedPlatformLabel = document.getElementById("selectedPlatformLabel");
 
-// AI Platform Configuration with Prompt Profiles ,  updated for 2026 models
+// AI Platform Configuration with Prompt Profiles — updated for 2026 models
 const defaultPlatformProfiles = {
     chatgpt: {
         id: "chatgpt",
         name: "ChatGPT (GPT-5)",
         url: "https://chat.openai.com",
-        prefix: "You are a principal-level software engineer with deep expertise in system design, modern development workflows, and AI-assisted engineering. You reason through problems step by step before giving a final answer.\n\nTask:\n\n",
+        prefix: "You are a principal-level software engineer with deep expertise in system design, modern development workflows, and AI-assisted engineering.\n\nTask:\n\n",
         suffix: "\n\nRespond with a well-structured, comprehensive answer using Markdown. Include code examples where relevant, call out trade-offs explicitly, and end with a prioritized 'next steps' list."
     },
     claude: {
         id: "claude",
-        name: "Claude 4 (Sonnet/Opus)",
+        name: "Claude (Sonnet/Opus)",
         url: "https://claude.ai",
-        prefix: "<system>You are an expert software architect and technical advisor. Think through problems carefully before answering. When uncertain, state your assumptions explicitly. Prioritize correctness and nuance over speed.</system>\n\n<task>\n",
-        suffix: "\n</task>\n\nThink step by step before answering. Structure your response clearly with headers. Cite trade-offs for every major recommendation. End with a concrete action plan."
+        prefix: "You are an expert software architect and technical advisor. When uncertain, state your assumptions explicitly. Prioritize correctness and nuance.\n\n",
+        suffix: "\n\nStructure your response clearly with headers. Cite trade-offs for every major recommendation. End with a concrete action plan."
     },
     gemini: {
         id: "gemini",
@@ -601,10 +971,10 @@ const defaultPlatformProfiles = {
     },
     deepseek: {
         id: "deepseek",
-        name: "DeepSeek V3",
+        name: "DeepSeek R2",
         url: "https://chat.deepseek.com",
-        prefix: "You are an expert software engineer with strong reasoning capabilities. Analyze the following problem thoroughly and provide a well-reasoned solution.\n\n",
-        suffix: "\n\nProvide a detailed technical response. Show your reasoning process. Include working code examples where applicable and highlight any edge cases or potential pitfalls."
+        prefix: "You are an expert software engineer. Analyze the following problem and provide a well-reasoned solution.\n\n",
+        suffix: "\n\nProvide a detailed technical response. Include working code examples where applicable and highlight any edge cases or potential pitfalls."
     },
     mistral: {
         id: "mistral",
@@ -615,9 +985,9 @@ const defaultPlatformProfiles = {
     },
     grok: {
         id: "grok",
-        name: "Grok 3",
+        name: "Grok 4",
         url: "https://grok.x.ai",
-        prefix: "You are a sharp, technically deep AI assistant. Cut through the noise and give the real answer ,  not the textbook answer ,  for the following technical challenge:\n\n",
+        prefix: "You are a sharp, technically deep AI assistant. Give direct, accurate answers for the following technical challenge:\n\n",
         suffix: "\n\nBe direct, precise, and opinionated where appropriate. Call out what's commonly done wrong. Give the recommendation you'd actually give a senior engineer colleague."
     },
     custom: {
@@ -1281,9 +1651,15 @@ function generatePrompt() {
     // Use the new intelligent prompt generation system
     let prompt;
     if (window.PromptLogic && window.PromptLogic.generateIntelligentPrompt) {
+        // Use model type from template definition, falling back to standard LLM
+        const templateModelType = currentTemplate && currentTemplate.modelType
+            ? currentTemplate.modelType
+            : (window.PromptLogic.MODEL_TYPES ? window.PromptLogic.MODEL_TYPES.STANDARD_LLM : 'standard-llm');
+
         prompt = window.PromptLogic.generateIntelligentPrompt(data, currentTemplate, {
             style: promptStyle,
-            platform: platform
+            platform: platform,
+            modelType: templateModelType
         });
     } else {
         // Fallback to basic generation if module not loaded
@@ -1330,10 +1706,24 @@ function generatePrompt() {
 }
 
 function renderFollowupSuggestions() {
-    // Select 1 from each category
     const refineOption = followupSuggestions.refine[Math.floor(Math.random() * followupSuggestions.refine.length)];
     const extendOption = followupSuggestions.extend[Math.floor(Math.random() * followupSuggestions.extend.length)];
-    const contextOption = followupSuggestions.context[Math.floor(Math.random() * followupSuggestions.context.length)];
+
+    // Show agent-specific suggestions for agent/coding-agent templates
+    const isAgentTemplate = currentTemplate && (
+        currentTemplate.category === 'agents' ||
+        currentTemplate.modelType === 'coding-agent' ||
+        currentTemplate.modelType === 'autonomous-agent'
+    );
+
+    let thirdCategory, thirdLabel;
+    if (isAgentTemplate) {
+        thirdCategory = followupSuggestions.agent[Math.floor(Math.random() * followupSuggestions.agent.length)];
+        thirdLabel = 'Agent';
+    } else {
+        thirdCategory = followupSuggestions.context[Math.floor(Math.random() * followupSuggestions.context.length)];
+        thirdLabel = 'Context';
+    }
 
     followupSuggestionsEl.innerHTML = `
         <div class="followup-category">
@@ -1351,10 +1741,10 @@ function renderFollowupSuggestions() {
             </button>
         </div>
         <div class="followup-category">
-            <div class="category-label">🔹 Context</div>
-            <button class="followup-btn" data-action="${encodeURIComponent(contextOption.action)}">
-                <span class="material-symbols-outlined">${contextOption.icon}</span>
-                <span>${contextOption.text}</span>
+            <div class="category-label">🔹 ${thirdLabel}</div>
+            <button class="followup-btn" data-action="${encodeURIComponent(thirdCategory.action)}">
+                <span class="material-symbols-outlined">${thirdCategory.icon}</span>
+                <span>${thirdCategory.text}</span>
             </button>
         </div>
     `;
