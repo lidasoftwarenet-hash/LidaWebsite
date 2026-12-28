@@ -1,3 +1,4 @@
+import { architecture, generate, normalize, scaffold } from './generator.js';
 /**
  * MCP Blueprint Generator - Core Logic
  */
@@ -14,16 +15,19 @@ const SECTIONS = {
 
 const state = {
     currentStep: 1,
-    answers: {
-        [SECTIONS.TYPE]: null,
-        [SECTIONS.STATE]: null,
-        [SECTIONS.CONSUMER]: null,
-        [SECTIONS.EFFECTS]: null,
-        [SECTIONS.SIZE]: null,
-        [SECTIONS.LANGUAGE]: null,
-        [SECTIONS.PATTERN]: null
-    }
+    answers: normalize({})
 };
+
+const deployment = document.getElementById('deployment');
+function updateDeployment() {
+    state.answers.deployment = deployment.value;
+    document.getElementById('deploymentHint').textContent = {
+        local: 'The client starts a subprocess with local OS permissions.',
+        remote: 'Use an HTTPS proxy and OAuth access tokens. The listener binds to loopback.',
+        enterprise: 'Use a private gateway and require the mcp:internal scope on every request.'
+    }[deployment.value];
+    renderShareButtons();
+}
 
 // UI Elements
 const progressBar = document.getElementById('progressBar');
@@ -68,7 +72,16 @@ let diagramPan = { x: 0, y: 0 };
 
 // Initialization
 function init() {
+    deployment.addEventListener('change', updateDeployment);
     optionCards.forEach(card => {
+        card.setAttribute('role', 'button');
+        card.tabIndex = 0;
+        card.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                card.click();
+            }
+        });
         card.addEventListener('click', () => {
             const step = card.closest('.step-card').dataset.step;
             const value = card.dataset.value;
@@ -125,7 +138,8 @@ function init() {
 
     initDiagramControls();
     handleUrlState();
-    renderShareButtons();
+    updateDeployment();
+    syncCards();
     updateUI();
 }
 
@@ -134,7 +148,7 @@ function init() {
  * Share & Persist State via URL
  */
 function getShareUrl() {
-    const encoded = btoa(JSON.stringify(state.answers));
+    const encoded = btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(normalize(state.answers)))));
     const url = new URL(window.location);
     url.hash = `config=${encoded}`;
     return url.href;
@@ -197,18 +211,11 @@ function handleUrlState() {
     const hash = window.location.hash;
     if (hash.startsWith('#config=')) {
         try {
-            const encoded = hash.split('=')[1];
-            const decoded = JSON.parse(atob(encoded));
-            state.answers = decoded;
-
-            // Apply visual selection to all steps
-            Object.entries(state.answers).forEach(([key, value]) => {
-                if (value) {
-                    const card = document.querySelector(`.option-card[data-value="${value}"]`);
-                    if (card) card.classList.add('selected');
-                }
-            });
-
+            const encoded = hash.slice(8);
+            if (encoded.length > 4096) return;
+            const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+            state.answers = normalize(JSON.parse(new TextDecoder().decode(bytes)));
+            deployment.value = state.answers.deployment;
             if (state.answers.name && projectNameInput) projectNameInput.value = state.answers.name;
             if (state.answers.author && projectAuthorInput) projectAuthorInput.value = state.answers.author;
 
@@ -278,15 +285,25 @@ function applyDiagramTransform() {
 }
 
 
+function syncCards() {
+    const dataOnly = state.answers.mcpType === 'data-only';
+    if (dataOnly) state.answers.sideEffects = 'none';
+    optionCards.forEach(card => {
+        const key = Object.values(SECTIONS)[Number(card.closest('.step-card').dataset.step) - 1];
+        const selected = state.answers[key] === card.dataset.value;
+        card.classList.toggle('selected', selected);
+        card.setAttribute('aria-pressed', String(selected));
+        card.setAttribute('aria-disabled', String(dataOnly && card.dataset.value === 'controlled'));
+    });
+}
+
 function selectOption(step, value, card) {
+    if (card.getAttribute('aria-disabled') === 'true') return;
     const sectionKey = Object.values(SECTIONS)[step - 1];
     state.answers[sectionKey] = value;
 
-    // UI Feedback
-    card.closest('.step-card').querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-    card.classList.add('selected');
-
-    nextBtn.disabled = false;
+    syncCards();
+    nextBtn.disabled = !state.answers[Object.values(SECTIONS)[state.currentStep - 1]];
     renderShareButtons(); // Update share URL with new choice
 }
 
@@ -374,8 +391,14 @@ function updateUI() {
 
 function restart() {
     state.currentStep = 1;
-    Object.keys(state.answers).forEach(key => state.answers[key] = null);
-    optionCards.forEach(c => c.classList.remove('selected'));
+    state.answers = normalize({});
+    projectNameInput.value = projectAuthorInput.value = aiMagicInput.value = '';
+    deployment.value = 'local';
+    document.querySelectorAll('.ai-pick-badge').forEach(b => b.remove());
+    history.replaceState(null, '', location.pathname + location.search);
+    updateDeployment();
+    syncCards();
+    switchTab('files');
     resultStep.classList.remove('active');
     wizardNav.classList.remove('hidden');
     updateUI();
@@ -383,21 +406,13 @@ function restart() {
 
 // Blueprint Generation Logic
 function generateBlueprint() {
-    const { mcpType, stateModel, consumer, sideEffects, expectedSize, language, pattern } = state.answers;
-    const projectMeta = {
-        name: projectNameInput.value.trim() || 'mcp-server-blueprint',
-        author: projectAuthorInput.value.trim() || 'LiDa Architect'
-    };
-
-    const tree = buildTreeStructure(language, mcpType, expectedSize);
-    folderTree.textContent = tree;
-
-    generatedFiles = buildFileTemplates(language, { ...state.answers, ...projectMeta });
-
-    // New Pro Features
-    renderAdvice(state.answers);
-    renderMagicBash(generatedFiles);
-    renderDiagram(state.answers);
+    const a = architecture(state.answers);
+    generatedFiles = generate(state.answers);
+    folderTree.textContent = [a.name + '/', ...Object.keys(generatedFiles).map(path => '  ' + path)].join('\n');
+    renderAdvice(a);
+    magicBashCode.textContent = scaffold(generatedFiles, a.name);
+    renderDiagram(a);
+    switchTab('files');
 
     renderTabs();
     state.currentStep = 8; // Show result
@@ -419,342 +434,39 @@ function switchTab(tabName) {
     document.getElementById('structureView').classList.toggle('hidden', tabName !== 'files');
 }
 
-function renderAdvice(answers) {
+function renderAdvice(a) {
     advicePanel.classList.remove('hidden');
-    let advice = "";
-    let tags = [];
-
-    if (answers.pattern === 'rest-bridge') {
-        advice = "Since you're bridging an existing API, focus on robust error handling for network timeouts. Agents hate ambiguous status codes.";
-        tags = ["Resilience", "Mapping", "Caching"];
-    } else if (answers.pattern === 'librarian') {
-        advice = "RAG systems live or die by chunking quality. Use the resources capability to provide 'raw' document context alongside search tools.";
-        tags = ["Context", "Retrieval", "Metadata"];
-    } else if (answers.pattern === 'executor') {
-        advice = "Side-effect heavy tools should always support a 'preview' or 'dry-run' parameter to let the LLM check its intent before commitment.";
-        tags = ["Safety", "Audit Trail", "Dry-Run"];
-    } else {
-        advice = "Stateless logic is the easiest to scale. Keep your functions pure and use Zod to strictly validate all incoming parameters.";
-        tags = ["Purity", "Validation", "Speed"];
-    }
-
-    adviceText.textContent = advice;
-    adviceTags.innerHTML = tags.map(t => `<span class="px-2 py-1 rounded-md bg-blue-500/20 text-[10px] text-blue-300 font-bold border border-blue-500/30">${t}</span>`).join('');
+    adviceText.textContent = [
+        a.description,
+        a.remote ? 'Configure the issuer, audience and public key before starting behind a TLS gateway.' : 'Use an unprivileged launcher. Keep logs on stderr.',
+        a.write ? 'Each queue entry requires an independent operator grant.' : 'No write tool is exposed.',
+        a.stateful ? 'Workflow counters are process-local and reset on restart.' : '',
+        'Run ' + (a.ts ? 'npm test' : 'python test.py') + ' after installing dependencies.'
+    ].join(' ');
+    const tags = [a.remote ? 'Streamable HTTP' : 'stdio', a.ts ? 'Zod' : 'Pydantic', 'MCP 2026-07-28'];
+    adviceTags.innerHTML = tags.map(t => `<span class="px-2 py-1 rounded-md bg-blue-500/20 text-xs text-blue-300">${t}</span>`).join('');
 }
 
-function renderMagicBash(files) {
-    let script = "#!/bin/bash\n# MCP Project Scaffolder\n\n";
-    script += `mkdir -p mcp-server\ncd mcp-server\n\n`;
-
-    Object.entries(files).forEach(([filename, content]) => {
-        const dir = filename.includes('/') ? filename.substring(0, filename.lastIndexOf('/')) : '';
-        if (dir) script += `mkdir -p "${dir}"\n`;
-
-        // Use a safe heredoc for cat
-        script += `cat << 'EOF' > "${filename}"\n${content}\nEOF\n\n`;
-    });
-
-    magicBashCode.textContent = script;
-}
-
-async function renderDiagram(answers) {
-    const isStateful = answers.stateModel === 'stateful';
-    const hasTools = answers.mcpType !== 'data-only';
-    const hasResources = answers.mcpType !== 'action-only';
-
-    let code = `graph TD
-    Client[Claude Desktop/Agent] -->|stdio/SSE| Server[MCP Server Entry]
-    Server --> Core[Core Context]
-    ${isStateful ? 'Core --> State[State Layer]' : ''}
-    ${hasTools ? 'Core --> Tools[Tools Folder]' : ''}
-    ${hasResources ? 'Core --> Res[Resources Folder]' : ''}
-    ${hasTools ? 'Tools --> Domain[Domain Logic]' : ''}
-    ${hasResources ? 'Res --> Data[Data Source]' : ''}
-    
-    classDef main fill:#3b82f6,stroke:#fff,color:#fff;
-    classDef data fill:#10b981,stroke:#fff,color:#fff;
-    class Server,Core main;
-    class Tools,Res,Data data;`;
-
-    if (!window.mermaid) {
-        console.warn('Mermaid.js not yet loaded, skipping diagram rendering');
-        return;
-    }
-
+async function renderDiagram(a) {
+    const source = { database: 'Read-only SQLite', 'rest-bridge': 'HTTPS REST API', librarian: 'Document library',
+        executor: 'Job preview', 'pure-logic': 'Local transformation' }[a.pattern];
+    const code = `graph TD
+    Client[${a.consumer === 'agent' ? 'Agent' : a.consumer === 'human' ? 'Developer' : 'Developer and agent'}] ${a.remote ?
+        '-->|Streamable HTTP| Gateway[' + (a.enterprise ? 'Internal TLS and OAuth scope checks' : 'TLS and OAuth') + '] --> Server' :
+        '-->|stdio| Server'}
+    Server[MCP discovery and validation] --> Prompt[Review prompt]
+    ${a.tools ? 'Server --> Lookup[Lookup tool] --> Domain' : ''}
+    ${a.resources ? 'Server --> Sample[Demo resource] --> Domain' : ''}
+    Domain[${source}]
+    ${a.stateful ? 'Domain --> State[Bounded workflow counters]' : ''}
+    ${a.write ? 'Server --> Write[Enqueue tool] --> Grant[Operator grant] --> Queue[Job queue]' : ''}
+    style Server fill:#3b82f6,color:#fff`;
+    mermaidDiagram.textContent = code;
+    if (!window.mermaid) return;
     try {
         const { svg } = await window.mermaid.render('mermaid-svg', code);
-        if (mermaidDiagram) mermaidDiagram.innerHTML = svg;
-    } catch (e) {
-        console.error('Mermaid rendering failed:', e);
-    }
-}
-
-function buildTreeStructure(lang, type, size) {
-    const isTS = lang === 'typescript';
-    const projName = projectNameInput.value.trim() || 'mcp-server';
-    const root = `${projName}/`;
-    let lines = [root];
-
-    lines.push('├─ .cursorrules');
-    lines.push('├─ .devcontainer/');
-    lines.push('│  └─ devcontainer.json');
-
-
-    if (isTS) {
-        lines.push('├─ src/');
-        lines.push('│  ├─ core/');
-        if (state.answers.stateModel === 'stateful') lines.push('│  │  ├─ state/');
-        lines.push('│  │  └─ context.ts');
-        if (type !== 'action-only') lines.push('│  ├─ resources/');
-        if (type !== 'data-only') lines.push('│  ├─ tools/');
-        lines.push('│  └─ server.ts');
-        lines.push('├─ package.json');
-        lines.push('├─ tsconfig.json');
-    } else {
-        // Python
-        lines.push('├─ app/');
-        lines.push('│  ├─ core/');
-        lines.push('│  │  └─ config.py');
-        if (type !== 'action-only') lines.push('│  ├─ resources.py');
-        if (type !== 'data-only') lines.push('│  ├─ tools.py');
-        lines.push('│  └─ main.py');
-        lines.push('├─ Dockerfile');
-        lines.push('├─ requirements.txt');
-    }
-
-    lines.push('├─ MCP_RULES.md');
-    lines.push('└─ README.md');
-
-    return lines.join('\n');
-}
-
-function buildFileTemplates(lang, answers) {
-    const isTS = lang === 'typescript';
-    const files = {};
-
-    // MCP_RULES.md (Critical)
-    files['MCP_RULES.md'] = generateRulesDoc(answers);
-
-    // README.md
-    files['README.md'] = generateReadme(answers);
-
-    // Infrastructure & Ops
-    files['Dockerfile'] = generateDockerfile(lang);
-    files['.env.example'] = generateEnv(answers);
-    files['mcp-config.json'] = generateClaudeConfig(answers);
-    files['.cursorrules'] = generateCursorRules(answers);
-    files['.devcontainer/devcontainer.json'] = JSON.stringify({
-        name: answers.name,
-        build: { dockerfile: "../Dockerfile" },
-        customizations: {
-            vscode: {
-                extensions: [
-                    isTS ? "dbaeumer.vscode-eslint" : "ms-python.python",
-                    "esbenp.prettier-vscode"
-                ]
-            }
-        }
-    }, null, 2);
-
-
-    if (isTS) {
-        files['package.json'] = generatePackageJson(answers);
-        files['tsconfig.json'] = `{
-  "compilerOptions": {
-    "target": "ES2022",
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
-    "outDir": "dist",
-    "rootDir": "src",
-    "strict": true,
-    "skipLibCheck": true,
-    "esModuleInterop": true
-  }
-}`;
-        files['src/server.ts'] = `/**
- * MCP Server Entry Point
- * Patterns: ${answers.pattern}
- */
-import { Server } from "@modelcontextprotocol/sdk/server/index.js";
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-
-const server = new Server({
-  name: "mcp-server",
-  version: "1.0.0",
-}, {
-  capabilities: {
-    ${answers.mcpType !== 'action-only' ? 'resources: {},' : ''}
-    ${answers.mcpType !== 'data-only' ? 'tools: {},' : ''}
-    prompts: {},
-  },
-});
-
-async function main() {
-  const transport = new StdioServerTransport();
-  await server.connect(transport);
-  console.error("MCP server running on stdio");
-}
-
-main().catch((error) => {
-  console.error("Server error:", error);
-  process.exit(1);
-});`;
-
-        if (answers.mcpType !== 'data-only') {
-            files['src/tools/example.ts'] = generateToolTemplate(answers);
-        }
-    } else {
-        // Python Templates
-        files['app/main.py'] = `\"\"\"
-MCP Server Entry Point (Python)
-Pattern: ${answers.pattern}
-\"\"\"
-from mcp.server.fastmcp import FastMCP
-
-mcp = FastMCP("My Server")
-
-${answers.mcpType !== 'data-only' ? `
-@mcp.tool()
-def example_tool(name: str) -> str:
-    \"\"\"Example tool description for ${answers.consumer}.\"\"\"
-    return f"Hello {name}"
-` : ''}
-
-if __name__ == "__main__":
-    mcp.run()`;
-        files['requirements.txt'] = `mcp>=0.1.0\nfastapi\nuvicorn\n${answers.pattern === 'rest-bridge' ? 'httpx' : ''}`;
-    }
-
-    return files;
-}
-
-function generateDockerfile(lang) {
-    if (lang === 'typescript') {
-        return `FROM node:20-slim\nWORKDIR /app\nCOPY package*.json ./\nRUN npm install\nCOPY . .\nRUN npm run build\nENTRYPOINT ["node", "dist/server.js"]`;
-    }
-    return `FROM python:3.11-slim\nWORKDIR /app\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . .\nENTRYPOINT ["python", "app/main.py"]`;
-}
-
-function generateEnv(answers) {
-    let env = "# Configuration\nLOG_LEVEL=info\n";
-    if (answers.pattern === 'rest-bridge') env += "API_BASE_URL=https://api.example.com\nAPI_KEY=your_key_here\n";
-    if (answers.stateModel === 'stateful') env += "DATABASE_URL=sqlite:///./mcp.db\n";
-    return env;
-}
-
-function generateClaudeConfig(answers) {
-    const config = {
-        "mcpServers": {
-            "custom-mcp": {
-                "command": answers.language === 'typescript' ? "node" : "python",
-                "args": [answers.language === 'typescript' ? "/path/to/server/dist/server.js" : "/path/to/server/app/main.py"],
-                "env": {
-                    "API_KEY": "..."
-                }
-            }
-        }
-    };
-    return JSON.stringify(config, null, 2);
-}
-
-function generatePackageJson(answers) {
-    return JSON.stringify({
-        name: answers.name.toLowerCase().replace(/\s+/g, '-'),
-        author: answers.author,
-        version: "1.0.0",
-
-        type: "module",
-        scripts: {
-            build: "tsc",
-            dev: "tsc --watch",
-            start: "node dist/server.js"
-        },
-        dependencies: {
-            "@modelcontextprotocol/sdk": "^0.6.0",
-            "zod": "^3.23.0"
-        },
-        devDependencies: {
-            "typescript": "^5.4.0",
-            "@types/node": "^20.12.0"
-        }
-    }, null, 2);
-}
-
-function generateToolTemplate(answers) {
-    return `import { z } from "zod";
-
-/**
- * Pattern: ${answers.pattern}
- */
-export const Schema = z.object({
-  query: z.string().describe("What to look for")
-});
-
-export async function execute(args: z.infer<typeof Schema>) {
-  ${answers.pattern === 'rest-bridge' ? '// Call fetch() here' : '// Logic here'}
-  return { result: "Done" };
-}`;
-}
-
-function generateCursorRules(answers) {
-    return `/**
- * Cursor Rules for ${answers.name}
- */
-// MCP Development Context
-// 1. Always check types in src/core/context.ts
-// 2. New tools must be registered in server.ts
-// 3. Documentation must follow MCP_RULES.md
-// 4. This is a ${answers.pattern} architecture.
-
-// Preferred Patterns
-${answers.language === 'typescript' ? '- Use Zod for all inputs\n- Prefer functional components' : '- Use Pydantic for validation\n- Use FastMCP decorators'}
-`;
-}
-
-function generateRulesDoc(answers) {
-    return `# MCP Architecture Rules: ${answers.name}
-By ${answers.author}
-
-## Core Principles
-1. **Contract First**: Tools and resources are public contracts. Do not break schemas.
-2. **Separation of Concerns**: Glue code (MCP handlers) must be separate from domain logic.
-3. **No Hidden State**: ${answers.stateModel === 'stateless' ? 'The server is STATELESS. All context must be passed in the request.' : 'State is explicitly managed in the /core/state/ layer.'}
-4. **Agent UX**: ${answers.consumer === 'agent' ? 'Responses must be structured for programmatic consumption. Avoid conversational filler in tools.' : 'Responses should be readable for human developers.'}
-
-## Tooling Rules
-- Tools must include Zod/JSONSchema validation.
-- Tools must NEVER hide side effects. ${answers.sideEffects === 'none' ? 'This server is read-only.' : 'Side effects must be logged and controlled.'}
-- If a tool takes more than 5 seconds, it must be decomposed.
-
-## Resource Rules
-- Resources are for DATA, not actions.
-- Resources must be READ-ONLY by default.
-`;
-}
-
-
-function generateReadme(answers) {
-    return `# ${answers.name}
-
-Generated by LiDa MCP Blueprint Generator for ${answers.language}.
-
-## Objective
-This MCP server is designed for a **${answers.mcpType}** use case, serving **${answers.consumer}**.
-
-## Architectural Decisions
-- **Hierarchy**: Optimized for a **${answers.expectedSize}** project size.
-- **State**: ${answers.stateModel.toUpperCase()} architecture.
-- **Strictness**: High. All tools must follow the patterns in \`MCP_RULES.md\`.
-
-## Getting Started
-1. Install dependencies: \`${answers.language === 'typescript' ? 'npm install' : 'pip install -r requirements.txt'}\`
-2. Run development: \`${answers.language === 'typescript' ? 'npm run dev' : 'python app/main.py'}\`
-
-## Adding a new tool
-1. Define the schema in \`${answers.language === 'typescript' ? 'tools/your-tool.ts' : 'app/tools.py'}\`.
-2. Implement validation.
-3. Register in the server entry point.
-`;
+        mermaidDiagram.innerHTML = svg;
+    } catch (error) { console.warn('Diagram unavailable', error); }
 }
 
 function renderTabs() {
@@ -781,7 +493,8 @@ function selectFile(filename, btn) {
 
     fileContent.textContent = generatedFiles[filename];
     fileContent.className = filename.endsWith('.ts') ? 'language-typescript' : (filename.endsWith('.py') ? 'language-python' : 'language-markdown');
-    hljs.highlightElement(fileContent);
+    delete fileContent.dataset.highlighted;
+    window.hljs?.highlightElement(fileContent);
 }
 
 function copyToClipboard() {
@@ -802,7 +515,7 @@ async function downloadAsZip() {
     }
 
     const zip = new JSZip();
-    const projectFolder = zip.folder("mcp-server");
+    const projectFolder = zip.folder(architecture(state.answers).name);
 
     // Add all generated files to the zip
     Object.entries(generatedFiles).forEach(([filename, content]) => {
@@ -842,10 +555,11 @@ function handleAIInference() {
 
     setTimeout(() => {
         const recommendations = {
-            language: text.match(/python|py|fastapi/) ? 'python' : (text.match(/typescript|ts|node|javascript|js/) ? 'typescript' : null),
-            mcpType: text.match(/read-only|fetch|data|resource/) ? 'data-only' : (text.match(/action|write|post|tool|exec/) ? 'action-only' : (text.match(/hybrid|both/) ? 'hybrid' : null)),
-            stateModel: text.match(/stateful|memory|remember|db|database/) ? 'stateful' : (text.match(/stateless|pure|lambda/) ? 'stateless' : null),
-            pattern: text.match(/bridge|api|rest|graphql/) ? 'rest-bridge' : (text.match(/rag|search|docs|retrieval|context|librarian/) ? 'librarian' : (text.match(/exec|task|job|loop/) ? 'executor' : (text.match(/logic|pure|math/) ? 'pure-logic' : null))),
+            language: text.match(/python|\bpy\b|fastapi/) ? 'python' : (text.match(/typescript|\bts\b|node|javascript|\bjs\b/) ? 'typescript' : null),
+            mcpType: /hybrid|both/.test(text) ? 'hybrid' : /action|write|post|tool|exec/.test(text) ? 'action-only' : /fetch|resource|data/.test(text) ? 'data-only' : null,
+            sideEffects: /read.only/.test(text) ? 'none' : /write|enqueue|queue/.test(text) ? 'controlled' : null,
+            stateModel: /stateful|memory|remember/.test(text) ? 'stateful' : /stateless|pure|lambda/.test(text) ? 'stateless' : null,
+            pattern: /sqlite|database|\bdb\b/.test(text) ? 'database' : /bridge|api|rest/.test(text) ? 'rest-bridge' : /rag|search|docs|retrieval|librarian/.test(text) ? 'librarian' : /exec|task|job|loop/.test(text) ? 'executor' : /logic|pure|math/.test(text) ? 'pure-logic' : null,
             consumer: text.match(/agent|autonomous|programmatic/) ? 'agent' : (text.match(/human|chat|developer/) ? 'human' : null),
             expectedSize: text.match(/large|enterprise|complex|ddd/) ? 'large' : (text.match(/small|mvp|tiny/) ? 'small' : (text.match(/medium|standard/) ? 'medium' : null))
         };
@@ -853,7 +567,12 @@ function handleAIInference() {
         // UI Feedback: Show badges
         document.querySelectorAll('.ai-pick-badge').forEach(b => b.remove());
 
-        let foundAny = false;
+        const target = /enterprise|internal/.test(text) ? 'enterprise' : /remote|http/.test(text) ? 'remote' : /local|stdio/.test(text) ? 'local' : null;
+        if (target) {
+            deployment.value = target;
+            updateDeployment();
+        }
+        let foundAny = Boolean(target);
         Object.entries(recommendations).forEach(([section, value]) => {
             if (!value) return;
             foundAny = true;
@@ -882,11 +601,11 @@ function renderChoiceSummary() {
     choiceSummary.innerHTML = '';
     choiceSummary.classList.remove('hidden');
 
-    Object.entries(state.answers).forEach(([key, value]) => {
+    Object.entries(normalize(state.answers)).forEach(([key, value]) => {
         if (!value) return;
         const tag = document.createElement('div');
         tag.className = 'px-3 py-1 rounded-full bg-white/5 border border-white/10 flex items-center gap-2';
-        tag.innerHTML = `<span class="opacity-50">${key.toLowerCase()}:</span> <span class="text-blue-400">${value}</span>`;
+        tag.textContent = key + ' · ' + value;
         choiceSummary.appendChild(tag);
     });
 }

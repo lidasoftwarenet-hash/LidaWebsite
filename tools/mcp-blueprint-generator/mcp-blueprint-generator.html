@@ -579,6 +579,16 @@
         .share-copy {
             background: rgba(255, 255, 255, 0.1);
         }
+        #resultStep .grid > *, #choiceSummary > * { min-width: 0; }
+        #folderTree { overflow: auto; }
+        #choiceSummary, #magicBashCode { overflow-wrap: anywhere; }
+        .option-card[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+        .option-card:focus-visible { outline: 2px solid #60a5fa; }
+        @media (max-width: 640px) {
+            #resultStep button { white-space: normal; }
+            #resultStep > div:first-child > div:last-child { flex-wrap: wrap; }
+            #fileTabs button { flex-shrink: 0; }
+        }
     </style>
     <script type="application/ld+json">
 {
@@ -628,7 +638,7 @@
                     <span class="text-xl">✨</span>
                 </div>
                 <input type="text" id="aiMagicInput"
-                    placeholder="Describe your intent (e.g., 'A Python server to bridge MySQL to Claude read-only')"
+                    placeholder="Describe your intent (e.g., 'Local Python hybrid server with read-only SQLite tools')"
                     class="w-full bg-white/5 border border-white/10 rounded-2xl py-5 pl-14 pr-32 text-sm font-medium focus:outline-none focus:border-blue-500/50 transition-all placeholder:text-muted/50">
                 <button id="aiInferBtn"
                     class="absolute inset-y-2 right-2 px-5 bg-blue-500 hover:bg-blue-600 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all shadow-lg shadow-blue-500/20">
@@ -668,20 +678,27 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label class="block text-[10px] text-muted mb-2 uppercase">Project Name</label>
-                                <input type="text" id="projectNameInput" placeholder="mcp-server-omega"
+                                <input type="text" id="projectNameInput" maxlength="56" placeholder="mcp-server-omega"
                                     class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-all">
                             </div>
                             <div>
                                 <label class="block text-[10px] text-muted mb-2 uppercase">Author / Organization</label>
-                                <input type="text" id="projectAuthorInput" placeholder="LiDa Software"
+                                <input type="text" id="projectAuthorInput" maxlength="72" placeholder="LiDa Software"
                                     class="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-500/50 transition-all">
                             </div>
                         </div>
                     </div>
 
+                    <label for="deployment" class="block text-xs font-bold uppercase tracking-widest text-blue-400 mb-3">Deployment</label>
+                    <select id="deployment" class="w-full bg-slate-900 border border-white/10 rounded-xl px-4 py-3 text-sm">
+                        <option value="local">Local · stdio</option>
+                        <option value="remote">Remote · Streamable HTTP</option>
+                        <option value="enterprise">Internal enterprise · Streamable HTTP</option>
+                    </select>
+                    <p id="deploymentHint" class="text-xs text-muted mt-3 mb-8"></p>
                     <h3 class="text-2xl font-outfit font-bold mb-2">1. MCP Type</h3>
 
-                    <p class="text-muted text-sm mb-8">Determine the primary interaction model for your server.</p>
+                    <p class="text-muted text-sm mb-8">Choose capabilities. Every project includes a review prompt.</p>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <div class="option-card p-6 rounded-2xl" data-value="data-only">
                             <div
@@ -710,7 +727,7 @@
                 <!-- Step 2: State Model -->
                 <div class="step-card" data-step="2">
                     <h3 class="text-2xl font-outfit font-bold mb-2">2. State Model</h3>
-                    <p class="text-muted text-sm mb-8">How should the server handle data persistence between requests?
+                    <p class="text-muted text-sm mb-8">Choose application state. MCP discovery and transport remain independent of this choice.
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="option-card p-6 rounded-2xl" data-value="stateless">
@@ -726,8 +743,7 @@
                                 class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-2xl mb-4">
                                 💾</div>
                             <h4 class="font-bold mb-2">Stateful</h4>
-                            <p class="text-xs text-muted">Maintains context between calls. Ideal for multi-step
-                                workflows.</p>
+                            <p class="text-xs text-muted">Track a bounded workflow sequence per user until eviction or restart.</p>
                         </div>
                     </div>
                 </div>
@@ -765,21 +781,21 @@
                 <!-- Step 4: Side Effects -->
                 <div class="step-card" data-step="4">
                     <h3 class="text-2xl font-outfit font-bold mb-2">4. Side Effects</h3>
-                    <p class="text-muted text-sm mb-8">Does your server modify external systems or just read data?</p>
+                    <p class="text-muted text-sm mb-8">Choose read access or an operator-approved job queue. Data-only servers always use read access.</p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div class="option-card p-6 rounded-2xl" data-value="none">
                             <div
                                 class="w-12 h-12 rounded-xl bg-slate-500/10 flex items-center justify-center border border-slate-500/20 text-2xl mb-4">
                                 🛡️</div>
-                            <h4 class="font-bold mb-2">None (Safe)</h4>
-                            <p class="text-xs text-muted">Strictly read-only. No risk of accidental system changes.</p>
+                            <h4 class="font-bold mb-2">Read-only</h4>
+                            <p class="text-xs text-muted">Read records without exposing a write tool.</p>
                         </div>
                         <div class="option-card p-6 rounded-2xl" data-value="controlled">
                             <div
                                 class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20 text-2xl mb-4">
                                 ⚙️</div>
                             <h4 class="font-bold mb-2">Controlled Effects</h4>
-                            <p class="text-xs text-muted">Allows writes/actions. Requires strict parameter validation.
+                            <p class="text-xs text-muted">Consume a single-use approval to queue a job. No shell execution.
                             </p>
                         </div>
                     </div>
@@ -795,21 +811,21 @@
                                 class="w-12 h-12 rounded-xl bg-emerald-500/10 flex items-center justify-center border border-emerald-500/20 text-2xl mb-4">
                                 🌱</div>
                             <h4 class="font-bold mb-2">Small</h4>
-                            <p class="text-xs text-muted">1–3 tools. Simple flat structure for speed.</p>
+                            <p class="text-xs text-muted">One source file plus tests and configuration.</p>
                         </div>
                         <div class="option-card p-6 rounded-2xl" data-value="medium">
                             <div
                                 class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-2xl mb-4">
                                 🌳</div>
                             <h4 class="font-bold mb-2">Medium</h4>
-                            <p class="text-xs text-muted">4–10 tools. Grouped folders for better organization.</p>
+                            <p class="text-xs text-muted">Separate the domain adapter from the server.</p>
                         </div>
                         <div class="option-card p-6 rounded-2xl" data-value="large">
                             <div
                                 class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center border border-purple-500/20 text-2xl mb-4">
                                 🌲</div>
                             <h4 class="font-bold mb-2">Large / Enterprise</h4>
-                            <p class="text-xs text-muted">10+ tools. Full Domain-Driven Design (DDD).</p>
+                            <p class="text-xs text-muted">Dedicated core package for domain logic.</p>
                         </div>
                     </div>
                 </div>
@@ -824,14 +840,14 @@
                                 class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-2xl mb-4">
                                 🔷</div>
                             <h4 class="font-bold mb-2">TypeScript</h4>
-                            <p class="text-xs text-muted">Standard Node.js SDK. Type-safe and widely used in MCP.</p>
+                            <p class="text-xs text-muted">Node.js 24 · MCP TypeScript SDK v2 and Zod schemas.</p>
                         </div>
                         <div class="option-card p-6 rounded-2xl" data-value="python">
                             <div
                                 class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center border border-yellow-500/20 text-2xl mb-4">
                                 🐍</div>
                             <h4 class="font-bold mb-2">Python</h4>
-                            <p class="text-xs text-muted">FastAPI powered. Excellent for data & AI heavy servers.</p>
+                            <p class="text-xs text-muted">Python 3.12 · MCPServer and Pydantic models.</p>
                         </div>
                     </div>
                 </div>
@@ -846,7 +862,7 @@
                                 class="w-12 h-12 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20 text-2xl mb-4">
                                 🌉</div>
                             <h4 class="font-bold mb-2">The Bridge</h4>
-                            <p class="text-xs text-muted">Specialized patterns for wrapping existing REST/GraphQL APIs.
+                            <p class="text-xs text-muted">Read a fixed HTTPS REST endpoint with a service token.
                             </p>
                         </div>
                         <div class="option-card p-6 rounded-2xl" data-value="librarian">
@@ -854,7 +870,7 @@
                                 class="w-12 h-12 rounded-xl bg-orange-500/10 flex items-center justify-center border border-orange-500/20 text-2xl mb-4">
                                 📚</div>
                             <h4 class="font-bold mb-2">The Librarian</h4>
-                            <p class="text-xs text-muted">RAG optimized. Focus on context retrieval and resource search.
+                            <p class="text-xs text-muted">Look up a document by key in a sample library.
                             </p>
                         </div>
                         <div class="option-card p-6 rounded-2xl" data-value="executor">
@@ -862,15 +878,19 @@
                                 class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center border border-red-500/20 text-2xl mb-4">
                                 ⚡</div>
                             <h4 class="font-bold mb-2">The Executor</h4>
-                            <p class="text-xs text-muted">Side-effect heavy. Focused on task execution and feedback
-                                loops.</p>
+                            <p class="text-xs text-muted">Preview a job and optionally queue it with operator approval.</p>
+                        </div>
+                        <div class="option-card p-6 rounded-2xl" data-value="database">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center border border-blue-500/20 text-2xl mb-4">🗄️</div>
+                            <h4 class="font-bold mb-2">Database</h4>
+                            <p class="text-xs text-muted">Query SQLite with a read-only connection and bound parameters.</p>
                         </div>
                         <div class="option-card p-6 rounded-2xl" data-value="pure-logic">
                             <div
                                 class="w-12 h-12 rounded-xl bg-slate-500/10 flex items-center justify-center border border-slate-500/20 text-2xl mb-4">
                                 ⚙️</div>
-                            <h4 class="font-bold mb-2">Stateless Logic</h4>
-                            <p class="text-xs text-muted">Calculations & transformations. Focused on pure domain logic.
+                            <h4 class="font-bold mb-2">Pure Logic</h4>
+                            <p class="text-xs text-muted">Transform a validated key locally without external services.
                             </p>
                         </div>
                     </div>
@@ -921,6 +941,9 @@
 
 
 
+                    <div id="shareContainer" class="mb-6 hidden">
+                        <div id="desktop-share-buttons" class="flex flex-wrap gap-2"></div>
+                    </div>
                     <!-- Architect's Advice Panel -->
                     <div id="advicePanel" class="mb-8 p-6 rounded-2xl glass border-blue-500/20 advice-glow hidden">
                         <div class="flex items-center gap-3 mb-4">
@@ -958,7 +981,7 @@
                                     <div>
                                         <div class="text-sm font-bold">Magic Scaffolder</div>
                                         <div class="text-[10px] text-muted font-medium uppercase tracking-wider">
-                                            One-Line Bash</div>
+                                            Bash script</div>
                                     </div>
                                 </button>
                                 <button data-tab="diagram"
@@ -1005,7 +1028,7 @@
                                     class="flex-1 glass rounded-2xl p-6 overflow-hidden border border-white/5 flex flex-col">
                                     <h4 class="text-xs font-bold mb-4">Run this in your terminal to scaffold the
                                         project:</h4>
-                                    <div class="flex-1 bg-black/40 rounded-xl p-4 relative group">
+                                    <div class="flex-1 bg-black/40 rounded-xl p-4 relative group overflow-auto min-h-0">
                                         <button id="copyBashBtn"
                                             class="absolute top-4 right-4 bg-white/5 hover:bg-white/10 p-2 rounded-lg border border-white/10 transition-all opacity-0 group-hover:opacity-100"
                                             title="Copy Bash Command">
