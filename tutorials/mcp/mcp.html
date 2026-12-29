@@ -1673,8 +1673,8 @@
         <div>
           <div class="section-kicker">Interactive sandbox</div>
           <h2>MCP Call Simulator</h2>
-          <p class="section-desc">Choose a scenario and watch how initialization, discovery, permission checks, tool
-            calls, and results work. Everything here is deterministic demo logic. No external API is called.</p>
+          <p class="section-desc">Choose a scenario and watch how connection, discovery, permission checks, tool calls,
+            and results work. Everything here is deterministic demo logic. No external API is called.</p>
         </div>
         <span class="status">Local demo • No API keys</span>
       </div>
@@ -1728,7 +1728,7 @@
         </aside>
         <div class="sim-results">
           <div class="mcp-timeline" id="timeline">
-            <span class="timeline-step" data-step="initialize">Initialize</span>
+            <span class="timeline-step" data-step="connect">Connect</span>
             <span class="timeline-step" data-step="discover">Discover</span>
             <span class="timeline-step" data-step="plan">Plan</span>
             <span class="timeline-step" data-step="guard">Guardrails</span>
@@ -1772,17 +1772,19 @@
         <div>
           <div class="section-kicker">Lifecycle</div>
           <h2>What actually happens during an MCP session</h2>
-          <p class="section-desc">The protocol flow is simple but vitally important. Initialization negotiates
-            capabilities between client and server. Discovery tells the host what exactly exists. Tool calls execute
-            structured operations. Notifications keep the host continuously updated about state changes.</p>
+          <p class="section-desc">The protocol flow is simple but vitally important. The client optionally calls
+            server/discover to learn the server's supported protocol versions up front; every request then carries its
+            protocol version in _meta, making the protocol stateless. Discovery tells the host what exactly exists. Tool
+            calls execute structured operations. Notifications keep the host updated about capability changes.</p>
         </div>
       </div>
       <div class="grid grid-4">
         <div class="card">
           <div class="card-icon">🤝</div>
-          <h3>Initialize</h3>
-          <p>Client and server exchange protocol versions, identities, and supported capabilities to establish a valid
-            connection.</p>
+          <h3>Connect</h3>
+          <p>The client optionally calls server/discover to learn what protocol versions the server supports. Every
+            subsequent request carries its protocol version and client identity in _meta, making each call independently
+            verifiable without a session handshake.</p>
         </div>
         <div class="card">
           <div class="card-icon">🔎</div>
@@ -2021,8 +2023,9 @@
       <details>
         <summary>What is the primary difference between STDIO and HTTP transports?</summary>
         <div class="details-body">STDIO (Standard Input/Output) is the most common transport for local servers directly
-          launched by a desktop app or IDE host. Streamable HTTP (SSE) is used for remote, distributed servers that need
-          to securely serve multiple clients over a network.</div>
+          launched by a desktop app or IDE host. Streamable HTTP is used for remote, distributed servers that need to
+          securely serve multiple clients over a network. The older HTTP+SSE transport has been deprecated since protocol
+          version 2026-07-28; new implementations should use Streamable HTTP.</div>
       </details>
     </section>
 
@@ -2071,13 +2074,15 @@
         </div>
         <div class="card">
           <h3>Transport</h3>
-          <p>The communication channel carrying the JSON-RPC messages. Most commonly STDIO for local, sandboxed servers
-            or Server-Sent Events (HTTP) for remote servers.</p>
+          <p>The communication channel carrying the JSON-RPC messages. STDIO for local, sandboxed servers, or Streamable
+            HTTP for remote servers. The older HTTP+SSE (Server-Sent Events) transport is deprecated as of protocol
+            version 2026-07-28.</p>
         </div>
         <div class="card">
           <h3>Capability negotiation</h3>
-          <p>The initial handshake step where the client and server exchange versions and declare exactly what features
-            and capabilities they support.</p>
+          <p>Per-request metadata carried in _meta that declares the protocol version and client capabilities on every
+            request. Clients may also call server/discover up front to learn what protocol versions and capabilities the
+            server supports before making any other request.</p>
         </div>
       </div>
     </section>
@@ -2310,7 +2315,7 @@
       const budget = parseInt(ui.toolBudget.value, 10);
       const discovered = s.tools.slice(0, budget);
       const decision = getDecision(s);
-      ['initialize', 'discover', 'plan', 'guard', 'call', 'result'].forEach((step, i) => setTimeout(() => setTimeline(step), i * 90));
+      ['connect', 'discover', 'plan', 'guard', 'call', 'result'].forEach((step, i) => setTimeout(() => setTimeline(step), i * 90));
 
       ui.toolsOut.innerHTML = discovered.map(t => `<div class="tool-card ${t.name === s.preferredTool ? 'selected' : ''} ${t.kind === 'danger' ? 'denied' : ''}">
         <div class="tool-name"><span>${escapeHtml(t.name)}</span><span class="chip ${t.kind === 'read' ? 'green' : t.kind === 'write' ? 'yellow' : 'red'}">${t.kind}</span></div>
@@ -2328,12 +2333,12 @@
     }
 
     function buildRpc(s, decision) {
-      const transport = ui.transportSelect.value === 'stdio' ? 'STDIO local process' : 'Streamable HTTP remote server';
+      const clientMeta = { 'io.modelcontextprotocol/protocolVersion': '2026-07-28', 'io.modelcontextprotocol/clientInfo': { name: s.host, version: 'demo' } };
       const base = [
-        { jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', transport, clientInfo: { name: s.host, version: 'demo' } } },
-        { jsonrpc: '2.0', id: 2, method: 'tools/list' }
+        { jsonrpc: '2.0', id: 1, method: 'server/discover', params: { _meta: clientMeta } },
+        { jsonrpc: '2.0', id: 2, method: 'tools/list', params: { _meta: clientMeta } }
       ];
-      if (decision.state !== 'deny') base.push({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: s.preferredTool, arguments: s.args } });
+      if (decision.state !== 'deny') base.push({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: s.preferredTool, arguments: s.args, _meta: { 'io.modelcontextprotocol/protocolVersion': '2026-07-28' } } });
       else base.push({ jsonrpc: '2.0', id: 3, error: { code: 'POLICY_DENIED', message: decision.message } });
       return JSON.stringify(base, null, 2);
     }
