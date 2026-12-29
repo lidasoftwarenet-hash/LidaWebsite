@@ -22,10 +22,9 @@ const PROVIDERS = [
     iconBg: 'rgba(16,163,127,0.12)', color: '#10a37f',
     statusPage: 'https://status.openai.com',
     apiKeyUrl: 'https://platform.openai.com/api-keys',
-    uptime90: 99.5, typicalLatency: '380',
+    ttftEstimate: '380',
     contextWindow: '1M',
     freeTier: 'limited',
-    dataSource: 'Official public status API',
     tagline: 'The frontier benchmark. GPT-6.3 Astra leads in reasoning, coding, audio, and video understanding.',
     features: ['Vision', 'Function Calling', 'Web Search', 'Audio', 'Code Interpreter'],
   },
@@ -34,12 +33,11 @@ const PROVIDERS = [
     name: 'Anthropic', models: 'Claude Fable 5.2 · Opus 5.6 · Haiku 5.5',
     icon: '🔶', siSlug: 'anthropic', logoDomain: 'anthropic.com',
     iconBg: 'rgba(217,119,6,0.12)', color: '#d97706',
-    statusPage: 'https://status.anthropic.com',
+    statusPage: 'https://status.claude.com',
     apiKeyUrl: 'https://console.anthropic.com/',
-    uptime90: 99.72, typicalLatency: '510',
+    ttftEstimate: '510',
     contextWindow: '1M',
     freeTier: 'limited',
-    dataSource: 'Official public status API',
     tagline: 'Gold standard for long documents, agentic coding, and safety-first AI. Fable 5.2 leads in extended thinking.',
     features: ['Computer Use', 'Extended Thinking', 'Vision', 'Function Calling', 'Agents'],
   },
@@ -50,10 +48,9 @@ const PROVIDERS = [
     iconBg: 'rgba(66,133,244,0.12)', color: '#4285f4',
     statusPage: 'https://status.cloud.google.com',
     apiKeyUrl: 'https://aistudio.google.com/app/apikey',
-    uptime90: 99.91, typicalLatency: '290',
+    ttftEstimate: '290',
     contextWindow: '1M',
     freeTier: true,
-    dataSource: 'Google Cloud incidents feed',
     tagline: 'Gemini 4 Carbon leads in long-context AI with native video, audio, and PDF support. Best free tier.',
     features: ['1M Context', 'Google Search', 'Vision', 'Video', 'Audio', 'PDF'],
   },
@@ -64,10 +61,9 @@ const PROVIDERS = [
     iconBg: 'rgba(249,115,22,0.12)', color: '#f97316',
     statusPage: 'https://status.mistral.ai',
     apiKeyUrl: 'https://console.mistral.ai/',
-    uptime90: 99.78, typicalLatency: '370',
+    ttftEstimate: '370',
     contextWindow: '1M',
     freeTier: true,
-    dataSource: 'Public status page only (no machine-readable API)',
     tagline: 'European privacy-first AI. Large 4 brings 1M context, vision, and image support with open-weight roots.',
     features: ['Open Weights', 'Function Calling', 'Vision', 'Image (Large 4)', '1M Context'],
   },
@@ -76,12 +72,11 @@ const PROVIDERS = [
     name: 'Groq', models: 'GPT-OSS 120B · GPT-OSS 20B',
     icon: '🚀', siSlug: 'groq', logoDomain: 'groq.com',
     iconBg: 'rgba(124,58,237,0.12)', color: '#7c3aed',
-    statusPage: 'https://status.groq.com',
+    statusPage: 'https://groqstatus.com',
     apiKeyUrl: 'https://console.groq.com/',
-    uptime90: 99.6, typicalLatency: '75',
+    ttftEstimate: '75',
     contextWindow: '128K',
     freeTier: true,
-    dataSource: 'Public status page only (no machine-readable API)',
     tagline: 'LPU hardware delivers 500–1000 tokens/sec throughput. Hosts GPT-OSS open-weight models at record speeds.',
     features: ['Ultra-Fast LPU', 'Open Models', 'Function Calling', 'Reasoning'],
   },
@@ -92,10 +87,9 @@ const PROVIDERS = [
     iconBg: 'rgba(37,99,235,0.12)', color: '#2563eb',
     statusPage: 'https://status.deepseek.com',
     apiKeyUrl: 'https://platform.deepseek.com/',
-    uptime90: 99.1, typicalLatency: '610',
+    ttftEstimate: '610',
     contextWindow: '1M',
     freeTier: true,
-    dataSource: 'Official public status API',
     tagline: 'Best cost-per-token with 1M context. V4.1-Flash adds image support; V4-Pro leads in reasoning tasks.',
     features: ['Reasoning', 'Low Cost', 'Open Weights', 'Vision (Flash)', '1M Context'],
   },
@@ -104,12 +98,11 @@ const PROVIDERS = [
     name: 'Perplexity', models: 'Sonar Pro · Deep Research',
     icon: '🔍', siSlug: 'perplexity', logoDomain: 'perplexity.ai',
     iconBg: 'rgba(32,178,170,0.12)', color: '#20b2aa',
-    statusPage: 'https://status.perplexity.ai',
+    statusPage: 'https://status.perplexity.com',
     apiKeyUrl: 'https://www.perplexity.ai/settings/api',
-    uptime90: 99.7, typicalLatency: '460',
+    ttftEstimate: '460',
     contextWindow: '300K',
     freeTier: true,
-    dataSource: 'Public status page only (no machine-readable API)',
     tagline: 'Real-time web search built into every response. Deep Research enables multi-step online queries.',
     features: ['Real-time Search', 'Citations', 'Deep Research', 'Online Mode'],
   },
@@ -120,10 +113,9 @@ const PROVIDERS = [
     iconBg: 'rgba(255,255,255,0.06)', color: '#e2e8f0',
     statusPage: 'https://status.x.ai',
     apiKeyUrl: 'https://console.x.ai/',
-    uptime90: 99.5, typicalLatency: '490',
+    ttftEstimate: '490',
     contextWindow: '500K',
     freeTier: false,
-    dataSource: 'Official public status API',
     tagline: 'Live X/Twitter data access. Grok 4.7 leads in coding and agents with long-context reasoning.',
     features: ['X/Twitter Data', 'Vision', 'Reasoning', 'Live Web', 'Agents'],
   },
@@ -134,10 +126,9 @@ const PROVIDERS = [
     iconBg: 'rgba(39,110,241,0.12)', color: '#276ef1',
     statusPage: 'https://status.cohere.com',
     apiKeyUrl: 'https://dashboard.cohere.com/api-keys',
-    uptime90: 99.6, typicalLatency: '420',
+    ttftEstimate: '420',
     contextWindow: '256K',
     freeTier: true,
-    dataSource: 'Official public status API',
     tagline: 'Enterprise-grade RAG, retrieval, and agent AI. Command A+ offers reasoning with free-tier API access.',
     features: ['RAG', 'Agents', 'Tools', 'Reasoning', 'Free within limits'],
   },
@@ -150,109 +141,356 @@ const API_BASE = 'https://lidabenzotracker.onrender.com/api/ai-status';
 const API_LATEST = `${API_BASE}/latest`;
 const API_HISTORY = `${API_BASE}/history`;
 
-/* ══════════════════════════════════════════════════════
-   STATE
-══════════════════════════════════════════════════════ */
+const DAY_MS = 86_400_000;
+const DEFAULT_INTERVAL_MS = 300_000;
+const HISTORY_DAYS = 90;
+const POLL_AFTER_CHECK_MS = 16_000;
+const CACHE_KEY = 'lida_ai_status_cache_v3';
+const CACHE_TTL = 7 * DAY_MS;
+
+const STATUS = {
+  operational: { label: 'Operational', tone: 'operational' },
+  degraded: { label: 'Degraded performance', tone: 'degraded' },
+  partial_outage: { label: 'Partial outage', tone: 'outage' },
+  major_outage: { label: 'Major outage', tone: 'outage' },
+  outage: { label: 'Outage (legacy)', tone: 'outage' },
+  maintenance: { label: 'Scheduled maintenance', tone: 'degraded' },
+  unreachable: { label: 'Unreachable', tone: 'unknown' },
+  unknown: { label: 'Unknown', tone: 'unknown' },
+  unsupported: { label: 'Unsupported', tone: 'unknown' },
+  stale: { label: 'Stale data', tone: 'unknown' },
+  checking: { label: 'Checking…', tone: 'unknown' },
+};
+
 const state = {
-  statuses: {},    // { providerId: normalized status object }
-  history: {},    // { backendId: [ { date, status, avg_latency, checks } ] }
-  countdown: 48,
-  countdownTimer: null,
+  statuses: {},
+  latest: {},
+  history: {},
+  rawLatest: null,
+  rawHistory: null,
+  latestSavedAt: 0,
+  historySavedAt: 0,
+  transport: 'checking',
+  historyTransport: 'checking',
+  schedule: null,
+  clockOffset: 0,
+  retryAt: 0,
+  pollAt: 0,
+  recoverySlot: null,
   refreshTimer: null,
   isRefreshing: false,
   currentFilter: 'all',
 };
 
-const CACHE_KEY = 'lida_ai_status_cache_v2';
-const CACHE_TTL = 48 * 60 * 60 * 1000; // 48 hours
+function statusKey(value) {
+  return Object.hasOwn(STATUS, value) ? value : 'unknown';
+}
 
-/* ══════════════════════════════════════════════════════
-   BACKEND FETCH HELPERS
-══════════════════════════════════════════════════════ */
-async function fetchBackend(url, retry = true) {
+function labelFor(key) {
+  return STATUS[statusKey(key)].label;
+}
+
+function toneFor(key) {
+  return STATUS[statusKey(key)].tone;
+}
+
+function isConfirmed(key) {
+  return ['operational', 'degraded', 'partial_outage', 'major_outage', 'outage', 'maintenance'].includes(key);
+}
+
+function dateValue(value) {
+  if (typeof value !== 'string') return null;
+  const timestamp = Date.parse(value);
+  return Number.isFinite(timestamp) ? timestamp : null;
+}
+
+function nonnegative(value) {
+  return Number.isFinite(value) && value >= 0 ? value : null;
+}
+
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[char]);
+}
+
+function retryAtFor(value, now) {
+  if (!value?.trim()) return now + 60_000;
+  const time = /^\d+$/.test(value.trim()) ? now + Number(value) * 1000 : Date.parse(value);
+  return Number.isFinite(time) && time > now ? time : now + 60_000;
+}
+
+async function fetchBackend(url) {
+  const now = Date.now();
+  if (state.retryAt > now) return { error: 'rate_limited' };
   try {
-    const res = await fetch(url, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(10000),  // 10 s hard timeout per request
-    });
-    if (res.status === 429) {
-      showToast('⚠ Status API rate limited — using cached data');
-      return null;
+    const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(10_000) });
+    if (response.status === 429) {
+      state.retryAt = Math.max(state.retryAt, retryAtFor(response.headers.get('Retry-After'), Date.now()));
+      return { error: 'rate_limited' };
     }
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return await res.json();
-  } catch (e) {
-    // AbortError / TimeoutError: request timed out — return null silently
-    if (e.name === 'TimeoutError' || e.name === 'AbortError') {
-      return null;
+    if (!response.ok) return { error: 'unavailable' };
+    try {
+      return { data: await response.json() };
+    } catch {
+      return { error: 'invalid' };
     }
-    // CORS / network block detection: fetch throws TypeError with no response
-    if (e instanceof TypeError && retry) {
-      await new Promise(r => setTimeout(r, 1500));
-      const result = await fetchBackend(url, false);
-      if (result === null) showNetworkBlockModal();
-      return result;
-    }
-    return null;
+  } catch {
+    return { error: 'unavailable' };
   }
 }
 
-/* ══════════════════════════════════════════════════════
-   NORMALIZE  /latest  →  internal status objects
-   Backend status values: operational | degraded | outage | unsupported
-══════════════════════════════════════════════════════ */
-function normalizeLatest(latestArr) {
-  const map = {};
-  for (const row of latestArr) {
-    map[row.provider] = {
-      state: row.status,                // keep as-is
-      label: labelFor(row.status),
-      latency: row.latency_ms,            // null for unsupported
-      description: row.description || null,
-      checkedAt: row.checked_at ? new Date(row.checked_at).getTime() : Date.now(),
+function normalizeLatest(rows) {
+  if (!Array.isArray(rows) || !rows.length) return null;
+  const latest = {};
+  let schedule = null;
+  for (const row of rows) {
+    if (!row || typeof row !== 'object' || typeof row.status !== 'string') return null;
+    if (!PROVIDERS.some(p => p.backendId === row.provider)) continue;
+    if (Object.hasOwn(latest, row.provider)) return null;
+    const status = statusKey(row.status_detail ?? row.status);
+    const checkedAt = dateValue(row.checked_at);
+    const success = row.last_successful_check;
+    const successStatus = statusKey(success?.status);
+    const successAt = dateValue(success?.checked_at);
+    const legacy = typeof row.status_detail !== 'string';
+
+    latest[row.provider] = {
+      state: legacy && isConfirmed(status) ? 'unknown' : status,
+      checkedAt,
+      responseTime: nonnegative(row.response_time_ms),
+      lastSuccess: isConfirmed(successStatus) && successAt !== null
+        ? { checkedAt: successAt, state: successStatus, legacy: success.legacy === true }
+        : isConfirmed(status) && checkedAt !== null
+          ? { checkedAt, state: status, legacy }
+          : null,
+      stale: row.stale === true,
+      staleAfter: nonnegative(row.stale_after_ms) || 2 * DEFAULT_INTERVAL_MS,
+      retryAfter: dateValue(row.retry_after_at),
+      description: typeof row.description === 'string' ? row.description : '',
+      source: typeof row.source === 'string' ? row.source : null,
     };
+    const interval = row.monitoring_interval_ms;
+    const next = dateValue(row.next_check_at);
+    const serverTime = dateValue(row.server_time);
+    if (Number.isInteger(interval) && interval >= DEFAULT_INTERVAL_MS && interval <= DAY_MS
+        && next !== null && serverTime !== null && next > serverTime && next - serverTime <= interval) {
+      schedule ??= { interval, next, serverTime, completed: dateValue(row.last_completed_slot_at) };
+    }
   }
-  return map; // keyed by backendId (e.g. "gemini")
+  return Object.keys(latest).length ? { latest, schedule } : null;
 }
 
-function labelFor(status) {
+function normalizeHistory(body) {
+  if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
+  const history = {};
+  for (const provider of PROVIDERS) {
+    if (!Object.hasOwn(body, provider.backendId)) continue;
+    const rows = body[provider.backendId];
+    if (!Array.isArray(rows)) return null;
+    const seen = new Set();
+    for (const day of rows) {
+      if (!day || typeof day.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(day.date)
+          || dateValue(day.date) === null || new Date(day.date).toISOString().slice(0, 10) !== day.date
+          || typeof day.status !== 'string' || seen.has(day.date)) return null;
+      seen.add(day.date);
+    }
+    history[provider.backendId] = rows.map(day => ({
+      date: day.date,
+      status: statusKey(day.status_detail ?? day.status),
+      avg_response_time_ms: nonnegative(day.avg_response_time_ms ?? day.avg_latency),
+      response_samples: nonnegative(day.response_samples),
+      response_time_sum_ms: nonnegative(day.response_time_sum_ms),
+      checks: nonnegative(day.checks),
+      successful_checks: nonnegative(day.successful_checks),
+      operational_checks: nonnegative(day.operational_checks),
+    }));
+  }
+  return Object.keys(history).length || !Object.keys(body).length ? history : null;
+}
+
+function displayStatus(row, now) {
+  if (!row) return { state: state.transport === 'checking' ? 'checking' : 'unknown' };
+  const stale = row.stale || (row.lastSuccess && (
+    row.lastSuccess.legacy || now - row.lastSuccess.checkedAt >= row.staleAfter
+  ));
+  const currentWithoutTimestamp = isConfirmed(row.state) && row.checkedAt === null;
   return {
-    operational: 'Operational',
-    degraded: 'Degraded',
-    outage: 'Outage',
-    unsupported: 'No public API',
-  }[status] ?? 'Unknown';
+    ...row,
+    stale,
+    state: currentWithoutTimestamp ? 'unknown'
+      : stale && (isConfirmed(row.state) || row.lastSuccess?.legacy && row.state === 'unknown' && row.checkedAt === null)
+        ? 'stale' : row.state,
+  };
 }
 
-/* ══════════════════════════════════════════════════════
-   HISTORY BLOCKS  from /history  (real data)
-   Falls back to empty 90-slot placeholder if no data.
-══════════════════════════════════════════════════════ */
+function recentDays(backendId) {
+  const byDate = new Map((state.history[backendId] ?? []).map(day => [day.date, day]));
+  const today = Math.floor((Date.now() + state.clockOffset) / DAY_MS) * DAY_MS;
+  return Array.from({ length: HISTORY_DAYS }, (_, i) => {
+    const date = new Date(today - (HISTORY_DAYS - 1 - i) * DAY_MS).toISOString().slice(0, 10);
+    return byDate.get(date) ?? { date, status: 'unknown', checks: 0, avg_response_time_ms: null };
+  });
+}
+
+function confirmedOperationalPercent(days) {
+  const counts = days.reduce((total, day) => ({
+    successful: total.successful + (day.successful_checks ?? 0),
+    operational: total.operational + (day.operational_checks ?? 0),
+  }), { successful: 0, operational: 0 });
+  return counts.successful ? 100 * counts.operational / counts.successful : null;
+}
+
+function daysOperationalText(days) {
+  const percent = confirmedOperationalPercent(days);
+  return percent === null ? '–' : `${percent.toFixed(1)}%`;
+}
+
+function historyClass(status) {
+  const tone = toneFor(status);
+  return tone === 'operational' ? 'op' : tone === 'degraded' ? 'mi' : tone === 'outage' ? 'ot' : 'uk';
+}
+
+function historyTooltip(day) {
+  if (!day.checks) return `${day.date} · No data`;
+  const duration = day.avg_response_time_ms === null ? '' : ` · ${day.avg_response_time_ms} ms avg status endpoint response`;
+  const coverage = day.successful_checks === null ? '' : ` · ${day.successful_checks}/${day.checks} confirmed checks`;
+  return `${day.date} · ${labelFor(day.status)}${coverage}${duration}`;
+}
+
 function buildHistoryHtml(backendId) {
-  const days = state.history[backendId] || [];
+  return recentDays(backendId).map(day =>
+    `<div class="hb ${historyClass(day.status)}" title="${escapeHtml(historyTooltip(day))}"></div>`
+  ).join('');
+}
 
-  if (days.length === 0) {
-    // No data yet ,  show 90 neutral blocks
-    return Array(90).fill('<div class="hb uk" title="No data"></div>').join('');
+function renderDashboard() {
+  const now = Date.now() + state.clockOffset;
+  state.statuses = Object.fromEntries(PROVIDERS.map(p => [p.id, displayStatus(state.latest[p.backendId], now)]));
+  renderAllCards();
+  updateGlobalBanner();
+  updateStats();
+  updateCommandStrip();
+}
+
+function syncSchedule(schedule, receivedAt) {
+  state.schedule = schedule;
+  state.clockOffset = schedule ? schedule.serverTime - receivedAt : 0;
+}
+
+function saveCache() {
+  try {
+    localStorage.setItem(CACHE_KEY, JSON.stringify({
+      latest: state.rawLatest,
+      latestSavedAt: state.latestSavedAt,
+      history: state.rawHistory,
+      historySavedAt: state.historySavedAt,
+    }));
+  } catch {
+    // Private browsing and full storage can prevent local writes.
   }
+}
 
-  // Backend may return fewer than 90 days if the service is new.
-  // We left-pad with "uk" to always show a full 90-block bar.
-  const needed = 90 - days.length;
-  const pad = needed > 0
-    ? Array(needed).fill('<div class="hb uk" title="No data"></div>').join('')
-    : '';
+function loadCache() {
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY));
+    if (!cached) return;
+    const now = Date.now();
+    if (cached.latestSavedAt <= now && now - cached.latestSavedAt <= CACHE_TTL) {
+      const snapshot = normalizeLatest(cached.latest);
+      if (snapshot) {
+        state.latest = snapshot.latest;
+        state.rawLatest = cached.latest;
+        state.latestSavedAt = cached.latestSavedAt;
+        syncSchedule(snapshot.schedule, cached.latestSavedAt);
+        state.transport = 'cached';
+      }
+    }
+    if (cached.historySavedAt <= now && now - cached.historySavedAt <= CACHE_TTL) {
+      const history = normalizeHistory(cached.history);
+      if (history) {
+        state.history = history;
+        state.rawHistory = cached.history;
+        state.historySavedAt = cached.historySavedAt;
+        state.historyTransport = 'cached';
+      }
+    }
+  } catch {
+    // An unreadable cache is ignored.
+  }
+}
 
-  const blocks = days.map(d => {
-    const cls = d.status === 'operational' ? 'op'
-      : d.status === 'degraded' ? 'mi'
-        : d.status === 'outage' ? 'ot'
-          : 'uk'; // unsupported / unknown
-    const tip = d.date + (d.avg_latency ? ` · ${d.avg_latency}ms avg` : '');
-    return `<div class="hb ${cls}" title="${tip}"></div>`;
-  }).join('');
+function queueRefresh() {
+  clearTimeout(state.refreshTimer);
+  const now = Date.now();
+  const scheduledPoll = state.schedule ? state.schedule.next - state.clockOffset + POLL_AFTER_CHECK_MS : 0;
+  let delay = scheduledPoll > now ? scheduledPoll - now : state.schedule?.interval ?? DEFAULT_INTERVAL_MS;
+  if (state.schedule && state.transport === 'online') {
+    const slot = state.schedule.next - state.schedule.interval;
+    if ((state.schedule.completed === null || state.schedule.completed < slot) && state.recoverySlot !== slot) {
+      state.recoverySlot = slot;
+      delay = Math.max(2_000, slot - state.clockOffset + POLL_AFTER_CHECK_MS - now);
+    }
+  }
+  state.pollAt = Math.max(now + delay, state.retryAt);
+  state.refreshTimer = setTimeout(() => refreshAll(), Math.min(2_147_000_000, state.pollAt - now));
+}
 
-  return pad + blocks;
+async function refreshAll(isManual = false) {
+  if (state.isRefreshing) return;
+  state.isRefreshing = true;
+  const btn = document.getElementById('refreshBtn');
+  btn?.classList.add('spinning');
+
+  try {
+    const [latestResult, historyResult] = await Promise.all([
+      fetchBackend(API_LATEST).then(result => ({ ...result, receivedAt: Date.now() })),
+      fetchBackend(`${API_HISTORY}?days=${HISTORY_DAYS}`),
+    ]);
+    const latest = normalizeLatest(latestResult.data);
+    const history = normalizeHistory(historyResult.data);
+    if (latest) {
+      state.latest = latest.latest;
+      state.rawLatest = latestResult.data;
+      state.latestSavedAt = latestResult.receivedAt;
+      syncSchedule(latest.schedule, latestResult.receivedAt);
+    }
+    state.transport = latest ? 'online' : latestResult.error ?? 'invalid';
+
+    if (history) {
+      state.history = history;
+      state.rawHistory = historyResult.data;
+      state.historySavedAt = Date.now();
+    }
+    state.historyTransport = history ? 'online' : historyResult.error ?? 'invalid';
+
+    if (latest || history) saveCache();
+    if (isManual) {
+      showToast(latest
+        ? history ? 'Dashboard refreshed' : 'Status refreshed · history unavailable'
+        : 'Latest status unavailable · showing last available data');
+    }
+    renderDashboard();
+  } finally {
+    btn?.classList.remove('spinning');
+    state.isRefreshing = false;
+    queueRefresh();
+  }
+}
+
+function updateCountdown() {
+  const seconds = state.schedule
+    ? Math.ceil((state.schedule.next - Date.now() - state.clockOffset) / 1000) : null;
+  const text = seconds === null ? '–' : seconds <= 0 ? 'Due'
+    : seconds >= 3600 ? `${Math.floor(seconds / 3600)}h${Math.floor(seconds % 3600 / 60)}m`
+      : `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  for (const id of ['csNext', 'countdown']) {
+    const node = document.getElementById(id);
+    if (node) node.textContent = text;
+  }
+  const arc = document.getElementById('countdownArc');
+  if (arc) arc.style.strokeDashoffset = String(87.96 * (1 - Math.min(1,
+    Math.max(0, (seconds ?? 0) * 1000 / (state.schedule?.interval ?? DEFAULT_INTERVAL_MS)))));
 }
 
 /* ══════════════════════════════════════════════════════
@@ -268,53 +506,26 @@ function getSpeedTier(ttftStr) {
 
 function renderCard(provider, status) {
   const p = provider;
-  const s = status || { state: 'checking', label: 'Checking…' };
-
-  const isLive = ['operational', 'degraded', 'outage'].includes(s.state);
+  const s = status ?? { state: 'checking' };
+  const tone = toneFor(s.state);
   const isUnsupported = s.state === 'unsupported';
-
-  const stateClass = s.state === 'operational' ? 'state-operational'
-    : s.state === 'degraded' ? 'state-degraded'
-      : s.state === 'outage' ? 'state-outage'
-        : 'state-unknown';
-
-  const badgeClass = s.state === 'operational' ? 'operational'
-    : s.state === 'degraded' ? 'degraded'
-      : s.state === 'outage' ? 'outage'
-        : s.state === 'checking' ? 'checking'
-          : isUnsupported ? 'unavailable'
-            : 'manual';
-
-  const badgeLabel = isUnsupported ? 'No public API' : s.label;
-
-  // Latency: show measured value only for live providers
-  const latencyValue = (isLive && s.latency != null) ? `${s.latency}ms` : ',';
-  const latencyClass = !isLive ? 'dim'
-    : s.latency < 300 ? 'good'
-      : s.latency < 700 ? ''
-        : 'warn';
-
-  // "est." tag when we have no live data
-  const bmark = !isLive ? '<span class="bmark">est.</span>' : '';
-
-  const uptimeClass = p.uptime90 >= 99.9 ? 'good' : p.uptime90 >= 99.5 ? '' : 'warn';
-  const checkedStr = s.checkedAt ? timeAgo(s.checkedAt) : ',';
-
-  // Caveat for unsupported providers
-  const caveat = isUnsupported
-    ? `<div class="status-caveat">
-         <span>No machine-readable API available</span>
-         <span>·</span>
-         <a href="${p.statusPage}" target="_blank" rel="noopener">View status page →</a>
-       </div>`
+  const endpointTime = isConfirmed(s.state) && s.responseTime != null ? `${s.responseTime} ms` : '–';
+  const confirmedPercent = daysOperationalText(recentDays(p.backendId));
+  const checkedStr = s.checkedAt ? `Checked ${timeAgo(s.checkedAt)}` : 'No completed check';
+  const lastSuccess = s.lastSuccess && (!isConfirmed(s.state) || state.transport !== 'online')
+    ? `Last successful${s.lastSuccess.legacy ? ' legacy' : ''} check: ${labelFor(s.lastSuccess.state)} · ${timeAgo(s.lastSuccess.checkedAt)}${s.stale ? ' · stale' : ''}`
     : '';
-
-  const filterState = s.state === 'degraded' ? 'issues'
-    : s.state === 'outage' ? 'outage'
-      : s.state === 'operational' ? 'operational'
-        : 'all';
-
-  const speed = getSpeedTier(p.typicalLatency);
+  const note = isUnsupported ? s.description || 'No supported public feed.'
+    : s.state !== 'stale' && tone !== 'operational' ? s.description : '';
+  const caveat = note || lastSuccess || s.retryAfter > Date.now() + state.clockOffset
+    ? `<div class="status-caveat">
+         ${note ? `<span>${escapeHtml(note)}</span>` : ''}
+         ${lastSuccess ? `<span data-last-success="${s.lastSuccess.checkedAt}">${escapeHtml(lastSuccess)}</span>` : ''}
+         ${s.retryAfter > Date.now() + state.clockOffset ? '<span>Status endpoint retry deferred</span>' : ''}
+       </div>` : '';
+  const filterState = tone === 'outage' ? 'outage' : tone === 'operational' ? 'operational'
+    : ['checking', 'unsupported'].includes(s.state) ? '' : 'issues';
+  const speed = getSpeedTier(p.ttftEstimate);
   const freePill = p.freeTier === true ? '<span class="feature-pill free">Free tier ✓</span>'
     : p.freeTier === 'limited' ? '<span class="feature-pill trial">Trial credits</span>'
       : '<span class="feature-pill paid">Paid only</span>';
@@ -322,7 +533,7 @@ function renderCard(provider, status) {
   const histHtml = buildHistoryHtml(p.backendId);
 
   return `
-    <div class="provider-card ${stateClass}"
+    <div class="provider-card state-${tone}"
          style="--provider-color:${p.color}"
          data-filter-state="${filterState}"
          data-id="${p.id}"
@@ -345,13 +556,13 @@ function renderCard(provider, status) {
           <div class="provider-name">${p.name}</div>
           <div class="provider-models">${p.models}</div>
         </div>
-        <span class="speed-tag ${speed.cls}" title="Avg time to first token: ${speed.tip}">${speed.label}</span>
+        <span class="speed-tag ${speed.cls}" title="Illustrative time to first token estimate: ${speed.tip}">${speed.label}</span>
       </div>
 
       <!-- Live status badge -->
-      <div class="status-badge ${badgeClass}">
+      <div class="status-badge ${tone === 'unknown' ? (isUnsupported ? 'unavailable' : 'manual') : tone}">
         <span class="status-indicator"></span>
-        ${badgeLabel}
+        ${labelFor(s.state)}
       </div>
       ${caveat}
 
@@ -367,20 +578,20 @@ function renderCard(provider, status) {
       <!-- Key metrics -->
       <div class="card-metrics">
         <div class="metric">
-          <div class="metric-label">Status check${isLive ? ' ✓' : ''}</div>
-          <div class="metric-value ${latencyClass}">${latencyValue}</div>
+          <div class="metric-label" title="HTTP response time for the provider status feed">Status endpoint</div>
+          <div class="metric-value ${endpointTime === '–' ? 'dim' : ''}">${endpointTime}</div>
         </div>
         <div class="metric">
-          <div class="metric-label">TTFT${bmark}</div>
-          <div class="metric-value">${p.typicalLatency}<span style="font-size:11px;color:var(--dim)">ms</span></div>
+          <div class="metric-label">TTFT est.</div>
+          <div class="metric-value">${p.ttftEstimate}<span style="font-size:11px;color:var(--dim)">ms</span></div>
         </div>
         <div class="metric">
           <div class="metric-label">Context</div>
           <div class="metric-value">${p.contextWindow}</div>
         </div>
         <div class="metric">
-          <div class="metric-label">Uptime (90d)${bmark}</div>
-          <div class="metric-value ${uptimeClass}">${p.uptime90}%</div>
+          <div class="metric-label" title="Operational share of confirmed checks over 90 days">Operational (90d)</div>
+          <div class="metric-value">${confirmedPercent}</div>
         </div>
       </div>
 
@@ -390,7 +601,6 @@ function renderCard(provider, status) {
           <span>90-day history</span>
           <span style="display:flex;align-items:center;gap:8px">
             <span class="history-expand-hint">↗ expand</span>
-            <span>${p.uptime90}% avg</span>
           </span>
         </div>
         <div class="history-blocks">${histHtml}</div>
@@ -399,15 +609,12 @@ function renderCard(provider, status) {
       <!-- Data source label -->
       <div class="card-source">
         <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="6" cy="6" r="5"/><path d="M6 5v3M6 4h.01"/></svg>
-        ${isUnsupported
-      ? '<span class="card-source-text unavail">Live automation unavailable</span>'
-      : `<span class="card-source-text">Source: ${p.dataSource || 'Status API'}</span>`
-    }
+        <span class="card-source-text${isUnsupported ? ' unavail' : ''}">${escapeHtml(s.source ?? 'Status source pending')}</span>
       </div>
 
       <!-- Footer: timestamp + quick links -->
       <div class="card-footer">
-        <span class="last-checked">Updated ${checkedStr}</span>
+        <span class="last-checked" data-checked-at="${s.checkedAt ?? ''}">${checkedStr}</span>
         <div style="display:flex;gap:14px;align-items:center">
           <a class="api-key-link" href="${p.apiKeyUrl}" target="_blank" rel="noopener" title="Get API key">
             API key
@@ -437,56 +644,53 @@ function renderAllCards() {
   if (typeof renderIncidentLog === 'function') renderIncidentLog();
 }
 
-function updateCard(provider) {
-  const existing = document.getElementById(`card-${provider.id}`);
-  if (!existing) return;
-  const tmp = document.createElement('div');
-  tmp.innerHTML = renderCard(provider, state.statuses[provider.id]);
-  const card = tmp.firstElementChild;
-  existing.replaceWith(card);
-  applyFilter(state.currentFilter);
-  requestAnimationFrame(() => {
-    card.classList.add('card-visible');
-    staggerHistoryBlocks();
-  });
-  if (typeof renderCompareTable === 'function') renderCompareTable();
-  if (typeof renderBestFor === 'function') renderBestFor();
-}
-
 function updateGlobalBanner() {
   const banner = document.getElementById('globalBanner');
   const text = document.getElementById('globalText');
   const vals = Object.values(state.statuses);
+  const monitored = vals.filter(s => s.state !== 'unsupported');
+  const ops = monitored.filter(s => s.state === 'operational').length;
+  const outage = monitored.some(s => toneFor(s.state) === 'outage');
+  const issue = monitored.some(s => toneFor(s.state) === 'degraded');
+  const incomplete = monitored.some(s => toneFor(s.state) === 'unknown');
+  const available = state.transport === 'online';
 
-  if (vals.length === 0) {
-    banner.className = 'loading';
-    text.textContent = 'Checking all providers…';
-    return;
-  }
-
-  const hasOutage = vals.some(s => s.state === 'outage');
-  const hasDegraded = vals.some(s => s.state === 'degraded');
-  const operCount = vals.filter(s => s.state === 'operational').length;
-
-  if (hasOutage) {
-    banner.className = 'outage';
-    text.textContent = '🔴  Active outage detected ,  check cards below';
-  } else if (hasDegraded) {
-    banner.className = 'degraded';
-    text.textContent = '🟡  Some providers reporting issues';
+  banner.className = !available ? 'loading' : outage ? 'outage'
+    : issue || incomplete ? 'degraded' : ops ? 'operational' : 'loading';
+  if (!available) {
+    text.textContent = state.transport === 'checking' ? 'Loading provider status…'
+      : state.transport === 'rate_limited' ? 'Status API rate limited · showing available data'
+        : 'Latest status unavailable · showing last available data';
+  } else if (outage) {
+    text.textContent = 'Provider outage reported · see affected cards';
+  } else if (issue) {
+    text.textContent = 'Provider issues or maintenance reported';
+  } else if (incomplete) {
+    text.textContent = 'Some provider statuses could not be confirmed';
   } else {
-    banner.className = 'operational';
-    text.textContent = `✓  All ${operCount} auto-checked providers operational`;
+    text.textContent = ops ? `All ${ops} monitored providers operational` : 'No monitored providers';
   }
 
-  document.getElementById('operationalCount').textContent = operCount;
+  document.getElementById('operationalCount').textContent =
+    monitored.filter(s => isConfirmed(s.state)).length;
+  const indicator = document.getElementById('backendConnection');
+  indicator.dataset.connection = available ? 'online' : 'offline';
+  indicator.querySelector('.backend-label').textContent = available ? 'Backend online'
+    : state.transport === 'checking' ? 'Connecting' : 'Latest unavailable';
 }
 
 function updateStats() {
-  const vals = Object.values(state.statuses).filter(s => s.checkedAt);
-  if (!vals.length) return;
-  const latest = Math.max(...vals.map(s => s.checkedAt));
-  document.getElementById('updatedLabel').textContent = `Updated ${timeAgo(latest)}`;
+  const success = Math.max(0, ...Object.values(state.latest).map(s => s.lastSuccess?.checkedAt ?? 0));
+  document.getElementById('updatedLabel').textContent = success
+    ? `Last confirmed ${timeAgo(success)}` : 'No confirmed checks yet';
+  document.querySelectorAll('[data-checked-at]').forEach(node => {
+    if (node.dataset.checkedAt) node.textContent = `Checked ${timeAgo(Number(node.dataset.checkedAt))}`;
+  });
+  document.querySelectorAll('[data-last-success]').forEach(node => {
+    const row = state.statuses[node.closest('.provider-card').dataset.id];
+    const last = row.lastSuccess;
+    node.textContent = `Last successful${last.legacy ? ' legacy' : ''} check: ${labelFor(last.state)} · ${timeAgo(last.checkedAt)}${row.stale ? ' · stale' : ''}`;
+  });
 }
 
 /* ══════════════════════════════════════════════════════
@@ -502,132 +706,16 @@ function setFilter(filter, btn) {
 function applyFilter(filter) {
   document.querySelectorAll('.provider-card').forEach(card => {
     if (filter === 'all') { card.style.display = ''; return; }
-    card.style.display = card.dataset.filterState === filter ? '' : 'none';
+    const group = card.dataset.filterState;
+    card.style.display = group === filter || filter === 'issues' && group === 'outage' ? '' : 'none';
   });
-}
-
-/* ══════════════════════════════════════════════════════
-   CACHE
-══════════════════════════════════════════════════════ */
-function saveCache() {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({
-      ts: Date.now(),
-      statuses: state.statuses,
-      history: state.history,
-    }));
-  } catch (_) { }
-}
-
-function loadCache() {
-  try {
-    const raw = localStorage.getItem(CACHE_KEY);
-    if (!raw) return false;
-    const { ts, statuses, history } = JSON.parse(raw);
-    if (Date.now() - ts > CACHE_TTL) return false;
-    // Discard cache if any provider is stuck in "checking"
-    const hasStuck = Object.values(statuses || {}).some(s => s.state === 'checking');
-    if (hasStuck) { localStorage.removeItem(CACHE_KEY); return false; }
-    state.statuses = statuses || {};
-    state.history = history || {};
-    return true;
-  } catch (_) { return false; }
-}
-
-/* ══════════════════════════════════════════════════════
-   REFRESH ,  fetch from backend only
-══════════════════════════════════════════════════════ */
-async function refreshAll(isManual = false) {
-  if (state.isRefreshing) return;
-  state.isRefreshing = true;
-
-  const btn = document.getElementById('refreshBtn');
-  if (btn) btn.classList.add('spinning');
-
-  try {
-    // Show "checking" skeletons on very first load
-    if (Object.keys(state.statuses).length === 0) {
-      PROVIDERS.forEach(p => { state.statuses[p.id] = { state: 'checking', label: 'Checking…' }; });
-      renderAllCards();
-    }
-
-    // Fetch both endpoints in parallel
-    const [latestArr, historyObj] = await Promise.all([
-      fetchBackend(API_LATEST),
-      fetchBackend(API_HISTORY),
-    ]);
-
-    if (latestArr === null && historyObj === null) {
-      PROVIDERS.forEach(p => {
-        if (state.statuses[p.id]?.state === 'checking') {
-          state.statuses[p.id] = { state: 'unknown', label: 'Unavailable' };
-        }
-      });
-      showToast('⚠ Could not reach backend ,  showing last known data');
-    } else {
-      if (latestArr !== null) {
-        const byBackendId = normalizeLatest(latestArr);
-        PROVIDERS.forEach(p => {
-          if (byBackendId[p.backendId]) {
-            state.statuses[p.id] = byBackendId[p.backendId];
-          }
-        });
-      }
-      if (historyObj !== null) {
-        state.history = historyObj;
-      }
-      // Any provider still in "checking" after the backend response was processed
-      // is not yet tracked by the backend. Mark it unknown rather than leaving it
-      // stuck in the loading state.
-      PROVIDERS.forEach(p => {
-        if (state.statuses[p.id]?.state === 'checking') {
-          state.statuses[p.id] = { state: 'unknown', label: 'Not monitored' };
-        }
-      });
-      saveCache();
-      if (isManual) showToast('Status refreshed');
-    }
-
-    renderAllCards();
-    updateGlobalBanner();
-    updateStats();
-    updateCommandStrip();
-
-    if (btn) btn.classList.remove('spinning');
-    state.isRefreshing = false;
-
-    // No automatic countdown-based refresh needed for 48h cycle.
-    // We still trigger initial UI update.
-    updateRightStatsManual();
-  } catch (e) {
-    console.error('Refresh failed:', e);
-    if (btn) btn.classList.remove('spinning');
-    state.isRefreshing = false;
-  }
-}
-
-function updateRightStatsManual() {
-  const nextEl = document.getElementById('csNext');
-  const countEl = document.getElementById('countdown');
-  if (nextEl) nextEl.textContent = '48h';
-  if (countEl) countEl.textContent = '48h';
-  setArc(60); // Keep arc full
-}
-
-/* ══════════════════════════════════════════════════════
-   COUNTDOWN
-══════════════════════════════════════════════════════ */
-function resetCountdown() {
-  // Disabled automatic 60s refresh.
-  // The data now refreshes once every two days on the backend.
-  updateRightStatsManual();
 }
 
 /* ══════════════════════════════════════════════════════
    UTILITIES
 ══════════════════════════════════════════════════════ */
 function timeAgo(ts) {
-  const sec = Math.round((Date.now() - ts) / 1000);
+  const sec = Math.max(0, Math.round((Date.now() + state.clockOffset - ts) / 1000));
   if (sec < 5) return 'just now';
   if (sec < 60) return `${sec}s ago`;
   if (sec < 3600) return `${Math.floor(sec / 60)}m ago`;
@@ -644,94 +732,26 @@ function showToast(msg) {
 }
 
 let _networkModalShown = false;
-function showNetworkBlockModal() {
-  if (_networkModalShown) return;
-  _networkModalShown = true;
-
-  const el = document.createElement('div');
-  el.id = 'networkBlockModal';
-  el.innerHTML = `
-    <div class="nbm-backdrop" id="nbmBackdrop"></div>
-    <div class="nbm-panel" role="alertdialog" aria-modal="true" aria-labelledby="nbmTitle">
-      <div class="nbm-icon-wrap">
-        <div class="nbm-shield">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7L12 2z"/>
-            <path d="M12 8v5M12 16h.01" stroke-width="2"/>
-          </svg>
-        </div>
-        <div class="nbm-rings">
-          <div class="nbm-ring"></div>
-          <div class="nbm-ring"></div>
-        </div>
-      </div>
-
-      <div class="nbm-content">
-        <h2 id="nbmTitle" class="nbm-title">Network Access Restricted</h2>
-        <p class="nbm-desc">
-          This dashboard can't reach the status API from your current network.
-          A <strong>VPN, corporate firewall, or proxy</strong> (like Zscaler) is
-          likely intercepting the connection and blocking cross-origin requests.
-        </p>
-
-        <div class="nbm-reasons">
-          <div class="nbm-reason">
-            <span class="nbm-reason-dot vpn"></span>
-            <span>VPN or corporate proxy active</span>
-          </div>
-          <div class="nbm-reason">
-            <span class="nbm-reason-dot fw"></span>
-            <span>Firewall blocking external API calls</span>
-          </div>
-          <div class="nbm-reason">
-            <span class="nbm-reason-dot ssl"></span>
-            <span>SSL inspection stripping CORS headers</span>
-          </div>
-        </div>
-
-        <div class="nbm-tip">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="6"/><path d="M8 5v4M8 11h.01"/></svg>
-          Try opening this page on a different network or device to see live status data.
-        </div>
-      </div>
-
-      <button class="nbm-close-btn" id="nbmCloseBtn">Got it, continue anyway</button>
-    </div>`;
-  document.body.appendChild(el);
-
-  requestAnimationFrame(() => el.classList.add('open'));
-
-  const close = () => {
-    el.classList.remove('open');
-    setTimeout(() => el.remove(), 300);
-  };
-  document.getElementById('nbmCloseBtn').addEventListener('click', close);
-  document.getElementById('nbmBackdrop').addEventListener('click', close);
-  document.addEventListener('keydown', function handler(e) {
-    if (e.key === 'Escape') { close(); document.removeEventListener('keydown', handler); }
-  });
-}
-
 /* ══════════════════════════════════════════════════════
    INIT
 ══════════════════════════════════════════════════════ */
-async function init() {
+function init() {
   startSysClock();
   renderShareButtons();
-  // Instant render from cache if fresh
-  if (loadCache()) {
-    renderAllCards();
-    updateGlobalBanner();
-    updateStats();
-    // Refresh in background after 1s so user sees data immediately
-    setTimeout(() => refreshAll(), 1000);
-  } else {
-    await refreshAll();
-  }
-  resetCountdown();
-
-  // Keep "updated X ago" label ticking
-  setInterval(updateStats, 10000);
+  loadCache();
+  renderDashboard();
+  refreshAll();
+  setInterval(() => {
+    updateCountdown();
+    const now = Date.now() + state.clockOffset;
+    const changed = PROVIDERS.some(p =>
+      state.statuses[p.id]?.stale !== displayStatus(state.latest[p.backendId], now).stale);
+    if (changed) renderDashboard();
+    else updateStats();
+  }, 1000);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && state.pollAt && Date.now() >= state.pollAt) refreshAll();
+  });
 }
 
 /* ══════════════════════════════════════════════════════
@@ -751,14 +771,13 @@ function initCommandStrip() {
   // ── Initial ticker text (before data loads) ──
   _buildTicker();
 
-  // ── Refresh strip every 10s so chips stay live ──
-  setInterval(updateCommandStrip, 10000);
 }
 
 function updateCommandStrip() {
   _buildChips();
   _buildTicker();
-  _updateRightStats();
+  updateRightStats();
+  updateCountdown();
 }
 
 /* Build provider status chips */
@@ -774,16 +793,11 @@ function _buildChips() {
 
   wrap.innerHTML = PROVIDERS.map(p => {
     const s = state.statuses[p.id];
-    let cls = 'unk', latTxt = ',';
-    if (s) {
-      cls = s.state === 'operational' ? 'op'
-        : s.state === 'degraded' ? 'deg'
-          : s.state === 'outage' ? 'out'
-            : 'unk';
-      if (s.latency != null) latTxt = s.latency + 'ms';
-    }
+    const tone = toneFor(s?.state);
+    const cls = tone === 'operational' ? 'op' : tone === 'degraded' ? 'deg' : tone === 'outage' ? 'out' : 'unk';
+    const latTxt = isConfirmed(s?.state) && s.responseTime != null ? `${s.responseTime}ms` : '–';
     const abbr = shortNames[p.id] || p.id.slice(0, 4).toUpperCase();
-    return `<div class="cs-chip ${cls}">
+    return `<div class="cs-chip ${cls}" title="${labelFor(s?.state)} · status endpoint response time">
       <span class="cs-chip-dot"></span>${abbr}<span class="cs-chip-lat">${latTxt}</span>
     </div>`;
   }).join('');
@@ -794,33 +808,12 @@ function _buildTicker() {
   const el = document.getElementById('csTicker');
   if (!el) return;
 
-  const operational = PROVIDERS.filter(p => state.statuses[p.id]?.state === 'operational').length;
-  const degraded = PROVIDERS.filter(p => state.statuses[p.id]?.state === 'degraded').length;
-  const outages = PROVIDERS.filter(p => state.statuses[p.id]?.state === 'outage').length;
-  const total = PROVIDERS.length;
-
-  // Build per-provider items
-  const providerItems = PROVIDERS.map(p => {
-    const s = state.statuses[p.id];
-    if (!s) return `${p.name.toUpperCase()}  CHECKING`;
-    const st = s.state === 'operational' ? '▲ OK'
-      : s.state === 'degraded' ? '▼ DEGRADED'
-        : s.state === 'outage' ? '✕ OUTAGE'
-          : ', N/A';
-    const lat = s.latency != null ? ` ${s.latency}ms` : '';
-    return `${p.name.toUpperCase()}${lat}  ${st}`;
-  }).join('    ·    ');
-
-  // System stats segment
-  const sysLine = [
-    `PROVIDERS ${total}`,
-    `OK ${operational}/${total}`,
-    degraded ? `⚠ DEGRADED ${degraded}` : null,
-    outages ? `✕ OUTAGE ${outages}` : null,
-    `REFRESH 2d`,
-    `SOURCES: STATUSPAGE.IO · GCP INCIDENTS · INSTATUS`,
-    `LIDA OPS DASHBOARD`
-  ].filter(Boolean).join('    ·    ');
+  const providerItems = PROVIDERS.map(p =>
+    `${p.name.toUpperCase()}  ${labelFor(state.statuses[p.id]?.state).toUpperCase()}`
+  ).join('    ·    ');
+  const sysLine = state.schedule
+    ? `MONITOR INTERVAL ${state.schedule.interval / 60_000} MIN · LIDA OPS DASHBOARD`
+    : 'LIDA OPS DASHBOARD';
 
   const full = `${providerItems}    ◆    ${sysLine}`;
   // Double the text so the translateX(-50%) loop is seamless
@@ -830,30 +823,12 @@ function _buildTicker() {
   requestAnimationFrame(() => { el.style.animation = 'ticker-scroll 70s linear infinite'; });
 }
 
-/* Update UPTIME and NEXT cells */
-function _updateRightStats() {
-  const uptimeEl = document.getElementById('csUptime');
-  const nextEl = document.getElementById('csNext');
-
-  if (uptimeEl) {
-    const ops = PROVIDERS.filter(p => state.statuses[p.id]?.state === 'operational').length;
-    const pct = Math.round((ops / PROVIDERS.length) * 100);
-    uptimeEl.textContent = pct + '%';
-    uptimeEl.className = `cs-stat-val ${pct === 100 ? 'green' : pct >= 75 ? 'amber' : 'red'}`;
-  }
-  if (nextEl) {
-    nextEl.textContent = '48h';
-  }
-}
-
-
-// Drive SVG countdown arc (circumference = 2π × 14 ≈ 87.96)
-function setArc(seconds) {
-  const arc = document.getElementById('countdownArc');
-  if (!arc) return;
-  const circ = 87.96;
-  // Always full arc now
-  arc.style.strokeDashoffset = '0';
+function updateRightStats() {
+  const el = document.getElementById('csUptime');
+  const vals = Object.values(state.statuses).filter(s => isConfirmed(s.state));
+  const operational = vals.filter(s => s.state === 'operational').length;
+  el.textContent = vals.length ? `${operational}/${vals.length}` : '–';
+  el.className = `cs-stat-val ${!vals.length ? '' : operational === vals.length ? 'green' : 'amber'}`;
 }
 
 // Stagger cards in with spring entrance
@@ -892,7 +867,7 @@ function renderShareButtons() {
   if (!container) return;
 
   const shareUrl = 'https://www.lidasoftware.online/tools/ai-status/';
-  const shareText = 'Check real-time status of OpenAI, Anthropic, Gemini, Groq, DeepSeek & more ,  live AI API monitor by @LiDaSoftware';
+  const shareText = 'Check provider-reported status for OpenAI, Anthropic, Gemini, Groq, DeepSeek and more with LiDa Software.';
   const shareTitle = 'AI API Status ,  Is it Down? | LiDa Software';
 
   container.innerHTML = `
@@ -955,7 +930,7 @@ function renderShareButtons() {
       </div>
       <div class="hm-stats" id="hmStats"></div>
       <div class="hm-chart-wrap">
-        <div class="hm-chart-title">Response latency (ms) ,  90-day window</div>
+        <div class="hm-chart-title">Status endpoint response time (ms) · 90-day window</div>
         <canvas id="historyCanvas" height="220"></canvas>
       </div>
       <div class="hm-timeline-wrap">
@@ -965,9 +940,9 @@ function renderShareButtons() {
       </div>
       <div class="hm-legend">
         <div class="hm-legend-item"><span class="hm-legend-dot" style="background:rgba(34,197,94,.75)"></span>Operational</div>
-        <div class="hm-legend-item"><span class="hm-legend-dot" style="background:rgba(245,158,11,.75)"></span>Degraded</div>
+        <div class="hm-legend-item"><span class="hm-legend-dot" style="background:rgba(245,158,11,.75)"></span>Degraded / maintenance</div>
         <div class="hm-legend-item"><span class="hm-legend-dot" style="background:rgba(239,68,68,.85)"></span>Outage</div>
-        <div class="hm-legend-item"><span class="hm-legend-dot" style="background:rgba(71,85,105,.4)"></span>No data</div>
+        <div class="hm-legend-item"><span class="hm-legend-dot" style="background:rgba(71,85,105,.4)"></span>Unconfirmed / no data</div>
       </div>
     </div>
     <div class="hm-tooltip" id="hmTooltip"></div>`;
@@ -983,30 +958,29 @@ function openHistoryModal(providerId) {
   const p = PROVIDERS.find(x => x.id === providerId);
   if (!p) return;
 
-  const days = state.history[p.backendId] || [];
+  const allDays = recentDays(p.backendId);
+  const days = allDays.filter(day => day.checks);
 
   // ── Header
   document.getElementById('hmIcon').textContent = p.icon;
   document.getElementById('hmIcon').style.background = p.iconBg;
   document.getElementById('hmTitle').textContent = p.name;
   document.getElementById('hmSubtitle').textContent =
-    `${p.models} · Last 90 days`;
+    `${p.models} · Last 90 UTC days${state.historyTransport === 'online' ? '' : ' · history may be incomplete'}`;
 
   // ── Stats row
-  const latDays = days.filter(d => d.avg_latency != null);
-  const avgLat = latDays.length ? Math.round(latDays.reduce((a, d) => a + d.avg_latency, 0) / latDays.length) : null;
-  const minLat = latDays.length ? Math.min(...latDays.map(d => d.avg_latency)) : null;
-  const maxLat = latDays.length ? Math.max(...latDays.map(d => d.avg_latency)) : null;
-  const upDays = days.filter(d => d.status === 'operational').length;
-  const upPct = days.length ? ((upDays / days.length) * 100).toFixed(2) : null;
-
-  const latClass = avgLat == null ? '' : avgLat < 300 ? 'good' : avgLat < 700 ? '' : 'warn';
-  const upClass = upPct == null ? '' : upPct >= 99.9 ? 'good' : upPct >= 99 ? '' : 'warn';
+  const latDays = days.filter(d => d.avg_response_time_ms != null);
+  const samples = latDays.reduce((sum, day) => sum + (day.response_samples ?? 0), 0);
+  const total = latDays.reduce((sum, day) => sum + (day.response_time_sum_ms ?? 0), 0);
+  const avgLat = samples ? Math.round(total / samples) : null;
+  const minLat = latDays.length ? Math.min(...latDays.map(d => d.avg_response_time_ms)) : null;
+  const maxLat = latDays.length ? Math.max(...latDays.map(d => d.avg_response_time_ms)) : null;
+  const upPct = daysOperationalText(days);
 
   document.getElementById('hmStats').innerHTML = `
     <div class="hm-stat">
-      <div class="hm-stat-label">Avg latency</div>
-      <div class="hm-stat-value ${latClass}">${avgLat != null ? avgLat + '<small style="font-size:12px;font-weight:400;color:var(--dim)">ms</small>' : ','}</div>
+      <div class="hm-stat-label">Avg response</div>
+      <div class="hm-stat-value">${avgLat != null ? avgLat + '<small style="font-size:12px;font-weight:400;color:var(--dim)">ms</small>' : ','}</div>
     </div>
     <div class="hm-stat">
       <div class="hm-stat-label">Best day</div>
@@ -1017,26 +991,19 @@ function openHistoryModal(providerId) {
       <div class="hm-stat-value warn">${maxLat != null ? maxLat + '<small style="font-size:12px;font-weight:400;color:var(--dim)">ms</small>' : ','}</div>
     </div>
     <div class="hm-stat">
-      <div class="hm-stat-label">Uptime</div>
-      <div class="hm-stat-value ${upClass}">${upPct != null ? upPct + '<small style="font-size:12px;font-weight:400;color:var(--dim)">%</small>' : ','}</div>
+      <div class="hm-stat-label" title="Share of confirmed checks">Operational</div>
+      <div class="hm-stat-value">${upPct}</div>
     </div>`;
 
-  // ── Canvas latency chart
-  drawLatencyChart(days, p.color);
+  // ── Status endpoint response chart
+  drawResponseTimeChart(allDays, p.color);
 
   // ── Status timeline bars
-  const needed = 90 - days.length;
-  const padDays = Array(Math.max(0, needed)).fill({ status: 'unknown', date: '' });
-  const allDays = [...padDays, ...days];
-
   const tl = document.getElementById('hmTimeline');
   const tooltip = document.getElementById('hmTooltip');
 
   tl.innerHTML = allDays.map((d, i) => {
-    const cls = d.status === 'operational' ? 'op'
-      : d.status === 'degraded' ? 'mi'
-        : d.status === 'outage' ? 'ot'
-          : 'uk';
+    const cls = historyClass(d.status);
     return `<div class="hm-bar ${cls}" data-i="${i}"></div>`;
   }).join('');
 
@@ -1045,9 +1012,7 @@ function openHistoryModal(providerId) {
     const d = allDays[i];
     bar.addEventListener('mouseenter', e => {
       if (!d.date) return;
-      tooltip.textContent = d.date +
-        (d.status ? '  ·  ' + d.status.charAt(0).toUpperCase() + d.status.slice(1) : '') +
-        (d.avg_latency ? '  ·  ' + d.avg_latency + 'ms avg' : '');
+      tooltip.textContent = historyTooltip(d);
       tooltip.classList.add('show');
       positionTooltip(e);
     });
@@ -1082,8 +1047,8 @@ function positionTooltip(e) {
 }
 
 
-// ── Canvas latency area chart ─────────────────────────────
-function drawLatencyChart(days, providerColor) {
+// ── Status endpoint response area chart ─────────────────────────────
+function drawResponseTimeChart(days, providerColor) {
   const canvas = document.getElementById('historyCanvas');
   const dpr = window.devicePixelRatio || 1;
   const W = canvas.offsetWidth || canvas.parentElement.clientWidth || 800;
@@ -1103,17 +1068,18 @@ function drawLatencyChart(days, providerColor) {
   roundRect(ctx, 0, 0, W, H, 10);
   ctx.fill();
 
-  // data with latency only
+  // Only successful status-feed responses contribute measurement points.
   const latData = days
-    .map((d, i) => ({ i, val: d.avg_latency, date: d.date, status: d.status }))
+    .map((d, i) => ({ i, val: d.avg_response_time_ms, date: d.date, status: d.status }))
     .filter(d => d.val != null);
 
-  if (latData.length < 2) {
+  if (!latData.length) {
+    canvas.onmousemove = canvas.onmouseleave = null;
     // Not enough data ,  draw friendly message
     ctx.fillStyle = 'rgba(148,163,184,0.4)';
     ctx.font = '14px Inter, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Not enough data yet', W / 2, H / 2);
+    ctx.fillText('No response-time measurements', W / 2, H / 2);
     return;
   }
 
@@ -1144,11 +1110,12 @@ function drawLatencyChart(days, providerColor) {
 
   // ── Status band background (coloured regions per day)
   days.forEach((d, i) => {
-    if (!d.status || d.status === 'unsupported' || d.status === 'unknown') return;
-    const x0 = xOf(i);
-    const x1 = xOf(i + 1);
-    const col = d.status === 'operational' ? 'rgba(34,197,94,0.04)'
-      : d.status === 'degraded' ? 'rgba(245,158,11,0.08)'
+    if (!isConfirmed(d.status)) return;
+    const x0 = xOf(Math.max(0, i - 0.5));
+    const x1 = xOf(Math.min(days.length - 1, i + 0.5));
+    const tone = toneFor(d.status);
+    const col = tone === 'operational' ? 'rgba(34,197,94,0.04)'
+      : tone === 'degraded' ? 'rgba(245,158,11,0.08)'
         : 'rgba(239,68,68,0.10)';
     ctx.fillStyle = col;
     ctx.fillRect(x0, PAD.top, x1 - x0, cH);
@@ -1159,25 +1126,33 @@ function drawLatencyChart(days, providerColor) {
   grad.addColorStop(0, hexAlpha(providerColor, 0.35));
   grad.addColorStop(1, hexAlpha(providerColor, 0.0));
 
-  ctx.beginPath();
-  ctx.moveTo(xOf(latData[0].i), PAD.top + cH);  // baseline start
-  latData.forEach(d => ctx.lineTo(xOf(d.i), yOf(d.val)));
-  ctx.lineTo(xOf(latData[latData.length - 1].i), PAD.top + cH); // baseline end
-  ctx.closePath();
-  ctx.fillStyle = grad;
-  ctx.fill();
+  const segments = [];
+  for (const point of latData) {
+    const group = segments.at(-1);
+    if (group && point.i === group.at(-1).i + 1) group.push(point);
+    else segments.push([point]);
+  }
 
-  // ── Line
-  ctx.beginPath();
-  ctx.strokeStyle = providerColor;
-  ctx.lineWidth = 2.5;
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-  latData.forEach((d, idx) => {
-    if (idx === 0) ctx.moveTo(xOf(d.i), yOf(d.val));
-    else ctx.lineTo(xOf(d.i), yOf(d.val));
-  });
-  ctx.stroke();
+  for (const group of segments) {
+    const first = group[0];
+    const last = group.at(-1);
+    ctx.beginPath();
+    ctx.moveTo(xOf(first.i), PAD.top + cH);
+    group.forEach(d => ctx.lineTo(xOf(d.i), yOf(d.val)));
+    ctx.lineTo(xOf(last.i), PAD.top + cH);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+
+    ctx.beginPath();
+    ctx.moveTo(xOf(first.i), yOf(first.val));
+    group.slice(1).forEach(d => ctx.lineTo(xOf(d.i), yOf(d.val)));
+    ctx.strokeStyle = providerColor;
+    ctx.lineWidth = 2.5;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
 
   // ── Dots at each data point
   latData.forEach(d => {
@@ -1204,7 +1179,7 @@ function drawLatencyChart(days, providerColor) {
     const tip = document.getElementById('hmTooltip');
     tip.classList.remove('show');
     // Redraw to clear crosshair
-    drawLatencyChart(canvas._days, canvas._providerColor);
+    drawResponseTimeChart(canvas._days, canvas._providerColor);
   };
 }
 
@@ -1227,16 +1202,12 @@ function canvasHover(e) {
   if (!nearest || nearestDist > cW / totalSlots * 2) return;
 
   // Redraw to paint crosshair cleanly
-  drawLatencyChart(days, color);
+  drawResponseTimeChart(days, color);
 
-  const dpr = window.devicePixelRatio || 1;
   const ctx = canvas.getContext('2d');
-  ctx.scale(dpr, dpr);
-
   const yOf = v => PAD.top + cH - (v / maxV) * cH;
   const x = xOf(nearest.i);
   const y = yOf(nearest.val);
-  const H = canvas.height / dpr;
 
   // Vertical crosshair
   ctx.beginPath();
@@ -1259,7 +1230,7 @@ function canvasHover(e) {
 
   // Tooltip
   const tip = document.getElementById('hmTooltip');
-  tip.textContent = `${nearest.date}  ·  ${nearest.val}ms avg`;
+  tip.textContent = historyTooltip(days[nearest.i]);
   tip.classList.add('show');
   positionTooltip(e);
 }
@@ -1358,7 +1329,7 @@ function renderBestFor() {
   grid.innerHTML = BEST_FOR_CARDS.map(c => {
     const p = PROVIDERS.find(x => x.id === c.providerId);
     const s = state.statuses[c.providerId];
-    const stateClass = s ? s.state : 'checking';
+    const stateClass = toneFor(s?.state);
     return `
       <div class="bf-card" onclick="highlightProvider('${c.providerId}')" style="--bf-color:${c.color}">
         <div class="bf-icon">${c.icon}</div>
@@ -1393,14 +1364,14 @@ function renderSpeedBars() {
   if (!container) return;
 
   // Sort by TTFT ascending (fastest first)
-  const sorted = [...PROVIDERS].sort((a, b) => parseInt(a.typicalLatency) - parseInt(b.typicalLatency));
-  const maxMs = Math.max(...sorted.map(p => parseInt(p.typicalLatency)));
+  const sorted = [...PROVIDERS].sort((a, b) => parseInt(a.ttftEstimate) - parseInt(b.ttftEstimate));
+  const maxMs = Math.max(...sorted.map(p => parseInt(p.ttftEstimate)));
 
   container.innerHTML = sorted.map(p => {
-    const ms = parseInt(p.typicalLatency);
+    const ms = parseInt(p.ttftEstimate);
     const pct = (ms / maxMs) * 100;
     const s = state.statuses[p.id];
-    const stateClass = s ? s.state : 'checking';
+    const stateClass = toneFor(s?.state);
 
     const barColor = ms < 100 ? '#a78bfa'
       : ms < 400 ? '#22c55e'
@@ -1445,7 +1416,7 @@ function contextToK(str) {
 
 function statusOrder(id) {
   const s = state.statuses[id]?.state;
-  return s === 'operational' ? 0 : s === 'degraded' ? 1 : s === 'outage' ? 2 : 3;
+  return ['operational', 'degraded', 'outage', 'unknown'].indexOf(toneFor(s));
 }
 
 function sortTable(col, th) {
@@ -1469,8 +1440,11 @@ function renderCompareTable() {
   if (col) {
     rows.sort((a, b) => {
       let va, vb;
-      if (col === 'ttft') { va = parseInt(a.typicalLatency); vb = parseInt(b.typicalLatency); }
-      else if (col === 'uptime') { va = a.uptime90; vb = b.uptime90; }
+      if (col === 'ttft') { va = parseInt(a.ttftEstimate); vb = parseInt(b.ttftEstimate); }
+      else if (col === 'uptime') {
+        va = confirmedOperationalPercent(recentDays(a.backendId)) ?? -1;
+        vb = confirmedOperationalPercent(recentDays(b.backendId)) ?? -1;
+      }
       else if (col === 'context') { va = contextToK(a.contextWindow); vb = contextToK(b.contextWindow); }
       else if (col === 'status') { va = statusOrder(a.id); vb = statusOrder(b.id); }
       else { va = 0; vb = 0; }
@@ -1480,11 +1454,10 @@ function renderCompareTable() {
 
   tbody.innerHTML = rows.map(p => {
     const s = state.statuses[p.id];
-    const stateLabel = s ? s.label : '–';
-    const stateClass = s ? s.state : 'checking';
+    const stateLabel = labelFor(s?.state);
+    const stateClass = toneFor(s?.state);
 
-    const upClass = p.uptime90 >= 99.9 ? 'good' : p.uptime90 >= 99.5 ? '' : 'warn';
-    const ms = parseInt(p.typicalLatency);
+    const ms = parseInt(p.ttftEstimate);
     const ttftClass = ms < 100 ? 'speed-fastest-text' : ms < 400 ? 'good' : ms < 700 ? 'warn' : 'bad';
 
     const freePill = p.freeTier === true ? '<span class="ct-pill free">✓ Free</span>'
@@ -1501,8 +1474,8 @@ function renderCompareTable() {
           <small>${p.models.split('·')[0].trim()}</small>
         </td>
         <td><span class="ct-badge ${stateClass}">${stateLabel}</span></td>
-        <td class="mono ${ttftClass}">${p.typicalLatency}ms</td>
-        <td class="mono ${upClass}">${p.uptime90}%</td>
+        <td class="mono ${ttftClass}">${p.ttftEstimate}ms</td>
+        <td class="mono">${daysOperationalText(recentDays(p.backendId))}</td>
         <td class="mono">${p.contextWindow}</td>
         <td>${freePill}</td>
         <td>${topFeatures}</td>
@@ -1520,16 +1493,16 @@ function renderIncidentLog() {
   const incidents = [];
 
   PROVIDERS.forEach(p => {
-    const days = state.history[p.backendId] || [];
+    const days = recentDays(p.backendId);
     days.forEach(d => {
-      if (d.status === 'degraded' || d.status === 'outage') {
+      if (['degraded', 'outage'].includes(toneFor(d.status))) {
         incidents.push({
           date: d.date,
           provider: p.name,
           providerId: p.id,
           color: p.color,
           status: d.status,
-          latency: d.avg_latency,
+          responseTime: d.avg_response_time_ms,
         });
       }
     });
@@ -1541,7 +1514,7 @@ function renderIncidentLog() {
         <span class="incident-empty-icon">✅</span>
         <div>
           <strong>No incidents recorded</strong>
-          <p>All providers have been operational across the tracked window.</p>
+          <p>${state.historyTransport === 'online' ? 'No incidents appear in the available observations.' : 'History is unavailable or incomplete.'}</p>
         </div>
       </div>`;
     return;
@@ -1551,10 +1524,11 @@ function renderIncidentLog() {
   incidents.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const recent = incidents.slice(0, 20);
 
-  container.innerHTML = recent.map(inc => {
-    const cls = inc.status === 'outage' ? 'inc-outage' : 'inc-degraded';
-    const label = inc.status === 'outage' ? '🔴 Outage' : '🟡 Degraded';
-    const lat = inc.latency ? ` · ${inc.latency}ms avg` : '';
+  const notice = state.historyTransport === 'online' ? '' : '<p class="status-caveat">History unavailable · showing saved observations</p>';
+  container.innerHTML = notice + recent.map(inc => {
+    const cls = toneFor(inc.status) === 'outage' ? 'inc-outage' : 'inc-degraded';
+    const label = labelFor(inc.status);
+    const lat = inc.responseTime == null ? '' : ` · ${inc.responseTime} ms avg status response`;
     return `
       <div class="incident-row ${cls}" onclick="highlightProvider('${inc.providerId}')">
         <div class="inc-date">${inc.date || '–'}</div>
@@ -1567,5 +1541,5 @@ function renderIncidentLog() {
   }).join('');
 }
 
-// Init is called here — after ALL const declarations (BEST_FOR_CARDS etc.) are initialized.
+// Init is called here – after ALL const declarations (BEST_FOR_CARDS etc.) are initialized.
 init();

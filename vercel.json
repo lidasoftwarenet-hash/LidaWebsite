@@ -1,6 +1,11 @@
 {
   "buildCommand": "npm --prefix it-academy ci && npm --prefix it-academy run build && node scripts/prepare-vercel-output.mjs",
   "outputDirectory": ".vercel-output",
+  "git": {
+    "deploymentEnabled": {
+      "fix/ai-status-reliability": false
+    }
+  },
   "proxy": {
     "entrypoint": "proxy.js",
     "matcher": ["/it-academy", "/it-academy/:path*"]
