@@ -1468,6 +1468,42 @@
         display: none;
       }
     }
+
+    /* Source health indicator */
+    .src-health-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 0;
+      font-size: 11px;
+    }
+    .src-health-row:not(:last-child) {
+      border-bottom: 1px solid var(--border);
+    }
+    .src-health-dot {
+      font-size: 9px;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+    .src-health-name {
+      flex: 1;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .src-health-status {
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
+    }
+    .src-health-age {
+      color: var(--dim);
+      font-size: 10px;
+      flex-shrink: 0;
+      min-width: 22px;
+      text-align: right;
+    }
   </style>
 <script src="/analytics.js" defer></script>
   <script src="/components/site-footer-v2.js" defer></script>
@@ -1620,6 +1656,17 @@
         </div>
       </div>
 
+      <div class="sidebar-card" id="sourceHealthCard" style="display:none">
+        <div class="sidebar-title">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <circle cx="8" cy="8" r="6"/>
+            <path d="M5 8l2 2 4-4"/>
+          </svg>
+          Sources
+        </div>
+        <div id="sourceHealthList"></div>
+      </div>
+
       <div class="sidebar-card">
         <div class="sidebar-title">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -1725,9 +1772,25 @@
     /* ── Constants ── */
     const CACHE_KEY = 'lida_devnews_v5';
     const CACHE_KEY_LIVE = 'lida_devnews_live_v5';
+    const CACHE_KEY_PREFIX = 'lida_devnews_src_v1_'; // per-source independent cache prefix
     const CACHE_TTL = 24 * 60 * 60 * 1000; // daily: HN, DEV.to, GitHub, Lobste.rs
     const CACHE_TTL_LIVE = 30 * 60 * 1000;       // 30 min: RSS feeds, Reddit
     const PAGE_SIZE = 20;
+
+    // Tracking-only URL parameters that do not identify content.
+    // Stripped during normalization to prevent false deduplication of distinct articles.
+    const TRACKING_PARAMS = new Set([
+      'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content',
+      'utm_id', 'utm_reader', 'utm_name', 'utm_cid', 'utm_sz',
+      'fbclid', 'gclid', 'msclkid', 'twclid', 'li_fat_id',
+      '_ga', '_gl', 'mc_cid', 'mc_eid',
+    ]);
+
+    const SOURCE_LABELS = {
+      hn: 'Hacker News', devto: 'DEV.to', github: 'GitHub',
+      lobsters: 'Lobste.rs', verge: 'The Verge', techcrunch: 'TechCrunch',
+      ars: 'Ars Technica', wired: 'Wired', reddit: 'Reddit',
+    };
 
     const FILTER_KEYWORDS = {
       all: null,
@@ -1803,6 +1866,9 @@
     let currentFilter = 'all';
     let cacheTs = null;
     let shownCount = PAGE_SIZE;
+    let isRefreshing = false;         // prevents overlapping concurrent refreshes
+    let autoRefreshTimer = null;      // handle for the scheduled auto-refresh
+    let sourceHealthState = {};       // per-source status after each load
 
     /* ── Helpers ── */
     function timeAgo(sec) {
@@ -1822,8 +1888,77 @@
       if (!url) return null;
       try {
         const u = new URL(url);
-        return (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '').toLowerCase();
-      } catch { return null; }
+        // Strip fragment — fragments identify client-side state, not server content
+        u.hash = '';
+        // Remove known tracking-only parameters.
+        // Content-identifying query params (e.g., article IDs, slugs) are preserved.
+        for (const key of [...u.searchParams.keys()]) {
+          if (TRACKING_PARAMS.has(key.toLowerCase()) || /^utm_/i.test(key)) {
+            u.searchParams.delete(key);
+          }
+        }
+        // Normalize trailing slash without altering path case.
+        // URL paths can be case-sensitive (e.g., GitHub repo names).
+        const path = u.pathname.replace(/\/$/, '') || '/';
+        // Lowercase hostname only, not the path
+        return u.hostname.replace(/^www\./, '').toLowerCase() + path + u.search;
+      } catch {
+        return null;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function classifyFetchError(error) {
+      if (!error) return 'network';
+      const name = error.name || '';
+      if (name === 'AbortError' || name === 'TimeoutError') return 'timeout';
+      return 'network';
+    }
+
+    // Per-source cache: saves a successful result independently of the combined cache.
+    // Never overwrites with empty results so a failed fetch cannot evict valid data.
+    function saveSourceCache(key, articles) {
+      if (!articles || !articles.length) return;
+      try {
+        localStorage.setItem(CACHE_KEY_PREFIX + key, JSON.stringify({ ts: Date.now(), stories: articles }));
+      } catch { }
+    }
+
+    function loadSourceCache(key) {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY_PREFIX + key);
+        if (!raw) return null;
+        const cached = JSON.parse(raw);
+        if (!cached || !Array.isArray(cached.stories)) return null;
+        return cached; // { ts, stories }
+      } catch {
+        return null;
+      }
+    }
+
+    // Resolves a source: uses fresh fetch result when available, falls back to per-source
+    // stale cache when the fetch failed so a single unavailable source never empties the feed.
+    function resolveSource(key, result) {
+      if (result.ok && result.articles.length) {
+        saveSourceCache(key, result.articles);
+        sourceHealthState[key] = { ok: true, articles: result.articles, errorType: null, fetchedAt: Date.now(), stale: false };
+        return result.articles;
+      }
+      const staleCache = loadSourceCache(key);
+      if (staleCache && staleCache.stories.length) {
+        sourceHealthState[key] = { ok: false, articles: staleCache.stories, errorType: result.errorType, fetchedAt: staleCache.ts, stale: true };
+        return staleCache.stories;
+      }
+      sourceHealthState[key] = { ok: false, articles: [], errorType: result.errorType, fetchedAt: null, stale: false };
+      return [];
     }
     function getTag(title) {
       const t = title.toLowerCase();
@@ -1905,17 +2040,18 @@
       const commentsLabel = item.source === 'github' ? `${comments} forks` : `${comments} comment${comments !== 1 ? 's' : ''}`;
       const scoreLabel = item.source === 'github' ? 'stars' : item.source === 'devto' ? 'reactions' : item.source === 'reddit' ? 'upvotes' : 'pts';
 
+      const safeTitle = escapeHtml(item.title);
       return `
-      <div class="news-card${isHot ? ' hot' : ''}" data-id="${item.id}" tabindex="0" role="button" aria-label="Read: ${item.title.replace(/"/g, '&quot;')}">
+      <div class="news-card${isHot ? ' hot' : ''}" data-id="${item.id}" tabindex="0" role="button" aria-label="Read: ${safeTitle}">
         <span class="news-rank">${rank}</span>
         <div class="news-body">
           <div class="news-tags">
             <span class="source-badge ${src.cls}${src.live ? ' live-src' : ''}">${src.label}</span>
             ${isHot ? '<span class="hot-badge">🔥 Hot</span>' : ''}
-            ${tag ? `<span class="tag-pill">${tag}</span>` : ''}
-            <span class="news-domain">${domain}</span>
+            ${tag ? `<span class="tag-pill">${escapeHtml(tag)}</span>` : ''}
+            <span class="news-domain">${escapeHtml(domain)}</span>
           </div>
-          <div class="news-title">${item.title}</div>
+          <div class="news-title">${safeTitle}</div>
           <div class="news-meta">
             <span class="news-meta-item date" title="${absDate}">
               <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M5 2v2M11 2v2M2 7h12"/></svg>
@@ -2021,240 +2157,405 @@
     async function fetchStory(id) {
       try {
         const r = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, { signal: AbortSignal.timeout(5000) });
+        if (!r.ok) return null;
         return await r.json();
       } catch { return null; }
     }
 
+    // Each fetch function returns { ok: boolean, articles: [], errorType: string|null }.
+    // This allows loadFeed to distinguish between "no articles" and "fetch failed",
+    // and to fall back to per-source stale cache on failure without breaking the feed.
+
     async function fetchHN(endpoint) {
       try {
         const r = await fetch(`https://hacker-news.firebaseio.com/v0/${endpoint}.json`, { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) return { ok: false, articles: [], errorType: r.status === 429 ? 'rate_limit' : 'http_error' };
         const ids = await r.json();
+        if (!Array.isArray(ids)) return { ok: false, articles: [], errorType: 'invalid_response' };
         const batch = await Promise.all(ids.slice(0, 60).map(fetchStory));
-        return batch.filter(Boolean).filter(s => s.title && s.score > 5).map(s => ({
+        const articles = batch.filter(Boolean).filter(s => s.title && s.score > 5).map(s => ({
           id: s.id, title: s.title, url: s.url || null,
           score: s.score, time: s.time, descendants: s.descendants || 0,
           source: 'hn',
         }));
-      } catch { return []; }
+        return { ok: true, articles };
+      } catch (e) {
+        return { ok: false, articles: [], errorType: classifyFetchError(e) };
+      }
     }
 
     async function fetchDevTo() {
       try {
         const r = await fetch('https://dev.to/api/articles?top=1&per_page=30', { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) return { ok: false, articles: [], errorType: r.status === 429 ? 'rate_limit' : 'http_error' };
         const articles = await r.json();
-        return articles.filter(a => a.title && a.positive_reactions_count > 10).map(a => ({
-          id: `devto-${a.id}`, title: a.title, url: a.url,
-          score: a.positive_reactions_count,
-          time: Math.floor(new Date(a.published_at).getTime() / 1000),
-          descendants: a.comments_count || 0, source: 'devto',
-        }));
-      } catch { return []; }
+        if (!Array.isArray(articles)) return { ok: false, articles: [], errorType: 'invalid_response' };
+        return {
+          ok: true,
+          articles: articles.filter(a => a.title && a.positive_reactions_count > 10).map(a => ({
+            id: `devto-${a.id}`, title: a.title, url: a.url,
+            score: a.positive_reactions_count,
+            time: Math.floor(new Date(a.published_at).getTime() / 1000),
+            descendants: a.comments_count || 0, source: 'devto',
+          })),
+        };
+      } catch (e) {
+        return { ok: false, articles: [], errorType: classifyFetchError(e) };
+      }
     }
 
     async function fetchGithubTrending() {
       try {
         const r = await fetch('https://gh-trending-api.vercel.app/repositories?since=daily', { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) return { ok: false, articles: [], errorType: r.status === 429 ? 'rate_limit' : 'http_error' };
         const repos = await r.json();
-        if (!Array.isArray(repos)) return [];
+        if (!Array.isArray(repos)) return { ok: false, articles: [], errorType: 'invalid_response' };
         const now = Math.floor(Date.now() / 1000);
-        return repos.slice(0, 20).map((repo, i) => ({
-          id: `gh-${repo.author}-${repo.name}`,
-          title: `${repo.author}/${repo.name}${repo.description ? ': ' + repo.description : ''}`,
-          url: repo.url || `https://github.com/${repo.author}/${repo.name}`,
-          score: repo.stars || (500 - i * 20),
-          time: now - 3600 * (i + 1),
-          descendants: repo.forks || 0, source: 'github',
-        }));
-      } catch { return []; }
+        return {
+          ok: true,
+          articles: repos.slice(0, 20).map((repo, i) => ({
+            id: `gh-${repo.author}-${repo.name}`,
+            title: `${repo.author}/${repo.name}${repo.description ? ': ' + repo.description : ''}`,
+            url: repo.url || `https://github.com/${repo.author}/${repo.name}`,
+            score: repo.stars || (500 - i * 20),
+            time: now - 3600 * (i + 1),
+            descendants: repo.forks || 0, source: 'github',
+          })),
+        };
+      } catch (e) {
+        return { ok: false, articles: [], errorType: classifyFetchError(e) };
+      }
     }
 
     async function fetchLobsters() {
       try {
         const r = await fetch('https://lobste.rs/hottest.json', { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) return { ok: false, articles: [], errorType: r.status === 429 ? 'rate_limit' : 'http_error' };
         const stories = await r.json();
-        if (!Array.isArray(stories)) return [];
-        return stories.slice(0, 25).map(s => ({
-          id: `lobsters-${s.short_id}`,
-          title: s.title,
-          url: s.url || `https://lobste.rs/s/${s.short_id}`,
-          score: s.score || 0,
-          time: Math.floor(new Date(s.created_at).getTime() / 1000),
-          descendants: s.comment_count || 0,
-          source: 'lobsters',
-        })).filter(s => s.title && s.time > 0);
-      } catch { return []; }
+        if (!Array.isArray(stories)) return { ok: false, articles: [], errorType: 'invalid_response' };
+        return {
+          ok: true,
+          articles: stories.slice(0, 25).map(s => ({
+            id: `lobsters-${s.short_id}`,
+            title: s.title,
+            url: s.url || `https://lobste.rs/s/${s.short_id}`,
+            score: s.score || 0,
+            time: Math.floor(new Date(s.created_at).getTime() / 1000),
+            descendants: s.comment_count || 0,
+            source: 'lobsters',
+          })).filter(s => s.title && s.time > 0),
+        };
+      } catch (e) {
+        return { ok: false, articles: [], errorType: classifyFetchError(e) };
+      }
     }
 
-    // RSS via rss2json (free, CORS-open, no key needed for basic use)
+    // RSS via rss2json (free, CORS-open, no API key required for basic use).
+    // Note: the free tier applies rate limits; http_error or rate_limit errorType is returned
+    // when the bridge reports an error rather than throwing an exception.
     async function fetchRSS(feedUrl, sourceKey) {
       try {
         const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}&count=15`;
         const r = await fetch(api, { signal: AbortSignal.timeout(8000) });
+        if (!r.ok) return { ok: false, articles: [], errorType: r.status === 429 ? 'rate_limit' : 'http_error' };
         const data = await r.json();
-        if (data.status !== 'ok' || !data.items) return [];
-        return data.items.map(item => ({
-          id: `${sourceKey}-${btoa(item.link || item.title).slice(0, 12)}`,
-          title: item.title.replace(/&amp;/g, '&').replace(/&#\d+;/g, '').trim(),
-          url: item.link || null,
-          score: 0, // RSS has no score — sort by time
-          time: Math.floor(new Date(item.pubDate).getTime() / 1000),
-          descendants: 0, source: sourceKey,
-        })).filter(s => s.title && s.time > 0);
-      } catch { return []; }
+        if (!data || typeof data !== 'object') return { ok: false, articles: [], errorType: 'invalid_response' };
+        if (data.status !== 'ok' || !Array.isArray(data.items)) {
+          return { ok: false, articles: [], errorType: data.status === 'error' ? 'unavailable' : 'invalid_response' };
+        }
+        return {
+          ok: true,
+          articles: data.items.map(item => ({
+            id: `${sourceKey}-${btoa(item.link || item.title).slice(0, 12)}`,
+            title: item.title.replace(/&amp;/g, '&').replace(/&#\d+;/g, '').trim(),
+            url: item.link || null,
+            score: 0, // RSS has no score — sorted by recency instead
+            time: Math.floor(new Date(item.pubDate).getTime() / 1000),
+            descendants: 0, source: sourceKey,
+          })).filter(s => s.title && s.time > 0),
+        };
+      } catch (e) {
+        return { ok: false, articles: [], errorType: classifyFetchError(e) };
+      }
     }
 
+    // Note: browsers enforce the Fetch spec "forbidden header" list, which includes User-Agent.
+    // A custom User-Agent header set here will be silently ignored by the browser.
+    // The Accept header is included to signal JSON preference to Reddit's CDN.
     async function fetchReddit(subreddit) {
       try {
         const r = await fetch(`https://www.reddit.com/r/${subreddit}/hot.json?limit=20`, {
-          headers: {
-            'Accept': 'application/json',
-            'User-Agent': 'LidaDevNews/2.0 (https://www.lidasoftware.online/dev-news.html)',
-          },
+          headers: { 'Accept': 'application/json' },
           signal: AbortSignal.timeout(8000),
         });
+        if (!r.ok) return { ok: false, articles: [], errorType: r.status === 429 ? 'rate_limit' : r.status === 403 ? 'unavailable' : 'http_error' };
         const data = await r.json();
-        return data.data.children
-          .map(c => c.data)
-          .filter(p => !p.stickied && p.title && p.score > 50)
-          .map(p => ({
-            id: `reddit-${p.id}`,
-            title: p.title,
-            url: p.url && !p.url.includes('reddit.com') ? p.url : `https://reddit.com${p.permalink}`,
-            score: p.score,
-            time: Math.floor(p.created_utc),
-            descendants: p.num_comments || 0,
-            source: 'reddit',
-          }));
-      } catch { return []; }
+        if (!data || !data.data || !Array.isArray(data.data.children)) {
+          return { ok: false, articles: [], errorType: 'invalid_response' };
+        }
+        return {
+          ok: true,
+          articles: data.data.children
+            .map(c => c.data)
+            .filter(p => !p.stickied && p.title && p.score > 50)
+            .map(p => ({
+              id: `reddit-${p.id}`,
+              title: p.title,
+              url: p.url && !p.url.includes('reddit.com') ? p.url : `https://reddit.com${p.permalink}`,
+              score: p.score,
+              time: Math.floor(p.created_utc),
+              descendants: p.num_comments || 0,
+              source: 'reddit',
+            })),
+        };
+      } catch (e) {
+        return { ok: false, articles: [], errorType: classifyFetchError(e) };
+      }
     }
 
     /* ── Two-tier load ── */
     async function loadFeed(force = false) {
+      // Prevent overlapping concurrent executions (e.g., rapid double-click on Refresh)
+      if (isRefreshing) return;
+      isRefreshing = true;
+
+      // Cancel any pending auto-refresh to avoid scheduling a second concurrent run
+      if (autoRefreshTimer !== null) {
+        clearTimeout(autoRefreshTimer);
+        autoRefreshTimer = null;
+      }
+
       const btn = document.getElementById('refreshBtn');
       btn.classList.add('spinning');
 
-      // --- TIER 1: daily sources (HN + DEV.to + GitHub) ---
-      let dailyStories = [];
-      if (!force) {
-        try {
-          const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
-          if (cached && Date.now() - cached.ts < CACHE_TTL) {
-            dailyStories = cached.stories;
-            cacheTs = cached.ts;
+      try {
+        // --- TIER 1: daily sources (HN, DEV.to, GitHub, Lobste.rs) ---
+        let dailyStories = [];
+        if (!force) {
+          try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+            if (cached && cached.stories && Date.now() - cached.ts < CACHE_TTL) {
+              dailyStories = cached.stories;
+              cacheTs = cached.ts;
+              // Reconstruct per-source health from individual caches when using combined cache
+              ['hn', 'devto', 'github', 'lobsters'].forEach(key => {
+                const sc = loadSourceCache(key);
+                if (sc) sourceHealthState[key] = { ok: true, articles: sc.stories, errorType: null, fetchedAt: sc.ts, stale: Date.now() - sc.ts > CACHE_TTL };
+              });
+            }
+          } catch { }
+        }
+
+        if (!dailyStories.length) {
+          const [hnTopResult, hnBestResult, devtoResult, githubResult, lobstersResult] = await Promise.all([
+            fetchHN('topstories'), fetchHN('beststories'), fetchDevTo(), fetchGithubTrending(), fetchLobsters(),
+          ]);
+
+          // Treat both HN endpoints as a single logical source
+          const hnCombined = {
+            ok: hnTopResult.ok || hnBestResult.ok,
+            articles: [...hnTopResult.articles, ...hnBestResult.articles],
+            errorType: (hnTopResult.ok || hnBestResult.ok) ? null : (hnTopResult.errorType || hnBestResult.errorType),
+          };
+
+          const resolvedHn = resolveSource('hn', hnCombined);
+          const resolvedDevto = resolveSource('devto', devtoResult);
+          const resolvedGithub = resolveSource('github', githubResult);
+          const resolvedLobsters = resolveSource('lobsters', lobstersResult);
+
+          const seenIds = new Set();
+          const seenUrls = new Set();
+          for (const s of [...resolvedHn, ...resolvedDevto, ...resolvedGithub, ...resolvedLobsters]) {
+            const normUrl = normalizeUrl(s.url);
+            if (!seenIds.has(s.id) && (!normUrl || !seenUrls.has(normUrl))) {
+              seenIds.add(s.id);
+              if (normUrl) seenUrls.add(normUrl);
+              dailyStories.push(s);
+            }
           }
-        } catch { }
-      }
-      if (!dailyStories.length) {
-        const [hnTop, hnBest, devto, github, lobsters] = await Promise.all([
-          fetchHN('topstories'), fetchHN('beststories'), fetchDevTo(), fetchGithubTrending(), fetchLobsters(),
-        ]);
-        const seenIds = new Set();
-        const seenUrls = new Set();
-        for (const s of [...hnTop, ...hnBest, ...devto, ...github, ...lobsters]) {
+
+          // Only overwrite the combined cache when we have substantive results.
+          // A failed fetch must not evict the previous good combined cache.
+          if (dailyStories.length) {
+            cacheTs = Date.now();
+            try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: cacheTs, stories: dailyStories })); } catch { }
+          } else if (force) {
+            // All sources failed during a forced refresh — recover from previous combined cache
+            // rather than showing an empty feed with valid stale data available
+            try {
+              const prev = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+              if (prev && prev.stories && prev.stories.length) {
+                dailyStories = prev.stories;
+                cacheTs = prev.ts;
+              }
+            } catch { }
+          }
+        }
+
+        // --- TIER 2: live sources (RSS + Reddit, 30-min cache) ---
+        let liveStories = [];
+        if (!force) {
+          try {
+            const cached = JSON.parse(localStorage.getItem(CACHE_KEY_LIVE) || 'null');
+            if (cached && cached.stories && Date.now() - cached.ts < CACHE_TTL_LIVE) {
+              liveStories = cached.stories;
+              ['verge', 'techcrunch', 'ars', 'wired', 'reddit'].forEach(key => {
+                const sc = loadSourceCache(key);
+                if (sc) sourceHealthState[key] = { ok: true, articles: sc.stories, errorType: null, fetchedAt: sc.ts, stale: Date.now() - sc.ts > CACHE_TTL_LIVE };
+              });
+            }
+          } catch { }
+        }
+
+        if (!liveStories.length) {
+          const [vergeResult, techcrunchResult, arsResult, wiredResult,
+                 redditProgResult, redditMlResult, redditLlmResult] = await Promise.all([
+            fetchRSS('https://www.theverge.com/rss/index.xml', 'verge'),
+            fetchRSS('https://techcrunch.com/feed/', 'techcrunch'),
+            fetchRSS('https://feeds.arstechnica.com/arstechnica/technology', 'ars'),
+            fetchRSS('https://www.wired.com/feed/rss', 'wired'),
+            fetchReddit('programming'),
+            fetchReddit('MachineLearning'),
+            fetchReddit('LocalLLaMA'),
+          ]);
+
+          // Merge the three Reddit subreddits into a single logical source for health display
+          const redditCombined = {
+            ok: redditProgResult.ok || redditMlResult.ok || redditLlmResult.ok,
+            articles: [...redditProgResult.articles, ...redditMlResult.articles, ...redditLlmResult.articles],
+            errorType: (redditProgResult.ok || redditMlResult.ok || redditLlmResult.ok) ? null
+              : (redditProgResult.errorType || redditMlResult.errorType || redditLlmResult.errorType),
+          };
+
+          const resolvedVerge = resolveSource('verge', vergeResult);
+          const resolvedTechcrunch = resolveSource('techcrunch', techcrunchResult);
+          const resolvedArs = resolveSource('ars', arsResult);
+          const resolvedWired = resolveSource('wired', wiredResult);
+          const resolvedReddit = resolveSource('reddit', redditCombined);
+
+          const seenLive = new Set();
+          const seenLiveUrls = new Set();
+          for (const s of [...resolvedVerge, ...resolvedTechcrunch, ...resolvedArs, ...resolvedWired, ...resolvedReddit]) {
+            const normUrl = normalizeUrl(s.url);
+            if (!seenLive.has(s.id) && (!normUrl || !seenLiveUrls.has(normUrl))) {
+              seenLive.add(s.id);
+              if (normUrl) seenLiveUrls.add(normUrl);
+              liveStories.push(s);
+            }
+          }
+
+          if (liveStories.length) {
+            try { localStorage.setItem(CACHE_KEY_LIVE, JSON.stringify({ ts: Date.now(), stories: liveStories })); } catch { }
+          } else if (force) {
+            try {
+              const prev = JSON.parse(localStorage.getItem(CACHE_KEY_LIVE) || 'null');
+              if (prev && prev.stories && prev.stories.length) liveStories = prev.stories;
+            } catch { }
+          }
+        }
+
+        // --- Merge & rank ---
+        const now = Math.floor(Date.now() / 1000);
+        // Give RSS/Reddit stories a recency-based pseudo-score for ranking
+        liveStories = liveStories.map(s => ({
+          ...s,
+          score: s.score > 0 ? s.score : Math.max(1, Math.round(500 - (now - s.time) / 120)),
+        }));
+
+        const allMerged = [...liveStories, ...dailyStories];
+        const seenFinal = new Set();
+        const seenFinalUrls = new Set();
+        const deduped = [];
+        for (const s of allMerged) {
           const normUrl = normalizeUrl(s.url);
-          if (!seenIds.has(s.id) && (!normUrl || !seenUrls.has(normUrl))) {
-            seenIds.add(s.id);
-            if (normUrl) seenUrls.add(normUrl);
-            dailyStories.push(s);
+          if (!seenFinal.has(s.id) && (!normUrl || !seenFinalUrls.has(normUrl))) {
+            seenFinal.add(s.id);
+            if (normUrl) seenFinalUrls.add(normUrl);
+            deduped.push(s);
           }
         }
-        cacheTs = Date.now();
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: cacheTs, stories: dailyStories })); } catch { }
-      }
 
-      // --- TIER 2: live sources (RSS + Reddit, 30-min cache) ---
-      let liveStories = [];
-      if (!force) {
-        try {
-          const cached = JSON.parse(localStorage.getItem(CACHE_KEY_LIVE) || 'null');
-          if (cached && Date.now() - cached.ts < CACHE_TTL_LIVE) {
-            liveStories = cached.stories;
-          }
-        } catch { }
-      }
-      if (!liveStories.length) {
-        const [verge, techcrunch, ars, wired, redditProg, redditML, redditLocalLLM] = await Promise.all([
-          fetchRSS('https://www.theverge.com/rss/index.xml', 'verge'),
-          fetchRSS('https://techcrunch.com/feed/', 'techcrunch'),
-          fetchRSS('https://feeds.arstechnica.com/arstechnica/technology', 'ars'),
-          fetchRSS('https://www.wired.com/feed/rss', 'wired'),
-          fetchReddit('programming'),
-          fetchReddit('MachineLearning'),
-          fetchReddit('LocalLLaMA'),
-        ]);
-        const seenLive = new Set();
-        const seenLiveUrls = new Set();
-        for (const s of [...verge, ...techcrunch, ...ars, ...wired, ...redditProg, ...redditML, ...redditLocalLLM]) {
-          const normUrl = normalizeUrl(s.url);
-          if (!seenLive.has(s.id) && (!normUrl || !seenLiveUrls.has(normUrl))) {
-            seenLive.add(s.id);
-            if (normUrl) seenLiveUrls.add(normUrl);
-            liveStories.push(s);
-          }
+        let relevant = deduped.filter(s => isRelevant(s.title));
+        if (relevant.length < 15) relevant = deduped;
+
+        // Sort: recent stories (< 6h) by time descending; older stories by score descending
+        relevant.sort((a, b) => {
+          const aRecent = (now - a.time) < 21600;
+          const bRecent = (now - b.time) < 21600;
+          if (aRecent && !bRecent) return -1;
+          if (!aRecent && bRecent) return 1;
+          if (aRecent && bRecent) return b.time - a.time;
+          return b.score - a.score;
+        });
+
+        allStories = relevant.slice(0, 80);
+        if (!cacheTs) cacheTs = Date.now();
+
+        if (allStories.length) {
+          applyFilter(currentFilter);
+          buildTicker(allStories);
+          buildTopics(allStories);
+          if (force) showToast('Feed refreshed ✓');
+        } else {
+          document.getElementById('newsGrid').innerHTML = `<div class="feed-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          Could not reach any news sources.<br/>Check your connection.
+          </div>`;
+          document.getElementById('loadMoreBtn').style.display = 'none';
         }
-        try { localStorage.setItem(CACHE_KEY_LIVE, JSON.stringify({ ts: Date.now(), stories: liveStories })); } catch { }
-      }
 
-      // --- Merge & rank ---
-      const now = Math.floor(Date.now() / 1000);
-      // Normalize RSS/Reddit scores using recency (newer = higher pseudo-score)
-      liveStories = liveStories.map(s => ({
-        ...s,
-        score: s.score > 0 ? s.score : Math.max(1, Math.round(500 - (now - s.time) / 120)),
-      }));
+        setLabel(cacheTs);
+        buildSourceHealth(sourceHealthState);
 
-      const allMerged = [...liveStories, ...dailyStories];
-      const seenFinal = new Set();
-      const seenFinalUrls = new Set();
-      const deduped = [];
-      for (const s of allMerged) {
-        const normUrl = normalizeUrl(s.url);
-        if (!seenFinal.has(s.id) && (!normUrl || !seenFinalUrls.has(normUrl))) {
-          seenFinal.add(s.id);
-          if (normUrl) seenFinalUrls.add(normUrl);
-          deduped.push(s);
+      } catch (unexpectedError) {
+        // Unexpected error in the merge or render phase — ensure spinner is reset
+        // and do not replace the existing feed if one is already displayed
+        if (!allStories.length) {
+          document.getElementById('newsGrid').innerHTML = `<div class="feed-empty">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          An unexpected error occurred.<br/>Check your connection.
+          </div>`;
         }
+      } finally {
+        btn.classList.remove('spinning');
+        isRefreshing = false;
+        // Always reschedule auto-refresh; clear any stale timer first
+        if (autoRefreshTimer !== null) clearTimeout(autoRefreshTimer);
+        autoRefreshTimer = setTimeout(() => loadFeed(true), CACHE_TTL_LIVE);
       }
-
-      let relevant = deduped.filter(s => isRelevant(s.title));
-      if (relevant.length < 15) relevant = deduped;
-
-      // Sort: live/recent first within last 6h, then by score
-      relevant.sort((a, b) => {
-        const aRecent = (now - a.time) < 21600;
-        const bRecent = (now - b.time) < 21600;
-        if (aRecent && !bRecent) return -1;
-        if (!aRecent && bRecent) return 1;
-        if (aRecent && bRecent) return b.time - a.time; // newest first among live
-        return b.score - a.score;
-      });
-
-      allStories = relevant.slice(0, 80);
-      if (!cacheTs) cacheTs = Date.now();
-
-      if (!allStories.length) {
-        document.getElementById('newsGrid').innerHTML = `<div class="feed-empty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-        Could not reach any news sources.<br/>Check your connection.
-      </div>`;
-        btn.classList.remove('spinning'); return;
-      }
-
-      applyFilter(currentFilter); buildTicker(allStories); buildTopics(allStories);
-      setLabel(cacheTs); btn.classList.remove('spinning');
-      if (force) showToast('Feed refreshed ✓');
-
-      // Schedule next live refresh in 30 min
-      if (!force) setTimeout(() => loadFeed(true), CACHE_TTL_LIVE);
     }
 
     function setLabel(ts) {
+      if (!ts) return;
       const d = new Date(ts);
       const isToday = new Date().toDateString() === d.toDateString();
       const label = isToday
         ? 'Updated today ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         : 'Updated ' + d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
       document.getElementById('updatedLabel').textContent = label;
+    }
+
+    function buildSourceHealth(state) {
+      const card = document.getElementById('sourceHealthCard');
+      const list = document.getElementById('sourceHealthList');
+      if (!state || !Object.keys(state).length) { card.style.display = 'none'; return; }
+      card.style.display = '';
+
+      const displayOrder = ['hn', 'devto', 'github', 'lobsters', 'verge', 'techcrunch', 'ars', 'wired', 'reddit'];
+      list.innerHTML = displayOrder
+        .filter(key => state[key])
+        .map(key => {
+          const r = state[key];
+          const dotColor = r.ok ? 'var(--green)' : r.stale ? 'var(--amber)' : 'var(--red)';
+          const statusText = r.ok ? 'ok' : r.stale ? 'stale' : (r.errorType || 'failed');
+          const age = r.fetchedAt ? cacheAge(r.fetchedAt) : '—';
+          return `<div class="src-health-row">
+            <span class="src-health-dot" style="color:${dotColor}">●</span>
+            <span class="src-health-name">${escapeHtml(SOURCE_LABELS[key] || key)}</span>
+            <span class="src-health-status" style="color:${dotColor}">${escapeHtml(statusText)}</span>
+            <span class="src-health-age">${escapeHtml(age)}</span>
+          </div>`;
+        }).join('');
     }
 
     /* ── Article Modal ── */
