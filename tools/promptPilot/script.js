@@ -151,7 +151,7 @@ const templateConfigs = {
         fieldOverrides: {
             projectName: { placeholder: "e.g., Customer Support AI Agent" },
             projectType: { placeholder: "e.g., RAG chatbot, AI agent, LLM pipeline, fine-tuning project, multi-modal app" },
-            technology: { placeholder: "e.g., GPT-5 / Claude 4 / Gemini 2.5, LangChain, LlamaIndex, Vercel AI SDK, Pinecone, Weaviate" },
+            technology: { placeholder: "e.g., GPT-4o / Claude Sonnet 4 / Gemini 2.5 Flash, LangChain, LlamaIndex, Vercel AI SDK, Pinecone, Weaviate" },
             context: { placeholder: "What domain? What data sources? What's the expected query volume? Any latency or cost constraints? Current prototype results?" },
             currentProblem: { label: "AI Engineering Challenge", placeholder: "What's the specific problem: hallucinations in prod, retrieval quality too low, latency too high, context window overflow, high token cost, no eval framework, prompt drift over time..." },
             desiredOutcome: { label: "AI App Goals", placeholder: "Target accuracy (eval metrics: RAGAS, BERTScore, custom evals), latency p95, cost per query, guardrails in place, human-in-the-loop fallback..." },
@@ -161,13 +161,13 @@ const templateConfigs = {
     },
     'prompt-craft': {
         fieldOverrides: {
-            projectName: { placeholder: "e.g., Code Review Prompt for Claude 4" },
-            projectType: { placeholder: "e.g., System prompt, Few-shot prompt, Chain-of-thought, Structured output prompt" },
-            technology: { placeholder: "e.g., GPT-5, Claude 4 Sonnet, Gemini 2.5 Flash, Mistral Large, DeepSeek V3, Llama 3.3" },
+            projectName: { placeholder: "e.g., Code Review Prompt for Claude Sonnet 4" },
+            projectType: { placeholder: "e.g., System prompt, Few-shot prompt, Structured output prompt, Reasoning model prompt" },
+            technology: { placeholder: "e.g., GPT-4o, Claude Sonnet 4, Gemini 2.5 Flash, Mistral Large, DeepSeek V3, Llama 3.3" },
             context: { placeholder: "What task will this prompt perform? What model will run it? What's the current prompt that's not working well, and what's going wrong?" },
             currentProblem: { label: "Prompt Engineering Challenge", placeholder: "What's wrong with the current prompt? Too vague? Model ignores format instructions? Hallucinating? Not grounding in provided context? JSON output malformed? Too many tokens?" },
             desiredOutcome: { label: "Prompt Goals", placeholder: "Exact output format and quality you want. Include a few examples of ideal responses if possible." },
-            mustHave: { placeholder: "Required prompt elements: role assignment, chain-of-thought, output schema, few-shot examples, fallback behavior" },
+            mustHave: { placeholder: "Required prompt elements: role assignment, output schema, few-shot examples, fallback behavior — apply explicit reasoning guidance only for instruction-following models, not reasoning models" },
             successMetrics: { placeholder: "e.g., 95%+ valid JSON output, 0 hallucinations on eval set, <1500 tokens system prompt" }
         }
     },
@@ -544,7 +544,7 @@ const prompts = [
     {
         id: 14,
         title: "Prompt Engineering Workbench",
-        description: "Craft a high-performance prompt for GPT-5, Claude 4, or Gemini 2.5 ,  with role priming, chain-of-thought, few-shot examples, and structured output.",
+        description: "Craft a high-performance prompt for any major LLM — with role priming, few-shot examples, and structured output, tailored to instruction-following and reasoning model types.",
         category: "prompts",
         difficulty: "intermediate",
         icon: "psychology",
@@ -747,7 +747,7 @@ const prompts = [
     {
         id: 35,
         title: "OpenAI Codex Task",
-        description: "Craft a precise task specification for Codex or GPT-5 Turbo agentic coding — repository context, implementation requirements, test expectations, and verification steps.",
+        description: "Craft a precise task specification for OpenAI Codex agentic coding — repository context, implementation requirements, test expectations, and verification steps.",
         category: "agents",
         difficulty: "intermediate",
         icon: "auto_fix_high",
@@ -809,9 +809,9 @@ const followupSuggestions = {
             action: "\n\n---\n\n**REFINEMENT REQUEST:** Rewrite the above prompt to be 40% shorter while keeping all critical information. Remove filler phrases, redundant context, and anything the model can reasonably infer. Keep every constraint and output format instruction intact."
         },
         {
-            icon: "psychology",
-            text: "Add chain-of-thought instruction",
-            action: "\n\n---\n\n**REFINEMENT REQUEST:** Enhance the above prompt by adding explicit chain-of-thought reasoning instructions. Tell the model to think step-by-step before answering, show its reasoning, and flag any assumptions it makes. This improves output accuracy on complex tasks."
+            icon: "lightbulb",
+            text: "Explain key decisions and assumptions",
+            action: "\n\n---\n\n**REFINEMENT REQUEST:** Revise the above prompt to also ask the model to: (1) State the key assumptions it is making before answering, (2) Briefly justify the most significant decisions or recommendations, (3) Call out any areas where multiple valid approaches exist and explain the trade-off. Keep the core task and output format intact — only add this reasoning transparency requirement."
         },
         {
             icon: "output",
@@ -883,6 +883,25 @@ const followupSuggestions = {
             icon: "checklist",
             text: "Add verification steps",
             action: "\n\n---\n\n**AGENT REFINEMENT:** Add a self-verification section to the above agent task. The agent should check its own work before reporting completion: (1) List the specific assertions it should verify, (2) What commands or checks to run, (3) What constitutes a passing vs. failing verification, (4) What to do if verification fails."
+        }
+    ],
+    // Model-type-aware suggestions for reasoning models and structured output.
+    // These replace the generic context suggestions which presuppose an instruction-following model.
+    verify: [
+        {
+            icon: "verified",
+            text: "Add acceptance criteria and edge cases",
+            action: "\n\n---\n\n**VERIFICATION REQUEST:** Extend the above with explicit acceptance criteria and edge case handling: (1) Define 3–5 specific acceptance criteria the output must satisfy, (2) List edge cases the solution must handle correctly, (3) Describe how to verify the output is correct and complete, (4) Identify the most likely failure scenario and how to detect it early."
+        },
+        {
+            icon: "fact_check",
+            text: "Define what makes a response unacceptable",
+            action: "\n\n---\n\n**VERIFICATION REQUEST:** Add a rejection criteria section to the above prompt: (1) List 3–5 specific outputs or behaviors that would make the response invalid, (2) Define the minimum quality bar for each major output section, (3) Specify format violations that should cause a retry, (4) Identify any assumptions that, if incorrect, would invalidate the entire response."
+        },
+        {
+            icon: "troubleshoot",
+            text: "Identify potential edge cases",
+            action: "\n\n---\n\n**VERIFICATION REQUEST:** Based on the problem above, enumerate the edge cases and boundary conditions the solution must handle: (1) List the top 5 non-obvious edge cases, (2) For each: describe the scenario, the expected behavior, and how to test for it, (3) Identify inputs that could cause unexpected behavior, (4) Flag assumptions in the prompt that may not hold in all scenarios."
         }
     ]
 };
@@ -1706,20 +1725,30 @@ function generatePrompt() {
 }
 
 function renderFollowupSuggestions() {
+    const modelType = currentTemplate ? currentTemplate.modelType : null;
+
     const refineOption = followupSuggestions.refine[Math.floor(Math.random() * followupSuggestions.refine.length)];
     const extendOption = followupSuggestions.extend[Math.floor(Math.random() * followupSuggestions.extend.length)];
 
     // Show agent-specific suggestions for agent/coding-agent templates
     const isAgentTemplate = currentTemplate && (
         currentTemplate.category === 'agents' ||
-        currentTemplate.modelType === 'coding-agent' ||
-        currentTemplate.modelType === 'autonomous-agent'
+        modelType === 'coding-agent' ||
+        modelType === 'autonomous-agent'
     );
+
+    // Reasoning models and structured output templates benefit from verification-focused
+    // suggestions rather than generic context suggestions. The verify pool avoids asking
+    // the model to expose internal reasoning or add chain-of-thought instructions.
+    const isReasoningOrStructured = modelType === 'reasoning' || modelType === 'structured-output';
 
     let thirdCategory, thirdLabel;
     if (isAgentTemplate) {
         thirdCategory = followupSuggestions.agent[Math.floor(Math.random() * followupSuggestions.agent.length)];
         thirdLabel = 'Agent';
+    } else if (isReasoningOrStructured) {
+        thirdCategory = followupSuggestions.verify[Math.floor(Math.random() * followupSuggestions.verify.length)];
+        thirdLabel = 'Verify';
     } else {
         thirdCategory = followupSuggestions.context[Math.floor(Math.random() * followupSuggestions.context.length)];
         thirdLabel = 'Context';
