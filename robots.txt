@@ -1,8 +1,34 @@
 # robots.txt for https://www.lidasoftware.online/
-# 🧭 SEO optimized and Vercel-compatible
+# Policy: https://www.lidasoftware.online/ai-policy
+# Search, retrieval and summaries are allowed. AI model training is not.
 
+# Search engines and all other crawlers
 User-agent: *
 Allow: /
 
+# AI search and user-requested retrieval
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amzn-SearchBot
+User-agent: Amzn-User
+User-agent: Meta-WebIndexer
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+# AI model training crawlers and usage tokens.
+# Google-Extended and Applebot-Extended do not affect Google Search or Apple Search.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: CCBot
+User-agent: Bytespider
+Disallow: /
+
 Sitemap: https://www.lidasoftware.online/sitemap.xml
-Host: www.lidasoftware.online

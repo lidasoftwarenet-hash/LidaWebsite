@@ -65,7 +65,7 @@ class SiteNavV2 extends HTMLElement {
       <div class="nav-shell nav-shell-pending">
       <nav class="nav-header" id="navbar" aria-label="Main navigation">
         <div class="nav-container">
-          <a href="/index.html" class="nav-logo-link" aria-label="LiDa Software Home">
+          <a href="/" class="nav-logo-link" aria-label="LiDa Software Home">
             <div class="nav-logo-icon-container" aria-hidden="true">
               <img src="/logo.png" alt="" class="nav-logo-img" width="30" height="30">
             </div>
@@ -81,15 +81,15 @@ class SiteNavV2 extends HTMLElement {
           </button>
 
           <ul class="nav-links" id="navLinks">
-            <li data-nav-item="projects"><a href="/index.html#projects">Projects</a></li>
-            <li data-nav-item="about"><a href="/index.html#about">About</a></li>
-            <li data-nav-item="engineering"><a href="/engineering.html">Engineering</a></li>
-            <li data-nav-item="interview-prep"><a href="/interview-prep.html">Interview Prep</a></li>
-            <li data-nav-item="guides"><a href="/guides.html">Guides</a></li>
-            <li data-nav-item="contact"><a href="/index.html#contact">Contact</a></li>
-            <li data-nav-item="payment-solutions"><a href="/powers-your-business/you-business.html">Payment Solutions</a></li>
+            <li data-nav-item="projects"><a href="/#projects">Projects</a></li>
+            <li data-nav-item="about"><a href="/#about">About</a></li>
+            <li data-nav-item="engineering"><a href="/engineering">Engineering</a></li>
+            <li data-nav-item="interview-prep"><a href="/interview-prep">Interview Prep</a></li>
+            <li data-nav-item="guides"><a href="/guides">Guides</a></li>
+            <li data-nav-item="contact"><a href="/#contact">Contact</a></li>
+            <li data-nav-item="payment-solutions"><a href="/powers-your-business/you-business">Payment Solutions</a></li>
             <li data-nav-item="dev-news">
-              <a href="/dev-news.html" class="nav-dev-news">
+              <a href="/dev-news" class="nav-dev-news">
                 <span class="nav-dev-news-dot" aria-hidden="true"></span>
                 <span>Dev-news</span>
               </a>

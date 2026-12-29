@@ -4,35 +4,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="language" content="en">
     <title>Environment Variable Validator | LiDa Software</title>
+    <meta name="description" content="Compare .env files across environments, find missing variables and possible secrets, and generate a safe template. Files are processed in your browser.">
+    <link rel="canonical" href="https://www.lidasoftware.online/tools/envValidator">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="Environment Variable Validator | LiDa Software">
+    <meta property="og:description" content="Compare .env files across environments, find missing variables and possible secrets, and generate a safe template. Files are processed in your browser.">
+    <meta property="og:url" content="https://www.lidasoftware.online/tools/envValidator">
+    <meta property="og:image" content="https://www.lidasoftware.online/tools/envValidator/logo.png">
+    <meta property="og:image:alt" content="Environment Variable Validator">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Environment Variable Validator | LiDa Software">
+    <meta name="twitter:description" content="Compare .env files across environments, find missing variables and possible secrets, and generate a safe template. Files are processed in your browser.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/tools/envValidator/logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/envValidator#app",
+          "name": "Environment Variable Validator",
+          "url": "https://www.lidasoftware.online/tools/envValidator",
+          "description": "Compare .env files across environments, find missing variables and possible secrets, and generate a safe template. Files are processed in your browser.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Environment Variable Validator",
+              "item": "https://www.lidasoftware.online/tools/envValidator"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <meta name="language" content="en">
 
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-    content="Validate and compare .env files to spot potential secrets, fix configuration errors, and generate templates safely." />
     <meta name="keywords"
         content="env validator, environment variables, .env file comparison, secret detection, devops tools, deployment checklist, multi-environment, env template generator, docker compose env">
     <meta name="author" content="LiDa Software">
     <meta name="robots" content="index, follow">
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.lidasoftware.online/tools/envValidator/">
-    <meta property="og:title" content="Environment Variable Validator | LiDa Software" />
-    <meta property="og:description"
-    content="Validate and compare .env files to spot potential secrets, fix configuration errors, and generate templates safely." />
-    <meta property="og:image" content="https://www.lidasoftware.online/tools/envValidator/logo.png">
-
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://www.lidasoftware.online/tools/envValidator/">
-    <meta property="twitter:title" content="Environment Variable Validator Pro | LiDa Software">
-    <meta property="twitter:description"
-        content="The ultimate tool for environment variable management. Multi-env comparison, secret detection, health scores, and more.">
-    <meta property="twitter:image" content="https://www.lidasoftware.online/tools/envValidator/logo.png">
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.lidasoftware.online/tools/envValidator/" />
 
     <!-- Favicon -->
     <link rel="icon" href="https://www.lidasoftware.online/favicon.png">
@@ -47,28 +91,6 @@
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
 
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Environment Variable Validator Pro",
-        "description": "Professional tool to compare, validate and secure .env files with multi-environment support",
-        "url": "https://www.lidasoftware.online/tools/envValidator/",
-        "applicationCategory": "DeveloperApplication",
-        "operatingSystem": "Any",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        },
-        "featureList": "Multi-environment comparison, Secret detection, Template generation, Health scoring, Deployment readiness check",
-        "provider": {
-            "@type": "Organization",
-            "name": "LiDa Software",
-            "url": "https://www.lidasoftware.online"
-        }
-    }
-    </script>
 <script src="/components/site-nav-v2.js" type="module"></script>
 <script src="/components/site-footer-v2.js" defer></script>
 <script src="/analytics.js" defer></script>
@@ -384,7 +406,7 @@
 
         <!-- Privacy Notice -->
         <div class="privacy-notice-box">
-            🔒 <strong>100% Private:</strong> All processing in your browser. No uploads. No tracking.
+            🔒 <strong>100% Private:</strong> All processing in your browser. Your files are not uploaded.
         </div>
     </div>
 
@@ -446,6 +468,25 @@
             </div>
         </div>
     </div>
+
+    <section class="lida-facts" aria-labelledby="lida-facts-title">
+      <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">Environment Variable Validator</span></nav>
+      <h2 id="lida-facts-title">About Environment Variable Validator</h2>
+      <p>Environment Variable Validator compares .env files, reports missing and extra variables, flags values that look like secrets, and checks variables used in a Docker Compose file.</p>
+      <dl>
+        <dt>Who it is for</dt>
+        <dd>Teams keeping development, staging and production configuration in step.</dd>
+        <dt>Cost</dt>
+        <dd>Free, with no account required.</dd>
+        <dt>Where processing happens</dt>
+        <dd>Processed in your browser. The content you paste is not sent to a LiDa server. Saved history stays in your browser’s local storage.</dd>
+        <dt>Limitations</dt>
+        <dd>Secret detection is pattern-based and can miss or misjudge values. The tool does not read deployed environments. Avoid saving snapshots of real secrets on a shared computer.</dd>
+      </dl>
+      <h3>Example</h3>
+      <p>Paste .env.example as the reference and your .env beside it to list every variable that is missing.</p>
+      <p class="lida-facts-related">Related: <a href="/usecase-env-validator">How to validate environment variables</a> · <a href="/tools/docker-lens">DockerLens</a> · <a href="/tools/jenkinsPipelineVisualizer">Jenkins Pipeline Visualizer</a></p>
+    </section>
 
     <site-footer-v2></site-footer-v2>
 

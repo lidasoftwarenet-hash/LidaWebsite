@@ -4,65 +4,99 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How to Build an Accessible Color Palette | LiDa Software</title>
+    <meta name="description" content="Generate a palette, test WCAG contrast, preview it on interface components and export Tailwind or CSS tokens with PaletteForge.">
+    <link rel="canonical" href="https://www.lidasoftware.online/usecase-palette-forge">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="How to Build an Accessible Color Palette | LiDa Software">
+    <meta property="og:description" content="Generate a palette, test WCAG contrast, preview it on interface components and export Tailwind or CSS tokens with PaletteForge.">
+    <meta property="og:url" content="https://www.lidasoftware.online/usecase-palette-forge">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to Build an Accessible Color Palette | LiDa Software">
+    <meta name="twitter:description" content="Generate a palette, test WCAG contrast, preview it on interface components and export Tailwind or CSS tokens with PaletteForge.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://www.lidasoftware.online/usecase-palette-forge#article",
+          "headline": "How to Build an Accessible Color Palette",
+          "description": "Generate a palette, test WCAG contrast, preview it on interface components and export Tailwind or CSS tokens with PaletteForge.",
+          "url": "https://www.lidasoftware.online/usecase-palette-forge",
+          "mainEntityOfPage": "https://www.lidasoftware.online/usecase-palette-forge",
+          "inLanguage": "en",
+          "author": {
+            "@type": "Person",
+            "@id": "https://www.lidasoftware.online/#founder",
+            "name": "Hen Faibish",
+            "url": "https://www.lidasoftware.online/about",
+            "sameAs": [
+              "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+            ]
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          },
+          "about": {
+            "@type": "WebApplication",
+            "@id": "https://www.lidasoftware.online/palette-forge#app",
+            "name": "PaletteForge",
+            "url": "https://www.lidasoftware.online/palette-forge"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "PaletteForge",
+              "item": "https://www.lidasoftware.online/palette-forge"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "PaletteForge walkthrough",
+              "item": "https://www.lidasoftware.online/usecase-palette-forge"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <meta name="language" content="en" />
-    <title>PaletteForge Use Case - Build Accessible Color Systems Faster | LiDa Software</title>
 
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Case study: How PaletteForge helps developers generate accessible color palettes, test WCAG contrast, preview real UI components, and export Tailwind/CSS design tokens in seconds." />
     <meta name="keywords"
         content="color palette generator, wcag contrast tool, tailwind color tokens, design system colors, css variables generator, ui color accessibility, developer design tools" />
     <meta name="author" content="LiDa Software" />
     <meta name="robots" content="index, follow" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://www.lidasoftware.online/usecase-palette-forge.html" />
-    <meta property="og:title" content="PaletteForge Use Case ,  Build Accessible Color Systems Faster" />
-    <meta property="og:description"
-        content="From color idea to production-ready tokens: harmony generation, accessibility checks, live previews, and one-click exports." />
-    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png" />
-    <meta property="og:site_name" content="LiDa Software" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PaletteForge Use Case ,  Accessible Color Systems for Developers" />
-    <meta name="twitter:description"
-        content="Generate harmonies, validate contrast, preview components, and export Tailwind/CSS tokens ,  all in one tool." />
-    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png" />
-
-    <link rel="canonical" href="https://www.lidasoftware.online/usecase-palette-forge.html" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet" />
 
-
-
-
     <!-- JSON-LD -->
-    <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "PaletteForge Use Case ,  Build Accessible Color Systems Faster",
-    "description": "How PaletteForge helps developers generate harmonious, accessible color systems and export implementation-ready tokens.",
-    "url": "https://www.lidasoftware.online/usecase-PaletteForge.html",
-    "author": {
-      "@type": "Organization",
-      "name": "LiDa Software",
-      "url": "https://www.lidasoftware.online"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "LiDa Software",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://www.lidasoftware.online/lida-logo.png"
-      }
-    },
-    "mainEntityOfPage": "https://www.lidasoftware.online/usecase-PaletteForge.html"
-  }
-  </script>
 
     <script>
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
@@ -189,7 +223,7 @@
                 Teams waste hours jumping between palette sites, contrast checkers, and export scripts.
                 PaletteForge combines all of that into one fast, static, browser-based workflow.
             </p>
-            <a class="cta" href="palette-forge/index.html">Open PaletteForge →</a>
+            <a class="cta" href="/palette-forge">Open PaletteForge →</a>
         </section>
 
         <h2>The Problem</h2>
@@ -226,10 +260,15 @@
             helping teams ship faster with consistent, accessible color systems.
         </p>
 
-        <a class="cta" href="palette-forge/index.html">Try PaletteForge now</a>
+        <a class="cta" href="/palette-forge">Try PaletteForge now</a>
+
+        <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+          <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/palette-forge">PaletteForge</a> › <span aria-current="page">PaletteForge walkthrough</span></nav>
+          <p class="lida-facts-related">Related: <a href="/palette-forge">PaletteForge</a> · <a href="/tools/toolSList/tools">More design tools in the Dev Toolbox</a></p>
+        </section>
 
         <footer>
-            © 2026 LiDa Software · <a href="https://www.lidasoftware.online"
+            © 2026 LiDa Software · <a href="/"
                 style="color:#a78bfa;">lidasoftware.online</a>
         </footer>
     </div>

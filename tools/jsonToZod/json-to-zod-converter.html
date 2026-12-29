@@ -4,42 +4,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON to Zod Converter for Zod 3 and Zod 4 | LiDa Software</title>
+    <meta name="description" content="Convert JSON into a Zod 3 or Zod 4 schema with an inferred TypeScript type and usage example. Runs in your browser and is free to use.">
+    <link rel="canonical" href="https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="JSON to Zod Converter for Zod 3 and Zod 4 | LiDa Software">
+    <meta property="og:description" content="Convert JSON into a Zod 3 or Zod 4 schema with an inferred TypeScript type and usage example. Runs in your browser and is free to use.">
+    <meta property="og:url" content="https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="JSON to Zod Converter for Zod 3 and Zod 4 | LiDa Software">
+    <meta name="twitter:description" content="Convert JSON into a Zod 3 or Zod 4 schema with an inferred TypeScript type and usage example. Runs in your browser and is free to use.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter#app",
+          "name": "JSON to Zod Converter",
+          "url": "https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter",
+          "description": "Convert JSON into a Zod 3 or Zod 4 schema with an inferred TypeScript type and usage example. Runs in your browser and is free to use.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "JSON to Zod Converter",
+              "item": "https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-    content="Convert JSON objects into Zod schemas to easily generate TypeScript types and validation rules." />
     <meta name="keywords"
         content="jenkins pipeline visualizer, jenkinsfile, pipeline visualization, devops tools, ci/cd, jenkins flowchart, pipeline simulator, jenkins dry-run, free devops tools" />
     <meta name="author" content="LiDa Software" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
 
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="JSON to Zod Schema Converter | LiDa Software" />
-    <meta property="og:description"
-    content="Convert JSON objects into Zod schemas to easily generate TypeScript types and validation rules." />
-    <meta property="og:url" content="https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter.html" />
-    <meta property="og:image" content="https://www.lidasoftware.online/tools/toolSList/logo.png" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Json to Zod Schema Converter - Free DevOps Tool" />
-    <meta name="twitter:description"
-        content="Convert JSON schemas to Zod schemas instantly. Paste your JSON, see the Zod schema, and copy it for use in your TypeScript projects. Free, client-side tool." />
-    <meta name="twitter:image" content="https://www.lidasoftware.online/tools/toolSList/logo.png" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter.html" />
-
     <!-- Favicon -->
     <link rel="icon" href="https://www.lidasoftware.online/favicon.ico" />
     <link rel="apple-touch-icon" href="https://www.lidasoftware.online/favicon.ico" />
 
-
-
-
-    <title>JSON to Zod Schema Converter | LiDa Software</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/vs2015.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
@@ -367,18 +409,6 @@
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/lida-logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/components/site-nav-v2.js" type="module"></script>
 <script src="/components/site-footer-v2.js" defer></script>
 <script src="/analytics.js" defer></script>
@@ -635,6 +665,29 @@
         </main>
 
     </div>
+
+    <section class="lida-facts" aria-labelledby="lida-facts-title">
+      <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">JSON to Zod Converter</span></nav>
+      <h2 id="lida-facts-title">About JSON to Zod Converter</h2>
+      <p>JSON to Zod Converter infers a Zod schema from sample JSON and generates the matching TypeScript type and a usage example. You can switch the output between Zod 4 (the default) and Zod 3.</p>
+      <dl>
+        <dt>Who it is for</dt>
+        <dd>TypeScript developers adding runtime validation to API responses, forms or configuration.</dd>
+        <dt>Cost</dt>
+        <dd>Free, with no account required.</dd>
+        <dt>Where processing happens</dt>
+        <dd>Processed in your browser. The content you paste is not sent to a LiDa server.</dd>
+        <dt>Limitations</dt>
+        <dd>A sample cannot show which fields are optional or what range of values is allowed. Review optional fields, unions and refinements before using the schema.</dd>
+      </dl>
+      <h3>Example</h3>
+      <p>The input {"id": 7, "tags": ["api"]} produces an object schema with a number field and an array of strings.</p>
+      <h3>What changes between Zod 3 and Zod 4?</h3>
+      <p>Where the two versions use different syntax, the converter writes the form for the version you select. For example, Zod 4 has top-level formats such as z.email(), while Zod 3 uses z.string().email().</p>
+      <h3>Can I download the result?</h3>
+      <p>Yes. Copy it or download a .ts file.</p>
+      <p class="lida-facts-related">Related: <a href="/usecase-json-to-zod-converter">How to convert JSON to Zod</a> · <a href="/tools/jsonBeautifier/json-beautifier">JSON Beautifier &amp; Validator</a> · <a href="/tools/jsonToProtobuf">JSON to Protobuf Converter</a></p>
+    </section>
 
     <site-footer-v2></site-footer-v2>
 

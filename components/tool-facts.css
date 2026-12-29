@@ -1,0 +1,103 @@
+.lida-facts {
+  box-sizing: border-box;
+  clear: both;
+  width: calc(100% - 32px);
+  max-width: 1100px;
+  margin: 48px auto;
+  padding: 28px;
+  background: #14161f;
+  border: 1px solid #2b3042;
+  border-radius: 14px;
+  color: #c9d1e0;
+  font: 400 15px/1.7 Inter, -apple-system, 'Segoe UI', sans-serif;
+  text-align: left;
+}
+
+.lida-facts-compact {
+  padding: 16px 20px;
+}
+
+.lida-facts h2,
+.lida-facts h3 {
+  margin: 24px 0 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: #f4f6fb;
+  -webkit-text-fill-color: currentColor;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.35;
+  text-align: left;
+  text-transform: none;
+}
+
+.lida-facts h2 {
+  margin-top: 16px;
+  font-size: 22px;
+}
+
+.lida-facts h3 {
+  font-size: 16px;
+}
+
+.lida-facts p,
+.lida-facts dd {
+  max-width: 78ch;
+  margin: 0 0 12px;
+  color: inherit;
+  font-size: inherit;
+}
+
+.lida-facts dl {
+  margin: 16px 0;
+}
+
+.lida-facts dt {
+  color: #f4f6fb;
+  font-weight: 600;
+}
+
+.lida-facts nav,
+.lida-facts .lida-facts-related {
+  display: block;
+  position: static;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: #9aa6bd;
+  font-size: 14px;
+}
+
+.lida-facts .lida-facts-related {
+  margin-top: 12px;
+}
+
+.lida-facts a {
+  color: #9db7ff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lida-facts a:focus-visible {
+  outline: 2px solid #9db7ff;
+  outline-offset: 2px;
+}
+
+.lida-facts ul {
+  margin: 0 0 12px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+@media (max-width: 600px) {
+  .lida-facts {
+    padding: 20px;
+  }
+
+  .lida-facts-compact {
+    padding: 14px 16px;
+  }
+}

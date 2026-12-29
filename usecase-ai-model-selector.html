@@ -4,51 +4,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>How to Use AI Model Selector | LiDa Software</title>
-  <meta name="description"
-    content="Learn how to use the AI Model Selector to compare LLMs like GPT-5, Claude 3.5, and Llama 4. Calculate costs, analyze specs, and find the best model for your project.">
-  <link rel="canonical" href="https://www.lidasoftware.online/usecase-ai-model-selector.html">
-  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
-
-  <!-- Structured Data -->
-
-
-
-
+  <title>How to Choose an LLM with AI Model Selector | LiDa Software</title>
+  <meta name="description" content="Set a workload, estimate tokens and compare current LLMs by documented features, context window and API cost with AI Model Selector.">
+  <link rel="canonical" href="https://www.lidasoftware.online/usecase-ai-model-selector">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="How to Choose an LLM with AI Model Selector | LiDa Software">
+  <meta property="og:description" content="Set a workload, estimate tokens and compare current LLMs by documented features, context window and API cost with AI Model Selector.">
+  <meta property="og:url" content="https://www.lidasoftware.online/usecase-ai-model-selector">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Choose an LLM with AI Model Selector | LiDa Software">
+  <meta name="twitter:description" content="Set a workload, estimate tokens and compare current LLMs by documented features, context window and API cost with AI Model Selector.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How to use AI Model Selector",
-    "step": [
+    "@graph": [
       {
-        "@type": "HowToStep",
-        "text": "Open the AI Model Selector tool."
+        "@type": "TechArticle",
+        "@id": "https://www.lidasoftware.online/usecase-ai-model-selector#article",
+        "headline": "How to Choose an LLM with AI Model Selector",
+        "description": "Set a workload, estimate tokens and compare current LLMs by documented features, context window and API cost with AI Model Selector.",
+        "url": "https://www.lidasoftware.online/usecase-ai-model-selector",
+        "mainEntityOfPage": "https://www.lidasoftware.online/usecase-ai-model-selector",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lidasoftware.online/#founder",
+          "name": "Hen Faibish",
+          "url": "https://www.lidasoftware.online/about",
+          "sameAs": [
+            "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        },
+        "about": {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/ai-selector#app",
+          "name": "AI Model Selector",
+          "url": "https://www.lidasoftware.online/tools/ai-selector"
+        }
       },
       {
-        "@type": "HowToStep",
-        "text": "Choose a preset (Coding, Chatbot, RAG, Budget) or manually adjust sliders for Intelligence, Speed, and Cost."
-      },
-      {
-        "@type": "HowToStep",
-        "text": "Select your input method: Slider (Project Size) or Paste Code (Live Token Calc)."
-      },
-      {
-        "@type": "HowToStep",
-        "text": "Review the ranked list of models with their Match Score and estimated costs."
-      },
-      {
-        "@type": "HowToStep",
-        "text": "Use Compare to see side-by-side specs or Get API Config to export code snippets."
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI Model Selector",
+            "item": "https://www.lidasoftware.online/tools/ai-selector"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "How to use AI Model Selector",
+            "item": "https://www.lidasoftware.online/usecase-ai-model-selector"
+          }
+        ]
       }
-    ],
-    "tool": {
-      "@type": "SoftwareApplication",
-      "name": "AI Model Selector",
-      "url": "https://www.lidasoftware.online/tools/ai-selector/index.html"
-    }
+    ]
   }
   </script>
+  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
 
   <style>
     body {
@@ -117,18 +154,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/lida-logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/analytics.js" defer></script>
 </head>
 
@@ -136,7 +161,7 @@
 
   <nav
     style="position:fixed;top:0;left:0;right:0;background:rgba(15,15,35,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(102,126,234,0.2);z-index:1000;height:80px;display:flex;align-items:center;justify-content:center;">
-    <a href="https://www.lidasoftware.online/"
+    <a href="/"
       style="font-weight:700;font-size:1.3em;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">
       LiDa Software
     </a>
@@ -146,59 +171,60 @@
     <h1>How to Use AI Model Selector</h1>
 
     <p>
-      Choosing the right Large Language Model (LLM) can be overwhelming with so many options available.
-      <strong>AI Model Selector</strong> simplifies this process by helping you compare models based on your specific
-      needs,
-      calculate real-world costs, and generate integration code instantly.
+      Model names, prices and limits change often, so a comparison is only useful when you can see where its numbers
+      come from. <strong>AI Model Selector</strong> ranks current models for a workload you describe and estimates the
+      API cost, using a catalog last reviewed on 28 December 2026.
     </p>
 
     <h2>Quick Guide</h2>
     <ol>
-      <li><a href="https://www.lidasoftware.online/tools/ai-selector/index.html">Open AI Model Selector</a>.</li>
-      <li><strong>Set Priorities</strong>: Use the "Quick Presets" buttons (Coding, Chatbot, RAG) or manually adjust the
-        sliders for Intelligence, Speed, and Cost.</li>
-      <li><strong>Define Input</strong>: Toggle between "Slider" (for rough project size estimates) and "Paste Code"
-        (for exact token calculation based on your text).</li>
-      <li><strong>Analyze Results</strong>: The tool dynamically ranks models. Check the "Match Score" and "Est. Cost"
-        to find your winner.</li>
-      <li><strong>Compare & Export</strong>: Select models to view a side-by-side comparison, or click "Get API Config"
-        to copy code snippets for your app.</li>
+      <li><a href="/tools/ai-selector">Open AI Model Selector</a>.</li>
+      <li><strong>Pick a workload</strong>: Start with the Coding, Chatbot, RAG / Search or Budget preset, or choose a
+        workload such as agents, reasoning or multimodal.</li>
+      <li><strong>Describe the size</strong>: Use the project-size slider or paste a prompt. Set output tokens, number of
+        runs and the share of input you expect to be cached.</li>
+      <li><strong>Set priorities</strong>: Adjust the weights for task fit, speed and cost sensitivity.</li>
+      <li><strong>Filter</strong>: Require features such as tool use or structured output, and choose a provider or
+        availability.</li>
+      <li><strong>Compare and export</strong>: Compare models side by side, or select "Get API Config" for a cURL, Python
+        or Node.js snippet.</li>
     </ol>
 
-    <h2>Key Features</h2>
-    <ul>
-      <li><strong>Smart Weighting Engine</strong>: The tool re-ranks models in real-time based on whether you prioritize
-        raw intelligence, low latency, or budget.</li>
-      <li><strong>Live Token Calculator</strong>: Paste your actual prompt or codebase to get precise cost estimates for
-        every model simultaneously.</li>
-      <li><strong>Comprehensive Database</strong>: Includes the latest models like GPT-5, Claude 3.5 Opus, Llama 4,
-        Gemini 2.5, and Mistral Large 2.</li>
-      <li><strong>Visual Comparison</strong>: A dynamic bar chart visualizes the cost differences between top contenders
-        at a glance.</li>
-      <li><strong>Export Config</strong>: Generate ready-to-use code snippets for Python, Node.js, cURL, and .env files.
-      </li>
-      <li><strong>Compare Mode</strong>: Select up to 3 models to view a detailed table comparing context windows,
-        pricing, and capabilities.</li>
-    </ul>
-
-    <h2>Use Cases</h2>
-    <ul>
-      <li><strong>Cost Optimization</strong>: Find the most affordable model that still meets your intelligence
-        requirements for high-volume tasks.</li>
-      <li><strong>Architecture Planning</strong>: Decide which model to use for different parts of your system (e.g., a
-        cheap model for summarization, a smart one for reasoning).</li>
-      <li><strong>Budgeting</strong>: Estimate your monthly API bill before writing a single line of code.</li>
-      <li><strong>Discovery</strong>: Stay up-to-date with the latest models from OpenAI, Anthropic, Google, Meta, and
-        open-source providers.</li>
-    </ul>
-
+    <h2>What the Catalog Covers</h2>
     <p>
-      Stop guessing and start building with the right AI model.
-      AI Model Selector gives you the data you need to make informed decisions.
+      The catalog holds 56 generally available and 3 preview models from 12 providers, plus an archive of deprecated and
+      retired models. Examples include GPT-6.3 Astra, Claude Opus 5.6, Gemini 3.8 Flash, DeepSeek-V4.1-Flash, Grok 4.7,
+      Mistral Large 4 and open-weight models such as Llama 4 Scout.
     </p>
 
-    <a class="cta" href="https://www.lidasoftware.online/tools/ai-selector/index.html">🚀 Launch AI Model Selector</a>
+    <h2>How the Estimate Works</h2>
+    <ul>
+      <li><strong>Tokens</strong>: Input is estimated at 12 tokens per line of code or 4 characters per token.</li>
+      <li><strong>Cost</strong>: Uncached input, cached input and output are each multiplied by their rate, then by the
+        number of runs. Include reasoning tokens in the output figure.</li>
+      <li><strong>Fit</strong>: Scores use documented features, not measured benchmarks. A model with missing limits or a
+        missing required price is left out of the ranking.</li>
+    </ul>
+
+    <h2>Example</h2>
+    <p>
+      A 2,500-line project is about 30,000 input tokens. At $5 per million input tokens and $30 per million output
+      tokens, one run with 1,000 output tokens costs about $0.15 + $0.03 = $0.18.
+    </p>
+
+    <h2>Before You Decide</h2>
+    <p>
+      Use the ranking to make a shortlist, then test two or three models on your own prompts. Check the provider's
+      pricing page too, because prices, regional rates and discounts can change after the catalog's review date.
+    </p>
+
+    <a class="cta" href="/tools/ai-selector">🚀 Launch AI Model Selector</a>
   </div>
+
+  <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/ai-selector">AI Model Selector</a> › <span aria-current="page">How to use AI Model Selector</span></nav>
+    <p class="lida-facts-related">Related: <a href="/tools/ai-selector">AI Model Selector</a> · <a href="/tools/ai-status">AI API Status</a> · <a href="/tools/promptPilot">PromptPilot</a> · <a href="/tutorials/agent/agent">AI Agents guide</a></p>
+  </section>
 
   <footer>
     © 2026 LiDa Software. All rights reserved.

@@ -3,36 +3,92 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="language" content="en" />
-    <title>Vector Sandbox Use Case — Understanding Vector Similarity for RAG and Semantic Search | LiDa Software</title>
-    <meta name="description" content="Why vector similarity scores matter in RAG, semantic search, and embedding-based retrieval. A practical explanation with concrete examples, and an interactive sandbox to test cosine similarity, dot product, and Euclidean distance in your browser." />
-    <meta name="author" content="LiDa Software" />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://www.lidasoftware.online/usecase-vector-sandbox.html" />
-    <meta property="og:title" content="Vector Sandbox Use Case — Vector Similarity for RAG and Semantic Search" />
-    <meta property="og:description" content="Why similarity scores matter in RAG pipelines and semantic search. Practical examples plus an interactive browser sandbox to explore cosine similarity, dot product, and Euclidean distance." />
-    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png" />
-    <meta property="og:site_name" content="LiDa Software" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Vector Sandbox Use Case — Vector Similarity for RAG and Semantic Search" />
-    <meta name="twitter:description" content="Understand cosine similarity, dot product, and Euclidean distance with interactive examples. Essential math for RAG, embeddings, and semantic search." />
-    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png" />
-    <link rel="canonical" href="https://www.lidasoftware.online/usecase-vector-sandbox.html" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>Vector Similarity for RAG and Semantic Search | LiDa Software</title>
+    <meta name="description" content="Why similarity scores matter in RAG and semantic search, with concrete examples of cosine similarity, dot product and Euclidean distance.">
+    <link rel="canonical" href="https://www.lidasoftware.online/usecase-vector-sandbox">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="Vector Similarity for RAG and Semantic Search | LiDa Software">
+    <meta property="og:description" content="Why similarity scores matter in RAG and semantic search, with concrete examples of cosine similarity, dot product and Euclidean distance.">
+    <meta property="og:url" content="https://www.lidasoftware.online/usecase-vector-sandbox">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Vector Similarity for RAG and Semantic Search | LiDa Software">
+    <meta name="twitter:description" content="Why similarity scores matter in RAG and semantic search, with concrete examples of cosine similarity, dot product and Euclidean distance.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "Vector Sandbox Use Case — Understanding Vector Similarity for RAG and Semantic Search",
-      "description": "A practical explanation of why vector similarity scores matter in RAG pipelines and semantic search, with concrete examples and an interactive browser sandbox.",
-      "url": "https://www.lidasoftware.online/usecase-vector-sandbox.html",
-      "author": { "@type": "Organization", "name": "LiDa Software", "url": "https://www.lidasoftware.online" },
-      "publisher": { "@type": "Organization", "name": "LiDa Software", "logo": { "@type": "ImageObject", "url": "https://www.lidasoftware.online/lida-logo.png" } },
-      "mainEntityOfPage": "https://www.lidasoftware.online/usecase-vector-sandbox.html"
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://www.lidasoftware.online/usecase-vector-sandbox#article",
+          "headline": "Vector Similarity for RAG and Semantic Search",
+          "description": "Why similarity scores matter in RAG and semantic search, with concrete examples of cosine similarity, dot product and Euclidean distance.",
+          "url": "https://www.lidasoftware.online/usecase-vector-sandbox",
+          "mainEntityOfPage": "https://www.lidasoftware.online/usecase-vector-sandbox",
+          "inLanguage": "en",
+          "author": {
+            "@type": "Person",
+            "@id": "https://www.lidasoftware.online/#founder",
+            "name": "Hen Faibish",
+            "url": "https://www.lidasoftware.online/about",
+            "sameAs": [
+              "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+            ]
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          },
+          "about": {
+            "@type": "WebApplication",
+            "@id": "https://www.lidasoftware.online/tools/vector-sandbox#app",
+            "name": "Vector Similarity Sandbox",
+            "url": "https://www.lidasoftware.online/tools/vector-sandbox"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Vector Similarity Sandbox",
+              "item": "https://www.lidasoftware.online/tools/vector-sandbox"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Vector similarity for RAG",
+              "item": "https://www.lidasoftware.online/usecase-vector-sandbox"
+            }
+          ]
+        }
+      ]
     }
     </script>
+    <meta name="language" content="en" />
+    <meta name="author" content="LiDa Software" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <style>
@@ -98,8 +154,8 @@
                 If you are building or debugging a RAG pipeline, a semantic search feature, or a recommendation system,
                 understanding this math is not optional.
             </p>
-            <a class="cta" href="tools/vector-sandbox/index.html">Open Vector Sandbox →</a>
-            <a class="cta-secondary" href="tutorials/rag/index.html">Read the RAG tutorial →</a>
+            <a class="cta" href="/tools/vector-sandbox">Open Vector Sandbox →</a>
+            <a class="cta-secondary" href="/tutorials/rag">Read the RAG tutorial →</a>
         </section>
 
         <h2>The Problem</h2>
@@ -190,23 +246,28 @@
             No paid API, no account, no server calls. Everything runs in the browser.
         </p>
 
-        <a class="cta" href="tools/vector-sandbox/index.html">Explore the Vector Sandbox →</a>
-        <a class="cta-secondary" href="tutorials/rag/index.html">Learn the full RAG pipeline →</a>
+        <a class="cta" href="/tools/vector-sandbox">Explore the Vector Sandbox →</a>
+        <a class="cta-secondary" href="/tutorials/rag">Learn the full RAG pipeline →</a>
 
         <div class="related-links">
             <h3>Related on LiDa Software</h3>
             <ul>
-                <li><a href="tutorials/rag/index.html">Tutorial: Understanding RAG — interactive pipeline guide</a></li>
-                <li><a href="tutorials/agent/agent.html">Tutorial: Understanding AI Agents</a></li>
-                <li><a href="tutorials/mcp/mcp.html">Tutorial: Model Context Protocol (MCP)</a></li>
-                <li><a href="guides.html">All AI engineering guides and tutorials</a></li>
-                <li><a href="ai-learning-dashboard.html">AI Developer Learning Dashboard</a></li>
+                <li><a href="/tutorials/rag">Tutorial: Understanding RAG — interactive pipeline guide</a></li>
+                <li><a href="/tutorials/agent/agent">Tutorial: Understanding AI Agents</a></li>
+                <li><a href="/tutorials/mcp/mcp">Tutorial: Model Context Protocol (MCP)</a></li>
+                <li><a href="/guides">All AI engineering guides and tutorials</a></li>
+                <li><a href="/ai-learning-dashboard">AI Developer Learning Dashboard</a></li>
             </ul>
         </div>
 
+        <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+          <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/vector-sandbox">Vector Similarity Sandbox</a> › <span aria-current="page">Vector similarity for RAG</span></nav>
+          <p class="lida-facts-related">Related: <a href="/tools/vector-sandbox">Vector Similarity Sandbox</a> · <a href="/tutorials/rag">RAG tutorial</a> · <a href="/tutorials/agent/agent">AI Agents guide</a></p>
+        </section>
+
         <footer>
             © 2026 LiDa Software ·
-            <a href="https://www.lidasoftware.online" style="color:#a78bfa;">lidasoftware.online</a>
+            <a href="/" style="color:#a78bfa;">lidasoftware.online</a>
         </footer>
     </div>
 </body>

@@ -4,7 +4,7 @@
     "category": "AI & Coding Assistants",
     "name": "MCP Blueprint Generator",
     "description": "Architect robust Model Context Protocol (MCP) servers with best practices. Force good MCP thinking before bad MCP code exists.",
-    "useCase": "Generates professional boilerplate for MCP servers (TypeScript/Python) based on architectural decisions.",
+    "useCase": "Generates TypeScript or Python MCP server projects with stdio or authenticated Streamable HTTP, tests and client configuration.",
     "url": "../../tools/mcp-blueprint-generator/mcp-blueprint-generator.html",
     "tags": [
       "mcp",
@@ -19,8 +19,8 @@
     "id": "ai-status",
     "category": "AI & Coding Assistants",
     "name": "AI API Status Dashboard",
-    "description": "Real-time monitoring dashboard for 9 major AI APIs — OpenAI, Anthropic, Gemini, Mistral, Groq, DeepSeek, Perplexity, xAI, and Cohere. Status data refreshes once every two days from official status feeds.",
-    "useCase": "Know before your users do when an AI API goes down. Live status, 90-day history, and a mission-control UX.",
+    "description": "Provider-reported status for 9 AI APIs: OpenAI, Anthropic, Gemini, Mistral, Groq, DeepSeek, Perplexity, xAI, and Cohere. Official status feeds are checked every five minutes.",
+    "useCase": "Check whether an AI provider reports an incident before debugging your own code. Includes up to 90 days of history.",
     "url": "../../tools/ai-status/index.html",
     "tags": [
       "ai",

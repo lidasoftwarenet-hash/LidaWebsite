@@ -3,36 +3,92 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="language" content="en" />
-    <title>PromptPilot Use Case — Turn Vague AI Requests into Structured Prompts | LiDa Software</title>
-    <meta name="description" content="See how PromptPilot helps developers stop writing vague AI prompts. A practical walkthrough: the problem, a before/after example, and the guided wizard workflow that produces ready-to-paste prompts for any AI assistant." />
-    <meta name="author" content="LiDa Software" />
-    <meta name="robots" content="index, follow" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://www.lidasoftware.online/usecase-proptPilot.html" />
-    <meta property="og:title" content="PromptPilot Use Case — Structured AI Prompts for Developers" />
-    <meta property="og:description" content="How PromptPilot transforms vague AI requests into structured, reusable prompts that produce better results every time." />
-    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png" />
-    <meta property="og:site_name" content="LiDa Software" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="PromptPilot Use Case — Structured AI Prompts for Developers" />
-    <meta name="twitter:description" content="Stop writing vague prompts. PromptPilot collects your context, fills a battle-tested template, and generates a ready-to-use prompt in seconds." />
-    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png" />
-    <link rel="canonical" href="https://www.lidasoftware.online/usecase-proptPilot.html" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <title>How to Write Structured AI Prompts with PromptPilot | LiDa Software</title>
+    <meta name="description" content="Turn a vague AI request into a structured prompt, with a before-and-after example and templates for coding agents, Skills and subagents.">
+    <link rel="canonical" href="https://www.lidasoftware.online/usecase-proptPilot">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="How to Write Structured AI Prompts with PromptPilot | LiDa Software">
+    <meta property="og:description" content="Turn a vague AI request into a structured prompt, with a before-and-after example and templates for coding agents, Skills and subagents.">
+    <meta property="og:url" content="https://www.lidasoftware.online/usecase-proptPilot">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to Write Structured AI Prompts with PromptPilot | LiDa Software">
+    <meta name="twitter:description" content="Turn a vague AI request into a structured prompt, with a before-and-after example and templates for coding agents, Skills and subagents.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Article",
-      "headline": "PromptPilot Use Case — Turn Vague AI Requests into Structured, Reusable Prompts",
-      "description": "A practical walkthrough showing how PromptPilot helps developers produce structured, high-quality prompts for ChatGPT, Claude, Gemini, and Perplexity without starting from scratch every time.",
-      "url": "https://www.lidasoftware.online/usecase-proptPilot.html",
-      "author": { "@type": "Organization", "name": "LiDa Software", "url": "https://www.lidasoftware.online" },
-      "publisher": { "@type": "Organization", "name": "LiDa Software", "logo": { "@type": "ImageObject", "url": "https://www.lidasoftware.online/lida-logo.png" } },
-      "mainEntityOfPage": "https://www.lidasoftware.online/usecase-proptPilot.html"
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://www.lidasoftware.online/usecase-proptPilot#article",
+          "headline": "How to Write Structured AI Prompts with PromptPilot",
+          "description": "Turn a vague AI request into a structured prompt, with a before-and-after example and templates for coding agents, Skills and subagents.",
+          "url": "https://www.lidasoftware.online/usecase-proptPilot",
+          "mainEntityOfPage": "https://www.lidasoftware.online/usecase-proptPilot",
+          "inLanguage": "en",
+          "author": {
+            "@type": "Person",
+            "@id": "https://www.lidasoftware.online/#founder",
+            "name": "Hen Faibish",
+            "url": "https://www.lidasoftware.online/about",
+            "sameAs": [
+              "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+            ]
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          },
+          "about": {
+            "@type": "WebApplication",
+            "@id": "https://www.lidasoftware.online/tools/promptPilot#app",
+            "name": "PromptPilot",
+            "url": "https://www.lidasoftware.online/tools/promptPilot"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "PromptPilot",
+              "item": "https://www.lidasoftware.online/tools/promptPilot"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "PromptPilot walkthrough",
+              "item": "https://www.lidasoftware.online/usecase-proptPilot"
+            }
+          ]
+        }
+      ]
     }
     </script>
+    <meta name="language" content="en" />
+    <meta name="author" content="LiDa Software" />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
     <script defer src="/_vercel/insights/script.js"></script>
     <style>
@@ -82,7 +138,7 @@
                 Most developers tell the AI what they want in a single sentence and are disappointed by the result.
                 PromptPilot replaces that guessing game with a guided wizard that builds a precise, context-rich prompt for you.
             </p>
-            <a class="cta" href="tools/promptPilot/index.html">Open PromptPilot →</a>
+            <a class="cta" href="/tools/promptPilot">Open PromptPilot →</a>
         </section>
 
         <h2>The Problem</h2>
@@ -119,7 +175,7 @@
                 <div class="step-num">1</div>
                 <div>
                     <h3>Choose a template category</h3>
-                    <p style="margin:0;font-size:0.9rem;">Pick from 12+ pre-built templates: code reviews, sprint planning, security audits, test strategy, architecture reviews, and more.</p>
+                    <p style="margin:0;font-size:0.9rem;">Pick from 38 templates in 11 categories: code reviews, sprint planning, security audits, Claude Code instructions, Agent Skills, subagents, Codex tasks, and more.</p>
                 </div>
             </div>
             <div class="step-row">
@@ -155,25 +211,30 @@
         <h2>What It Is Not</h2>
         <p>
             PromptPilot does not call any AI API on your behalf and does not store your prompts on a server.
-            There is no account, no subscription, and no data sent anywhere.
+            There is no account and no subscription, and drafts stay in your browser’s local storage.
             It is a static, browser-based prompt builder — the AI still lives in the assistant you already use.
         </p>
 
-        <a class="cta" href="tools/promptPilot/index.html">Try PromptPilot — free, no login →</a>
+        <a class="cta" href="/tools/promptPilot">Try PromptPilot — free, no login →</a>
 
         <div class="related-links">
             <h3>Related on LiDa Software</h3>
             <ul>
-                <li><a href="guides.html">Browse all AI engineering tutorials and guides</a></li>
-                <li><a href="tutorials/prompt/guardrails.html">Tutorial: LLM Guardrails &amp; Prompt Injection</a></li>
-                <li><a href="tutorials/agent/agent.html">Tutorial: Understanding AI Agents</a></li>
-                <li><a href="ai-learning-dashboard.html">AI Developer Learning Dashboard</a></li>
+                <li><a href="/guides">Browse all AI engineering tutorials and guides</a></li>
+                <li><a href="/tutorials/prompt/guardrails">Tutorial: LLM Guardrails &amp; Prompt Injection</a></li>
+                <li><a href="/tutorials/agent/agent">Tutorial: Understanding AI Agents</a></li>
+                <li><a href="/ai-learning-dashboard">AI Developer Learning Dashboard</a></li>
             </ul>
         </div>
 
+        <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+          <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/promptPilot">PromptPilot</a> › <span aria-current="page">PromptPilot walkthrough</span></nav>
+          <p class="lida-facts-related">Related: <a href="/tools/promptPilot">PromptPilot</a> · <a href="/tutorials/prompt/guardrails">LLM guardrails guide</a> · <a href="/tutorials/agent/agent">AI Agents guide</a> · <a href="/tools/ai-selector">AI Model Selector</a></p>
+        </section>
+
         <footer>
             © 2026 LiDa Software ·
-            <a href="https://www.lidasoftware.online" style="color:#a78bfa;">lidasoftware.online</a>
+            <a href="/" style="color:#a78bfa;">lidasoftware.online</a>
         </footer>
     </div>
 </body>

@@ -4,60 +4,90 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jenkins Pipeline Visualizer | LiDa Software</title>
+  <meta name="description" content="Paste a Jenkinsfile to see its stages as a flowchart, simulate a dry run, and export the diagram as PNG. Free and browser-based.">
+  <link rel="canonical" href="https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="Jenkins Pipeline Visualizer | LiDa Software">
+  <meta property="og:description" content="Paste a Jenkinsfile to see its stages as a flowchart, simulate a dry run, and export the diagram as PNG. Free and browser-based.">
+  <meta property="og:url" content="https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Jenkins Pipeline Visualizer | LiDa Software">
+  <meta name="twitter:description" content="Paste a Jenkinsfile to see its stages as a flowchart, simulate a dry run, and export the diagram as PNG. Free and browser-based.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer#app",
+        "name": "Jenkins Pipeline Visualizer",
+        "url": "https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer",
+        "description": "Paste a Jenkinsfile to see its stages as a flowchart, simulate a dry run, and export the diagram as PNG. Free and browser-based.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Jenkins Pipeline Visualizer",
+            "item": "https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-  <!-- SEO Meta Tags -->
-  <meta name="description"
-    content="Free online Jenkins Pipeline Visualizer tool. Paste your Jenkinsfile, visualize the pipeline flowchart, simulate dry-runs, and export diagrams. 100% client-side, no data sent to servers." />
   <meta name="keywords"
     content="jenkins pipeline visualizer, jenkinsfile, pipeline visualization, devops tools, ci/cd, jenkins flowchart, pipeline simulator, jenkins dry-run, free devops tools" />
   <meta name="author" content="LiDa Software" />
   <meta name="robots" content="index, follow" />
   <meta name="language" content="English" />
 
-  <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Jenkins Pipeline Visualizer Pro - lidasoftware.online" />
-  <meta property="og:description"
-    content="Visualize Jenkins pipelines instantly. Paste your Jenkinsfile, see the flowchart, simulate execution, and export diagrams. Free, client-side tool for DevOps teams." />
-  <meta property="og:url" content="https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer/index.html" />
-  <meta property="og:image" content="https://www.lidasoftware.online/tools/toolSList/logo.png" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Jenkins Pipeline Visualizer Pro - Free DevOps Tool" />
-  <meta name="twitter:description"
-    content="Visualize and simulate Jenkins pipelines in your browser. No installation, no data uploads. Perfect for CI/CD pipeline design and debugging." />
-  <meta name="twitter:image" content="https://www.lidasoftware.online/tools/toolSList/logo.png" />
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer/index.html" />
-
   <!-- Favicon -->
   <link rel="icon" href="https://www.lidasoftware.online/favicon.ico" />
   <link rel="apple-touch-icon" href="https://www.lidasoftware.online/favicon.ico" />
 
-  <title>Jenkins Pipeline Visualizer Pro - lidasoftware.online</title>
   <link rel="stylesheet" href="/tools/jenkinsPipelineVisualizer/css/style.css">
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
 
-
-
-
   <script defer src="/_vercel/insights/script.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/lida-logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/components/site-nav-v2.js" type="module"></script>
 <script src="/components/site-footer-v2.js" defer></script>
 <script src="/analytics.js" defer></script>
@@ -191,6 +221,25 @@
       });
     }
   </script>
+
+  <section class="lida-facts" aria-labelledby="lida-facts-title">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">Jenkins Pipeline Visualizer</span></nav>
+    <h2 id="lida-facts-title">About Jenkins Pipeline Visualizer</h2>
+    <p>Jenkins Pipeline Visualizer parses a pasted Jenkinsfile, draws its stages as a flowchart and simulates the order of execution.</p>
+    <dl>
+      <dt>Who it is for</dt>
+      <dd>Developers and DevOps engineers reading or documenting a pipeline.</dd>
+      <dt>Cost</dt>
+      <dd>Free, with no account required.</dd>
+      <dt>Where processing happens</dt>
+      <dd>Processed in your browser. The content you paste is not sent to a LiDa server.</dd>
+      <dt>Limitations</dt>
+      <dd>The dry run is a simulation. It does not contact Jenkins, run steps or evaluate shared libraries.</dd>
+    </dl>
+    <h3>Example</h3>
+    <p>Load a template, select Visualize, then export the flowchart as PNG for your documentation.</p>
+    <p class="lida-facts-related">Related: <a href="/usecase-jenkins-visualizer">How to visualize Jenkins pipelines</a> · <a href="/tools/docker-lens">DockerLens</a> · <a href="/tools/envValidator">Environment Variable Validator</a></p>
+  </section>
 
   <site-footer-v2></site-footer-v2>
 

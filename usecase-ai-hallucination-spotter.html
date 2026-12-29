@@ -4,25 +4,94 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Catch Errors in AI-Generated Code | LiDa Software</title>
+    <meta name="description" content="How rule-based checks help you find fake imports, wrong function calls and logic errors in AI-generated code before you run it.">
+    <link rel="canonical" href="https://www.lidasoftware.online/usecase-ai-hallucination-spotter">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="How to Catch Errors in AI-Generated Code | LiDa Software">
+    <meta property="og:description" content="How rule-based checks help you find fake imports, wrong function calls and logic errors in AI-generated code before you run it.">
+    <meta property="og:url" content="https://www.lidasoftware.online/usecase-ai-hallucination-spotter">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="How to Catch Errors in AI-Generated Code | LiDa Software">
+    <meta name="twitter:description" content="How rule-based checks help you find fake imports, wrong function calls and logic errors in AI-generated code before you run it.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "TechArticle",
+          "@id": "https://www.lidasoftware.online/usecase-ai-hallucination-spotter#article",
+          "headline": "How to Catch Errors in AI-Generated Code",
+          "description": "How rule-based checks help you find fake imports, wrong function calls and logic errors in AI-generated code before you run it.",
+          "url": "https://www.lidasoftware.online/usecase-ai-hallucination-spotter",
+          "mainEntityOfPage": "https://www.lidasoftware.online/usecase-ai-hallucination-spotter",
+          "inLanguage": "en",
+          "author": {
+            "@type": "Person",
+            "@id": "https://www.lidasoftware.online/#founder",
+            "name": "Hen Faibish",
+            "url": "https://www.lidasoftware.online/about",
+            "sameAs": [
+              "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+            ]
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          },
+          "about": {
+            "@type": "WebApplication",
+            "@id": "https://www.lidasoftware.online/tools/ai-hallucination-spotter/ai-hallucination-spotter#app",
+            "name": "AI Hallucination Spotter",
+            "url": "https://www.lidasoftware.online/tools/ai-hallucination-spotter/ai-hallucination-spotter"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "AI Hallucination Spotter",
+              "item": "https://www.lidasoftware.online/tools/ai-hallucination-spotter/ai-hallucination-spotter"
+            },
+            {
+              "@type": "ListItem",
+              "position": 4,
+              "name": "Catching errors in AI-generated code",
+              "item": "https://www.lidasoftware.online/usecase-ai-hallucination-spotter"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <meta name="language" content="en" />
-    <title>AI Hallucination Spotter - Catch AI Code Errors | LiDa Software</title>
 
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Case study: How the AI Hallucination Spotter helps developers catch fake imports, wrong function calls, and logic errors in AI-generated code. Free tool for Python, JavaScript, Java, and Go." />
     <meta name="keywords"
         content="ai hallucination detection, copilot errors, chatgpt code validation, claude code checker, ai code verification tools" />
     <meta name="author" content="LiDa Software" />
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://www.lidasoftware.online/usecase-ai-hallucination-spotter.html" />
-    <meta property="og:title" content="AI Hallucination Spotter - Verify AI-Generated Code in Seconds" />
-    <meta property="og:description"
-        content="Learn how developers use the AI Hallucination Spotter to catch fake imports, wrong arguments, and impossible logic before running AI code." />
-    <meta property="og:image" content="https://www.lidasoftware.online/logo.png" />
 
-    <link rel="canonical" href="https://www.lidasoftware.online/usecase-ai-hallucination-spotter.html">
     <link rel="icon" type="image/x-icon" href="/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
         rel="stylesheet">
@@ -188,18 +257,6 @@
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/lida-logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/analytics.js" defer></script>
 </head>
 
@@ -212,7 +269,7 @@
                 Stop trusting AI code blindly. Catch fake imports, wrong functions, and impossible logic before you
                 waste time debugging.
             </p>
-            <a href="tools/ai-hallucination-spotter/ai-hallucination-spotter.html" class="cta-button">
+            <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter" class="cta-button">
                 Try the Tool →
             </a>
         </div>
@@ -336,17 +393,22 @@ function saveData(data) {
             Stop wasting time debugging AI code. Paste it in, spot the lies, and move on.
         </p>
         <div style="text-align: center; margin-top: 40px;">
-            <a href="tools/ai-hallucination-spotter/ai-hallucination-spotter.html" class="cta-button">
+            <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter" class="cta-button">
                 Try AI Hallucination Spotter →
             </a>
         </div>
+
+        <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+          <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a> › <span aria-current="page">Catching errors in AI-generated code</span></nav>
+          <p class="lida-facts-related">Related: <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a> · <a href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff Viewer</a> · <a href="/tutorials/prompt/guardrails">LLM guardrails guide</a></p>
+        </section>
 
         <footer>
             <p style="color: #9090b0;">
                 © 2026 LiDa Software. All tools are 100% free.
             </p>
             <p style="margin-top: 10px;">
-                <a href="index.html" style="color: #667eea; text-decoration: none;">← Back to All Tools</a>
+                <a href="/" style="color: #667eea; text-decoration: none;">← Back to All Tools</a>
             </p>
         </footer>
     </div>

@@ -4,7 +4,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LLM Guardrails & Prompt Injection | LiDa Software</title>
+  <title>LLM Guardrails &amp; Prompt Injection Guide | LiDa Software</title>
+  <meta name="description" content="Learn how prompt injection works and how layered guardrails, permissions and approvals limit the damage in tool-connected AI applications.">
+  <link rel="canonical" href="https://www.lidasoftware.online/tutorials/prompt/guardrails">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="LLM Guardrails &amp; Prompt Injection Guide | LiDa Software">
+  <meta property="og:description" content="Learn how prompt injection works and how layered guardrails, permissions and approvals limit the damage in tool-connected AI applications.">
+  <meta property="og:url" content="https://www.lidasoftware.online/tutorials/prompt/guardrails">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="LLM Guardrails &amp; Prompt Injection Guide | LiDa Software">
+  <meta name="twitter:description" content="Learn how prompt injection works and how layered guardrails, permissions and approvals limit the damage in tool-connected AI applications.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.lidasoftware.online/tutorials/prompt/guardrails#article",
+        "headline": "LLM Guardrails & Prompt Injection Guide",
+        "description": "Learn how prompt injection works and how layered guardrails, permissions and approvals limit the damage in tool-connected AI applications.",
+        "url": "https://www.lidasoftware.online/tutorials/prompt/guardrails",
+        "mainEntityOfPage": "https://www.lidasoftware.online/tutorials/prompt/guardrails",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lidasoftware.online/#founder",
+          "name": "Hen Faibish",
+          "url": "https://www.lidasoftware.online/about",
+          "sameAs": [
+            "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.lidasoftware.online/guides"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "LLM Guardrails & Prompt Injection",
+            "item": "https://www.lidasoftware.online/tutorials/prompt/guardrails"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #07070d;
@@ -1226,18 +1294,12 @@
     }
   </style>
   <script src="/analytics.js" defer></script>
-  <meta name="description"
-    content="An interactive guide on implementing LLM guardrails, preventing prompt injection, and securing AI applications." />
-  <meta property="og:title" content="LLM Guardrails & Prompt Injection | LiDa Software" />
-  <meta property="og:description"
-    content="An interactive guide on implementing LLM guardrails, preventing prompt injection, and securing AI applications." />
-  <link rel="canonical" href="https://www.lidasoftware.online/tutorials/prompt/guardrails.html" />
 </head>
 
 <body>
   <nav class="nav-header" id="navbar">
     <div class="nav-container">
-      <a href="../../index.html" class="nav-logo">
+      <a href="/" class="nav-logo">
         <div
           style="width:40px;height:40px;background:rgba(255,255,255,.05);border-radius:8px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(102,126,234,.2);">
           <img src="../../logo.png" alt="LiDa Software Logo" style="width:30px;height:auto;">
@@ -1245,13 +1307,13 @@
         LiDa Software
       </a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="../../index.html#projects">Projects</a></li>
-        <li><a href="../../index.html#about">About</a></li>
-        <li><a href="../../engineering.html">Engineering</a></li>
-        <li><a href="../../interview-prep.html">Interview Prep</a></li>
-        <li class="active"><a href="../../guides.html">Tutorials</a></li>
-        <li><a href="../../index.html#contact">Contact</a></li>
-        <li><a href="../../dev-news.html" style="display:flex;align-items:center;gap:6px;color:#22c55e !important">
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/#about">About</a></li>
+        <li><a href="/engineering">Engineering</a></li>
+        <li><a href="/interview-prep">Interview Prep</a></li>
+        <li class="active"><a href="/guides">Tutorials</a></li>
+        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/dev-news" style="display:flex;align-items:center;gap:6px;color:#22c55e !important">
             <span
               style="width:5px;height:5px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px rgba(34,197,94,.8);flex-shrink:0;display:inline-block"></span>Dev-news
           </a></li>
@@ -1911,6 +1973,11 @@
     </section>
 
   </main>
+
+  <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/guides">Guides</a> › <span aria-current="page">LLM Guardrails &amp; Prompt Injection</span></nav>
+    <p class="lida-facts-related">Related: <a href="/tutorials/agent/agent">Understanding AI Agents</a> · <a href="/tutorials/mcp/mcp">Understanding MCP</a> · <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a></p>
+  </section>
 
   <footer>
     <div>

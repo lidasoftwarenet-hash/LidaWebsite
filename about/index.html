@@ -5,38 +5,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About LiDa Software — Independent Developer Platform by Hen Faibish</title>
-    <meta name="description"
-    content="LiDa Software (lidasoftware.online) is an independent developer platform by Hen Faibish — free tools, guides, and engineering resources. Named after his children Lia and Daniel. Not affiliated with Microsoft's LIDA Python library." />
-
-
-
-
-    <!-- JSON-LD for Branding & Disambiguation -->
+    <meta name="description" content="LiDa Software is an independent developer platform by Hen Faibish, named after Lia and Daniel. It is not affiliated with Microsoft's LIDA library.">
+    <link rel="canonical" href="https://www.lidasoftware.online/about">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="About LiDa Software — Independent Developer Platform by Hen Faibish">
+    <meta property="og:description" content="LiDa Software is an independent developer platform by Hen Faibish, named after Lia and Daniel. It is not affiliated with Microsoft's LIDA library.">
+    <meta property="og:url" content="https://www.lidasoftware.online/about">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="About LiDa Software — Independent Developer Platform by Hen Faibish">
+    <meta name="twitter:description" content="LiDa Software is an independent developer platform by Hen Faibish, named after Lia and Daniel. It is not affiliated with Microsoft's LIDA library.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": ["Organization", "SoftwareApplication"],
-      "name": "LiDa Software",
-      "alternateName": "LiDa Software by Hen Faibish",
-      "url": "https://www.lidasoftware.online",
-      "logo": "https://www.lidasoftware.online/lida-logo.png",
-      "description": "LiDa Software is an independent developer platform by Hen Faibish offering free developer tools, guides, tutorials, and engineering resources.",
-      "disambiguatingDescription": "LiDa Software (lidasoftware.online) is an independent indie developer platform. The name 'LiDa' is a portmanteau of the founder's children's names: Lia and Daniel. LiDa Software is NOT affiliated with, related to, or derived from Microsoft's open-source 'LIDA' Python library for automated data visualization.",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web Browser",
-      "founder": {
-        "@type": "Person",
-        "name": "Hen Faibish",
-        "url": "https://www.linkedin.com/in/hen-faibish-0469931b0/"
-      },
-      "sameAs": [
-        "https://www.linkedin.com/in/hen-faibish-0469931b0/",
-        "https://www.facebook.com/profile.php?id=61581626213032",
-        "https://github.com/LidaSoftware",
-        "https://chromewebstore.google.com/search/lida"
+      "@graph": [
+        {
+          "@type": "AboutPage",
+          "@id": "https://www.lidasoftware.online/about#webpage",
+          "url": "https://www.lidasoftware.online/about",
+          "name": "About LiDa Software",
+          "isPartOf": {
+            "@id": "https://www.lidasoftware.online/#website"
+          },
+          "mainEntity": {
+            "@id": "https://www.lidasoftware.online/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/",
+          "alternateName": "LiDa Software by Hen Faibish",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.lidasoftware.online/lida-logo.png",
+            "width": 1024,
+            "height": 1024
+          },
+          "description": "LiDa Software is an independent developer platform by Hen Faibish, offering free developer tools, guides, tutorials and engineering resources.",
+          "disambiguatingDescription": "LiDa Software (lidasoftware.online) is an independent developer platform named after the founder's children, Lia and Daniel. It is not affiliated with, related to, or derived from Microsoft's open-source LIDA Python library for automated data visualization.",
+          "foundingDate": "2024",
+          "founder": {
+            "@type": "Person",
+            "@id": "https://www.lidasoftware.online/#founder",
+            "name": "Hen Faibish",
+            "url": "https://www.lidasoftware.online/about",
+            "sameAs": [
+              "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+            ]
+          },
+          "sameAs": [
+            "https://github.com/lidasoftwarenet-hash",
+            "https://www.facebook.com/profile.php?id=61581626213032"
+          ]
+        }
       ]
     }
     </script>
+
+    <!-- JSON-LD for Branding & Disambiguation -->
 
     <!-- Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -145,10 +177,6 @@
         }
     </style>
 <script src="/analytics.js" defer></script>
-  <meta property="og:title" content="About | LiDa Software" />
-  <meta property="og:description"
-    content="LiDa Software is an independent developer platform by Hen Faibish, offering free developer tools, guides, and engineering resources." />
-  <link rel="canonical" href="https://www.lidasoftware.online/about/" />
 </head>
 
 <body>
@@ -182,8 +210,13 @@
             <strong style="color: #a0a0c0;">A note on naming:</strong> "LiDa" is a portmanteau of the founder's children's names &mdash; <strong style="color: #a0a0c0;">Li</strong>a and <strong style="color: #a0a0c0;">Da</strong>niel.
             LiDa Software is an independent developer platform at <strong style="color: #a0a0c0;">lidasoftware.online</strong>.
         </p>
-        <a href="../index.html" class="back-link">← Back to LiDa Software</a>
+        <a href="/" class="back-link">← Back to LiDa Software</a>
     </div>
+
+<section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+  <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <span aria-current="page">About LiDa Software</span></nav>
+  <p class="lida-facts-related">Related: <a href="/engineering">Engineering</a> · <a href="/tools/toolSList/tools">All tools</a> · <a href="/usecase-open-source-benefits">Why open tools help developers</a> · <a href="/ai-policy">AI Usage Policy</a></p>
+</section>
 
 </body>
 

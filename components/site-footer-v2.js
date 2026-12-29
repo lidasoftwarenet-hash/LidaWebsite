@@ -69,7 +69,7 @@
 
     <!-- 1. Brand area -->
     <div class="sf2-brand">
-      <a href="/index.html" class="sf2-logo-link" aria-label="LiDa Software home">
+      <a href="/" class="sf2-logo-link" aria-label="LiDa Software home">
         <div class="sf2-logo-icon">
           <img src="/logo.png" alt="" width="24" height="24" loading="lazy">
         </div>
@@ -108,17 +108,17 @@
     <nav aria-label="Footer site navigation">
       <span class="sf2-col-heading">Navigate</span>
       <ul class="sf2-link-list">
-        <li><a href="/index.html#projects">Projects</a></li>
-        <li><a href="/engineering.html">Engineering</a></li>
-        <li><a href="/interview-prep.html">Interview Prep</a></li>
-        <li><a href="/guides.html">Guides</a></li>
+        <li><a href="/#projects">Projects</a></li>
+        <li><a href="/engineering">Engineering</a></li>
+        <li><a href="/interview-prep">Interview Prep</a></li>
+        <li><a href="/guides">Guides</a></li>
         <li>
-          <a href="/dev-news.html">
+          <a href="/dev-news">
             <span class="sf2-devnews-dot" aria-hidden="true"></span>Dev-news
           </a>
         </li>
-        <li><a href="/powers-your-business/you-business.html">Payment Solutions</a></li>
-        <li><a href="/index.html#contact">Contact</a></li>
+        <li><a href="/powers-your-business/you-business">Payment Solutions</a></li>
+        <li><a href="/#contact">Contact</a></li>
       </ul>
     </nav>
 
@@ -126,13 +126,13 @@
     <nav aria-label="Tools and resources">
       <span class="sf2-col-heading">Tools</span>
       <ul class="sf2-link-list">
-        <li><a href="/tools/toolSList/tools.html">All Tools</a></li>
-        <li><a href="/tools/jsonBeautifier/json-beautifier.html">JSON Beautifier</a></li>
-        <li><a href="/tools/aiCodeDiff/the-code-diff-viewer.html">AI Code Diff</a></li>
-        <li><a href="/tools/ai-selector/index.html">AI Model Selector</a></li>
-        <li><a href="/tools/promptPilot/index.html">PromptPilot</a></li>
-        <li><a href="/tools/gitCheat/git-cheat.html">Git Cheat Sheet</a></li>
-        <li><a href="/palette-forge/index.html">PaletteForge</a></li>
+        <li><a href="/tools/toolSList/tools">All Tools</a></li>
+        <li><a href="/tools/jsonBeautifier/json-beautifier">JSON Beautifier</a></li>
+        <li><a href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff</a></li>
+        <li><a href="/tools/ai-selector">AI Model Selector</a></li>
+        <li><a href="/tools/promptPilot">PromptPilot</a></li>
+        <li><a href="/tools/gitCheat/git-cheat">Git Cheat Sheet</a></li>
+        <li><a href="/palette-forge">PaletteForge</a></li>
       </ul>
     </nav>
 
@@ -140,12 +140,12 @@
     <nav aria-label="More site links">
       <span class="sf2-col-heading">More</span>
       <ul class="sf2-link-list">
-        <li><a href="/about/index.html">About LiDa</a></li>
-        <li><a href="/tools/mcp-blueprint-generator/mcp-blueprint-generator.html">MCP Generator</a></li>
-        <li><a href="/tools/vector-sandbox/index.html">Vector Sandbox</a></li>
-        <li><a href="/tools/architecture-compatibility-tool/architecture-compatibility.html">Arch&nbsp;Compatibility</a></li>
-        <li><a href="/tools/timeStampConvert/time-stamp-convert.html">Timestamp Converter</a></li>
-        <li><a href="/lida-mix-play/index.html">LiDa Mix Play</a></li>
+        <li><a href="/about">About LiDa</a></li>
+        <li><a href="/tools/mcp-blueprint-generator/mcp-blueprint-generator">MCP Generator</a></li>
+        <li><a href="/tools/vector-sandbox">Vector Sandbox</a></li>
+        <li><a href="/tools/architecture-compatibility-tool/architecture-compatibility">Arch&nbsp;Compatibility</a></li>
+        <li><a href="/tools/timeStampConvert/time-stamp-convert">Timestamp Converter</a></li>
+        <li><a href="/lida-mix-play">LiDa Mix Play</a></li>
         <li><a href="mailto:bandel79@gmail.com">Email Us</a></li>
       </ul>
     </nav>
@@ -157,7 +157,7 @@
     <span class="sf2-open-source-badge">&#10084;&#65039; Inspired by the open-source community</span>
     <p class="sf2-philosophy-text">I build tools the same way I write code: small, boring, and useful.</p>
     <p class="sf2-copyright">&copy; ${year} <strong>LiDa Software</strong>. All rights reserved.</p>
-    <p class="sf2-disclaimer">LiDa Software is an independent developer platform by Hen Faibish, named after his children Lia &amp; Daniel<a href="https://www.lidasoftware.online/verify" style="color: inherit; text-decoration: none; font-size: 26px; font-weight: 700; display: inline-block; line-height: 1; vertical-align: baseline;">.</a></p>
+    <p class="sf2-disclaimer">LiDa Software is an independent developer platform by Hen Faibish, named after his children Lia &amp; Daniel<a href="/verify" style="color: inherit; text-decoration: none; font-size: 26px; font-weight: 700; display: inline-block; line-height: 1; vertical-align: baseline;">.</a></p>
     <a href="/parents" class="sf2-parents-link" aria-label="Parents secure access">
       ${ICONS.lock}
       <span>Parents</span>

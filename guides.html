@@ -4,31 +4,68 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Developer Guides: Agents, MCP, RAG and Vectors | LiDa Software</title>
+  <meta name="description" content="Free interactive guides to AI agents, the Model Context Protocol, retrieval-augmented generation, vector similarity and prompt injection.">
+  <link rel="canonical" href="https://www.lidasoftware.online/guides">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="Developer Guides: Agents, MCP, RAG and Vectors | LiDa Software">
+  <meta property="og:description" content="Free interactive guides to AI agents, the Model Context Protocol, retrieval-augmented generation, vector similarity and prompt injection.">
+  <meta property="og:url" content="https://www.lidasoftware.online/guides">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Developer Guides: Agents, MCP, RAG and Vectors | LiDa Software">
+  <meta name="twitter:description" content="Free interactive guides to AI agents, the Model Context Protocol, retrieval-augmented generation, vector similarity and prompt injection.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": "https://www.lidasoftware.online/guides#webpage",
+        "name": "Guides",
+        "url": "https://www.lidasoftware.online/guides",
+        "description": "Free interactive guides to AI agents, the Model Context Protocol, retrieval-augmented generation, vector similarity and prompt injection.",
+        "isPartOf": {
+          "@id": "https://www.lidasoftware.online/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Guides",
+            "item": "https://www.lidasoftware.online/guides"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <meta name="language" content="en" />
-  <title>Developer Guides | LiDa Software</title>
-  <!-- SEO Meta Tags -->
-  <meta name="description"
-    content="Practical interactive tutorials and guides for software developers covering various engineering topics." />
   <meta name="keywords"
     content="vector similarity, embeddings, semantic search, RAG, interactive tutorials, developer guides" />
   <meta name="author" content="LiDa Software" />
-  <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.lidasoftware.online/guides.html" />
-  <meta property="og:title" content="Developer Guides | LiDa Software" />
-  <meta property="og:description"
-    content="Practical interactive tutorials and guides for software developers covering various engineering topics." />
-  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png" />
-  <!-- Twitter -->
-  <meta property="twitter:card" content="summary_large_image" />
-  <meta property="twitter:url" content="https://www.lidasoftware.online/guides.html" />
-  <meta property="twitter:title" content="Developer Guides | LiDa Software" />
-  <meta property="twitter:description"
-    content="Practical interactive tutorials for software developers. Start with a hands-on guide to vector similarity, embeddings, semantic search, and RAG applications." />
-  <meta property="twitter:image" content="https://www.lidasoftware.online/lida-logo.png" />
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.lidasoftware.online/guides.html" />
-  <link rel="alternate" hreflang="en" href="https://www.lidasoftware.online/guides.html" />
+  <link rel="alternate" hreflang="en" href="https://www.lidasoftware.online/guides" />
   <link rel="icon" type="image/x-icon" href="/favicon.png">
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.png">
   <link rel="icon" href="https://www.lidasoftware.online/favicon.png" />
@@ -83,8 +120,6 @@
       margin: 0 auto;
       padding: 0 20px;
     }
-
-
 
     /* Hero Section */
     .hero {
@@ -293,8 +328,6 @@
       color: #505070;
       cursor: not-allowed;
     }
-
-
 
     /* Footer */
     footer {
@@ -596,16 +629,6 @@
         padding-top: 120px;
       }
 
-
-
-
-
-
-
-
-
-
-
       .hero {
         padding: 80px 20px 50px;
       }
@@ -794,23 +817,28 @@
   </header>
 
   <!-- Tutorials Index Section -->
-  <main class="container section-padding" id="tutorials-hub-content">
+  <main class="container section-padding" id="tutorials-hub-content" style="min-height: 100vh;">
     <!-- Static summary for search engines and AI indexers; replaced by JS-rendered content when JS is active -->
     <noscript>
       <section aria-label="Tutorial catalog summary" style="padding:40px 0;">
         <h2 style="color:#fff; margin-bottom:12px;">AI Engineering Guides</h2>
         <p style="color:#9090b0; margin-bottom:24px;">Hands-on developer guides with interactive sandboxes. No account or paid API required.</p>
         <ul style="list-style:none; padding:0; display:flex; flex-direction:column; gap:14px;">
-          <li><a href="/tools/vector-sandbox/index.html" style="color:#a78bfa; font-weight:600;">Understanding Vector Similarity</a> — Learn cosine similarity, dot product, and Euclidean distance as used in RAG and semantic search. Includes an interactive demo.</li>
-          <li><a href="/tutorials/rag/index.html" style="color:#a78bfa; font-weight:600;">Understanding RAG (Retrieval-Augmented Generation)</a> — Learn how RAG retrieves relevant chunks, builds prompt context, and helps an AI answer using external knowledge.</li>
-          <li><a href="/tutorials/mcp/mcp.html" style="color:#a78bfa; font-weight:600;">Understanding MCP: Model Context Protocol</a> — Learn how MCP connects AI apps to tools and external systems with a deterministic flow simulator.</li>
-          <li><a href="/tutorials/agent/agent.html" style="color:#a78bfa; font-weight:600;">Understanding AI Agents</a> — Learn how AI agents plan tasks, use tools, keep context, and decide the next action. Includes interactive simulations.</li>
-          <li><a href="/tutorials/prompt/guardrails.html" style="color:#a78bfa; font-weight:600;">LLM Guardrails &amp; Prompt Injection</a> — Learn how prompt injection works and how layered guardrails keep tool-connected AI systems safe.</li>
+          <li><a href="/tools/vector-sandbox" style="color:#a78bfa; font-weight:600;">Understanding Vector Similarity</a> — Learn cosine similarity, dot product, and Euclidean distance as used in RAG and semantic search. Includes an interactive demo.</li>
+          <li><a href="/tutorials/rag" style="color:#a78bfa; font-weight:600;">Understanding RAG (Retrieval-Augmented Generation)</a> — Learn how RAG retrieves relevant chunks, builds prompt context, and helps an AI answer using external knowledge.</li>
+          <li><a href="/tutorials/mcp/mcp" style="color:#a78bfa; font-weight:600;">Understanding MCP: Model Context Protocol</a> — Learn how MCP connects AI apps to tools and external systems with a deterministic flow simulator.</li>
+          <li><a href="/tutorials/agent/agent" style="color:#a78bfa; font-weight:600;">Understanding AI Agents</a> — Learn how AI agents plan tasks, use tools, keep context, and decide the next action. Includes interactive simulations.</li>
+          <li><a href="/tutorials/prompt/guardrails" style="color:#a78bfa; font-weight:600;">LLM Guardrails &amp; Prompt Injection</a> — Learn how prompt injection works and how layered guardrails keep tool-connected AI systems safe.</li>
         </ul>
       </section>
     </noscript>
     <!-- Dynamic Content injected via Javascript -->
   </main>
+
+  <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <span aria-current="page">Guides</span></nav>
+    <p class="lida-facts-related">Related: <a href="/ai-learning-dashboard">AI developer learning roadmap</a> · <a href="/interview-prep">Interview preparation guide</a> · <a href="/tutorials">Tutorial library</a></p>
+  </section>
 
   <site-footer-v2></site-footer-v2>
 
@@ -876,7 +904,7 @@
         title: 'Understanding Vector Similarity',
         category: 'AI Engineering Guides',
         categoryIcon: 'psychology',
-        path: 'tools/vector-sandbox/index.html',
+        path: '/tools/vector-sandbox',
         icon: '📐',
         level: 'Beginner-friendly',
         format: 'Interactive guide',
@@ -895,7 +923,7 @@
         title: 'Understanding RAG',
         category: 'AI Engineering Guides',
         categoryIcon: 'dns',
-        path: 'tutorials/rag/index.html',
+        path: '/tutorials/rag',
         icon: '🤖',
         level: 'Beginner-friendly',
         format: 'Interactive pipeline guide',
@@ -914,7 +942,7 @@
         title: 'Understanding MCP: Model Context Protocol',
         category: 'AI Engineering Guides',
         categoryIcon: 'hub',
-        path: 'tutorials/mcp/mcp.html',
+        path: '/tutorials/mcp/mcp',
         icon: '🔌',
         level: 'Intermediate',
         format: 'Interactive protocol guide',
@@ -933,7 +961,7 @@
         title: 'Understanding AI Agents',
         category: 'AI Engineering Guides',
         categoryIcon: 'smart_toy',
-        path: 'tutorials/agent/agent.html',
+        path: '/tutorials/agent/agent',
         icon: '🤖',
         level: 'Intermediate',
         format: 'Interactive guide',
@@ -952,7 +980,7 @@
         title: 'LLM Guardrails & Prompt Injection',
         category: 'AI Engineering Guides',
         categoryIcon: 'security',
-        path: 'tutorials/prompt/guardrails.html',
+        path: '/tutorials/prompt/guardrails',
         icon: '🛡️',
         level: 'Intermediate',
         format: 'Interactive security guide',
@@ -1281,7 +1309,7 @@
               <div style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.1em;color:#a78bfa;font-weight:700;margin-bottom:6px;">Want a guide on a specific topic?</div>
               <p style="color:#9090b0;font-size:0.9rem;margin:0;">Every guide is built for working developers. Suggest a topic and it may become the next one.</p>
             </div>
-            <a href="index.html#contact" style="
+            <a href="/#contact" style="
               display:inline-flex;align-items:center;gap:8px;
               background:linear-gradient(135deg,#667eea,#a78bfa);
               color:#fff;font-weight:700;font-size:0.9rem;

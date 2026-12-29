@@ -4,10 +4,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JSON Formatter | LiDa Software</title>
-    <meta name="description"
-        content="A simple, private, and fast JSON formatter and validator. running entirely in your browser.">
-    <link rel="stylesheet" href="style.css">
+    <title>Simple JSON Formatter | LiDa Software</title>
+    <meta name="description" content="A minimal JSON formatter and minifier that runs entirely in your browser. Paste, format, copy.">
+    <link rel="canonical" href="https://www.lidasoftware.online/tools/json-formatter">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="Simple JSON Formatter | LiDa Software">
+    <meta property="og:description" content="A minimal JSON formatter and minifier that runs entirely in your browser. Paste, format, copy.">
+    <meta property="og:url" content="https://www.lidasoftware.online/tools/json-formatter">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Simple JSON Formatter | LiDa Software">
+    <meta name="twitter:description" content="A minimal JSON formatter and minifier that runs entirely in your browser. Paste, format, copy.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/json-formatter#app",
+          "name": "JSON Formatter",
+          "url": "https://www.lidasoftware.online/tools/json-formatter",
+          "description": "A minimal JSON formatter and minifier that runs entirely in your browser. Paste, format, copy.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "JSON Formatter",
+              "item": "https://www.lidasoftware.online/tools/json-formatter"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+    <link rel="stylesheet" href="/tools/json-formatter/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <script src="/analytics.js" defer></script>
 </head>
@@ -51,11 +115,28 @@
             <div id="statusMessage" class="hidden"></div>
         </main>
 
+        <section class="lida-facts" aria-labelledby="lida-facts-title">
+          <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">JSON Formatter</span></nav>
+          <h2 id="lida-facts-title">About JSON Formatter</h2>
+          <p>JSON Formatter is a minimal page for formatting, validating and minifying JSON.</p>
+          <dl>
+            <dt>Who it is for</dt>
+            <dd>Anyone who needs a quick format or minify step.</dd>
+            <dt>Cost</dt>
+            <dd>Free, with no account required.</dd>
+            <dt>Where processing happens</dt>
+            <dd>Processed in your browser. The content you paste is not sent to a LiDa server.</dd>
+            <dt>Limitations</dt>
+            <dd>For error explanations and JSON paths, use the JSON Beautifier &amp; Validator.</dd>
+          </dl>
+          <p class="lida-facts-related">Related: <a href="/tools/jsonBeautifier/json-beautifier">JSON Beautifier &amp; Validator</a></p>
+        </section>
+
         <footer>
             <p>Built with precision by LiDa Software</p>
         </footer>
     </div>
-    <script src="script.js"></script>
+    <script src="/tools/json-formatter/script.js"></script>
 
 
 

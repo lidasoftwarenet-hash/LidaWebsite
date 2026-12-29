@@ -4,35 +4,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaletteForge: Color Palette Generator | LiDa Software</title>
+  <meta name="description" content="Generate color palettes, check WCAG contrast, preview them on UI components, and export Tailwind, CSS or JSON tokens. Free.">
+  <link rel="canonical" href="https://www.lidasoftware.online/palette-forge">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="PaletteForge: Color Palette Generator | LiDa Software">
+  <meta property="og:description" content="Generate color palettes, check WCAG contrast, preview them on UI components, and export Tailwind, CSS or JSON tokens. Free.">
+  <meta property="og:url" content="https://www.lidasoftware.online/palette-forge">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="PaletteForge: Color Palette Generator | LiDa Software">
+  <meta name="twitter:description" content="Generate color palettes, check WCAG contrast, preview them on UI components, and export Tailwind, CSS or JSON tokens. Free.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.lidasoftware.online/palette-forge#app",
+        "name": "PaletteForge",
+        "url": "https://www.lidasoftware.online/palette-forge",
+        "description": "Generate color palettes, check WCAG contrast, preview them on UI components, and export Tailwind, CSS or JSON tokens. Free.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "PaletteForge",
+            "item": "https://www.lidasoftware.online/palette-forge"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <meta name="language" content="English" />
-  <title>PaletteForge Color Generator | LiDa Software</title>
 
-  <!-- SEO Meta Tags -->
-  <meta name="description"
-    content="Generate accessible color palettes, test WCAG contrast, and export Tailwind or CSS design tokens." />
   <meta name="keywords"
     content="color palette generator, tailwind color generator, wcag contrast checker, design tokens, css variables, color harmony, ui color tool, developer tools" />
   <meta name="author" content="LiDa Software" />
   <meta name="robots" content="index, follow" />
-
-  <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.lidasoftware.online/PaletteForge/index.html" />
-  <meta property="og:title" content="PaletteForge Color Generator | LiDa Software" />
-  <meta property="og:description"
-    content="Generate accessible color palettes, test WCAG contrast, and export Tailwind or CSS design tokens." />
-  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png" />
-  <meta property="og:site_name" content="LiDa Software" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PaletteForge ,  Dev Color Palette & Tailwind Generator" />
-  <meta name="twitter:description"
-    content="Generate harmonious palettes, verify contrast, and export Tailwind/CSS tokens in seconds." />
-  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png" />
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://www.lidasoftware.online/palette-forge/" />
 
   <!-- Favicon -->
   <link rel="icon" href="https://www.lidasoftware.online/favicon.ico" />
@@ -50,34 +94,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "PaletteForge",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web Browser",
-    "description": "Developer-focused color palette generator with harmony modes, WCAG contrast checks, live UI previews, and Tailwind/CSS exports.",
-    "url": "https://www.lidasoftware.online/PaletteForge/index.html",
-    "creator": {
-      "@type": "Organization",
-      "name": "LiDa Software",
-      "url": "https://www.lidasoftware.online"
-    }
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "LiDa Software",
-    "url": "https://www.lidasoftware.online",
-    "logo": "https://www.lidasoftware.online/lida-logo.png",
-    "sameAs": [
-      "https://www.linkedin.com/company/lida-software"
-    ]
-  }
-  </script>
 
   <script>
     tailwind.config = {
@@ -291,7 +307,7 @@
             Generate accessible palettes, apply harmony modes, and preview on live UI components. Export to Tailwind, CSS, or JSON tokens instantly.
           </p>
         </div>
-        <a href="../usecase-palette-forge.html" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-500/20 text-violet-200 hover:bg-violet-500/30 hover:text-white transition-all text-sm font-semibold border border-violet-400/20 shadow-lg shadow-violet-500/10 hover:scale-105">
+        <a href="/usecase-palette-forge" class="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-500/20 text-violet-200 hover:bg-violet-500/30 hover:text-white transition-all text-sm font-semibold border border-violet-400/20 shadow-lg shadow-violet-500/10 hover:scale-105">
           <span>Read Walkthrough</span>
           <span>→</span>
         </a>
@@ -895,6 +911,25 @@
 
   <!-- ════════════════════════ TOAST ════════════════════════ -->
   <div id="toast-container" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+  <section class="lida-facts" aria-labelledby="lida-facts-title">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">PaletteForge</span></nav>
+    <h2 id="lida-facts-title">About PaletteForge</h2>
+    <p>PaletteForge creates palettes from a base color and harmony mode, checks contrast, previews the colors on interface components and exports Tailwind, CSS or JSON tokens.</p>
+    <dl>
+      <dt>Who it is for</dt>
+      <dd>Developers and designers setting up colors for a web interface.</dd>
+      <dt>Cost</dt>
+      <dd>Free, with no account required.</dd>
+      <dt>Where processing happens</dt>
+      <dd>Runs in your browser. Saved palettes stay in local storage.</dd>
+      <dt>Limitations</dt>
+      <dd>It is designed for desktop screens. A passing contrast ratio covers one part of accessibility, not all of it.</dd>
+    </dl>
+    <h3>Example</h3>
+    <p>Pick a brand color, choose Analogous, check text contrast, then copy the Tailwind configuration.</p>
+    <p class="lida-facts-related">Related: <a href="/usecase-palette-forge">PaletteForge walkthrough</a> · <a href="/tools/toolSList/tools">More design tools in the Dev Toolbox</a></p>
+  </section>
 
   <site-footer-v2></site-footer-v2>
 

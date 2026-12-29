@@ -4,32 +4,78 @@
 <head>
 
 
-  <!-- Structured Data -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Free Developer Tutorials & Guides | LiDa Software</title>
-  <meta name="description"
-    content="High-quality, free video tutorials for developers. Learn JavaScript, AI Engineering, CSS Grid, and productivity tools efficiently.">
-  <link rel="canonical" href="https://www.lidasoftware.online/usecase-guides.html">
-  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
-
-
-
-
-  <!-- Structured Data -->
+  <title>How to Learn AI Engineering with LiDa Tutorials | LiDa Software</title>
+  <meta name="description" content="What the free LiDa tutorials cover, who they are for, and a suggested order for vectors, RAG, MCP, agents and guardrails.">
+  <link rel="canonical" href="https://www.lidasoftware.online/usecase-tutorials">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="How to Learn AI Engineering with LiDa Tutorials | LiDa Software">
+  <meta property="og:description" content="What the free LiDa tutorials cover, who they are for, and a suggested order for vectors, RAG, MCP, agents and guardrails.">
+  <meta property="og:url" content="https://www.lidasoftware.online/usecase-tutorials">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Learn AI Engineering with LiDa Tutorials | LiDa Software">
+  <meta name="twitter:description" content="What the free LiDa tutorials cover, who they are for, and a suggested order for vectors, RAG, MCP, agents and guardrails.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Course",
-    "name": "LiDa Developer Tutorials",
-    "description": "Free video tutorials for developers covering JavaScript, AI, and Tools.",
-    "provider": {
-      "@type": "Organization",
-      "name": "LiDa Software",
-      "sameAs": "https://www.lidasoftware.online/"
-    }
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": "https://www.lidasoftware.online/usecase-tutorials#article",
+        "headline": "How to Learn AI Engineering with LiDa Tutorials",
+        "description": "What the free LiDa tutorials cover, who they are for, and a suggested order for vectors, RAG, MCP, agents and guardrails.",
+        "url": "https://www.lidasoftware.online/usecase-tutorials",
+        "mainEntityOfPage": "https://www.lidasoftware.online/usecase-tutorials",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lidasoftware.online/#founder",
+          "name": "Hen Faibish",
+          "url": "https://www.lidasoftware.online/about",
+          "sameAs": [
+            "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tutorials",
+            "item": "https://www.lidasoftware.online/tutorials"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "How the tutorials work",
+            "item": "https://www.lidasoftware.online/usecase-tutorials"
+          }
+        ]
+      }
+    ]
   }
   </script>
+  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
 
   <style>
     body {
@@ -98,18 +144,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/lida-logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/analytics.js" defer></script>
 </head>
 
@@ -117,7 +151,7 @@
 
   <nav
     style="position:fixed;top:0;left:0;right:0;background:rgba(15,15,35,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(102,126,234,0.2);z-index:1000;height:80px;display:flex;align-items:center;justify-content:center;">
-    <a href="https://www.lidasoftware.online/"
+    <a href="/"
       style="font-weight:700;font-size:1.3em;background:linear-gradient(135deg,#667eea,#764ba2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">
       LiDa Software
     </a>
@@ -127,35 +161,39 @@
     <h1>Free Developer Tutorials by LiDa Software</h1>
 
     <p>
-      Tired of 4-hour courses that could be a 15-minute article?
-      <strong>LiDa Tutorials</strong> provides focused, high-impact video guides for developers who value their time.
-      No fluff, no selling, just code.
+      <strong>LiDa Tutorials</strong> are free, interactive guides for developers who are adding AI features to real
+      software. Most combine short explanations with a simulator or sandbox that runs in the browser. You need no account
+      and no paid API key.
     </p>
 
-    <h2>Why These Tutorials?</h2>
+    <h2>A Suggested Order</h2>
     <ol>
-      <li><a href="https://www.lidasoftware.online/tutorials/index.html">Browse the Library</a>.</li>
-      <li>Filter by <strong>Topic</strong> (JS, AI, Tools) or <strong>Level</strong> (Beginner to Advanced).</li>
-      <li>Watch bite-sized videos that respect your intelligence.</li>
-      <li>Get straight to the implementation details you need.</li>
+      <li><a href="/tools/vector-sandbox">Vector similarity</a>: how embeddings are compared.</li>
+      <li><a href="/tutorials/rag">Retrieval-augmented generation</a>: how relevant text reaches the model.</li>
+      <li><a href="/tutorials/mcp/mcp">Model Context Protocol</a>: how AI apps connect to tools and data, under protocol
+        revision 2026-07-28.</li>
+      <li><a href="/tutorials/agent/agent">AI agents</a>: how planning, tool calls and stopping conditions work.</li>
+      <li><a href="/tutorials/prompt/guardrails">Guardrails and prompt injection</a>: how to limit what can go wrong.</li>
     </ol>
 
-    <h2>What You'll Learn</h2>
-    <ul>
-      <li><strong>Modern JavaScript</strong>: From async patterns to clean code principles.</li>
-      <li><strong>AI Engineering</strong>: Building real agents and understanding LLMs.</li>
-      <li><strong>Dev Tools</strong>: Mastering VS Code, Chrome DevTools, and Git.</li>
-      <li><strong>CSS & Design</strong>: Practical layouts like Grid and Flexbox properly explained.</li>
-    </ul>
-
-    <h2>Community Driven</h2>
+    <h2>Who They Are For</h2>
     <p>
-      These tutorials are based on real questions and problems encountered by the community.
-      Have a request? Reach out via the contact form on the homepage.
+      The guides assume you can read basic code. They do not assume machine learning experience. If you want a longer plan
+      with stages, use the <a href="/ai-learning-dashboard">AI developer learning roadmap</a>.
     </p>
 
-    <a class="cta" href="https://www.lidasoftware.online/tutorials/index.html">📺 Watch Tutorials Now</a>
+    <h2>Request a Topic</h2>
+    <p>
+      Send a request through the <a href="/#contact">contact form on the homepage</a>.
+    </p>
+
+    <a class="cta" href="/tutorials">📚 Browse the Tutorials</a>
   </div>
+
+  <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tutorials">Tutorials</a> › <span aria-current="page">How the tutorials work</span></nav>
+    <p class="lida-facts-related">Related: <a href="/tutorials">Tutorial library</a> · <a href="/ai-learning-dashboard">AI developer learning roadmap</a></p>
+  </section>
 
   <footer>
     © 2026 LiDa Software. All rights reserved.

@@ -138,7 +138,8 @@ nav {
   }
 }
 
-h1 {
+h1,
+.hero-title {
   font-size: clamp(32px, 6vw, 52px);
   font-weight: 800;
   line-height: 1.1;

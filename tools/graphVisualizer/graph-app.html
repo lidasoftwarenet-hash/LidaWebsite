@@ -4,67 +4,84 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>System Graph | Professional Visualizer</title>
+  <title>System Graph App: Draw Architecture from JSON | LiDa Software</title>
+  <meta name="description" content="Paste architecture JSON to get an interactive graph of components and connections. Drag nodes, search, and export PNG or JSON.">
+  <link rel="canonical" href="https://www.lidasoftware.online/tools/graphVisualizer/graph-app">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="System Graph App: Draw Architecture from JSON | LiDa Software">
+  <meta property="og:description" content="Paste architecture JSON to get an interactive graph of components and connections. Drag nodes, search, and export PNG or JSON.">
+  <meta property="og:url" content="https://www.lidasoftware.online/tools/graphVisualizer/graph-app">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="System Graph App: Draw Architecture from JSON | LiDa Software">
+  <meta name="twitter:description" content="Paste architecture JSON to get an interactive graph of components and connections. Drag nodes, search, and export PNG or JSON.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.lidasoftware.online/tools/graphVisualizer/graph-app#app",
+        "name": "System Graph App",
+        "url": "https://www.lidasoftware.online/tools/graphVisualizer/graph-app",
+        "description": "Paste architecture JSON to get an interactive graph of components and connections. Drag nodes, search, and export PNG or JSON.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "System Graph App",
+            "item": "https://www.lidasoftware.online/tools/graphVisualizer/graph-app"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
-  <!-- SEO Meta Tags -->
-  <meta name="description"
-    content="Interactive system graph visualizer for developers. Visualize project architecture, dependencies, and components with this professional tool. 100% free." />
   <meta name="keywords"
     content="system graph, architecture visualization, dependency graph, project visualization, developer tools, system architecture, graph visualizer" />
   <meta name="author" content="LiDa Software" />
   <meta name="robots" content="index, follow" />
   <meta name="language" content="English" />
 
-  <!-- Open Graph / Social Media -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="System Graph Visualizer - Professional Architecture Tool" />
-  <meta property="og:description"
-    content="Visualize your system architecture with interactive graphs. See components, layers, and dependencies in a visual format designed for developers." />
-  <meta property="og:url" content="https://www.lidasoftware.online/tools/graphVisualizer/graph-app.html" />
-  <meta property="og:image" content="https://www.lidasoftware.online/tools/graphVisualizer/graph-og.jpg" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="System Graph Visualizer - Professional Architecture Tool" />
-  <meta name="twitter:description"
-    content="Interactive system graph visualizer for developers. Visualize project architecture and dependencies." />
-  <meta name="twitter:image" content="https://www.lidasoftware.online/tools/graphVisualizer/graph-twitter.jpg" />
-
-  <!-- Canonical URL -->
-  <link rel="canonical" href="https://www.lidasoftware.online/tools/graphVisualizer/graph-app.html" />
-
   <!-- Favicon -->
   <link rel="icon" href="https://www.lidasoftware.online/favicon.ico" />
   <link rel="apple-touch-icon" href="https://www.lidasoftware.online/favicon.ico" />
 
-  <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "System Graph Visualizer",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "5",
-      "ratingCount": "1"
-    },
-    "description": "Interactive system graph visualizer for developers. Visualize project architecture, dependencies, and components with this professional tool.",
-    "featureList": [
-      "Interactive Graph Visualization",
-      "Drag & Drop Nodes",
-      "JSON Input Support",
-      "Export Functionality",
-      "Privacy First - No Data Collection"
-    ]
-  }
-  </script>
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
@@ -77,18 +94,6 @@
 
   <!-- Analytics -->
   <script defer src="https://va.vercel.app/script.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/lida-logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/components/site-nav-v2.js" type="module"></script>
 <script src="/components/site-footer-v2.js" defer></script>
 <script src="/analytics.js" defer></script>
@@ -415,6 +420,23 @@
 
   <!-- Details Panel -->
   <div id="detailsPanel"></div>
+
+  <section class="lida-facts" aria-labelledby="lida-facts-title">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">System Graph App</span></nav>
+    <h2 id="lida-facts-title">About System Graph App</h2>
+    <p>System Graph App draws components and connections from structured JSON. It includes nine prompt templates for common architecture styles and exports PNG or JSON.</p>
+    <dl>
+      <dt>Who it is for</dt>
+      <dd>Developers who already have architecture JSON or want an agent to create it.</dd>
+      <dt>Cost</dt>
+      <dd>Free, with no account required.</dd>
+      <dt>Where processing happens</dt>
+      <dd>Processed in your browser. The content you paste is not sent to a LiDa server. Saved state stays in local storage.</dd>
+      <dt>Limitations</dt>
+      <dd>It does not scan repositories. The prompts currently target TypeScript and JavaScript projects.</dd>
+    </dl>
+    <p class="lida-facts-related">Related: <a href="/usecase-system-graph-app">How to build system graphs</a> · <a href="/tools/graphVisualizer/graph-visualizer">System Graph Visualizer overview</a></p>
+  </section>
 
   <site-footer-v2></site-footer-v2>
 

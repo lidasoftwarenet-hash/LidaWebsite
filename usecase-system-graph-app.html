@@ -4,50 +4,89 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>How to Build Interactive System Graphs with Graph App | LiDa Software</title>
-
-  <meta name="description"
-    content="Learn how to create interactive system graphs from JSON data using the free System Graph App. Visualize components, dependencies, and architecture with drag-and-drop functionality." />
-
-  <link rel="canonical" href="https://www.lidasoftware.online/usecase-system-graph-app.html">
-  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
-
-
-
-
-
-  <!-- Structured Data -->
+  <title>How to Build a System Graph from JSON | LiDa Software</title>
+  <meta name="description" content="Create an interactive architecture graph from JSON, move and search components, and export the result with System Graph App.">
+  <link rel="canonical" href="https://www.lidasoftware.online/usecase-system-graph-app">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="How to Build a System Graph from JSON | LiDa Software">
+  <meta property="og:description" content="Create an interactive architecture graph from JSON, move and search components, and export the result with System Graph App.">
+  <meta property="og:url" content="https://www.lidasoftware.online/usecase-system-graph-app">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Build a System Graph from JSON | LiDa Software">
+  <meta name="twitter:description" content="Create an interactive architecture graph from JSON, move and search components, and export the result with System Graph App.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How to build interactive system graphs with graph app",
-    "step": [
+    "@graph": [
       {
-        "@type": "HowToStep",
-        "text": "Open the System Graph App tool."
+        "@type": "TechArticle",
+        "@id": "https://www.lidasoftware.online/usecase-system-graph-app#article",
+        "headline": "How to Build a System Graph from JSON",
+        "description": "Create an interactive architecture graph from JSON, move and search components, and export the result with System Graph App.",
+        "url": "https://www.lidasoftware.online/usecase-system-graph-app",
+        "mainEntityOfPage": "https://www.lidasoftware.online/usecase-system-graph-app",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lidasoftware.online/#founder",
+          "name": "Hen Faibish",
+          "url": "https://www.lidasoftware.online/about",
+          "sameAs": [
+            "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        },
+        "about": {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/graphVisualizer/graph-app#app",
+          "name": "System Graph App",
+          "url": "https://www.lidasoftware.online/tools/graphVisualizer/graph-app"
+        }
       },
       {
-        "@type": "HowToStep",
-        "text": "Paste your structured JSON data or use the built-in examples (Simple, Medium, Complex)."
-      },
-      {
-        "@type": "HowToStep",
-        "text": "Click 'Render Graph' to generate an interactive visualization of your system."
-      },
-      {
-        "@type": "HowToStep",
-        "text": "Drag nodes to reposition, hover over connections, and export your graph data."
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "System Graph App",
+            "item": "https://www.lidasoftware.online/tools/graphVisualizer/graph-app"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "How to build system graphs",
+            "item": "https://www.lidasoftware.online/usecase-system-graph-app"
+          }
+        ]
       }
-    ],
-    "tool": {
-      "@type": "SoftwareApplication",
-      "name": "System Graph App",
-      "url": "https://www.lidasoftware.online/tools/graphVisualizer/graph-app.html"
-    }
+    ]
   }
   </script>
+
+  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
 
   <style>
     body {
@@ -113,18 +152,6 @@
     }
   </style>
   <script defer src="https://va.vercel.app/script.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/lida-logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/analytics.js" defer></script>
 </head>
 
@@ -132,7 +159,7 @@
 
   <nav
     style="position:fixed;top:0;left:0;right:0;background:rgba(15,15,35,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(102,126,234,0.2);z-index:1000;height:80px;display:flex;align-items:center;justify-content:center;">
-    <a href="https://www.lidasoftware.online/"
+    <a href="/"
       style="font-weight:700;font-size:1.3em;background:linear-gradient(135deg,#667eea,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">
       LiDa Software
     </a>
@@ -150,7 +177,7 @@
 
     <h2>Quick Guide</h2>
     <ol>
-      <li><a href="https://www.lidasoftware.online/tools/graphVisualizer/graph-app.html">Open System Graph App</a>.</li>
+      <li><a href="/tools/graphVisualizer/graph-app">Open System Graph App</a>.</li>
       <li>Use the built-in examples (Simple, Medium, Complex) to see different system configurations.</li>
       <li>Paste your own JSON data in the editor panel following the required schema.</li>
       <li>Click "Render Graph" to generate an interactive visualization.</li>
@@ -182,9 +209,14 @@
       and four edge types (api, data, build, runtime) to represent different relationship types.
     </p>
 
-    <a class="cta" href="https://www.lidasoftware.online/tools/graphVisualizer/graph-app.html">⚡ Try System Graph
+    <a class="cta" href="/tools/graphVisualizer/graph-app">⚡ Try System Graph
       App</a>
   </div>
+
+  <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/graphVisualizer/graph-app">System Graph App</a> › <span aria-current="page">How to build system graphs</span></nav>
+    <p class="lida-facts-related">Related: <a href="/tools/graphVisualizer/graph-app">System Graph App</a> · <a href="/tools/graphVisualizer/graph-visualizer">System Graph Visualizer overview</a></p>
+  </section>
 
   <footer>
     © 2026 LiDa Software. All rights reserved.

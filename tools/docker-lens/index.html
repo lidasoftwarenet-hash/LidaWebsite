@@ -3,39 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DockerLens: Dockerfile &amp; Compose Validator | LiDa Software</title>
+    <meta name="description" content="Check Dockerfiles and modern Docker Compose files for errors, security risks and build issues, and view services, networks and volumes as a diagram. Free.">
+    <link rel="canonical" href="https://www.lidasoftware.online/tools/docker-lens">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="DockerLens: Dockerfile &amp; Compose Validator | LiDa Software">
+    <meta property="og:description" content="Check Dockerfiles and modern Docker Compose files for errors, security risks and build issues, and view services, networks and volumes as a diagram. Free.">
+    <meta property="og:url" content="https://www.lidasoftware.online/tools/docker-lens">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="DockerLens: Dockerfile &amp; Compose Validator | LiDa Software">
+    <meta name="twitter:description" content="Check Dockerfiles and modern Docker Compose files for errors, security risks and build issues, and view services, networks and volumes as a diagram. Free.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/docker-lens#app",
+          "name": "DockerLens",
+          "url": "https://www.lidasoftware.online/tools/docker-lens",
+          "description": "Check Dockerfiles and modern Docker Compose files for errors, security risks and build issues, and view services, networks and volumes as a diagram. Free.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "DockerLens",
+              "item": "https://www.lidasoftware.online/tools/docker-lens"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-    content="Validate Dockerfiles and Docker Compose files, detect configuration risks, and visualize services, networks, and volumes." />
     <meta name="keywords"
         content="docker, dockerfile, docker compose, validator, linter, security checker, architecture visualizer, developer tools" />
     <meta name="author" content="LiDa Software" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
 
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="DockerLens: Dockerfile & Compose Validator | LiDa Software" />
-    <meta property="og:description"
-    content="Validate Dockerfiles and Docker Compose files, detect configuration risks, and visualize services, networks, and volumes." />
-    <meta property="og:url" content="https://www.lidasoftware.online/tools/docker-lens/" />
-    <meta property="og:image" content="https://www.lidasoftware.online/logo.png" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DockerLens: Dockerfile & Compose Validator" />
-    <meta name="twitter:description"
-        content="Validate Dockerfiles and Docker Compose files, detect configuration risks, and visualize services, networks, and volumes." />
-    <meta name="twitter:image" content="https://www.lidasoftware.online/logo.png" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.lidasoftware.online/tools/docker-lens/" />
-
     <!-- Favicon -->
     <link rel="icon" href="https://www.lidasoftware.online/favicon.ico" />
     <link rel="apple-touch-icon" href="https://www.lidasoftware.online/favicon.ico" />
 
-    <title>DockerLens: Dockerfile & Compose Validator | LiDa Software</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -46,26 +91,6 @@
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "DockerLens",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Web",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "LiDa Software",
-        "url": "https://www.lidasoftware.online",
-        "logo": "https://www.lidasoftware.online/logo.png"
-      }
-    }
-    </script>
 <script src="/components/site-nav-v2.js" type="module"></script>
 <script src="/components/site-footer-v2.js" defer></script>
 <script src="/analytics.js" defer></script>
@@ -366,6 +391,29 @@
             </div>
         </div>
     </main>
+
+    <section class="lida-facts" aria-labelledby="lida-facts-title">
+      <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">DockerLens</span></nav>
+      <h2 id="lida-facts-title">About DockerLens</h2>
+      <p>DockerLens is a static checker for Dockerfiles and Docker Compose files. It understands current Compose files without a version field, profiles, secrets, configs, long-form depends_on and multi-stage builds, and it draws services, networks and volumes as a diagram.</p>
+      <dl>
+        <dt>Who it is for</dt>
+        <dd>Developers and DevOps engineers reviewing container configuration before a build or deployment.</dd>
+        <dt>Cost</dt>
+        <dd>Free, with no account required.</dd>
+        <dt>Where processing happens</dt>
+        <dd>Processed in your browser. The content you paste is not sent to a LiDa server.</dd>
+        <dt>Limitations</dt>
+        <dd>It does not build images, run containers or scan for CVEs. Suggested changes are rule-based, so review them and run docker compose config before using them.</dd>
+      </dl>
+      <h3>Example</h3>
+      <p>Paste a Compose service with privileged: true or a mounted /var/run/docker.sock. Both are reported as security findings.</p>
+      <h3>Is the Compose version field required?</h3>
+      <p>No. Files without it are accepted. A 3.x version produces a suggestion to remove the obsolete field.</p>
+      <h3>Will ARG or ENV names trigger secret warnings?</h3>
+      <p>Only literal values do. An ARG without a default, an empty value or a ${VARIABLE} reference is not flagged as a hardcoded secret.</p>
+      <p class="lida-facts-related">Related: <a href="/usecase-dockerfile-compose-validator">How to validate Dockerfiles and Compose files</a> · <a href="/tools/envValidator">Environment Variable Validator</a> · <a href="/tools/jenkinsPipelineVisualizer">Jenkins Pipeline Visualizer</a></p>
+    </section>
 
     <site-footer-v2></site-footer-v2>
 </body>

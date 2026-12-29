@@ -1,4 +1,8 @@
 {
   "private": true,
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "seo:audit": "node scripts/seo-audit.mjs",
+    "seo:audit:live": "node scripts/seo-audit.mjs --live"
+  }
 }

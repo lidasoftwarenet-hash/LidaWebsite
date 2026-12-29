@@ -1,518 +1,298 @@
-<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">
-    <!-- 🏠 Main site -->
-    <url>
-        <loc>https://www.lidasoftware.online/</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-    </url>
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main pages -->
+  <url>
+    <loc>https://www.lidasoftware.online/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/about</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/guides</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tutorials</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/ai-learning-dashboard</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/interview-prep</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/engineering</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/powers-your-business/you-business</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/ai-policy</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/virtual-team-kit</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 
-    <!-- 📘 Book pages -->
-    <url>
-        <loc>https://www.lidasoftware.online/book.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/codding-with-robots.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
+  <!-- Tools -->
+  <url>
+    <loc>https://www.lidasoftware.online/tools/toolSList/tools</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/ai-selector</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/ai-status</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/mcp-blueprint-generator/mcp-blueprint-generator</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/promptPilot</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/docker-lens</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/ai-hallucination-spotter/ai-hallucination-spotter</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/aiCodeDiff/the-code-diff-viewer</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/envValidator</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/jsonBeautifier/json-beautifier</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/json-formatter</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/jsonToProtobuf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/timeStampConvert/time-stamp-convert</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/gitCheat/git-cheat</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/graphVisualizer/graph-visualizer</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/graphVisualizer/graph-app</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/architecture-compatibility-tool/architecture-compatibility</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tools/vector-sandbox</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/palette-forge</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/dev-news</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 
-    <!-- 🔗 Chrome extensions -->
-    <url>
-        <loc>https://www.lidasoftware.online/link-manager.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-    <loc>https://www.lidasoftware.online/tools/jsonBeautifier/json-beautifier.html</loc>
-    <lastmod>2025-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    </url>
-    <url>
-    <loc>https://www.lidasoftware.online/tools/timeStampConvert/time-stamp-convert.html</loc>
-    <lastmod>2025-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    </url>
-    <url>
-    <loc>https://www.lidasoftware.online/usecase-json-beautifier.html</loc>
-    <lastmod>2025-12-17</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    </url>
-    
-    <!-- 🔧 JSON to Zod Converter -->
-    <url>
-    <loc>https://www.lidasoftware.online/tools/jsonToZod/json-to-zod-converter.html</loc>
-    <lastmod>2025-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-    </url>
-    <url>
-    <loc>https://www.lidasoftware.online/usecase-json-to-zod-converter.html</loc>
-    <lastmod>2025-12-22</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-    </url>
-    
-    <url>
-        <loc>https://www.lidasoftware.online/dummy-generate.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/local-storage.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/api-monitor.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/benzo-tracker.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
+  <!-- Chrome extensions and apps -->
+  <url>
+    <loc>https://www.lidasoftware.online/link-manager</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/dummy-generate</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/local-storage</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/api-Monitor</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/benzo-tracker</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/lida-mix-play</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 
-    <!-- 🧠 Use-case pages -->
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-dummy-data.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-bookmark-organization.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-local-storage.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-api-monitor.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-open-source-benefits.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-ai-team-kit.html</loc>
-        <lastmod>2025-10-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    
-    <!-- 🔧 Jenkins Pipeline Visualizer -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/jenkinsPipelineVisualizer/index.html</loc>
-        <lastmod>2025-12-21</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-jenkins-visualizer.html</loc>
-        <lastmod>2025-12-21</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <!-- 🎓 Tutorials -->
-    <url>
-        <loc>https://www.lidasoftware.online/tutorials/index.html</loc>
-        <lastmod>2026-01-04</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>1.0</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-guides.html</loc>
-        <lastmod>2026-01-04</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    
-    <!-- 🤖 AI Code Diff Viewer -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/aiCodeDiff/the-code-diff-viewer.html</loc>
-        <lastmod>2025-12-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-ai-code-diff.html</loc>
-        <lastmod>2025-12-23</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <!-- 🕵️ AI Hallucination Spotter -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/ai-hallucination-spotter/ai-hallucination-spotter.html</loc>
-        <lastmod>2026-01-04</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-ai-hallucination-spotter.html</loc>
-        <lastmod>2026-01-04</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <!-- 🏗️ Architecture Compatibility Tool -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/architecture-compatibility-tool/architecture-compatibility.html</loc>
-        <lastmod>2025-12-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <!-- 📊 System Graph Visualizer -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/graphVisualizer/graph-visualizer.html</loc>
-        <lastmod>2025-12-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-architecture-compatibility.html</loc>
-        <lastmod>2025-12-25</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/tools/graphVisualizer/graph-app.html</loc>
-        <lastmod>2025-12-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-system-graph-visualizer.html</loc>
-        <lastmod>2025-12-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-system-graph-app.html</loc>
-        <lastmod>2025-12-27</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
+  <!-- Tutorials -->
+  <url>
+    <loc>https://www.lidasoftware.online/tutorials/agent/agent</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tutorials/mcp/mcp</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tutorials/prompt/guardrails</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/tutorials/rag</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 
-    <!-- 🏗️ MCP Blueprint Generator -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/mcp-blueprint-generator/mcp-blueprint-generator.html</loc>
-        <lastmod>2026-01-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-mcp-blueprint-generator.html</loc>
-        <lastmod>2026-01-10</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
+  <!-- eBook -->
+  <url>
+    <loc>https://www.lidasoftware.online/book</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/codding-with-robots</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 
-    <!-- 🤖 AI Model Selector -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/ai-selector/index.html</loc>
-        <lastmod>2026-01-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-ai-model-selector.html</loc>
-        <lastmod>2026-01-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <!-- 💳 Payment Solutions -->
-    <url>
-        <loc>https://www.lidasoftware.online/powers-your-business/you-business.html</loc>
-        <lastmod>2026-01-22</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.95</priority>
-    </url>
-    
-    <!-- 🔒 Environment Variable Validator -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/envValidator/index.html</loc>
-        <lastmod>2026-02-11</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-env-validator.html</loc>
-        <lastmod>2026-02-11</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    
-    <!-- ⚡ JSON to Protobuf Architect -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/jsonToProtobuf/index.html</loc>
-        <lastmod>2026-02-12</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-json-to-protobuf.html</loc>
-        <lastmod>2026-02-12</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🎧 LidaMixPlay - Desktop Music Player -->
-    <url>
-        <loc>https://www.lidasoftware.online/lidamixplay</loc>
-        <lastmod>2026-03-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-lida-mix-play.html</loc>
-        <lastmod>2026-03-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 📡 AI API Status Dashboard -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/ai-status/</loc>
-        <lastmod>2026-04-17</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-ai-status.html</loc>
-        <lastmod>2026-04-17</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🎓 Interview Prep Guide -->
-    <url>
-        <loc>https://www.lidasoftware.online/interview-prep.html</loc>
-        <lastmod>2026-06-20</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- 🎨 PaletteForge - Color Palette & Tailwind Generator -->
-    <url>
-        <loc>https://www.lidasoftware.online/palette-forge/</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-palette-forge.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🧠 AI Learning Dashboard -->
-    <url>
-        <loc>https://www.lidasoftware.online/ai-learning-dashboard.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- 📰 Dev News -->
-    <url>
-        <loc>https://www.lidasoftware.online/dev-news.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>weekly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- ⚙️ Engineering -->
-    <url>
-        <loc>https://www.lidasoftware.online/engineering.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 📖 Guides -->
-    <url>
-        <loc>https://www.lidasoftware.online/guides.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- 👤 About -->
-    <url>
-        <loc>https://www.lidasoftware.online/about/</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🔒 AI Policy -->
-    <url>
-        <loc>https://www.lidasoftware.online/ai-policy/</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.7</priority>
-    </url>
-
-    <!-- 👥 Virtual Team Kit -->
-    <url>
-        <loc>https://www.lidasoftware.online/virtual-team-kit.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-virtual-team-kit.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🔀 Git Cheat Sheet -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/gitCheat/git-cheat.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-git-cheat.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🗂️ JSON Formatter -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/json-formatter/</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- ✈️ Prompt Pilot -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/promptPilot/</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/tools/promptPilot/landing.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-proptPilot.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🧮 Vector Sandbox -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/vector-sandbox/</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-vector-sandbox.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🎧 LidaMixPlay (direct URL) -->
-    <url>
-        <loc>https://www.lidasoftware.online/lida-mix-play/</loc>
-        <lastmod>2026-03-28</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🎓 Tutorials - Individual Pages -->
-    <url>
-        <loc>https://www.lidasoftware.online/tutorials/agent/agent.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/tutorials/mcp/mcp.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/tutorials/prompt/guardrails.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/tutorials/rag/</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-tutorials.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🕐 Timestamp Converter Usecase -->
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-timestamp-converter.html</loc>
-        <lastmod>2026-07-08</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🐳 DockerLens Validator -->
-    <url>
-        <loc>https://www.lidasoftware.online/tools/docker-lens/</loc>
-        <lastmod>2026-07-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
-    <!-- 🐳 DockerLens Usecase -->
-    <url>
-        <loc>https://www.lidasoftware.online/usecase-dockerfile-compose-validator.html</loc>
-        <lastmod>2026-07-14</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.8</priority>
-    </url>
-
+  <!-- Use cases -->
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-ai-code-diff</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-ai-hallucination-spotter</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-ai-model-selector</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-ai-status</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-api-monitor</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-architecture-compatibility</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-bookmark-organization</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-dockerfile-compose-validator</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-dummy-data</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-env-validator</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-git-cheat</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-jenkins-visualizer</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-json-beautifier</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-json-to-protobuf</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-json-to-zod-converter</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-lida-mix-play</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-local-storage</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-mcp-blueprint-generator</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-open-source-benefits</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-palette-forge</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-proptPilot</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-system-graph-app</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-system-graph-visualizer</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-timestamp-converter</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-tutorials</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-vector-sandbox</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://www.lidasoftware.online/usecase-virtual-team-kit</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
 </urlset>

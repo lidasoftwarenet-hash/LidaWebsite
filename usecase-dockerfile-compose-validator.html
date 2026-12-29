@@ -4,58 +4,92 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>How to Validate Dockerfiles and Docker Compose Files | LiDa Software</title>
-
-  <meta name="description"
-    content="Learn how to validate Dockerfiles and Docker Compose files, detect configuration risks, and visualize your container architecture with DockerLens." />
-
-  <link rel="canonical" href="https://www.lidasoftware.online/usecase-dockerfile-compose-validator.html">
-  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
-
-  <meta property="og:type" content="article" />
-  <meta property="og:title" content="How to Validate Dockerfiles and Docker Compose Files | LiDa Software" />
-  <meta property="og:description"
-    content="Learn how to validate Dockerfiles and Docker Compose files, detect configuration risks, and visualize your container architecture with DockerLens." />
-  <meta property="og:url" content="https://www.lidasoftware.online/usecase-dockerfile-compose-validator.html" />
-  <meta property="og:image" content="https://www.lidasoftware.online/logo.png" />
-  
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="How to Validate Dockerfiles and Docker Compose Files" />
-  <meta name="twitter:description" content="Learn how to validate Dockerfiles and Docker Compose files, detect configuration risks, and visualize your container architecture with DockerLens." />
-  <meta name="twitter:image" content="https://www.lidasoftware.online/logo.png" />
-
-  <!-- Structured Data -->
+  <meta name="description" content="Check Dockerfiles and Compose files for errors and risky settings, understand the findings, and map services, networks and volumes with DockerLens.">
+  <link rel="canonical" href="https://www.lidasoftware.online/usecase-dockerfile-compose-validator">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="How to Validate Dockerfiles and Docker Compose Files | LiDa Software">
+  <meta property="og:description" content="Check Dockerfiles and Compose files for errors and risky settings, understand the findings, and map services, networks and volumes with DockerLens.">
+  <meta property="og:url" content="https://www.lidasoftware.online/usecase-dockerfile-compose-validator">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="How to Validate Dockerfiles and Docker Compose Files | LiDa Software">
+  <meta name="twitter:description" content="Check Dockerfiles and Compose files for errors and risky settings, understand the findings, and map services, networks and volumes with DockerLens.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "HowTo",
-    "name": "How to validate Dockerfiles and Docker Compose files",
-    "step": [
+    "@graph": [
       {
-        "@type": "HowToStep",
-        "text": "Paste your Dockerfile or docker-compose.yml into the DockerLens tool."
+        "@type": "TechArticle",
+        "@id": "https://www.lidasoftware.online/usecase-dockerfile-compose-validator#article",
+        "headline": "How to Validate Dockerfiles and Docker Compose Files",
+        "description": "Check Dockerfiles and Compose files for errors and risky settings, understand the findings, and map services, networks and volumes with DockerLens.",
+        "url": "https://www.lidasoftware.online/usecase-dockerfile-compose-validator",
+        "mainEntityOfPage": "https://www.lidasoftware.online/usecase-dockerfile-compose-validator",
+        "inLanguage": "en",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.lidasoftware.online/#founder",
+          "name": "Hen Faibish",
+          "url": "https://www.lidasoftware.online/about",
+          "sameAs": [
+            "https://www.linkedin.com/in/hen-faibish-0469931b0/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        },
+        "about": {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/docker-lens#app",
+          "name": "DockerLens",
+          "url": "https://www.lidasoftware.online/tools/docker-lens"
+        }
       },
       {
-        "@type": "HowToStep",
-        "text": "Review the static configuration and security analysis."
-      },
-      {
-        "@type": "HowToStep",
-        "text": "Visualize services, networks, and volumes."
-      },
-      {
-        "@type": "HowToStep",
-        "text": "Export the analysis report."
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "DockerLens",
+            "item": "https://www.lidasoftware.online/tools/docker-lens"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "How to validate Docker files",
+            "item": "https://www.lidasoftware.online/usecase-dockerfile-compose-validator"
+          }
+        ]
       }
-    ],
-    "tool": {
-      "@type": "SoftwareApplication",
-      "name": "DockerLens",
-      "url": "https://www.lidasoftware.online/tools/docker-lens/"
-    }
+    ]
   }
   </script>
+
+  <link rel="icon" href="https://www.lidasoftware.online/favicon.ico">
+
+  
+
 
   <style>
     body {
@@ -151,18 +185,6 @@
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
-  <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "LiDa Software",
-  "url": "https://www.lidasoftware.online",
-  "logo": "https://www.lidasoftware.online/logo.png",
-  "sameAs": [
-    "https://www.linkedin.com/company/lida-software"
-  ]
-}
-</script>
 <script src="/analytics.js" defer></script>
 <script src="/components/site-nav-v2.js" type="module"></script>
 <script src="/components/site-footer-v2.js" defer></script>
@@ -200,17 +222,37 @@
       <strong>✓ Validate Files</strong> - Check Dockerfile and Compose syntax.<br>
       <strong>✓ Detect Risks</strong> - Perform static security checks (note: this is not a CVE/image vulnerability scanner).<br>
       <strong>✓ Visualize Architecture</strong> - Generate diagrams of your services, networks, and volumes.<br>
-      <strong>✓ Export Reports</strong> - Share the configuration analysis with your team.
+      <strong>✓ Export</strong> - Save the diagram as PNG, SVG or Mermaid, and download the suggested version.
     </div>
 
-    <h2>How DockerLens Works (Coming Soon)</h2>
+    <h2>How DockerLens Works</h2>
     <ol>
-      <li><a href="https://www.lidasoftware.online/tools/docker-lens/">Open DockerLens</a></li>
+      <li><a href="/tools/docker-lens">Open DockerLens</a></li>
       <li>Paste your <code>Dockerfile</code> or <code>docker-compose.yml</code>.</li>
       <li>Review the validation results, warnings, and best practice suggestions.</li>
       <li>Explore the visual graph of your container architecture.</li>
-      <li>Export the findings to improve your container setups.</li>
+      <li>Compare the original with the suggested version, then download it or copy the changes you want.</li>
     </ol>
+
+    <h2>Example: Reading the Findings</h2>
+    <pre style="background:#1a1a2e;padding:16px;border-radius:8px;overflow-x:auto;"><code>services:
+  api:
+    build: .
+    privileged: true
+    environment:
+      DB_PASSWORD: supersecret</code></pre>
+    <p>
+      DockerLens reports the privileged container and the hardcoded password. It does not report the missing
+      <code>version</code> field, because current Compose files do not need one.
+    </p>
+
+    <h2>Modern Compose Support</h2>
+    <p>
+      Profiles, secrets, configs, <code>deploy.resources</code> and long-form <code>depends_on</code> conditions are
+      parsed. A <code>version: "3.8"</code> line produces a suggestion to remove it, not an error. Variable references
+      such as <code>${DB_PASSWORD}</code> and an <code>ARG</code> without a default value are not treated as hardcoded
+      secrets.
+    </p>
 
     <h2>Why Static Analysis Matters</h2>
     <p>
@@ -220,10 +262,15 @@
     </p>
 
     <div style="text-align: center; margin-top: 50px;">
-      <a href="https://www.lidasoftware.online/tools/docker-lens/" class="cta">Try DockerLens</a>
+      <a href="/tools/docker-lens" class="cta">Try DockerLens</a>
     </div>
 
   </div>
+
+  <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/docker-lens">DockerLens</a> › <span aria-current="page">How to validate Docker files</span></nav>
+    <p class="lida-facts-related">Related: <a href="/tools/docker-lens">DockerLens</a> · <a href="/tools/envValidator">Environment Variable Validator</a> · <a href="/tools/jenkinsPipelineVisualizer">Jenkins Pipeline Visualizer</a></p>
+  </section>
 
   <site-footer-v2></site-footer-v2>
 

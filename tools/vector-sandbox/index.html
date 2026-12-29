@@ -4,34 +4,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vector Distance & Similarity Sandbox - LiDa Software</title>
+    <title>Vector Similarity Sandbox: Cosine, Dot Product, Euclidean | LiDa Software</title>
+    <meta name="description" content="Learn how cosine similarity, dot product and Euclidean distance behave with interactive 2D vectors and curated text examples for RAG and search.">
+    <link rel="canonical" href="https://www.lidasoftware.online/tools/vector-sandbox">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="LiDa Software">
+    <meta property="og:title" content="Vector Similarity Sandbox: Cosine, Dot Product, Euclidean | LiDa Software">
+    <meta property="og:description" content="Learn how cosine similarity, dot product and Euclidean distance behave with interactive 2D vectors and curated text examples for RAG and search.">
+    <meta property="og:url" content="https://www.lidasoftware.online/tools/vector-sandbox">
+    <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <meta property="og:image:alt" content="LiDa Software logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Vector Similarity Sandbox: Cosine, Dot Product, Euclidean | LiDa Software">
+    <meta name="twitter:description" content="Learn how cosine similarity, dot product and Euclidean distance behave with interactive 2D vectors and curated text examples for RAG and search.">
+    <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+    <link rel="stylesheet" href="/components/tool-facts.css">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://www.lidasoftware.online/tools/vector-sandbox#app",
+          "name": "Vector Similarity Sandbox",
+          "url": "https://www.lidasoftware.online/tools/vector-sandbox",
+          "description": "Learn how cosine similarity, dot product and Euclidean distance behave with interactive 2D vectors and curated text examples for RAG and search.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Any",
+          "browserRequirements": "Requires JavaScript",
+          "isAccessibleForFree": true,
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "@id": "https://www.lidasoftware.online/#organization",
+            "name": "LiDa Software",
+            "url": "https://www.lidasoftware.online/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "LiDa Software",
+              "item": "https://www.lidasoftware.online/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Tools",
+              "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Vector Similarity Sandbox",
+              "item": "https://www.lidasoftware.online/tools/vector-sandbox"
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
-    <!-- SEO Meta Tags -->
-    <meta name="description"
-        content="Interactive 2D Vector Distance & Similarity Sandbox. Visualize and calculate Cosine Similarity, Dot Product, and Euclidean Distance. Perfect for understanding RAG, vector embeddings, and LLM retrieval." />
     <meta name="keywords"
         content="vector similarity, cosine similarity, dot product, euclidean distance, vector embeddings, rag, retrieval augmented generation, vector databases, developer tools" />
     <meta name="author" content="LiDa Software" />
     <meta name="robots" content="index, follow" />
     <meta name="language" content="English" />
-
-    <!-- Open Graph / Social Media -->
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="Vector Distance & Similarity Sandbox | LiDa Software" />
-    <meta property="og:description"
-        content="Interactive 2D visualization of Cosine Similarity, Dot Product, and Euclidean Distance. Master vector math for RAG and embeddings." />
-    <meta property="og:url" content="https://www.lidasoftware.online/tools/vector-sandbox/" />
-    <meta property="og:image" content="https://www.lidasoftware.online/logo.png" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Vector Distance & Similarity Sandbox | LiDa Software" />
-    <meta name="twitter:description"
-        content="Interactive playground for understanding vector distance and similarity metrics (Cosine, Euclidean, Dot Product) in 2D." />
-    <meta name="twitter:image" content="https://www.lidasoftware.online/logo.png" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href="https://www.lidasoftware.online/tools/vector-sandbox/" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://www.lidasoftware.online/favicon.png" />
@@ -47,27 +92,6 @@
     <link rel="stylesheet" href="/tools/vector-sandbox/styles.css?v=2" />
 
     <!-- JSON-LD Schema (SoftwareApplication) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Vector Distance & Similarity Sandbox",
-      "applicationCategory": "DeveloperApplication",
-      "operatingSystem": "Any",
-      "description": "Interactive 2D playground for visualizing and calculating vector similarity metrics including Cosine Similarity, Euclidean Distance, and Dot Product. Critical for understanding RAG and embeddings.",
-      "url": "https://www.lidasoftware.online/tools/vector-sandbox/index.html",
-      "author": {
-        "@type": "Organization",
-        "name": "LiDa Software",
-        "url": "https://www.lidasoftware.online"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-    </script>
 
     <!-- Global Site Tag (gtag.js) - Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-GN0YLZXR8J"></script>
@@ -83,9 +107,6 @@
         window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     </script>
 
-
-
-
     <script defer src="/_vercel/insights/script.js"></script>
 <script src="/analytics.js" defer></script>
 </head>
@@ -95,15 +116,15 @@
     <!-- Navigation Header -->
     <nav class="nav-header">
         <div class="container nav-container">
-            <a href="../../index.html" class="nav-logo">
-                <img src="logo.png" alt="LiDa Logo"
+            <a href="/" class="nav-logo">
+                <img src="/tools/vector-sandbox/logo.png" alt="LiDa Logo"
                     style="height: 32px; width: auto; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));">
                 <span
                     style="font-weight: 800; background: linear-gradient(135deg, #667eea, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">LiDa
                     Developer Hub</span>
             </a>
             <div class="nav-links">
-                <a href="../../index.html" class="btn-nav-home">
+                <a href="/" class="btn-nav-home">
                     <span class="material-symbols-outlined">home</span>
                     Back to Hub
                 </a>
@@ -117,7 +138,7 @@
             <!-- Breadcrumbs -->
             <div
                 style="display: flex; align-items: center; gap: 8px; margin-bottom: 20px; font-size: 0.85rem; font-weight: 500;">
-                <a href="../../guides.html"
+                <a href="/guides"
                     style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 4px; transition: var(--transition);">
                     <span class="material-symbols-outlined" style="font-size: 1rem;">school</span> Tutorials
                 </a>
@@ -145,9 +166,9 @@
 
             <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:8px;">
                 Ready to see vector similarity applied in a real system?
-                <a href="../../tutorials/rag/index.html" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">Learn how RAG uses vector search to retrieve relevant document chunks →</a>
+                <a href="/tutorials/rag" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">Learn how RAG uses vector search to retrieve relevant document chunks →</a>
                 &nbsp;·&nbsp;
-                <a href="../../usecase-vector-sandbox.html" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">Why similarity scores matter in RAG pipelines →</a>
+                <a href="/usecase-vector-sandbox" style="color:var(--accent-primary); font-weight:600; text-decoration:none;">Why similarity scores matter in RAG pipelines →</a>
             </p>
 
 
@@ -1846,11 +1867,28 @@
     </div>
 
     <!-- Footer -->
+    <section class="lida-facts" aria-labelledby="lida-facts-title">
+      <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">Vector Similarity Sandbox</span></nav>
+      <h2 id="lida-facts-title">About Vector Similarity Sandbox</h2>
+      <p>Vector Similarity Sandbox explains cosine similarity, dot product and Euclidean distance with 2D vectors and a curated set of text pairs.</p>
+      <dl>
+        <dt>Who it is for</dt>
+        <dd>Developers learning embeddings, semantic search or retrieval-augmented generation.</dd>
+        <dt>Cost</dt>
+        <dd>Free, with no account required.</dd>
+        <dt>Where processing happens</dt>
+        <dd>Vector math runs in your browser. The text examples come from a LiDa backend, with a built-in set used when it is unavailable.</dd>
+        <dt>Limitations</dt>
+        <dd>The text examples are predefined. The page does not create embeddings for your own text.</dd>
+      </dl>
+      <p class="lida-facts-related">Related: <a href="/usecase-vector-sandbox">Why similarity scores matter in RAG</a> · <a href="/tutorials/rag">RAG tutorial</a> · <a href="/tutorials/agent/agent">AI Agents guide</a></p>
+    </section>
+
     <footer class="footer">
         <div class="container footer-content">
             <p class="footer-copyright">© LiDa Software Developer Hub. All rights reserved.</p>
             <p class="footer-version">Vector Sandbox v2.0.0 | Client-side math visualization</p>
-            <a href="https://www.lidasoftware.online/" target="_blank" rel="noopener noreferrer" class="btn-discover">
+            <a href="/" target="_blank" rel="noopener noreferrer" class="btn-discover">
                 <span class="material-symbols-outlined">explore</span>
                 Discover More Tools
             </a>

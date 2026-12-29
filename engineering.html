@@ -4,19 +4,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Engineering | LiDa Software</title>
-  <meta name="description"
-    content="A technical overview of the architecture, product decisions, and infrastructure behind LiDa Software." />
+  <title>Engineering Behind LiDa Software | Architecture &amp; Decisions</title>
+  <meta name="description" content="How LiDa Software is built: platform structure, local-first processing, product decisions and engineering trade-offs, explained by its developer.">
+  <link rel="canonical" href="https://www.lidasoftware.online/engineering">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="Engineering Behind LiDa Software | Architecture &amp; Decisions">
+  <meta property="og:description" content="How LiDa Software is built: platform structure, local-first processing, product decisions and engineering trade-offs, explained by its developer.">
+  <meta property="og:url" content="https://www.lidasoftware.online/engineering">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Engineering Behind LiDa Software | Architecture &amp; Decisions">
+  <meta name="twitter:description" content="How LiDa Software is built: platform structure, local-first processing, product decisions and engineering trade-offs, explained by its developer.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.lidasoftware.online/engineering#webpage",
+        "name": "Engineering",
+        "url": "https://www.lidasoftware.online/engineering",
+        "description": "How LiDa Software is built: platform structure, local-first processing, product decisions and engineering trade-offs, explained by its developer.",
+        "isPartOf": {
+          "@id": "https://www.lidasoftware.online/#website"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Engineering",
+            "item": "https://www.lidasoftware.online/engineering"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <meta name="author" content="Hen Faibish" />
   <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://www.lidasoftware.online/engineering.html" />
   <link rel="icon" type="image/x-icon" href="/favicon.png" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.lidasoftware.online/engineering.html" />
-  <meta property="og:title" content="Engineering | LiDa Software" />
-  <meta property="og:description"
-    content="A technical overview of the architecture, product decisions, and infrastructure behind LiDa Software." />
-  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -1567,8 +1613,8 @@
           <div class="snap-label">Zero account friction, immediate access</div>
         </div>
         <div class="snap-card text">
-          <div class="snap-num">No tracking</div>
-          <div class="snap-label">No analytics, no behavioral data</div>
+          <div class="snap-num">No ad tracking</div>
+          <div class="snap-label">Page-view analytics only, no ad profiles</div>
         </div>
         <div class="snap-card text">
           <div class="snap-num">Actively maintained</div>
@@ -1838,8 +1884,8 @@
               <polyline points="20 6 9 17 4 12" />
             </svg></div>
           <div class="principle-body">
-            <div class="principle-title">No tracking</div>
-            <div class="principle-desc">No behavioral analytics, no heatmaps, no third-party telemetry scripts.</div>
+            <div class="principle-title">No ad tracking</div>
+            <div class="principle-desc">Page-view analytics show which tools are used. No ads, no heatmaps, no advertising profiles.</div>
           </div>
         </div>
         <div class="principle">
@@ -1924,6 +1970,11 @@
 
   </div><!-- end .page -->
 
+  <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <span aria-current="page">Engineering</span></nav>
+    <p class="lida-facts-related">Related: <a href="/about">About LiDa Software</a> · <a href="/powers-your-business/you-business">Software engineering services</a></p>
+  </section>
+
   <site-footer-v2></site-footer-v2>
 
   <!-- REVIEW MODAL -->
@@ -2006,7 +2057,7 @@
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
         </a>
-        <a href="index.html#projects" class="rv-cta-secondary"
+        <a href="/#projects" class="rv-cta-secondary"
           onclick="document.getElementById('reviewOverlay').classList.remove('open');document.getElementById('reviewTrigger').setAttribute('aria-expanded','false');">
           View Developer Tools
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
