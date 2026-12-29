@@ -115,6 +115,18 @@ input[type="checkbox"] {
     border: 1px solid #e9d5ff;
 }
 
+.badge-open-source {
+    background-color: #e0f2fe;
+    color: #0c4a6e;
+    border: 1px solid #bae6fd;
+}
+
+.badge-usage-based {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+}
+
 /* Glassmorphism for Navbar (fallback) */
 .glass {
     background: rgba(255, 255, 255, 0.85);

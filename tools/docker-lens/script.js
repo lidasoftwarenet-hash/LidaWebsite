@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Examples ---
     const examples = {
         dockerfile: `FROM node:18-alpine AS builder\nWORKDIR /app\nCOPY package.json package-lock.json ./\nRUN npm ci\nCOPY . .\nRUN npm run build\n\nFROM nginx:alpine\nENV API_KEY=secret_token_1234\n# Avoid broad copy if possible\nCOPY --from=builder /app/dist /usr/share/nginx/html\nRUN apt-get update\nRUN apt-get install -y curl\n\nHEALTHCHECK --interval=30s CMD curl -f http://localhost/ || exit 1\nUSER root\nEXPOSE 80\nCMD ["nginx", "-g", "daemon off;"]`,
-        compose: `version: '3.8'\n\nservices:\n  web:\n    image: node:latest\n    ports:\n      - "8080:8080"\n    environment:\n      - DB_PASSWORD=secret123\n    depends_on:\n      - db\n      - cache\n    networks:\n      - frontend\n      - backend\n\n  db:\n    image: postgres:14\n    ports:\n      - "5432:5432"\n    volumes:\n      - db_data:/var/lib/postgresql/data\n      - /var/run/docker.sock:/var/run/docker.sock\n    networks:\n      - backend\n\n  cache:\n    image: redis:alpine\n    networks:\n      - backend\n\n  api:\n    build: ./api\n    privileged: true\n    network_mode: host\n    depends_on:\n      - web\n\nvolumes:\n  db_data:\n\nnetworks:\n  frontend:\n  backend:`
+        compose: `services:\n  web:\n    image: node:latest\n    ports:\n      - "8080:8080"\n    environment:\n      - DB_PASSWORD=secret123\n    depends_on:\n      - db\n      - cache\n    networks:\n      - frontend\n      - backend\n\n  db:\n    image: postgres:14\n    ports:\n      - "5432:5432"\n    volumes:\n      - db_data:/var/lib/postgresql/data\n      - /var/run/docker.sock:/var/run/docker.sock\n    networks:\n      - backend\n\n  cache:\n    image: redis:alpine\n    networks:\n      - backend\n\n  api:\n    build: ./api\n    privileged: true\n    network_mode: host\n    depends_on:\n      - web\n\nvolumes:\n  db_data:\n\nnetworks:\n  frontend:\n  backend:`
     };
 
     const validInstructions = ['FROM', 'RUN', 'CMD', 'LABEL', 'MAINTAINER', 'EXPOSE', 'ENV', 'ADD', 'COPY', 'ENTRYPOINT', 'VOLUME', 'USER', 'WORKDIR', 'ARG', 'ONBUILD', 'STOPSIGNAL', 'HEALTHCHECK', 'SHELL'];
@@ -995,8 +995,21 @@ document.addEventListener('DOMContentLoaded', () => {
                     issues.push({ severity: 'warning', category: 'Security', line: lineNum, title: `Running as root`, description: 'Running as root is discouraged.', fix: 'Use a non-root user.' });
                 }
 
-                if ((instruction === 'ENV' || instruction === 'ARG') && (args.toUpperCase().includes('PASSWORD') || args.toUpperCase().includes('SECRET') || args.toUpperCase().includes('KEY') || args.toUpperCase().includes('TOKEN'))) {
-                    issues.push({ severity: 'error', category: 'Security', line: lineNum, title: `Potential secret`, description: `Found sensitive keyword in '${args}'.`, fix: 'Use runtime secrets instead.' });
+                if (instruction === 'ENV' || instruction === 'ARG') {
+                    const upperArgs = args.toUpperCase();
+                    if (upperArgs.includes('PASSWORD') || upperArgs.includes('SECRET') || upperArgs.includes('KEY') || upperArgs.includes('TOKEN')) {
+                        // Only flag when there is a hardcoded non-empty value.
+                        // ARG MY_TOKEN (no default value) and ENV API_KEY=${VAR} (variable reference) are correct patterns.
+                        const eqIdx = args.indexOf('=');
+                        if (eqIdx !== -1) {
+                            const value = args.substring(eqIdx + 1).trim();
+                            const isEmptyValue = value === '' || value === '""' || value === "''";
+                            const isVariableRef = value.startsWith('$') || value.startsWith('"$') || value.startsWith("'$");
+                            if (!isEmptyValue && !isVariableRef) {
+                                issues.push({ severity: 'error', category: 'Security', line: lineNum, title: `Hardcoded secret in ${instruction}`, description: `Found sensitive keyword with a hardcoded value in '${instruction} ${args.split('=')[0]}'.`, fix: 'Use Docker BuildKit secrets (--mount=type=secret) for build-time credentials, or inject secrets at runtime.' });
+                            }
+                        }
+                    }
                 }
 
                 if (instruction === 'ADD' && !args.includes('.tar') && !args.includes('http://') && !args.includes('https://')) {
@@ -1218,6 +1231,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!doc.services || typeof doc.services !== 'object') {
             issues.push({ severity: 'error', category: 'Syntax', title: `Missing 'services'`, description: 'Must define a services block.', fix: 'Add services: section.' });
             return { issues, doc };
+        }
+
+        // The top-level version field is obsolete in the Compose Specification.
+        // Modern Docker Compose ignores it. Treat legacy versions as compatibility warnings.
+        if (doc.version !== undefined && doc.version !== null) {
+            const versionStr = doc.version.toString();
+            if (versionStr === '1' || versionStr === '2' || versionStr.startsWith('2.')) {
+                issues.push({ severity: 'warning', category: 'Compatibility', title: `Legacy Compose format version '${versionStr}'`, description: `Version ${versionStr} syntax is deprecated. Many properties differ from the current Compose Specification and some modern features are unavailable.`, fix: 'Remove the version field and update any deprecated properties to current Compose Specification syntax.' });
+            } else {
+                issues.push({ severity: 'suggestion', category: 'Compatibility', title: `Obsolete version field detected`, description: `The top-level version field ('${versionStr}') is no longer required or recommended by the Compose Specification. Modern Docker Compose ignores it entirely.`, fix: 'Remove the version field. The current Compose Specification does not require it.' });
+            }
         }
 
         const services = Object.keys(doc.services);
@@ -2189,72 +2213,6 @@ const TRANSFORMATION_RULES = [
             return m;
         }
     } 
-        // Batch 4 - Security (62-67)
-        , { id: 'r62', personas: ['sec'], severity: 'High', category: 'Security', condition: f => f.pipedScriptToShell > 0, classification: 'Confirmed finding', ruleName: 'Remote Script Piped to Shell',
-          evidence: f => `Found ${f.pipedScriptToShell} instance(s) of curl/wget piped directly to sh/bash.`, rec: 'Download the script, verify its checksum, and then execute it.',
-          wording: ['Piping remote scripts directly to a shell bypasses verification.', 'If the remote source is compromised, the attacker gains full build execution.', 'Network interruptions can cause partial, dangerous script execution.', 'Always verify the checksum of downloaded scripts before execution.', 'This is a classic supply-chain vulnerability pattern.', 'Avoid arbitrary remote execution during the build phase.'] }
-        , { id: 'r63', personas: ['sec'], severity: 'High', category: 'Security', condition: f => f.chmod777 > 0, classification: 'Confirmed finding', ruleName: 'Dangerous Permissions (777)',
-          evidence: f => `Found ${f.chmod777} instance(s) of chmod 777.`, rec: 'Use the principle of least privilege (e.g., 755 or 644).',
-          wording: ['Granting 777 permissions allows any user to read, write, and execute the file.', 'This breaks fundamental filesystem security boundaries.', 'Attackers can easily tamper with world-writable files.', 'Identify the specific user that needs access and use chown instead.', 'There is almost no valid use case for 777 in a production image.', 'Scope file permissions strictly to the required application user.'] }
-        , { id: 'r64', personas: ['sec'], severity: 'Medium', category: 'Security', condition: f => f.useOfSudo > 0, classification: 'Confirmed finding', ruleName: 'Use of sudo in Dockerfile',
-          evidence: f => `Found ${f.useOfSudo} instance(s) of sudo execution.`, rec: 'Remove sudo and use the USER instruction to switch contexts.',
-          wording: ['Using sudo in a Dockerfile is an anti-pattern that creates bloated layers.', 'It implies the image contains the sudo binary, expanding the attack surface.', 'Use the USER instruction to switch to root, execute commands, and switch back.', 'Privilege escalation tools should not be shipped in production containers.', 'Docker inherently controls user execution contexts without sudo.', 'Remove sudo to adhere to container security best practices.'] }
-        , { id: 'r65', personas: ['sec'], severity: 'High', category: 'Security', condition: f => f.sensitiveCopy > 0, classification: 'Inferred concern', ruleName: 'Sensitive Files Copied',
-          evidence: f => `Inferred risk: ${f.sensitiveCopy} COPY/ADD instruction(s) target potentially sensitive files (.ssh, keys).`, rec: 'Use BuildKit secrets instead of copying credentials into the image.',
-          wording: ['Copying SSH keys or cloud credentials bakes them permanently into the image layers.', 'Anyone with access to the Docker registry can extract these secrets.', 'This is an inferred concern based on the filename signature.', 'Use --mount=type=secret to use credentials safely during the build.', 'Secret files should never exist on the container filesystem.', 'Audit the source paths of these copy instructions carefully.'] }
-        , { id: 'r66', personas: ['sec', 'sre'], severity: 'Medium', category: 'Security', condition: f => f.sysctlsModified > 0, classification: 'Confirmed finding', ruleName: 'Sysctls Modified',
-          evidence: f => `Found ${f.sysctlsModified} service(s) modifying kernel parameters via sysctls.`, rec: 'Ensure sysctl modifications are strictly necessary and understood.',
-          wording: ['Modifying sysctls alters the kernel behavior for the container network or IPC.', 'Improper sysctl tuning can cause host-level instability.', 'Verify that these kernel parameters do not weaken network security.', 'Containers should ideally rely on default namespaces.', 'Tuning network stacks is rarely needed for standard applications.', 'Audit these parameters to ensure they do not expose vulnerabilities.'] }
-        , { id: 'r67', personas: ['sec'], severity: 'High', category: 'Security', condition: f => f.secretBuildArgs > 0, classification: 'Inferred concern', ruleName: 'Secret Build Arguments',
-          evidence: f => `Found ${f.secretBuildArgs} suspicious build.args (e.g. tokens, passwords).`, rec: 'Use Docker secrets or environment variables at runtime instead of build arguments.',
-          wording: ['Build arguments are visible in the docker history of the image.', 'Injecting secrets via build args permanently leaks them into the image metadata.', 'Use BuildKit secret mounts for build-time credentials.', 'Anyone pulling the image can easily read these values.', 'Move sensitive configuration entirely to the runtime environment.', 'Build arguments should only be used for non-sensitive configuration.'] }
-
-        // Batch 4 - Reliability (68-73)
-        , { id: 'r68', personas: ['devops', 'sre'], severity: 'Low', category: 'Reliability', condition: f => f.unpinnedPackages > 0, classification: 'Optional recommendation', ruleName: 'Unpinned Package Installations',
-          evidence: f => `Found ${f.unpinnedPackages} package install(s) without explicit version pinning.`, rec: 'Pin package versions (e.g., apt-get install pkg=1.2.3).',
-          wording: ['Installing unpinned packages breaks build reproducibility.', 'A build tomorrow might pull a newer, incompatible version.', 'This is an optional recommendation to strictly control dependencies.', 'Version pinning ensures consistent behavior across all environments.', 'Unexpected upstream updates can cause sudden pipeline failures.', 'Always lock down system package versions in production.'] }
-        , { id: 'r69', personas: ['devops'], severity: 'High', category: 'Reliability', condition: f => f.invalidCopyFrom > 0, classification: 'Confirmed finding', ruleName: 'Invalid COPY --from',
-          evidence: f => `Found ${f.invalidCopyFrom} COPY --from instruction(s) referencing undeclared stages.`, rec: 'Ensure the referenced stage name matches an earlier FROM AS declaration.',
-          wording: ['Referencing an undeclared stage will cause the build to fail immediately.', 'The alias provided to --from does not match any prior build stage.', 'Double-check the spelling of the AS alias in the FROM instruction.', 'Multi-stage copies require strict name matching.', 'This explicitly breaks the container build process.', 'Ensure all build dependencies are correctly chained.'] }
-        , { id: 'r70', personas: ['sre'], severity: 'Low', category: 'Reliability', condition: f => f.incompleteHealthcheck > 0, classification: 'Optional recommendation', ruleName: 'Incomplete Healthcheck',
-          evidence: f => `Found ${f.incompleteHealthcheck} healthcheck(s) missing timeout or retries.`, rec: 'Explicitly define timeout, interval, and retries for healthchecks.',
-          wording: ['Relying on default healthcheck intervals can delay failure detection.', 'Explicit timeouts ensure deadlocks are caught quickly.', 'This is an optional recommendation for tighter orchestration control.', 'Unconfigured healthchecks might cause premature container restarts.', 'Define strict boundaries for what constitutes a healthy state.', 'Tailor the retry logic to the startup time of your application.'] }
-        , { id: 'r71', personas: ['arch', 'plat'], severity: 'Low', category: 'Reliability', condition: f => f.staticIpConflicts > 0, classification: 'Inferred concern', ruleName: 'Static IP Assignments',
-          evidence: f => `Inferred risk: ${f.staticIpConflicts} service(s) assign static IPv4 addresses.`, rec: 'Rely on Docker DNS for service discovery instead of static IPs.',
-          wording: ['Hardcoding static IP addresses drastically limits horizontal scaling.', 'It causes network collisions if multiple environments share the engine.', 'This is an inferred concern restricting architectural flexibility.', 'Use the built-in Docker DNS resolver by referencing service names.', 'Static IPs are an anti-pattern in dynamic orchestrators.', 'Abstract network addressing away from the application logic.'] }
-        , { id: 'r72', personas: ['sre', 'perf'], severity: 'Medium', category: 'Reliability', condition: f => f.oomKillDisable > 0, classification: 'Confirmed finding', ruleName: 'OOM Kill Disabled',
-          evidence: f => `Found ${f.oomKillDisable} service(s) with oom_kill_disable: true.`, rec: 'Remove this flag and set appropriate memory limits instead.',
-          wording: ['Disabling the OOM killer allows a leaking container to crash the entire host.', 'This flag prevents the kernel from resolving memory exhaustion safely.', 'It is highly dangerous in multi-tenant environments.', 'Instead of disabling OOM, profile the application and set strict memory limits.', 'Host stability must always take precedence over a single container.', 'This defeats critical Linux resource protection mechanisms.'] }
-        , { id: 'r73', personas: ['sec', 'plat'], severity: 'Low', category: 'Reliability', condition: f => f.riskyDevControls > 0, classification: 'Optional recommendation', ruleName: 'Risky Dev Controls (tty/stdin)',
-          evidence: f => `Found ${f.riskyDevControls} service(s) with tty or stdin_open enabled.`, rec: 'Remove tty and stdin_open in production environments.',
-          wording: ['Keeping stdin open allocates a permanent interactive terminal.', 'These flags are meant for local debugging, not production workloads.', 'This is an optional recommendation to harden the container environment.', 'It unnecessarily consumes host resources to keep the pipe open.', 'Production services should run as detached, headless daemons.', 'Remove interactive debugging flags before deployment.'] },
-
-        // Batch 4 - Optimization (74-81)
-        , { id: 'r74', personas: ['arch', 'perf'], severity: 'Medium', category: 'Optimization', condition: f => f.sharedWritableVolume > 0, classification: 'Inferred concern', ruleName: 'Shared Writable Volume',
-          evidence: f => `Inferred risk: ${f.sharedWritableVolume} named volume(s) are shared across multiple services without read-only restrictions.`, rec: 'Ensure concurrent writes are handled safely, or mount as :ro for readers.',
-          wording: ['Sharing a writable volume across services often leads to race conditions and file corruption.', 'If a service only reads the data, mount the volume with the :ro flag.', 'This is an inferred concern regarding concurrent state management.', 'Applications must be specifically designed to handle shared filesystem writes.', 'Using a dedicated database or object store is safer than shared disk I/O.', 'Strictly scope write permissions to the single authoritative service.'] }
-        , { id: 'r75', personas: ['arch', 'sec'], severity: 'Medium', category: 'Optimization', condition: f => f.buildNetworkHost > 0, classification: 'Confirmed finding', ruleName: 'Build Network Host',
-          evidence: f => `Found ${f.buildNetworkHost} service(s) using build.network: host.`, rec: 'Avoid host networking during builds to ensure reproducibility.',
-          wording: ['Building on the host network breaks the isolation of the build process.', 'The build might succeed locally but fail in isolated CI/CD environments.', 'It exposes the host network stack to potentially untrusted build scripts.', 'Builds should be strictly hermetic and rely only on standard outbound access.', 'This couples the artifact generation to the specific host configuration.', 'Remove this to guarantee portable, repeatable builds.'] }
-        , { id: 'r76', personas: ['perf', 'devops'], severity: 'Low', category: 'Optimization', condition: f => f.aptNoRecommends > 0, classification: 'Optional recommendation', ruleName: 'Missing --no-install-recommends',
-          evidence: f => `Found ${f.aptNoRecommends} apt-get install(s) without --no-install-recommends.`, rec: 'Add --no-install-recommends to avoid installing unnecessary dependencies.',
-          wording: ['By default, apt-get installs recommended but strictly unnecessary packages.', 'This inflates the image size significantly.', 'This is an optional recommendation to keep images lean.', 'Fewer packages mean a smaller attack surface and faster pull times.', 'Always explicitly define the packages your application requires.', 'Trimming recommended packages is a standard Dockerfile optimization.'] }
-        , { id: 'r77', personas: ['perf', 'devops'], severity: 'Low', category: 'Optimization', condition: f => f.pipNoCache > 0, classification: 'Optional recommendation', ruleName: 'Missing --no-cache-dir',
-          evidence: f => `Found ${f.pipNoCache} pip install(s) without --no-cache-dir.`, rec: 'Add --no-cache-dir to pip commands to reduce layer size.',
-          wording: ['Pip caches downloaded wheels locally, which bloats the Docker layer.', 'Because the layer is immutable, this cache is entirely useless at runtime.', 'This is an optional recommendation to save megabytes of space.', 'Disabling the cache ensures the final layer only contains the installed libraries.', 'It speeds up extraction and reduces storage costs.', 'This is a fundamental Python optimization for containers.'] }
-        , { id: 'r78', personas: ['perf', 'sre'], severity: 'Low', category: 'Optimization', condition: f => f.npmNonDeterministic > 0, classification: 'Optional recommendation', ruleName: 'Non-Deterministic NPM Install',
-          evidence: f => `Found ${f.npmNonDeterministic} use(s) of npm install instead of npm ci.`, rec: 'Use npm ci in automated builds for strict lockfile adherence.',
-          wording: ['Using npm install can implicitly update the package-lock.json during the build.', 'This breaks build reproducibility across different environments.', 'This is an optional recommendation to guarantee dependency locking.', 'Using npm ci strictly installs the exact versions from the lockfile.', 'It is significantly faster and safer for production builds.', 'Ensure your CI/CD pipelines always use deterministic installations.'] }
-        , { id: 'r79', personas: ['perf', 'arch'], severity: 'Low', category: 'Optimization', condition: f => f.unusedBuildStages > 0, classification: 'Optional recommendation', ruleName: 'Unused Build Stages',
-          evidence: f => `Found ${f.unusedBuildStages} intermediate build stage(s) never referenced by COPY --from.`, rec: 'Remove dead stages to speed up the build process.',
-          wording: ['Intermediate build stages that are never copied from waste build time.', 'They execute instructions and download dependencies for no reason.', 'This indicates dead code or an incomplete refactor in the Dockerfile.', 'Removing them streamlines the pipeline and reduces build complexity.', 'Keep the Dockerfile focused only on necessary artifact generation.', 'Clean up orphaned stages to maintain a clean configuration.'] }
-        , { id: 'r80', personas: ['perf', 'plat'], severity: 'Low', category: 'Optimization', condition: f => f.unusedSecrets > 0, classification: 'Optional recommendation', ruleName: 'Declared Unused Secrets',
-          evidence: f => `Found ${f.unusedSecrets} globally declared secret(s) not attached to any service.`, rec: 'Remove unused secrets from the Compose file.',
-          wording: ['Declaring secrets that no service uses adds unnecessary complexity.', 'It forces orchestrators to manage cryptographic objects pointlessly.', 'This is an optional recommendation for cleaner file structure.', 'Dead configuration confuses operators and maintainers.', 'Keep the Compose file tightly scoped to active requirements.', 'Audit the secrets block and prune unused entries.'] }
-        , { id: 'r81', personas: ['perf', 'plat'], severity: 'Low', category: 'Optimization', condition: f => f.unusedConfigs > 0, classification: 'Optional recommendation', ruleName: 'Declared Unused Configs',
-          evidence: f => `Found ${f.unusedConfigs} globally declared config(s) not attached to any service.`, rec: 'Remove unused configs from the Compose file.',
-          wording: ['Declaring global configs that no service mounts clutters the configuration.', 'It requires the orchestrator to sync state for unused data.', 'This is an optional recommendation to improve maintainability.', 'Dead configuration payloads should be removed.', 'Ensure all declared resources are actively consumed.', 'Pruning unused configs prevents orchestration overhead.'] }
-
     ];
 
 function generateImprovements() {
@@ -2677,7 +2635,7 @@ function renderImprovedView(isNewGeneration) {
           wording: ['Sharing state via filesystems leads to concurrency and locking issues.', 'It breaks the stateless container paradigm.', 'Distributed systems should communicate over APIs, not shared disks.', 'This makes scaling across multiple physical hosts extremely difficult.', 'Shared volumes often cause invisible bottlenecks.', 'Prefer object storage or databases for shared state.'] },
         { id: 'r23', personas: ['plat', 'arch'], severity: 'Medium', category: 'Networking', condition: f => f.noCustomNet, classification: 'Confirmed finding', ruleName: 'Default Network Usage',
           evidence: f => `Using the default network; no custom networks defined.`, rec: 'Define custom bridge networks for service isolation.',
-          wording: ['The default network lacks DNS resolution between containers.', 'Custom networks provide automatic service discovery.', 'You cannot easily isolate frontend and backend traffic.', 'Relying on the default bridge is an anti-pattern.', 'Always create explicit networks for predictable communication.', 'Network segmentation is a foundational security practice.'] },
+          wording: ['Without custom networks, all services share the same bridge, limiting network segmentation.', 'Custom networks provide cleaner DNS-based service discovery and explicit routing control.', 'Without explicit network tiers, frontend and backend services can reach each other freely.', 'Named networks document the intended communication topology of your services.', 'Defining networks explicitly prevents unintended cross-service access.', 'Network segmentation is a foundational security practice.'] },
         { id: 'r24', personas: ['arch'], severity: 'Medium', category: 'Architecture', condition: f => f.tooManyServices, classification: 'Confirmed finding', ruleName: 'Monolithic Compose',
           evidence: f => `${f.totalServices} services defined in one file.`, rec: 'Split into multiple compose files or use profiles.',
           wording: ['A massive compose file is difficult to maintain and understand.', 'Consider splitting infrastructure from application services.', 'Use Docker Compose profiles to toggle features.', 'Large files often blend distinct lifecycle boundaries.', 'Separation of concerns applies to infrastructure as code too.', 'Too many services in one place creates deployment friction.'] },
@@ -3126,12 +3084,28 @@ function renderImprovedView(isNewGeneration) {
                     const depsArray = Array.isArray(s.depends_on) ? s.depends_on : Object.keys(s.depends_on);
                     if (depsArray.length >= 5) f.excessiveCoupling = true;
                     
+                    // Only flag missingHealthCondition when a healthcheck exists on the dependency
+                    // (meaning service_healthy could be used but isn't). Short-form depends_on is
+                    // a valid, common pattern and should not be unconditionally flagged.
                     if (!Array.isArray(s.depends_on)) {
-                        Object.values(s.depends_on).forEach(cond => {
-                            if (cond && cond.condition !== 'service_healthy') f.missingHealthCondition = true;
+                        Object.entries(s.depends_on).forEach(([dep, cond]) => {
+                            const depSvc = compose.services[dep];
+                            const depHasHealth = depSvc && depSvc.healthcheck;
+                            if (depHasHealth) {
+                                // Long form with an explicit non-healthy condition, or no condition at all
+                                if (!cond || !cond.condition || cond.condition !== 'service_healthy') {
+                                    f.missingHealthCondition = true;
+                                }
+                            }
                         });
                     } else {
-                        f.missingHealthCondition = true; // using short syntax which implies service_started
+                        // Short form: flag only if any dependency has a healthcheck available
+                        s.depends_on.forEach(dep => {
+                            const depSvc = compose.services[dep];
+                            if (depSvc && depSvc.healthcheck) {
+                                f.missingHealthCondition = true;
+                            }
+                        });
                     }
                     
                     depsArray.forEach(d => { depCounts[d] = (depCounts[d] || 0) + 1; });
@@ -3197,19 +3171,25 @@ function renderImprovedView(isNewGeneration) {
             let declaredStages = new Set();
             let referencedStages = new Set();
             if (df && df.stages) {
-                df.stages.forEach(st => { if (st.name) declaredStages.add(st.name); });
+                // Index by both alias and numeric position so COPY --from=0 and COPY --from=builder both validate correctly.
+                df.stages.forEach((st, idx) => {
+                    declaredStages.add(st.alias);
+                    declaredStages.add(idx.toString());
+                });
             }
 
-            df.stages.forEach(s => {
+            df.stages.forEach((s, stageIdx) => {
                 if (s.user === 'root') f.hasRoot++;
                 if (s.image.includes('latest')) f.latestTags++;
                 if (!s.image.includes(':')) f.noTags++;
                 
-                if (!s.image.includes('alpine') && !s.image.includes('slim')) f.oversizedBase = true;
+                // Only suggest a smaller base for the final stage; builder stages legitimately need full images.
+                if (stageIdx === df.stages.length - 1 && !s.image.includes('alpine') && !s.image.includes('slim')) f.oversizedBase = true;
                 if (s.image.includes('linux/amd64')) f.cpuArchIssues = true;
 
                 let hasHealth = false;
                 let foundCopy = false;
+                let hadBroadCopy = false;
                 let runCount = 0;
                 
                 s.instructions.forEach(inst => {
@@ -3227,14 +3207,21 @@ function renderImprovedView(isNewGeneration) {
                         if (argsLower.includes('id_rsa') || argsLower.includes('.ssh') || argsLower.includes('.aws') || argsLower.includes('secrets.yml')) {
                             f.sensitiveCopy++;
                         }
-                        if (inst.flags) {
-                            inst.flags.forEach(flag => {
-                                if (flag.startsWith('--from=')) {
-                                    const stage = flag.split('=')[1];
-                                    referencedStages.add(stage);
-                                    if (stage !== 'scratch' && !declaredStages.has(stage) && !isNaN(parseInt(stage)) && parseInt(stage) >= df.stages.length) f.invalidCopyFrom++;
+                        // Parse --from= directly from the args string; there is no separate flags array.
+                        const fromMatch = (inst.args || '').match(/--from=([^\s]+)/i);
+                        if (fromMatch) {
+                            const stageRef = fromMatch[1];
+                            referencedStages.add(stageRef);
+                            if (stageRef !== 'scratch') {
+                                const numIdx = parseInt(stageRef, 10);
+                                if (!isNaN(numIdx)) {
+                                    // Numeric index: flag if it exceeds the number of declared stages.
+                                    if (numIdx >= df.stages.length) f.invalidCopyFrom++;
+                                } else if (!declaredStages.has(stageRef)) {
+                                    // Named reference: flag if the alias was never declared.
+                                    f.invalidCopyFrom++;
                                 }
-                            });
+                            }
                         }
                     }
                     if (inst.instruction === 'RUN') {
@@ -3250,18 +3237,40 @@ function renderImprovedView(isNewGeneration) {
                         if (args.includes('npm install') && !args.includes('npm ci') && lockfileVisible) f.npmNonDeterministic++;
                     }
                     if (inst.instruction === 'ENV' || inst.instruction === 'ARG') {
-                        const argStr = (inst.args || '').toUpperCase();
-                        if (argStr.includes('PASS') || argStr.includes('SECRET') || argStr.includes('TOKEN') || argStr.includes('KEY')) {
-                            f.hardcodedDockerfileSecrets++;
+                        const argStr = (inst.args || '');
+                        if (/PASS|SECRET|TOKEN|KEY/i.test(argStr)) {
+                            // Only count a hardcoded secret when there is an actual non-empty, non-variable value.
+                            // ARG GITHUB_TOKEN (no default) and ENV KEY=${VAR} (variable reference) are valid patterns.
+                            const eqIdx = argStr.indexOf('=');
+                            if (eqIdx !== -1) {
+                                const val = argStr.substring(eqIdx + 1).trim();
+                                const isEmptyValue = val === '' || val === '""' || val === "''";
+                                const isVariableRef = val.startsWith('$') || val.startsWith('"$') || val.startsWith("'$");
+                                if (!isEmptyValue && !isVariableRef) {
+                                    f.hardcodedDockerfileSecrets++;
+                                }
+                            }
                         }
                     }
                     if (inst.instruction === 'HEALTHCHECK') hasHealth = true;
                     if (inst.instruction === 'COPY') {
                         foundCopy = true;
-                        if (inst.args.startsWith('. .')) f.broadCopy++;
+                        if (inst.args.startsWith('. .') || inst.args.startsWith('. /')) {
+                            f.broadCopy++;
+                            hadBroadCopy = true;
+                        }
                     }
                     if (inst.instruction === 'RUN') {
-                        if (foundCopy) f.badOrdering = true; // RUN after COPY
+                        // Only flag bad cache ordering when an expensive package-install command
+                        // comes after a broad COPY (COPY . .) which would bust the cache on every change.
+                        // A simple RUN after a selective COPY is entirely normal and correct.
+                        if (hadBroadCopy) {
+                            const runArgsLower = (inst.args || '').toLowerCase();
+                            if (runArgsLower.includes('apt-get install') || runArgsLower.includes('apk add') ||
+                                runArgsLower.includes('npm install') || runArgsLower.includes('pip install')) {
+                                f.badOrdering = true;
+                            }
+                        }
                         runCount++;
                         if (inst.args.includes('apt-get upgrade') || inst.args.includes('apk upgrade') || inst.args.includes('yum update')) f.aptUpgrade++;
                         if (inst.args.includes('apt-get') || inst.args.includes('apk')) {
@@ -3413,5 +3422,8 @@ Rule: ${escapeHtml(r.ruleName)}</div>
         const el = document.getElementById(id);
         if (el) el.style.display = el.style.display === 'block' ? 'none' : 'block';
     };
+
+    // Expose core validation functions for the regression test suite (docker-lens-tests.js).
+    window.__dlTest = { validateDockerfile, validateCompose, generateFacts, parseDockerfile };
 
 });

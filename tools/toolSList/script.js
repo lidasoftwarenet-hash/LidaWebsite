@@ -169,7 +169,7 @@ function renderTools() {
 
                 <!-- Tags & Pricing -->
                 <div class="flex flex-wrap gap-2 mb-6">
-                    <span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide badge-${tool.pricing.toLowerCase()}">
+                    <span class="inline-flex items-center px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wide badge-${tool.pricing.toLowerCase().replace(/\s+/g, '-')}">
                         ${tool.pricing}
                     </span>
                     ${tool.tags.slice(0, 2).map(tag => `

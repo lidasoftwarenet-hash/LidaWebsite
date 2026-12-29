@@ -12,7 +12,8 @@
       "generator",
       "architecture"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "ai-status",
@@ -28,7 +29,8 @@
       "ops",
       "real-time"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "ai-hallucination-spotter",
@@ -43,7 +45,8 @@
       "debugging",
       "llm"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "cursor-ide",
@@ -58,22 +61,26 @@
       "editor",
       "automation"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "windsurf",
     "category": "AI & Coding Assistants",
     "name": "Windsurf",
-    "description": "Agentic AI coding IDE now owned by Cognition (makers of Devin). Moves beyond simple autocomplete to autonomous multi-file editing. Google hired its original leadership team in 2025.",
-    "useCase": "Building complex features where the AI acts as an agent pair programmer with deep tool access.",
-    "url": "https://windsurf.com",
+    "description": "Agentic AI coding IDE made by Codeium (now Cognition). In 2025, Cognition acquired the Windsurf IDE and folded it into the Devin ecosystem, renaming it Devin Desktop. Moves beyond simple autocomplete to autonomous multi-file editing with deep tool access.",
+    "useCase": "Building complex features where the AI acts as an agent pair programmer with deep tool access in what was formerly the Windsurf IDE.",
+    "url": "https://devin.ai/desktop",
     "tags": [
       "ai",
       "agentic",
       "ide",
       "cognition"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "lastVerified": "2026-12-29",
+    "verificationStatus": "verified",
+    "sourceUrl": "https://devin.ai/desktop"
   },
   {
     "id": "bolt-new",
@@ -88,7 +95,8 @@
       "deployment",
       "prototype"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "aider",
@@ -103,7 +111,8 @@
       "git",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "claude-code",
@@ -118,7 +127,8 @@
       "agentic",
       "terminal"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "github-copilot",
@@ -133,7 +143,8 @@
       "github",
       "vscode"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "tabnine",
@@ -148,13 +159,14 @@
       "corporate",
       "autocomplete"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "sourcegraph-cody",
     "category": "AI & Coding Assistants",
     "name": "Sourcegraph Cody",
-    "description": "An AI assistant that uses the full context of your codebase to answer questions and write code. Consumer plans discontinued in 2025 ,  now focused on enterprise teams.",
+    "description": "An AI assistant that uses the full context of your codebase to answer questions and write code. Consumer plans discontinued in 2025 — now focused on enterprise teams.",
     "useCase": "Large-scale enterprise repositories where cross-file context and security compliance are essential.",
     "url": "https://sourcegraph.com/cody",
     "tags": [
@@ -163,7 +175,10 @@
       "enterprise",
       "search"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "verified",
+    "lastVerified": "2026-12-29",
+    "sourceUrl": "https://sourcegraph.com/cody"
   },
   {
     "id": "continue-dev",
@@ -178,7 +193,8 @@
       "extension",
       "custom"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "augment-code",
@@ -193,7 +209,8 @@
       "context",
       "multi-repo"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "lovable-dev",
@@ -208,13 +225,14 @@
       "full-stack",
       "prototype"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "kiro-aws-ide",
     "category": "AI & Coding Assistants",
     "name": "Kiro IDE",
-    "description": "Agentic IDE by AWS (launched July 2025) built on VS Code. Uses spec-driven development to convert prompts into structured specs, user stories, and tasks ,  bridging the gap between vibe coding and production readiness.",
+    "description": "Agentic IDE by AWS (launched July 2025) built on VS Code. Uses spec-driven development to convert prompts into structured specs, user stories, and tasks — bridging the gap between vibe coding and production readiness.",
     "useCase": "AWS-centric development where you want to go from natural language to production-ready code with automated testing, documentation, and deployment hooks.",
     "url": "https://kiro.dev",
     "tags": [
@@ -223,7 +241,8 @@
       "aws",
       "ide"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "replit-ghostwriter",
@@ -238,22 +257,26 @@
       "cloud",
       "bundle"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "codeium",
     "category": "AI & Coding Assistants",
     "name": "Codeium",
-    "description": "Free-for-individuals AI coding assistant providing completions, chat, and search across all popular IDEs.",
-    "useCase": "A high-quality, free alternative to GitHub Copilot for personal development.",
-    "url": "https://codeium.com/",
+    "description": "AI coding assistant that was available as a free-for-individuals IDE extension. The product was discontinued when the company rebranded to Windsurf and was subsequently acquired by Cognition. codeium.com now redirects to devin.ai/desktop.",
+    "useCase": "Historical reference — the standalone Codeium extension is no longer available. Consider Devin Desktop, Continue.dev, or GitHub Copilot as alternatives.",
+    "url": "https://devin.ai/desktop",
     "tags": [
       "ai",
-      "free",
+      "discontinued",
       "multi-ide",
-      "search"
+      "historical"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "lastVerified": "2026-12-29",
+    "verificationStatus": "verified",
+    "sourceUrl": "https://devin.ai/desktop"
   },
   {
     "id": "sora-openai",
@@ -268,7 +291,8 @@
       "media",
       "generative"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "elevenlabs-audio",
@@ -283,7 +307,8 @@
       "speech",
       "voice"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "flux-2-pro",
@@ -298,7 +323,8 @@
       "media",
       "generative"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "runway-gen4",
@@ -313,7 +339,8 @@
       "media",
       "production"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "midjourney",
@@ -328,7 +355,8 @@
       "image",
       "creative"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "ideogram",
@@ -343,7 +371,8 @@
       "design",
       "image"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "pika-art",
@@ -358,7 +387,8 @@
       "animation",
       "creative"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "synthesia-ia",
@@ -373,7 +403,8 @@
       "video",
       "corporate"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "leonardo-ai",
@@ -388,7 +419,8 @@
       "creativity",
       "image"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "luma-dream",
@@ -403,7 +435,8 @@
       "video",
       "realism"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "stable-diffusion",
@@ -418,7 +451,8 @@
       "image",
       "custom"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "suno-audio",
@@ -433,7 +467,8 @@
       "audio",
       "creative"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "udio-audio",
@@ -448,7 +483,8 @@
       "audio",
       "studio"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "figma",
@@ -463,7 +499,8 @@
       "ux",
       "collaboration"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "framer",
@@ -478,7 +515,8 @@
       "animation",
       "web"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "shadcn-ui",
@@ -493,7 +531,8 @@
       "tailwind",
       "components"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "v0-vercel",
@@ -509,7 +548,8 @@
       "vercel",
       "tailwind"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "webflow",
@@ -524,7 +564,8 @@
       "design",
       "cms"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "uizard",
@@ -539,13 +580,14 @@
       "rapid",
       "design"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "visily",
     "category": "UI & Design Tools",
     "name": "Visily",
-    "description": "AI-powered wireframing tool that helps non-designers and teams build high-fidelity wireframes fast.",
+    "description": "AI-powered wireframing tool that helps non-designers and teams build high-fidelity wireframes fast. Free plan available; paid plans unlock more projects and team features.",
     "useCase": "Product managers and developers creating quick mockups for feedback.",
     "url": "https://www.visily.ai/",
     "tags": [
@@ -554,7 +596,8 @@
       "ideation",
       "ui"
     ],
-    "pricing": "Free"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "spline-3d",
@@ -569,7 +612,8 @@
       "web",
       "design"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "tailwind-css",
@@ -584,7 +628,8 @@
       "frontend",
       "utility"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "radix-ui",
@@ -599,7 +644,8 @@
       "react",
       "headless"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "storybook",
@@ -614,7 +660,8 @@
       "documentation",
       "frontend"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "penpot",
@@ -629,7 +676,8 @@
       "svg",
       "collaboration"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "visual-studio-code",
@@ -644,7 +692,8 @@
       "microsoft",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "jetbrains-all",
@@ -659,7 +708,8 @@
       "professional",
       "refactoring"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "zed-editor",
@@ -674,7 +724,8 @@
       "fast",
       "collaboration"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "warp-terminal",
@@ -689,7 +740,8 @@
       "rust",
       "productivity"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "neovim",
@@ -704,7 +756,8 @@
       "custom",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "sublime-text",
@@ -719,9 +772,9 @@
       "lightweight",
       "multi-language"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
-
   {
     "id": "xcode",
     "category": "IDE & Code Editors",
@@ -735,7 +788,8 @@
       "ios",
       "swift"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "android-studio",
@@ -750,7 +804,8 @@
       "mobile",
       "google"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "replit-platform",
@@ -765,7 +820,8 @@
       "collaboration",
       "cloud"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "codesandbox",
@@ -780,7 +836,8 @@
       "web",
       "preview"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "postman",
@@ -795,7 +852,8 @@
       "cloud",
       "collaboration"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "insomnia-api",
@@ -810,7 +868,8 @@
       "debug",
       "rest"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "bruno-api",
@@ -825,7 +884,8 @@
       "git",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "hoppscotch",
@@ -840,7 +900,8 @@
       "browser",
       "fast"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "ready-api",
@@ -855,7 +916,8 @@
       "performance",
       "no-code"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "apidog-all",
@@ -870,7 +932,8 @@
       "design",
       "documentation"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "mockoon",
@@ -885,7 +948,8 @@
       "proxy",
       "local"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "swagger-io",
@@ -900,7 +964,8 @@
       "documentation",
       "blueprint"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "katalon-api",
@@ -915,7 +980,8 @@
       "api",
       "mobile"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "rapidapi-paw",
@@ -930,7 +996,8 @@
       "design",
       "testing"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "thunder-client",
@@ -945,7 +1012,8 @@
       "lightweight",
       "extension"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "n8n-automation",
@@ -960,7 +1028,8 @@
       "workflow",
       "no-code"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "notion-ai",
@@ -975,7 +1044,8 @@
       "knowledge",
       "docs"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "perplexity-ai",
@@ -990,7 +1060,8 @@
       "research",
       "citations"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "pieces-dev",
@@ -1005,7 +1076,8 @@
       "knowledge",
       "productivity"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "mintlify-docs",
@@ -1020,7 +1092,8 @@
       "docs",
       "web"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "otter-ai",
@@ -1035,7 +1108,8 @@
       "meetings",
       "audio"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "chatgpt-openai",
@@ -1050,7 +1124,8 @@
       "multi-modal",
       "general"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "jasper-ai",
@@ -1065,7 +1140,8 @@
       "writing",
       "enterprise"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "gamma-app",
@@ -1080,7 +1156,8 @@
       "design",
       "workflow"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "copy-ai",
@@ -1095,7 +1172,8 @@
       "automation",
       "sales"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "zapier-agents",
@@ -1110,7 +1188,8 @@
       "agents",
       "zapier"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "vercel-cloud",
@@ -1125,13 +1204,14 @@
       "nextjs",
       "edge"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "temporal-io",
     "category": "Cloud & DevOps Tools",
     "name": "Temporal",
-    "description": "A durable execution platform which ensures that distributed workflows are reliable and manageable at scale.",
+    "description": "A durable execution platform ensuring distributed workflows are reliable and manageable at scale. The core is MIT-licensed and self-hostable for free; Temporal Cloud is a managed pay-as-you-go service with a $150 free credit for new accounts.",
     "useCase": "Guaranteeing the successful completion of complex, long-running background tasks.",
     "url": "https://temporal.io",
     "tags": [
@@ -1140,7 +1220,10 @@
       "distributed",
       "devops"
     ],
-    "pricing": "Free"
+    "pricing": "Freemium",
+    "lastVerified": "2026-12-29",
+    "verificationStatus": "verified",
+    "sourceUrl": "https://temporal.io"
   },
   {
     "id": "docker-engine",
@@ -1155,7 +1238,8 @@
       "devops",
       "isolation"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "kubernetes-k8s",
@@ -1170,7 +1254,8 @@
       "scale",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "terraform-io",
@@ -1185,7 +1270,8 @@
       "cloud",
       "automation"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "ansible-it",
@@ -1200,7 +1286,8 @@
       "server",
       "python"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "argocd-gitops",
@@ -1215,7 +1302,8 @@
       "deployment",
       "sync"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "circle-ci",
@@ -1230,13 +1318,14 @@
       "automation",
       "build"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "aws-fargate",
     "category": "Cloud & DevOps Tools",
     "name": "AWS Fargate",
-    "description": "Serverless compute engine for containers that works with both Amazon ECS and Amazon EKS.",
+    "description": "Serverless compute engine for containers that works with both Amazon ECS and Amazon EKS. Pure pay-as-you-go pricing — charged per vCPU and GB of memory per second with no upfront commitment or server management.",
     "useCase": "Running containers without needing to manage EC2 clusters/servers.",
     "url": "https://aws.amazon.com/fargate/",
     "tags": [
@@ -1245,7 +1334,10 @@
       "aws",
       "container"
     ],
-    "pricing": "Paid"
+    "pricing": "Usage-Based",
+    "lastVerified": "2026-12-29",
+    "verificationStatus": "verified",
+    "sourceUrl": "https://aws.amazon.com/fargate/pricing/"
   },
   {
     "id": "netlify-platform",
@@ -1260,7 +1352,8 @@
       "edge",
       "jamstack"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "railway-app",
@@ -1275,7 +1368,8 @@
       "simplicity",
       "backend"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "prometheus-monitoring",
@@ -1290,7 +1384,8 @@
       "k8s",
       "alerting"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "testcontainers-docker",
@@ -1305,7 +1400,8 @@
       "integration",
       "reliable"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "playwright-ms",
@@ -1320,7 +1416,8 @@
       "browser",
       "e2e"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "cypress-io",
@@ -1335,7 +1432,8 @@
       "e2e",
       "debug"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "selenium-dev",
@@ -1350,7 +1448,8 @@
       "legacy",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "jestjs",
@@ -1365,7 +1464,8 @@
       "unit",
       "mocking"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "vitest-dev",
@@ -1380,7 +1480,8 @@
       "vite",
       "frontend"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "pytest-all",
@@ -1395,7 +1496,8 @@
       "backend",
       "scale"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "appium-mobile",
@@ -1410,7 +1512,8 @@
       "ios",
       "android"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "k6-grafana",
@@ -1425,7 +1528,8 @@
       "go",
       "lua"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "jmeter-apache",
@@ -1440,7 +1544,8 @@
       "performance",
       "load"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "browserstack-cloud",
@@ -1455,7 +1560,8 @@
       "real-devices",
       "testing"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "lambdatest-platform",
@@ -1470,7 +1576,8 @@
       "automation",
       "scale"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "semgrep-sec",
@@ -1485,7 +1592,8 @@
       "sast",
       "devops"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "snyk-sec",
@@ -1500,7 +1608,8 @@
       "container",
       "sca"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "auth0-okta",
@@ -1515,7 +1624,8 @@
       "saas",
       "identity"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "clerk-auth",
@@ -1530,7 +1640,8 @@
       "nextjs",
       "ux"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "aikido-all",
@@ -1545,7 +1656,8 @@
       "all-in-one",
       "devops"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "veracode-sec",
@@ -1560,7 +1672,8 @@
       "compliance",
       "sast"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "checkmarx-sec",
@@ -1575,7 +1688,8 @@
       "scanning",
       "enterprise"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "burp-suite",
@@ -1590,7 +1704,8 @@
       "audit",
       "hacking"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "sonarqube-all",
@@ -1605,7 +1720,8 @@
       "code-review",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "hashicorp-vault",
@@ -1620,7 +1736,8 @@
       "management",
       "infra"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "doppler-secrets",
@@ -1635,7 +1752,8 @@
       "sync",
       "team"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "bitwarden-all",
@@ -1650,7 +1768,8 @@
       "open-source",
       "encryption"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "wappalyzer-ext",
@@ -1665,7 +1784,8 @@
       "web",
       "infra"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "react-dev-tools",
@@ -1680,7 +1800,8 @@
       "frontend",
       "debug"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "redux-dev-tools",
@@ -1695,7 +1816,8 @@
       "state",
       "debug"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "vue-dev-tools",
@@ -1710,7 +1832,8 @@
       "frontend",
       "debug"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "json-formatter-pro",
@@ -1725,7 +1848,8 @@
       "api",
       "tidy"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "colorzilla-ext",
@@ -1740,7 +1864,8 @@
       "design",
       "ui"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "lighthouse-audit",
@@ -1755,7 +1880,8 @@
       "seo",
       "google"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "cookie-editor-ext",
@@ -1770,7 +1896,8 @@
       "security",
       "debug"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "ua-switcher-ext",
@@ -1785,7 +1912,8 @@
       "mobile",
       "utility"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "octotree-ext",
@@ -1800,7 +1928,8 @@
       "navigation",
       "code"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "tampermonkey-ext",
@@ -1815,14 +1944,15 @@
       "automation",
       "proxy"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "pulumi-iac",
     "category": "Cloud & DevOps Tools",
     "name": "Pulumi",
     "description": "Infrastructure as Code using real programming languages (TypeScript, Python, Go, C#) instead of HCL. Deploy to AWS, Azure, GCP, and Kubernetes.",
-    "useCase": "Defining complex, reusable cloud infrastructure with full programming language features ,  loops, functions, types ,  instead of declarative config files.",
+    "useCase": "Defining complex, reusable cloud infrastructure with full programming language features — loops, functions, and types — instead of declarative HCL config files.",
     "url": "https://www.pulumi.com/",
     "tags": [
       "iac",
@@ -1830,7 +1960,8 @@
       "cloud",
       "typescript"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "opentelemetry-otel",
@@ -1845,7 +1976,8 @@
       "metrics",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "socket-security",
@@ -1860,7 +1992,8 @@
       "npm",
       "scanning"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "openai-codex-cli",
@@ -1875,7 +2008,8 @@
       "openai",
       "agentic"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "gemini-cli",
@@ -1890,7 +2024,8 @@
       "google",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "devin-ai",
@@ -1905,7 +2040,8 @@
       "autonomous",
       "engineer"
     ],
-    "pricing": "Paid"
+    "pricing": "Paid",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "supabase",
@@ -1920,7 +2056,8 @@
       "open-source",
       "backend"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "neon-db",
@@ -1935,7 +2072,8 @@
       "serverless",
       "branching"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "drizzle-orm",
@@ -1950,7 +2088,8 @@
       "database",
       "lightweight"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "kling-ai",
@@ -1965,7 +2104,8 @@
       "media",
       "generative"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "heygen-ai",
@@ -1980,7 +2120,8 @@
       "video",
       "dubbing"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "langchain",
@@ -1995,7 +2136,8 @@
       "rag",
       "python"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "langgraph",
@@ -2010,7 +2152,8 @@
       "stateful",
       "python"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "llamaindex",
@@ -2025,7 +2168,8 @@
       "llm",
       "python"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "crewai",
@@ -2040,22 +2184,26 @@
       "automation",
       "python"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "microsoft-autogen",
     "category": "Agent Frameworks",
     "name": "Microsoft AutoGen",
-    "description": "Microsoft's open-source framework for building multi-agent AI systems where agents converse to solve tasks. Supports tool use, code execution, and human feedback loops.",
-    "useCase": "Building multi-agent systems for code generation, debugging, and task automation where agents collaborate through conversation.",
+    "description": "Microsoft's open-source framework for multi-agent AI systems. Note: The original AutoGen project was archived by Microsoft in 2024. Microsoft now recommends the Microsoft Agent Framework for new projects. The open-source community forked the project as AG2.",
+    "useCase": "Historical reference for existing AutoGen deployments. New projects should evaluate Microsoft Agent Framework or AG2 (the community fork).",
     "url": "https://microsoft.github.io/autogen/",
     "tags": [
       "agents",
       "multi-agent",
       "microsoft",
-      "python"
+      "archived"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "lastVerified": "2026-12-29",
+    "verificationStatus": "verified",
+    "sourceUrl": "https://microsoft.github.io/autogen/"
   },
   {
     "id": "pydantic-ai",
@@ -2070,7 +2218,8 @@
       "type-safe",
       "python"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "dify",
@@ -2085,7 +2234,8 @@
       "rag",
       "open-source"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "flowise",
@@ -2100,7 +2250,8 @@
       "visual",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "langfuse",
@@ -2115,7 +2266,8 @@
       "evaluation",
       "open-source"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "langsmith",
@@ -2130,7 +2282,8 @@
       "evaluation",
       "testing"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "braintrust",
@@ -2138,14 +2291,17 @@
     "name": "Braintrust",
     "description": "An end-to-end AI product development platform for evaluating, logging, and improving LLM applications. Supports CI-integrated evals, human review, and prompt versioning.",
     "useCase": "Running continuous evaluation pipelines on LLM outputs, tracking quality over time, and managing prompt experiments across teams.",
-    "url": "https://www.braintrustdata.com",
+    "url": "https://www.braintrust.dev",
     "tags": [
       "evaluation",
       "evals",
       "logging",
       "ci"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "lastVerified": "2026-12-29",
+    "verificationStatus": "verified",
+    "sourceUrl": "https://www.braintrust.dev"
   },
   {
     "id": "helicone",
@@ -2160,7 +2316,8 @@
       "cost-tracking",
       "proxy"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "weights-and-biases",
@@ -2175,7 +2332,8 @@
       "evaluation",
       "monitoring"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "pinecone",
@@ -2190,7 +2348,8 @@
       "rag",
       "managed"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "weaviate",
@@ -2205,7 +2364,8 @@
       "hybrid-search",
       "rag"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "qdrant",
@@ -2220,7 +2380,8 @@
       "open-source",
       "embeddings"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "chroma",
@@ -2235,7 +2396,8 @@
       "open-source",
       "rag"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "pgvector",
@@ -2250,7 +2412,8 @@
       "embeddings",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "ollama",
@@ -2265,7 +2428,8 @@
       "llama",
       "privacy"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "lm-studio",
@@ -2280,7 +2444,8 @@
       "open-source",
       "gui"
     ],
-    "pricing": "Free"
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "open-webui",
@@ -2295,7 +2460,8 @@
       "ollama",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "jan",
@@ -2310,7 +2476,8 @@
       "privacy",
       "open-source"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "fastapi",
@@ -2325,7 +2492,8 @@
       "async",
       "openapi"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "nestjs",
@@ -2340,7 +2508,8 @@
       "microservices",
       "rest"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "expressjs",
@@ -2355,7 +2524,8 @@
       "middleware",
       "javascript"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "hono",
@@ -2370,7 +2540,8 @@
       "cloudflare",
       "lightweight"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "trpc",
@@ -2385,7 +2556,8 @@
       "type-safe",
       "nodejs"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "spring-boot",
@@ -2400,7 +2572,8 @@
       "rest",
       "enterprise"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "gin",
@@ -2415,7 +2588,8 @@
       "performance",
       "microservices"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "nextjs",
@@ -2430,7 +2604,8 @@
       "fullstack",
       "typescript"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "react",
@@ -2445,7 +2620,8 @@
       "components",
       "typescript"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "vuejs",
@@ -2460,7 +2636,8 @@
       "components",
       "spa"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "vite",
@@ -2475,7 +2652,8 @@
       "esm",
       "fast"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "astro",
@@ -2490,7 +2668,8 @@
       "islands",
       "content"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "sveltekit",
@@ -2505,7 +2684,8 @@
       "ssr",
       "typescript"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "nuxt",
@@ -2520,7 +2700,8 @@
       "ssr",
       "typescript"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "prisma",
@@ -2535,7 +2716,8 @@
       "postgresql",
       "nodejs"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "redis",
@@ -2550,7 +2732,8 @@
       "nosql",
       "pubsub"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "mongodb",
@@ -2565,7 +2748,8 @@
       "json",
       "atlas"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "postgresql",
@@ -2580,7 +2764,8 @@
       "open-source",
       "acid"
     ],
-    "pricing": "Free"
+    "pricing": "Open Source",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "turso",
@@ -2595,7 +2780,8 @@
       "distributed",
       "serverless"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "linear",
@@ -2610,7 +2796,8 @@
       "sprints",
       "teams"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "github-actions",
@@ -2625,7 +2812,8 @@
       "github",
       "devops"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "raycast",
@@ -2640,7 +2828,8 @@
       "productivity",
       "automation"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   },
   {
     "id": "gitlens",
@@ -2655,6 +2844,7 @@
       "blame",
       "history"
     ],
-    "pricing": "Freemium"
+    "pricing": "Freemium",
+    "verificationStatus": "needs-review"
   }
 ]

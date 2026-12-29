@@ -459,6 +459,14 @@
                         data-tooltip="Add smart validation rules">
                         🎯 Add Refinements
                     </button>
+
+                    <div class="flex items-center gap-2">
+                        <label for="zodVersionSelect" class="text-xs text-gray-400 font-medium">Zod:</label>
+                        <select id="zodVersionSelect" class="code-font px-3 py-2 rounded-md text-sm" title="Target Zod version for generated schemas">
+                            <option value="4">v4 (latest)</option>
+                            <option value="3">v3</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="flex gap-2 text-xs text-gray-400 items-center">
@@ -651,6 +659,7 @@
         const tabButtons = document.querySelectorAll('.tab-button');
         const tabContents = document.querySelectorAll('.tab-content');
         const refinementsOutputHighlight = document.getElementById('refinementsOutputHighlight');
+        const zodVersionSelect = document.getElementById('zodVersionSelect');
 
         let currentTab = 'schema';
         let currentZodSchema = '';
@@ -658,6 +667,7 @@
         let currentUsage = '';
         let currentRefinements = '';
         let conversions = 0;
+        let zodVersion = '4';
 
         // Presets
         const presets = {
@@ -1011,9 +1021,12 @@
         /**
          * Generate usage example
          */
-        function generateUsageExample(obj) {
+        function generateUsageExample(obj, targetZodVersion) {
+            const zodImport = targetZodVersion === '4'
+                ? `import * as z from 'zod'; // Zod v4`
+                : `import { z } from 'zod'; // Zod v3`;
             const example = JSON.stringify(obj, null, 2);
-            return `import { z } from 'zod';
+            return `${zodImport}
 import { schema } from './schema';
 
 // Infer the TypeScript type from the schema
@@ -1044,7 +1057,7 @@ if (result.success) {
         /**
          * Generate smart refinements based on data patterns
          */
-        function generateRefinements(obj) {
+        function generateRefinements(obj, targetZodVersion) {
             const refinements = [];
 
             function analyzeValue(key, value, path = '') {
@@ -1053,39 +1066,43 @@ if (result.success) {
                 if (typeof value === 'string') {
                     // Email detection
                     if (key.toLowerCase().includes('email') || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                        const emailSchema = targetZodVersion === '4' ? 'z.email()' : 'z.string().email()';
                         refinements.push({
                             path: fullPath,
                             type: 'email',
-                            code: `${key}: z.string().email()`,
+                            code: `${key}: ${emailSchema}`,
                             description: 'Email validation'
                         });
                     }
                     // URL detection
                     else if (key.toLowerCase().includes('url') || key.toLowerCase().includes('link') ||
                         value.startsWith('http://') || value.startsWith('https://')) {
+                        const urlSchema = targetZodVersion === '4' ? 'z.url()' : 'z.string().url()';
                         refinements.push({
                             path: fullPath,
                             type: 'url',
-                            code: `${key}: z.string().url()`,
+                            code: `${key}: ${urlSchema}`,
                             description: 'URL validation'
                         });
                     }
                     // UUID detection
                     else if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)) {
+                        const uuidSchema = targetZodVersion === '4' ? 'z.uuidv4()' : 'z.string().uuid()';
                         refinements.push({
                             path: fullPath,
                             type: 'uuid',
-                            code: `${key}: z.string().uuid()`,
+                            code: `${key}: ${uuidSchema}`,
                             description: 'UUID validation'
                         });
                     }
                     // Date/DateTime detection
                     else if (key.toLowerCase().includes('date') || key.toLowerCase().includes('time') ||
                         key.toLowerCase().includes('at') && !isNaN(Date.parse(value))) {
+                        const datetimeSchema = targetZodVersion === '4' ? 'z.iso.datetime()' : 'z.string().datetime()';
                         refinements.push({
                             path: fullPath,
                             type: 'datetime',
-                            code: `${key}: z.string().datetime()`,
+                            code: `${key}: ${datetimeSchema}`,
                             description: 'ISO datetime validation'
                         });
                     }
@@ -1186,7 +1203,10 @@ if (result.success) {
             Object.entries(obj).forEach(([key, value]) => analyzeValue(key, value));
 
             // Generate the refinements code
-            let code = `import { z } from 'zod';\n\n`;
+            const refinementsZodImport = targetZodVersion === '4'
+                ? `import * as z from 'zod'; // Zod v4`
+                : `import { z } from 'zod'; // Zod v3`;
+            let code = `${refinementsZodImport}\n\n`;
             code += `// 🎯 Smart Refinements Detected\n`;
             code += `// These validation rules were automatically suggested based on your data patterns\n\n`;
 
@@ -1260,11 +1280,14 @@ if (result.success) {
                 const parsed = JSON.parse(jsonString);
                 const zodSchema = inferZodType(parsed);
                 const tsType = generateTypeScriptType(parsed);
-                const usage = generateUsageExample(parsed);
-                const refinements = generateRefinements(parsed);
+                const usage = generateUsageExample(parsed, zodVersion);
+                const refinements = generateRefinements(parsed, zodVersion);
                 const stats = calculateStats(parsed);
 
-                currentZodSchema = `import { z } from 'zod';\n\nexport const schema = ${zodSchema};`;
+                const schemaZodImport = zodVersion === '4'
+                    ? `import * as z from 'zod'; // Zod v4`
+                    : `import { z } from 'zod'; // Zod v3`;
+                currentZodSchema = `${schemaZodImport}\n\nexport const schema = ${zodSchema};`;
                 currentTsType = tsType;
                 currentUsage = usage;
                 currentRefinements = refinements;
@@ -1455,6 +1478,10 @@ if (result.success) {
             handleInputChange();
         });
         presetSelect.addEventListener('change', (e) => loadPreset(e.target.value));
+        zodVersionSelect.addEventListener('change', (e) => {
+            zodVersion = e.target.value;
+            handleInputChange();
+        });
 
         tabButtons.forEach(btn => {
             btn.addEventListener('click', () => switchTab(btn.dataset.tab));
