@@ -1,0 +1,39 @@
+.lida-ad-banner {
+  box-sizing: border-box;
+  inline-size: min(100% - 2rem, 56rem);
+  min-block-size: 100px;
+  margin: 2rem auto;
+  overflow: hidden;
+  text-align: center;
+}
+
+.lida-ad-banner .adsbygoogle {
+  max-inline-size: 100%;
+}
+
+.lida-ad-label {
+  display: block;
+  padding-block: 0.25rem;
+  color: inherit;
+  font: 500 0.75rem/1.4 system-ui, sans-serif;
+}
+
+.lida-ad-label[hidden], [data-ad-privacy-choices][hidden], [data-ad-privacy-choices] button[hidden] {
+  display: none;
+}
+
+[data-ad-privacy-choices] {
+  padding: 0.75rem;
+  text-align: center;
+}
+
+[data-ad-privacy-choices] button {
+  margin: 0.25rem;
+  border: 1px solid currentColor;
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}

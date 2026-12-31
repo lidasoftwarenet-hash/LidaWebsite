@@ -146,6 +146,7 @@
         <li><a href="/tools/architecture-compatibility-tool/architecture-compatibility">Arch&nbsp;Compatibility</a></li>
         <li><a href="/tools/timeStampConvert/time-stamp-convert">Timestamp Converter</a></li>
         <li><a href="/lida-mix-play">LiDa Mix Play</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
         <li><a href="mailto:bandel79@gmail.com">Email Us</a></li>
       </ul>
     </nav>
