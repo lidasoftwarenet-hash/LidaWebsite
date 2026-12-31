@@ -418,6 +418,7 @@
 
                 <div class="nf-legal-row">
                     <span>HEN NEWS · CURATED PERSONAL NEWS DESK · ${new Date().getFullYear()}</span>
+                    <a href="/privacy" style="color: inherit;">מדיניות פרטיות</a>
                     <span>מקורות ותמונות נשארים בבעלות המפרסמים המקוריים · סנכרון footer כל 5 דקות</span>
                 </div>
             </div>

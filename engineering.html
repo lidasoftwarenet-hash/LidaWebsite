@@ -1520,6 +1520,7 @@
   </style>
 <script src="/analytics.js" defer></script>
   <script src="/components/site-footer-v2.js" defer></script>
+  <script type="module" src="/components/ad-banner.mjs"></script>
 </head>
 
 <body>
@@ -1805,6 +1806,8 @@
 
     <div class="divider"></div>
 
+    <template data-ad-placement="engineering-article"></template>
+
     <!-- AI INTEGRATION -->
     <div class="section">
       <div class="sec-label">AI Integration</div>
@@ -1975,6 +1978,10 @@
     <p class="lida-facts-related">Related: <a href="/about">About LiDa Software</a> · <a href="/powers-your-business/you-business">Software engineering services</a></p>
   </section>
 
+  <div data-ad-privacy-choices hidden>
+    <button type="button" data-ad-eu-choice hidden>Advertising privacy choices</button>
+    <button type="button" data-ad-us-choice hidden>Do not sell or share my personal information</button>
+  </div>
   <site-footer-v2></site-footer-v2>
 
   <!-- REVIEW MODAL -->

@@ -2901,6 +2901,7 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script src="/analytics.js" defer></script>
+  <script type="module" src="/components/ad-banner.mjs"></script>
 </head>
 
 <body>
@@ -3753,6 +3754,8 @@
     </div>
   </section>
 
+  <template data-ad-placement="home"></template>
+
   <!-- About Section -->
   <section class="about-section" id="about">
     <div class="container">
@@ -4117,7 +4120,6 @@
     })();
 
   </script>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXX"></script>
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-GN0YLZXR8J"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -4497,6 +4499,10 @@
 
 
   <!-- Global site footer -->
+  <div data-ad-privacy-choices hidden>
+    <button type="button" data-ad-eu-choice hidden>Advertising privacy choices</button>
+    <button type="button" data-ad-us-choice hidden>Do not sell or share my personal information</button>
+  </div>
   <site-footer-v2></site-footer-v2>
 
 </body>
