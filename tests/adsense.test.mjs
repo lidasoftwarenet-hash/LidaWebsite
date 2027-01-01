@@ -20,11 +20,36 @@ function permittedTcfData() {
   };
 }
 
-test('production advertising switches are off and no slot IDs are shipped', () => {
+test('production advertising switches stay off with configured category slots', () => {
   assert.equal(ADS_ENABLED, false);
   assert.equal(CMP_AND_DASHBOARD_READY, false);
-  assert.ok(Object.values(categorySlotIds).every(slotId => slotId === ''));
-  assert.ok(Object.values(adPages).every(page => page.placements.every(placement => placement.slotId === '')));
+});
+
+test('all reviewed positions resolve to their production category slots', () => {
+  const expected = {
+    LIDA_HOME: { slot: '1503215827', positions: 1 },
+    LIDA_ARTICLES: { slot: '3732337075', positions: 21 },
+    LIDA_TUTORIALS: { slot: '4650812862', positions: 5 },
+    LIDA_DEV_TOOLS: { slot: '8294398614', positions: 2 },
+    LIDA_DASHBOARDS: { slot: '3550794669', positions: 1 },
+    LIDA_WEB_APPS: { slot: '9687517127', positions: 1 },
+  };
+  assert.deepEqual(categorySlotIds,
+    Object.fromEntries(Object.entries(expected).map(([category, { slot }]) => [category, slot])));
+  assert.equal(Object.keys(adPages).length, 28);
+
+  const counts = {};
+  for (const [route, page] of Object.entries(adPages)) {
+    assert.ok(page.placements.every(placement => placement.slotId === ''), route);
+    const resolved = eligiblePlacements(new URL(ADS_ORIGIN + route));
+    const slotId = expected[page.category].slot;
+    assert.deepEqual(resolved.map(({ id, slotId }) => ({ id, slotId })),
+      page.placements.map(({ id }) => ({ id, slotId })), route);
+    counts[page.category] = (counts[page.category] ?? 0) + resolved.length;
+  }
+
+  assert.deepEqual(counts,
+    Object.fromEntries(Object.entries(expected).map(([category, { positions }]) => [category, positions])));
 });
 
 test('TCF gate distinguishes completed permission from pending, denied and invalid signals', () => {
@@ -90,6 +115,7 @@ test('allowlist and inventory cover exact, unique reviewed files', () => {
   }
   assert.equal(ids.size, 31);
   for (const url of ['https://lidasoftware.online/', ADS_ORIGIN + '/?secret=1', ADS_ORIGIN + '/#private',
+    ADS_ORIGIN + '/?utm_source=newsletter', ADS_ORIGIN + '/#projects',
     ADS_ORIGIN + '/parents', ADS_ORIGIN + '/it-academy/profile', ADS_ORIGIN + '/engineering?']) {
     assert.deepEqual(eligiblePlacements(new URL(url)), [], url);
   }

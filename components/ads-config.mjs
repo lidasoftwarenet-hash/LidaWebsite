@@ -6,12 +6,12 @@ export const PUBLISHER_ID = 'ca-pub-5049565668536571';
 export const ADS_ORIGIN = 'https://www.lidasoftware.online';
 
 export const categorySlotIds = Object.freeze({
-  LIDA_HOME: '',
-  LIDA_ARTICLES: '',
-  LIDA_TUTORIALS: '',
-  LIDA_DEV_TOOLS: '',
-  LIDA_DASHBOARDS: '',
-  LIDA_WEB_APPS: '',
+  LIDA_HOME: '1503215827',
+  LIDA_ARTICLES: '3732337075',
+  LIDA_TUTORIALS: '4650812862',
+  LIDA_DEV_TOOLS: '8294398614',
+  LIDA_DASHBOARDS: '3550794669',
+  LIDA_WEB_APPS: '9687517127',
 });
 
 const sitePage = (file, category, ...anchors) => ({
