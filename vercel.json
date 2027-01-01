@@ -3,7 +3,8 @@
   "outputDirectory": ".vercel-output",
   "git": {
     "deploymentEnabled": {
-      "fix/ai-status-reliability": false
+      "fix/ai-status-reliability": false,
+      "docs/ai-dev-radar-plan": false
     }
   },
   "proxy": {
