@@ -1,4 +1,4 @@
-import { ADS_ENABLED, CMP_AND_DASHBOARD_READY, PUBLISHER_ID, eligiblePlacement } from './ads-config.mjs';
+import { ADS_ENABLED, CMP_AND_DASHBOARD_READY, PUBLISHER_ID, eligiblePlacements, hasSafeAdReferrer } from './ads-config.mjs';
 
 const SDK_URL = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
 const SDK_SELECTOR = 'script[src^="' + SDK_URL + '"]';
@@ -36,18 +36,19 @@ function loadSdk() {
 }
 
 export class AdBanner {
-  constructor(marker, slotId) {
-    this.marker = marker;
-    this.slotId = slotId;
+  constructor(anchor, placement) {
+    this.anchor = anchor;
+    this.placement = placement;
   }
 
   request() {
-    const width = this.marker.parentElement?.clientWidth ?? 0;
+    const width = this.anchor.parentElement?.clientWidth ?? 0;
     if (this.requested || width < 250) return;
 
     this.requested = true;
     const banner = this.element = document.createElement('aside');
     banner.className = 'lida-ad-banner';
+    banner.dataset.lidaAdPlacement = this.placement.id;
     banner.setAttribute('aria-label', 'Advertisement');
 
     const label = document.createElement('span');
@@ -59,7 +60,7 @@ export class AdBanner {
     unit.className = 'adsbygoogle';
     unit.style.display = 'block';
     unit.dataset.adClient = PUBLISHER_ID;
-    unit.dataset.adSlot = this.slotId;
+    unit.dataset.adSlot = this.placement.slotId;
     unit.dataset.adFormat = 'auto';
     unit.dataset.fullWidthResponsive = 'false';
 
@@ -82,7 +83,7 @@ export class AdBanner {
     observer.observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
 
     banner.append(label, unit);
-    this.marker.after(banner);
+    this.anchor.before(banner);
     try {
       (window.adsbygoogle ??= []).push({});
     } catch {
@@ -96,65 +97,88 @@ export class AdBanner {
   }
 }
 
+function resolveAnchor({ before, heading }) {
+  const candidates = heading
+    ? [...document.querySelectorAll('h2, h3')].filter(node => node.textContent.trim() === before)
+    : [...document.querySelectorAll(before)];
+  const [anchor] = candidates;
+  if (candidates.length !== 1 || anchor.closest('form, nav, aside, dialog, [contenteditable]')) return null;
+  return anchor;
+}
+
 async function init() {
   if (!ADS_ENABLED || !CMP_AND_DASHBOARD_READY || window.top !== window.self ||
-      typeof IntersectionObserver !== 'function') return;
+      typeof IntersectionObserver !== 'function' || !hasSafeAdReferrer(document.referrer) ||
+      !document.querySelector('[data-ad-privacy-choices]')) return;
 
-  const markers = document.querySelectorAll('template[data-ad-placement]');
-  if (markers.length !== 1 || !document.querySelector('[data-ad-privacy-choices]')) return;
-
-  const marker = markers[0];
-  const route = location.pathname;
-  const placement = eligiblePlacement(marker.dataset.adPlacement, location);
-  const anchor = marker.previousElementSibling;
-  if (!placement || !anchor) return;
-
+  const url = window.location.href;
+  const banners = eligiblePlacements(location).map(placement => {
+    const anchor = resolveAnchor(placement);
+    return anchor && new AdBanner(anchor, placement);
+  }).filter(Boolean);
+  if (!banners.length || new Set(banners.map(banner => banner.anchor)).size !== banners.length) return;
   const { connectGoogleCmp } = await import('./ads-consent.mjs');
-  if (!eligiblePlacement(marker.dataset.adPlacement, location)) return;
+  if (window.location.href !== url) return;
 
   let stopped = false;
   let permitted = false;
-  let nearViewport = false;
-
-  const banner = new AdBanner(marker, placement.slotId);
-  const tryRequest = () => {
-    if (!stopped && permitted && nearViewport && marker.isConnected &&
-        eligiblePlacement(marker.dataset.adPlacement, location)) banner.request();
-  };
+  const visibleAnchors = new Set();
   const observer = new IntersectionObserver(entries => {
-    nearViewport = entries.some(entry => entry.isIntersecting);
-    tryRequest();
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) visibleAnchors.add(target);
+      else visibleAnchors.delete(target);
+    }
+    tryRequests();
   }, { rootMargin: '320px 0px' });
+
+  function tryRequests() {
+    if (stopped || !permitted || window.location.href !== url) return;
+    for (const banner of banners) {
+      if (banner.anchor.isConnected && visibleAnchors.has(banner.anchor)) {
+        banner.request();
+        if (banner.requested) observer.unobserve(banner.anchor);
+      }
+    }
+  }
 
   const disconnectChoices = connectGoogleCmp(allowed => {
     permitted = allowed;
-    if (allowed) tryRequest();
-    else banner.remove();
+    if (allowed) tryRequests();
+    else banners.forEach(banner => banner.remove());
   });
 
   function stop() {
+    if (stopped) return;
     stopped = true;
     observer.disconnect();
-    banner.remove();
+    banners.forEach(banner => banner.remove());
     disconnectChoices();
   }
 
   const stopAfterRouteChange = () => {
-    if (location.pathname !== route || location.search) stop();
+    if (window.location.href !== url) stop();
   };
+  const events = { once: true };
   window.addEventListener('popstate', stopAfterRouteChange);
-  window.navigation?.addEventListener('navigatesuccess', stopAfterRouteChange);
+  window.addEventListener('hashchange', stopAfterRouteChange);
+  window.navigation?.addEventListener('navigate', event => {
+    if (event.destination.url !== url) stop();
+  });
   window.addEventListener('lida:routechange', stopAfterRouteChange);
-  window.addEventListener('pagehide', stop, { once: true });
+  window.addEventListener('pagehide', stop, events);
 
   try {
-    const stylesheet = document.createElement('link');
-    stylesheet.rel = 'stylesheet';
-    stylesheet.href = '/components/ad-banner.css';
-    document.head.append(stylesheet);
+    const cssReady = new Promise((resolve, reject) => {
+      const stylesheet = document.createElement('link');
+      stylesheet.rel = 'stylesheet';
+      stylesheet.href = '/components/ad-banner.css';
+      stylesheet.addEventListener('load', resolve, events);
+      stylesheet.addEventListener('error', reject, events);
+      document.head.append(stylesheet);
+    });
     // Google's documented tag initializes Privacy & messaging. No unit exists during bootstrap.
-    await loadSdk();
-    if (!stopped) observer.observe(anchor);
+    await Promise.all([loadSdk(), cssReady]);
+    if (!stopped) banners.forEach(banner => observer.observe(banner.anchor));
   } catch {
     stop();
   }
