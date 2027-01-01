@@ -1,4 +1,4 @@
-# AI Dev Radar: handover for Phase 2B
+# AI Dev Radar: handover for Phase 3
 
 State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisions and details.
 
@@ -6,14 +6,14 @@ State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisi
 
 | Item | State |
 | --- | --- |
-| Phase 2A | Complete and reviewed on branches. Not merged or deployed by this work |
-| Phase 2B | **Not started. Needs the owner's approval** |
-| Backend code | `HenFaibishProjects/clonexTracker`, branch `feat/ai-dev-radar-phase-2a`, module `src/ai-dev-radar` |
+| Phase 2A | Complete. Not merged or deployed |
+| Phase 2B | Complete locally, awaiting owner review. Not merged or deployed |
+| Phase 3 | **Not started. Needs the owner's approval** |
+| Backend code | `HenFaibishProjects/clonexTracker`, branch `feat/ai-dev-radar-phase-2b`, created from `feat/ai-dev-radar-phase-2a`. Module `src/ai-dev-radar` |
 | Plan and handover | `lidasoftwarenet-hash/LidaWebsite`, branch `docs/ai-dev-radar-plan` |
 | Local backend checkout | `C:\Projects\clonexTracker-ai-dev-radar`. Do not use the older `C:\Projects\clonex-tracker` |
 | Production database | No Radar roles, schema or tables have been created |
-
-If Phase 2A is not merged when Phase 2B starts, branch from `feat/ai-dev-radar-phase-2a`.
+| Schedules | None exist |
 
 ## Limits that still apply
 
@@ -26,37 +26,33 @@ If Phase 2A is not merged when Phase 2B starts, branch from `feat/ai-dev-radar-p
 
 ## What exists
 
-- `configuration/`: environment settings, intervals and the registry of seven tools
-- `database/`: separate connection with bounded retries and an access check
-- `entities/` and `migrations/`: six tables and three roles
-- `collectors/`: the `RadarCollector` contract and `RadarCollectorRunner`. **There are no real collectors**
-- `GET /api/ai-dev-radar/health`: status and check time only
+- Everything from Phase 2A: settings, provider registry, isolated database access, six tables, three roles and the health route
+- Collectors for GitHub releases and issues, npm channels, changelogs and service status
+- First load, incremental updates, daily reconciliation and retention
+- A standalone command, `npm run collect:ai-dev-radar`
 
-Radar is off unless `AI_RADAR_ENABLED=true`. The backend uses the reader role. Collectors use the writer role in a separate process. `configuration`, `database` and `collectors` must not import NestJS, and a test enforces this.
+The module's `README.md` describes the command, exit codes, source types and behavior. The backend still uses only the reader role and never starts collection.
 
-## Phase 2B work, in order
+## Phase 3 work
 
-1. Shared HTTP client: fixed hosts, timeouts, size and redirect limits, ETags, `Retry-After`, GitHub reset times and backoff
-2. Source state: leases, cursors, due jobs and stored wait times in `source_state`
-3. GitHub releases
-4. npm channels, changelogs and service status
-5. GitHub issues, with a resumable first load by creation date
-6. Standalone command that runs due jobs once and exits
-7. Daily reconciliation and retention
-8. Memory and run-time measurements, then plan updates
+1. Review up to 50 real issues per repository, then extend the label mapping
+2. Evidence levels, affected versions and referenced fixes
+3. Daily version signals
+4. Read-only API from section 8.6 of the plan
 
-Acceptance criteria are in section 13 of the plan, and rate-limit rules in section 6.1.
+Acceptance criteria are in section 13 of the plan.
 
 ## Points to watch
 
-- The runner stops waiting for a collector after 120 seconds, but cannot end its work. Every collector must pass the abort signal to its requests and check it before each write.
-- A lease must last longer than the collector's time limit.
-- The issues table requires a classification. Phase 2B must either store a minimal label-based result or have the schema decision reviewed. Detailed classification belongs to Phase 3.
-- `releases.published_at` is required. Skip and report entries without a valid date.
-- Keep provider requests outside database transactions.
-- The pool has 3 connections, and database statements stop after 10 seconds. Write in small batches.
-- Use recorded responses in tests. Live unauthenticated GitHub access allows 60 requests per hour.
-- The migrations have not been applied to production. Until they are, schema changes can be made in `002-tables.sql`. Afterwards, add a new migration.
+- `source_state` also contains rows that are not provider sources: `_rate_limit`, `_maintenance`, and source types ending in `_initial` or `_reconcile`. The API must select rows from the provider registry.
+- A stale source can have no failures, because waiting for a rate limit is not counted as a failure. Use `last_success_at`.
+- Issue bodies are not stored. To fill in versions from template fields, extend the mapper and read recent issues again once.
+- Issue updates do not change `evidence_level`, `affected_version`, `last_working_version` or `fixed_in_version`. Phase 3 owns these fields.
+- A stored issue is deleted when its labels no longer match a bug or regression. This includes an issue whose bug label was replaced with a duplicate label.
+- Copilot has both CLI versions and changelog entries without a version in `releases`. Select entries with a version for "latest version".
+- Releases and issues deleted at the source are not detected. Honor removal requests manually.
+- Phase 2B added `next_page` and `lease_owner` to `002-tables.sql`. Recreate local databases that used the older file. After the migrations are applied to production, add new files instead.
+- Live access without a token allows 60 requests per hour, shared by everything on the same network address. Use recorded responses in tests.
 
 ## Run the tests
 
@@ -77,14 +73,16 @@ AI_STATUS_TEST_PG_PORT=55432 PGUSER=postgres npm run test:ai-status
 pg_ctl -D ../radar-test-data stop
 ```
 
-Expected with the database: 23 Radar tests and 12 AI Status tests pass, none skipped.
+Expected with the database: 58 Radar tests and 12 AI Status tests pass, none skipped.
 
 ## Waiting for the owner
 
-1. Private production security checklist
-2. Approval of Phase 2B as local work
-3. Collector location, after the VPS checks in section 7.4 of the plan
-4. Dedicated `ai_dev_radar` database on the existing server
-5. Current Render plan, and whether merges to `master` deploy automatically
+1. Private production security checklist, handled separately
+2. Review of Phase 2B, and approval of Phase 3 as local work
+3. Confirmation that the official status APIs may be used (section 5.3 of the plan)
+4. Collector location, after the VPS checks in section 7.4 of the plan
+5. Dedicated `ai_dev_radar` database on the existing server
+6. GitHub token for the collector, created as described in section 6.2 of the plan
+7. Current Render plan, and whether merges to `master` deploy automatically
 
-Items 1, 3, 4 and 5 do not block local Phase 2B work.
+Only item 2 blocks local Phase 3 work.

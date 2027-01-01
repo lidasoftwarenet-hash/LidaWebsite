@@ -1,12 +1,12 @@
 # LiDa AI Dev Radar: revised architecture plan
 
-Revision 3, 1 January 2027. Includes the owner's decisions and the Phase 2A results.
+Revision 4, 1 January 2027. Includes the owner's decisions and the Phase 2A and 2B results.
 
 **Evidence:** facts here were read in source code, returned by live requests, or read in vendor documentation on 1 January 2027. Anything else is marked *assumption* or *unknown*.
 
 ## 1. Status and decisions
 
-Revision 3. **Phase 2A is complete on feature branches and has not been deployed.** To continue, start with `AI_DEV_RADAR_HANDOVER.md`. Production stays blocked by the items in section 16.
+Revision 4. **Phases 2A and 2B are complete on feature branches and have not been deployed.** To continue, start with `AI_DEV_RADAR_HANDOVER.md`. Production stays blocked by the items in section 16.
 
 | Topic | Decision |
 | --- | --- |
@@ -139,6 +139,9 @@ One typed registry defines each provider: identity, enabled flag, notice, covera
 - Issues: `GET /repos/{owner}/{repo}/issues?state=all&sort=updated&since=…&per_page=100`, ignoring entries with a `pull_request` field
 - Follow the `Link` header for pagination
 - Codex had only 9 stable releases among its latest 100, so its first load needs several pages
+- 100 Codex releases were a 33 MB response, because every release lists its files. The collector requests 20 per page for Codex and 50 for other tools
+- Releases are ordered by creation, not publication. One Copilot release was published 13 days after creation, so daily reconciliation reads 30 days again
+- First issue load: `GET /search/issues` with `created:>=`, because the issue list cannot filter by creation date. Its separate limit is 30 requests/minute with a token and 10 without
 
 ### 5.2 Other sources
 
@@ -146,7 +149,7 @@ One typed registry defines each provider: identity, enabled flag, notice, covera
 | --- | --- | --- |
 | npm tags | `https://registry.npmjs.org/-/package/{package}/dist-tags` | Channels for Claude Code, Codex, Copilot CLI and Gemini CLI. Allow-list the tags used |
 | Cursor changelog | `https://cursor.com/changelog/rss.xml` | 50 entries from April to December 2026. Only 2 links contained a version |
-| Copilot changelog | `https://github.blog/changelog/label/copilot/feed/` | Redirects to the unfiltered feed. Filter by category `Copilot`. The short window means entries can be missed if not polled |
+| Copilot changelog | `https://github.blog/changelog/label/copilot/feed/` | Redirects to the unfiltered feed on `blog.github.com`. Filter by category `Copilot`. The short window means entries can be missed if not polled |
 | Devin Desktop | `https://docs.devin.ai/desktop/changelog.md` | Later phase |
 | Antigravity App | `https://antigravity.google/docs/changelog.md` | Later phase. 1 MB file covering four products |
 
@@ -166,6 +169,8 @@ Cursor's download page shows minor versions up to 3.37, but it is an undocumente
 
 `status.cursor.com` redirects to the xAI page. OpenAI's incident list has no component data, so use its summary for current state.
 
+**Automated access:** the `robots.txt` files of `status.claude.com`, `www.githubstatus.com` and `status.x.ai` disallow `/api/` for crawlers. The summary URLs are status APIs intended for programs, and AI Status already reads the one on `status.claude.com`. Radar makes one request per interval and uses ETags where offered. This is an interpretation, not legal advice. The owner should confirm it before production (section 16).
+
 ### 5.4 Rejected sources
 
 - **Cursor forum:** terms state that users may not automate access or monitor the forum, except for public search engines. Ask Cursor for permission if this data becomes important.
@@ -178,14 +183,13 @@ Cursor's download page shows minor versions up to 3.37, but it is an undocumente
 
 | Use | Enough? | Reason |
 | --- | --- | --- |
-| Phase 2A | Not used | No collectors exist yet |
 | Phase 2B development | Yes | Small samples and recorded responses fit in 60 requests/hour |
 | Production steady state | Only on paper | About 20 to 25 requests/hour for the six repositories. Render shares outbound IPs between customers. A VPS normally has its own IP, which is better but leaves little room for retries |
 | First 30-day load | No | More than 100 pages for Claude Code and Codex together |
 
 **Conclusion:** use a token in production. It raises the limit to 5,000 requests/hour, and GitHub documents that `304` responses are free only for authorized requests. If the token is missing, GitHub collection stays off and reports it.
 
-**Phase 2B rate-limit rules:**
+**Rate-limit rules (implemented):**
 
 - Send GitHub requests one at a time and use stored ETags.
 - Wait for `Retry-After`. When no requests remain, wait for the reset time.
@@ -229,7 +233,7 @@ AI Status recorded 288 checks on both 30 and 31 December, so the backend stayed 
 | Reconciliation | 1,440 minutes | `AI_RADAR_RECONCILIATION_INTERVAL_MINUTES` |
 
 - Values from 5 to 10,080 minutes are accepted. Invalid values are reported, not replaced silently.
-- One GitHub request sorted by update time returns both new and changed issues. When both intervals match, Phase 2B should use one request for both.
+- One GitHub request sorted by update time returns both new and changed issues. It runs at the shorter of the two issue intervals.
 - A scheduler starts the collector every 5 minutes. The collector runs only the jobs that are due, based on stored state, then exits.
 - Data is labelled stale after two missed intervals.
 
@@ -251,7 +255,7 @@ AI Status recorded 288 checks on both 30 and 31 December, so the backend stayed 
 
 Choose systemd over cron because it prevents overlapping runs, keeps logs and can limit memory, CPU and run time. If the VPS already runs containers, a scheduled container with the same limits is equally suitable.
 
-Suggested starting limits: 256 MB memory, 25% of one CPU, 10 minutes per run, a dedicated unprivileged user, and a random delay of up to 30 seconds. A connected Radar process without collectors used 71 MB on the development machine. Measure again on Linux with collectors before setting the final limit.
+Suggested starting limits: 256 MB memory, 25% of one CPU, 10 minutes per run, a dedicated unprivileged user, and a random delay of up to 30 seconds. On the Windows development machine, a live first run peaked at 173 MB and took 54 seconds. A later short run peaked at 83 MB. Measure again on Linux before setting the final limit.
 
 **Fallback: D**, which costs at least $1/month and needs approval. Use it if the VPS has too little capacity or no regular maintenance. The code supports either option.
 
@@ -310,24 +314,29 @@ src/ai-dev-radar/
   radar-logger.ts                 safe failure descriptions
   configuration/                  environment, intervals, provider registry
   database/                       data source, connection lifecycle, isolation check
+  http/                           outbound requests, rate-limit waits
+  parsers/ mappers/               RSS parsing, conversion of provider data
+  repositories/                   source state and stored data
   entities/                       six tables
   migrations/                     001-roles-and-schema.sql, 002-tables.sql
-  collectors/                     collector contract and runner, no collectors yet
+  collectors/                     one collector per source type, plan, runner
+  collect.ts                      standalone command
   controllers/ services/ dto/     health endpoint
   tests/
   README.md                       settings and administrator procedure
 ```
 
-- `configuration`, `database` and `collectors` do not depend on NestJS. A test enforces this, so the same code can run on the VPS, in a container or as a Render Cron Job.
+- All collector code is independent of NestJS. A test enforces this, so the same code can run on the VPS, in a container or as a Render Cron Job.
 - The module imports nothing from other application modules. A test enforces this too.
-- Phase 2B adds one collector per source type and a standalone entry point.
 - Each tool and source pair has its own lease, cursor and failure count.
-- An issue cursor advances only after all pages are stored. Runs overlap by a few minutes, and repeated runs update existing rows.
+- Issues are read from the oldest update to the newest. Each page and its cursor are stored together, so an interrupted run continues without gaps. Runs overlap by 3 minutes, and repeated runs update existing rows.
 - The first load covers 90 days of releases and 30 days of issues by **creation date**, in small resumable batches.
 
 ### 8.3 Classification
 
 **Kind:** `bug`, `regression` or `other`, using labels, GitHub issue type and template fields. Issues of kind `other` are not stored.
+
+Phase 2B stores a minimal result from mapped labels, GitHub issue types and, for Cline, one template heading. All evidence levels are `reported`. Versions from template fields are not stored, because issue bodies are not kept. Phase 3 must therefore read the recent issues again once.
 
 | Evidence level | Rule | Display text |
 | --- | --- | --- |
@@ -366,7 +375,7 @@ The reviewed migrations in the backend repository are the source of truth:
 | `issues` | Classified public issues, without bodies, comments or author names |
 | `service_status_changes` | Periods of official service status |
 | `daily_signals` | Daily version signals. Counts can be empty when issue data is unavailable |
-| `source_state` | Cursor, ETag, lease, next allowed request and failure count per source |
+| `source_state` | Cursor, page, ETag, lease, next allowed request and failure count per source. Also stores waiting periods per host |
 
 **Retention:** stable releases, channel changes, status changes and daily signals are kept. Pre-releases are deleted after 90 days, and issues 180 days after their last update.
 
@@ -451,7 +460,7 @@ Errors use `{ "statusCode": 404, "code": "TOOL_NOT_FOUND", "message": "…" }`. 
 
 - `/health` shows each source as current, stale, failing or disabled. It contains no internal error details.
 - Logs record job start, completion, counts, duration and failures by tool and source. Tokens are never logged.
-- Warnings are logged after three consecutive failures, below 20% GitHub allowance, and above 80% of the storage limit.
+- Warnings are logged after three consecutive failures, below 20% GitHub allowance, and above 80% of the storage limit. The storage warning is not implemented, because no limit has been decided.
 - No automated alerts are included. Adding an external uptime check needs approval.
 
 ## 9. Website integration
@@ -540,21 +549,34 @@ Tests listed below are authorized when you approve the corresponding phase.
 
 These ran on Windows with a disposable database. Nothing was tested on Render or the VPS. The only changes to existing backend files are the module registration in `src/app.module.ts` and one test command in `package.json`.
 
-### Phase 2B: collection
+### Phase 2B: collection (completed)
 
-- [ ] A standalone collector runs due jobs once and exits with a clear result
-- [ ] All seven tools collect every source marked available in section 4
-- [ ] Repeated runs create no duplicates, and interrupted loads resume
-- [ ] Two collectors cannot process the same source together
-- [ ] One failing source does not affect others
-- [ ] Rate-limit rules in section 6.1 are tested, including restart during a waiting period
-- [ ] Alpha, preview and nightly versions are never shown as stable
-- [ ] Cursor entries without a version remain without one
-- [ ] No transaction is open during an outbound request
-- [ ] The token does not appear in logs or responses
-- [ ] Peak memory and run time are measured during the first load
-- [ ] AI Status tests still pass
-- [ ] No production schedule is enabled without separate approval
+- [x] A standalone collector runs due jobs once and exits with a clear result
+- [x] All seven tools collect every source marked available in section 4
+- [x] Repeated runs create no duplicates, and interrupted loads resume
+- [x] Two collectors cannot process the same source together
+- [x] One failing source does not affect others
+- [x] Rate-limit rules in section 6.1 are tested, including restart during a waiting period
+- [x] Alpha, preview and nightly versions are never shown as stable
+- [x] Cursor entries without a version remain without one
+- [x] No transaction is open during an outbound request
+- [x] The token does not appear in logs or responses
+- [x] Peak memory and run time are measured during the first load
+- [x] AI Status tests still pass
+- [x] No production schedule is enabled without separate approval
+
+| Check on 1 January 2027 | Result |
+| --- | --- |
+| Radar tests, including PostgreSQL 17 | 58 of 58 passed |
+| AI Status tests, including PostgreSQL 17 | 12 of 12 passed |
+| Backend build | Passed |
+| Live first run without a token | 25 jobs succeeded, 1 partial, 11 waiting for limits, 0 failed |
+
+Limits of this evidence:
+
+- The live run used a disposable local database on Windows. Nothing ran on the VPS or Render.
+- Without a token, GitHub allowed only part of the first load: four of 30 days of Claude Code issues, and no history for the other five repositories. The complete load is covered by recorded responses only.
+- Token access, scheduled repetition over several days and systemd were not tested.
 
 ### Phase 3: classification and API
 
@@ -586,7 +608,7 @@ Later candidates: RSS output, indexable page per tool, Copilot in VS Code.
 
 ## 14. Dependencies and release order
 
-No packages were added in Phase 2A, and none are expected in Phase 2B.
+No packages were added in Phases 2A and 2B.
 
 1. Complete the private production security checklist
 2. Verify Render and the VPS, then approve the collector location
@@ -617,7 +639,9 @@ To roll back, disable the collector schedule and set `AI_RADAR_ENABLED=false`. K
 | Item | State | Blocks |
 | --- | --- | --- |
 | Phase 2A code and tests | Complete, awaiting owner review | |
-| Phase 2B development | **Awaiting approval.** Needs no production access or token | |
+| Phase 2B code and tests | Complete, awaiting owner review | |
+| Use of the status APIs (section 5.3) | **Owner to confirm** | Production status collection |
+| Storage limit for the warning in section 8.8 | **Undecided** | |
 | Private production security checklist | **Owner** | Every production step |
 | Render plan and automatic deployment setting | **Unknown, owner** | Backend merge timing and production API expectations |
 | VPS capacity, maintenance and backups | **Unknown, owner** | Collector location |
@@ -629,6 +653,7 @@ To roll back, disable the collector schedule and set `AI_RADAR_ENABLED=false`. K
 
 1. Approve option B, subject to the VPS checks in section 7.4?
 2. Approve a dedicated `ai_dev_radar` database on the existing server?
-3. Approve Phase 2B as local development, with no production schedule?
+3. Confirm the use of the status APIs described in section 5.3?
+4. Approve Phase 3, classification and API, as local development?
 
-**Recommendation:** review Phase 2A, then start Phase 2B locally while the production requirements are verified.
+**Recommendation:** review Phase 2B, then start Phase 3 locally while the production requirements are verified.
