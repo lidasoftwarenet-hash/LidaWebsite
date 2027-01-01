@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { after, before, test } from 'node:test';
 import { compareVersions, countVersionsBehind, DAY, decideUpdate, describeDistance, describeEvidence, findAxisMaximum,
-  findRadarRadius, findSafeUrl, formatAge, normalizeVersion, readPreferences, savePreferences, startVisit,
+  findRadarRadius, findSafeUrl, formatAge, formatDateTime, normalizeVersion, readPreferences, savePreferences, startVisit,
   STORAGE_KEY } from '../tools/ai-dev-radar/radar-core.js';
 import { createLocalServer, respondFromFixture } from '../scripts/ai-dev-radar-local.mjs';
 
@@ -38,15 +38,15 @@ test('the number of releases behind excludes pre-releases and admits an incomple
 
 test('update advice follows the signal and never treats missing data as safe', () => {
   const title = (code, installed = '2.1.9', options) => decideUpdate({ tool: tool(code, options), installed, now }).title;
-  assert.equal(title('elevated_reports'), 'Consider waiting');
-  assert.equal(title('too_early'), 'Wait a little, if you can');
-  assert.equal(title('no_unusual_signal'), 'Reasonable to update');
-  assert.equal(title('not_enough_data'), 'Your call');
-  assert.equal(title('a_future_signal'), 'Your call');
+  assert.equal(title('elevated_reports'), 'Hold off on this update');
+  assert.equal(title('too_early'), `Wait until ${formatDateTime(now + 43 * 3_600_000)}`);
+  assert.equal(title('no_unusual_signal'), 'Update when convenient');
+  assert.equal(title('not_enough_data'), 'Read the release notes first');
+  assert.equal(title('a_future_signal'), 'Read the release notes first');
   assert.equal(title('elevated_reports', '2.1.10'), 'Up to date, with reported problems');
   assert.equal(title('no_unusual_signal', '2.1.10'), 'You are up to date');
   assert.equal(title('no_unusual_signal', '2.2.0-alpha.1'), 'You are ahead of stable');
-  assert.equal(title('not_enough_data', null, { coverage: { releases: 'changelog_only' } }), 'Check the changelog');
+  assert.equal(title('not_enough_data', null, { coverage: { releases: 'changelog_only' } }), 'Read the changelog first');
   assert.equal(title('not_enough_data', null, { latestRelease: null }), 'No release data yet');
   const stale = decideUpdate({ tool: tool('no_unusual_signal', { sources: [{ type: 'github_releases', isStale: true }] }), installed: null, now });
   assert.match(stale.reasons.join(' '), /not checked this tool recently/);
