@@ -301,7 +301,7 @@ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 
 body .lida-facts { max-width: 1272px; background: var(--panel); border-color: var(--line); border-radius: 14px; color: var(--text); }
 body .lida-facts { columns: 2 440px; column-gap: 48px; }
-body .lida-facts nav, body .lida-facts h2, body .lida-facts .lida-facts-related { column-span: all; }
+body .lida-facts nav, body .lida-facts h2, body .lida-facts .lida-facts-related, body .lida-facts .lida-ad-banner { column-span: all; }
 body .lida-facts h3 { break-after: avoid; }
 body .lida-facts dd, body .lida-facts p, body .lida-facts li { break-inside: avoid; }
 body .lida-facts h2, body .lida-facts h3, body .lida-facts dt { color: var(--text); }

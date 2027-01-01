@@ -28,15 +28,15 @@ test('production advertising switches stay off with configured category slots', 
 test('all reviewed positions resolve to their production category slots', () => {
   const expected = {
     LIDA_HOME: { slot: '1503215827', positions: 1 },
-    LIDA_ARTICLES: { slot: '3732337075', positions: 21 },
+    LIDA_ARTICLES: { slot: '3732337075', positions: 22 },
     LIDA_TUTORIALS: { slot: '4650812862', positions: 5 },
     LIDA_DEV_TOOLS: { slot: '8294398614', positions: 2 },
-    LIDA_DASHBOARDS: { slot: '3550794669', positions: 1 },
+    LIDA_DASHBOARDS: { slot: '3550794669', positions: 2 },
     LIDA_WEB_APPS: { slot: '9687517127', positions: 1 },
   };
   assert.deepEqual(categorySlotIds,
     Object.fromEntries(Object.entries(expected).map(([category, { slot }]) => [category, slot])));
-  assert.equal(Object.keys(adPages).length, 28);
+  assert.equal(Object.keys(adPages).length, 30);
 
   const counts = {};
   for (const [route, page] of Object.entries(adPages)) {
@@ -100,6 +100,28 @@ test('placement overrides, individual switches and slot validation fail closed',
   assert.deepEqual(configuredPlacements(page), []);
 });
 
+test('AI Dev Radar pages have one placement each, in static text after the dashboard controls', () => {
+  const radarPages = {
+    '/tools/ai-dev-radar': { category: 'LIDA_DASHBOARDS', lastControl: 'id="moreHistory"' },
+    '/usecase-ai-dev-radar': { category: 'LIDA_ARTICLES', lastControl: 'class="cta-button">Open AI Dev Radar' },
+  };
+  for (const [route, { category, lastControl }] of Object.entries(radarPages)) {
+    const page = adPages[route];
+    assert.equal(page.category, category, route);
+    assert.equal(page.placements.length, 1, route);
+
+    const html = readFileSync(new URL('../' + page.file, import.meta.url), 'utf8');
+    const headings = [...html.matchAll(/<h[23][^>]*>([^<]*)<\/h[23]>/g)]
+      .filter(([, text]) => text.trim() === page.placements[0].before);
+    assert.equal(headings.length, 1, route);
+    assert.ok(html.includes(lastControl), route);
+    assert.ok(headings[0].index > html.indexOf(lastControl), route);
+    for (const suffix of ['?tool=claude-code', '#releases']) {
+      assert.deepEqual(eligiblePlacements(new URL(ADS_ORIGIN + route + suffix)), [], route + suffix);
+    }
+  }
+});
+
 test('allowlist and inventory cover exact, unique reviewed files', () => {
   const inventory = readFileSync(new URL('../ADSENSE_PLACEMENT_INVENTORY.md', import.meta.url), 'utf8');
   const ids = new Set();
@@ -113,7 +135,7 @@ test('allowlist and inventory cover exact, unique reviewed files', () => {
       ids.add(placement.id);
     }
   }
-  assert.equal(ids.size, 31);
+  assert.equal(ids.size, 33);
   for (const url of ['https://lidasoftware.online/', ADS_ORIGIN + '/?secret=1', ADS_ORIGIN + '/#private',
     ADS_ORIGIN + '/?utm_source=newsletter', ADS_ORIGIN + '/#projects',
     ADS_ORIGIN + '/parents', ADS_ORIGIN + '/it-academy/profile', ADS_ORIGIN + '/engineering?']) {
