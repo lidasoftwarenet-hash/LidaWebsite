@@ -21,14 +21,6 @@ const LIST_SIZES = {
   upgrades: { initial: 4, step: 10 },
 };
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
-const ICON_PATHS = {
-  good: 'M3.5 8.5l3 3 6-7',
-  info: 'M8 4.5V8l2.5 1.5M8 1.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 8 1.8z',
-  warning: 'M8 6v3M8 11.4v.1M8 2L1.7 13.3h12.6z',
-  critical: 'M8 4.8v4M8 11v.1M5.4 1.8h5.2l3.6 3.6v5.2l-3.6 3.6H5.4l-3.6-3.6V5.4z',
-  neutral: 'M4 8h8',
-  changelog: 'M4 5h8M4 8h8M4 11h5',
-};
 
 const storage = { getItem: (key) => window.localStorage.getItem(key), setItem: (key, value) => window.localStorage.setItem(key, value) };
 const find = (id) => document.getElementById(id);
@@ -70,10 +62,7 @@ function replaceContent(container, ...children) {
   if (focusedId) find(focusedId)?.focus({ preventScroll: true });
 }
 
-const createIcon = (tone) => createShape('svg', { viewBox: '0 0 16 16', class: 'tone-icon', 'aria-hidden': 'true' },
-  createShape('path', { d: ICON_PATHS[tone] }));
-
-const createTone = ({ tone, label, detail }) => create('span', { class: `tone tone-${tone}`, title: detail }, createIcon(tone), label);
+const createTone = ({ tone, label, detail }) => create('span', { class: `tone tone-${tone}`, title: detail }, label);
 
 function createTime(value, prefix = '') {
   const date = new Date(value);
@@ -450,7 +439,7 @@ function renderLegend() {
         state.signalFilter = state.signalFilter === key ? null : key;
         renderLegend();
       } },
-    create('span', { class: 'legend-mark' }, createIcon(key === CHANGELOG_ONLY ? 'changelog' : signal.tone)), signal.label,
+    create('span', { class: key === CHANGELOG_ONLY ? 'legend-mark is-hollow' : 'legend-mark' }), signal.label,
     create('span', { class: 'legend-count' }, String(state.tools.filter((tool) => findSignalKey(tool) === key).length)));
   }));
   applySignalFilter();
@@ -561,10 +550,8 @@ function createLatestBlip(tool, index, now) {
       typeof tool.signal.regressionReports === 'number' && create('span', {}, describeReports(tool.signal)),
       create('span', { class: 'muted' }, 'Select to inspect this tool')]) },
   createShape('circle', { class: 'radar-target', cx: x, cy: y, r: 24 }),
-  createShape('circle', { class: 'radar-halo', cx: x, cy: y, r: 20 }),
-  createShape('circle', { class: 'radar-point', cx: x, cy: y, r: 13 }),
-  createShape('svg', { class: 'radar-glyph', viewBox: '0 0 16 16', x: x - 8, y: y - 8, width: 16, height: 16 },
-    createShape('path', { d: ICON_PATHS[isVersioned ? signal.tone : 'changelog'] })));
+  createShape('circle', { class: 'radar-halo', cx: x, cy: y, r: 15 }),
+  createShape('circle', { class: isVersioned ? 'radar-point' : 'radar-point is-hollow', cx: x, cy: y, r: 9 }));
 }
 
 function createTooltipEvents(createContent) {
@@ -762,7 +749,7 @@ async function renderUpdateCheck() {
   const show = (releases) => {
     const { tone, title, action, reasons } = decideUpdate({ tool, installed, releases, now: Date.now() });
     verdict.className = `verdict verdict-${tone}`;
-    verdict.replaceChildren(create('p', { class: 'verdict-title' }, createIcon(tone), title), create('p', { class: 'verdict-action' }, action),
+    verdict.replaceChildren(create('p', { class: 'verdict-title' }, title), create('p', { class: 'verdict-action' }, action),
       ...reasons.map((reason) => create('p', {}, reason)));
     evidence.replaceChildren(...createEvidence(tool, installed, releases));
   };

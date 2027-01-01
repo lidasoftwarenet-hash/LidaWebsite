@@ -36,6 +36,8 @@ export const adPages = Object.freeze({
     ['rag-before-settings', '#settings'], ['rag-before-glossary', '#glossary']),
   '/tools/ai-status': sitePage('tools/ai-status/index.html', 'LIDA_DASHBOARDS',
     ['status-before-freshness', 'How fresh is the data?', true]),
+  '/tools/ai-dev-radar': sitePage('tools/ai-dev-radar/index.html', 'LIDA_DASHBOARDS',
+    ['radar-before-version-health', 'How is version health decided?', true]),
   '/tools/toolSList/tools': sitePage('tools/toolSList/tools.html', 'LIDA_DEV_TOOLS',
     ['catalog-before-lida-tools', 'Free tools built by LiDa Software', true]),
   '/tools/architecture-compatibility-tool/architecture-compatibility':
@@ -50,6 +52,8 @@ export const adPages = Object.freeze({
   '/local-storage': sitePage('local-storage.html', 'LIDA_ARTICLES',
     ['storage-before-platforms', '.section.tech-stack']),
   '/usecase-ai-code-diff': article('usecase-ai-code-diff.html', ['diff-before-uses', 'Use Cases']),
+  '/usecase-ai-dev-radar': article('usecase-ai-dev-radar.html',
+    ['radar-article-before-limits', 'What the data cannot tell you']),
   '/usecase-ai-hallucination-spotter': article('usecase-ai-hallucination-spotter.html',
     ['spotter-before-js-example', 'Real Example: JavaScript Hallucination']),
   '/usecase-ai-model-selector': article('usecase-ai-model-selector.html', ['model-before-estimate', 'How the Estimate Works']),
