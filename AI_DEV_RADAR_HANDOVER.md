@@ -1,4 +1,4 @@
-# AI Dev Radar: handover for Phase 4
+# AI Dev Radar: handover for launch
 
 State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisions and details.
 
@@ -6,11 +6,10 @@ State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisi
 
 | Item | State |
 | --- | --- |
-| Phase 2A | Complete. Not merged or deployed |
-| Phase 2B | Complete, awaiting owner review. Not merged or deployed |
-| Phase 3 | Complete, awaiting owner review. Not merged or deployed |
-| Phase 4 | **Not started. Needs the owner's approval** |
-| Backend code | `HenFaibishProjects/clonexTracker`, branch `feat/ai-dev-radar-phase-3`, which contains the 2A and 2B branches. Module `src/ai-dev-radar` |
+| Phases 2A, 2B and 3 | Merged to `master` in pull request #99. Radar is off by default and not active in production |
+| Phase 4 | Complete on `LidaWebsite` branch `feat/ai-dev-radar-dashboard`. Not merged |
+| Backend code | `HenFaibishProjects/clonexTracker`, module `src/ai-dev-radar` |
+| Frontend code | `tools/ai-dev-radar`, with the article `usecase-ai-dev-radar.html` |
 | Plan and handover | `lidasoftwarenet-hash/LidaWebsite`, branch `docs/ai-dev-radar-plan` |
 | Local backend checkout | `C:\Projects\clonexTracker-ai-dev-radar`. Do not use the older `C:\Projects\clonex-tracker` |
 | Production database | No Radar roles, schema or tables have been created |
@@ -37,9 +36,23 @@ State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisi
 
 The module's `README.md` describes the command, source types, signals and API. The backend still uses only the reader role and never starts collection.
 
-## Phase 4 work
+## Test the dashboard
 
-The static page, companion article and website integration in sections 8.7 and 9 of the plan. Acceptance criteria are in section 13. Do not publish links before the production API works.
+In `LidaWebsite`, without a database or packages:
+
+```sh
+node scripts/ai-dev-radar-local.mjs
+```
+
+Open `http://127.0.0.1:5500/tools/ai-dev-radar`. Add `--state=stale`, `--state=partial` or `--state=unavailable` to see failures, or `--backend=http://127.0.0.1:PORT` to use a running Radar API. Do not start the complete backend for this: it connects to its configured database and synchronizes the schema.
+
+The recorded data is shifted to the current date. Its issue history is incomplete, so its counts are not real measurements.
+
+## Next: launch
+
+1. Complete the owner's items below, and enable collection and the API in production.
+2. Check `/api/ai-dev-radar/overview` in production.
+3. Merge the frontend pull request.
 
 ## Points to watch
 
@@ -77,11 +90,11 @@ Expected with the database: 74 Radar tests and 12 AI Status tests pass, none ski
 ## Waiting for the owner
 
 1. Private production security checklist, handled separately
-2. Review of Phases 2B and 3, and approval of Phase 4 as local work
+2. Review of the frontend pull request
 3. Optional: permission to use the Codex and Cursor status sources (section 5.3 of the plan)
 4. Collector location, after the VPS checks in section 7.4 of the plan
 5. Dedicated `ai_dev_radar` database on the existing server
 6. GitHub token for the collector, created as described in section 6.2 of the plan
 7. Current Render plan, and whether merges to `master` deploy automatically
 
-Only item 2 blocks local Phase 4 work.
+Items 1, 4, 5, 6 and 7 block the launch.

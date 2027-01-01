@@ -1,6 +1,6 @@
 # LiDa AI Dev Radar: revised architecture plan
 
-Revision 5, 1 January 2027. Includes the owner's decisions and the results of Phases 2A, 2B and 3.
+Revision 5, 1 January 2027. Includes the owner's decisions and the results of Phases 2A, 2B, 3 and 4.
 
 **Evidence:** facts here were read in source code, returned by live requests, or read in vendor documentation on 1 January 2027. Anything else is marked *assumption* or *unknown*.
 
@@ -609,17 +609,20 @@ Limits of this evidence:
 
 Only Claude Code has a regression label, so no other repository was reviewed for regressions. Signal thresholds have not been tuned with a complete issue history, which needs the GitHub token. A replay of captured real responses succeeded, but showed one weakness: earlier versions that were replaced quickly collect few reports, which lowers the median and can make a long-lived version look elevated. Review this before publishing signals.
 
-### Phase 4: frontend and launch
+### Phase 4: frontend (built, not published)
 
-- [ ] Works at 360 px width, by keyboard, and in light and dark modes with WCAG AA text contrast
-- [ ] Loading, empty, stale, offline and partial failure states are distinct
-- [ ] Blocked `localStorage` does not break the page
-- [ ] Last-visit results are correct for first, same-day and later visits
-- [ ] HTML inside external text is displayed as text
-- [ ] Every release, issue and status links to its source
-- [ ] All integration points in section 9 are complete
-- [ ] SEO audit and catalog have 0 errors, and site tests pass
-- [ ] No ad code is present in the published pages, and both global flags remain `false`
+- [x] Works at 360 px width, by keyboard, and in light and dark modes with WCAG AA text contrast
+- [x] Loading, empty, stale, offline and partial failure states are distinct
+- [x] Blocked `localStorage` does not break the page
+- [x] Last-visit results are correct for first, same-day and later visits
+- [x] HTML inside external text is displayed as text
+- [x] Every release, issue and status links to its source
+- [x] All integration points in section 9 are complete, except that sharing uses the navigation's share bar
+- [x] SEO audit and catalog have 0 errors, and site tests pass
+- [x] No ad code is present in the published pages, and both global flags remain `false`
+- [ ] The production Radar API works. **Required before merging**, because the pull request publishes links to the page
+
+The page was tested in Chrome with recorded data, and with the real Radar module and a local database. Other browsers and screen readers were not tested.
 
 ### Phase 5: expansion
 
@@ -675,6 +678,6 @@ To roll back, disable the collector schedule and set `AI_RADAR_ENABLED=false`. K
 
 1. Approve option B, subject to the VPS checks in section 7.4?
 2. Approve a dedicated `ai_dev_radar` database on the existing server?
-3. Approve Phase 4, the frontend, as local development?
+3. Approve the Phase 4 pull request after the production API works?
 
 **Recommendation:** review Phases 2B and 3, then start Phase 4 locally while the production requirements are verified.
