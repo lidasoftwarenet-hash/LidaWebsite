@@ -130,6 +130,7 @@
         <li><a href="/tools/jsonBeautifier/json-beautifier">JSON Beautifier</a></li>
         <li><a href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff</a></li>
         <li><a href="/tools/ai-selector">AI Model Selector</a></li>
+        <li><a href="/tools/ai-dev-radar">AI Dev Radar</a></li>
         <li><a href="/tools/promptPilot">PromptPilot</a></li>
         <li><a href="/tools/gitCheat/git-cheat">Git Cheat Sheet</a></li>
         <li><a href="/palette-forge">PaletteForge</a></li>
