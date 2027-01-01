@@ -1,4 +1,4 @@
-# AI Dev Radar: handover for Phase 3
+# AI Dev Radar: handover for Phase 4
 
 State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisions and details.
 
@@ -7,9 +7,10 @@ State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisi
 | Item | State |
 | --- | --- |
 | Phase 2A | Complete. Not merged or deployed |
-| Phase 2B | Complete locally, awaiting owner review. Not merged or deployed |
-| Phase 3 | **Not started. Needs the owner's approval** |
-| Backend code | `HenFaibishProjects/clonexTracker`, branch `feat/ai-dev-radar-phase-2b`, created from `feat/ai-dev-radar-phase-2a`. Module `src/ai-dev-radar` |
+| Phase 2B | Complete, awaiting owner review. Not merged or deployed |
+| Phase 3 | Complete, awaiting owner review. Not merged or deployed |
+| Phase 4 | **Not started. Needs the owner's approval** |
+| Backend code | `HenFaibishProjects/clonexTracker`, branch `feat/ai-dev-radar-phase-3`, which contains the 2A and 2B branches. Module `src/ai-dev-radar` |
 | Plan and handover | `lidasoftwarenet-hash/LidaWebsite`, branch `docs/ai-dev-radar-plan` |
 | Local backend checkout | `C:\Projects\clonexTracker-ai-dev-radar`. Do not use the older `C:\Projects\clonex-tracker` |
 | Production database | No Radar roles, schema or tables have been created |
@@ -31,27 +32,25 @@ State on 1 January 2027. Read this first, then `AI_DEV_RADAR_PLAN.md` for decisi
 - First load, incremental updates, daily reconciliation and retention
 - A standalone command, `npm run collect:ai-dev-radar`
 
-The module's `README.md` describes the command, exit codes, source types and behavior. The backend still uses only the reader role and never starts collection.
+- Issue classification, affected versions, fix references and daily version signals
+- Read-only API: overview, timeline, releases, issues and comparison
 
-## Phase 3 work
+The module's `README.md` describes the command, source types, signals and API. The backend still uses only the reader role and never starts collection.
 
-1. Review up to 50 real issues per repository, then extend the label mapping
-2. Evidence levels, affected versions and referenced fixes
-3. Daily version signals
-4. Read-only API from section 8.6 of the plan
+## Phase 4 work
 
-Acceptance criteria are in section 13 of the plan.
+The static page, companion article and website integration in sections 8.7 and 9 of the plan. Acceptance criteria are in section 13. Do not publish links before the production API works.
 
 ## Points to watch
 
-- `source_state` also contains rows that are not provider sources: `_rate_limit`, `_maintenance`, and source types ending in `_initial` or `_reconcile`. The API must select rows from the provider registry.
-- A stale source can have no failures, because waiting for a rate limit is not counted as a failure. Use `last_success_at`.
-- Issue bodies are not stored. To fill in versions from template fields, extend the mapper and read recent issues again once.
-- Issue updates do not change `evidence_level`, `affected_version`, `last_working_version` or `fixed_in_version`. Phase 3 owns these fields.
-- A stored issue is deleted when its labels no longer match a bug or regression. This includes an issue whose bug label was replaced with a duplicate label.
+- Show a `null` count as unavailable, never as zero. Only Claude Code has regression counts.
+- Show `coverage` and `isStale`. Codex and Cursor have no service status until their sources are verified.
+- "Fixed" means that a release note names the issue. Use the display texts in section 8.3 of the plan.
+- A stored issue is deleted when its labels no longer match a bug or regression.
+- The backend and the collector must use the same interval settings.
 - Copilot has both CLI versions and changelog entries without a version in `releases`. Select entries with a version for "latest version".
 - Releases and issues deleted at the source are not detected. Honor removal requests manually.
-- Phase 2B added `next_page` and `lease_owner` to `002-tables.sql`. Recreate local databases that used the older file. After the migrations are applied to production, add new files instead.
+- Phases 2B and 3 added `next_page`, `lease_owner` and `evidence_rule` to `002-tables.sql`. Recreate local databases that used the older file. After the migrations are applied to production, add new files instead.
 - Live access without a token allows 60 requests per hour, shared by everything on the same network address. Use recorded responses in tests.
 
 ## Run the tests
@@ -73,16 +72,16 @@ AI_STATUS_TEST_PG_PORT=55432 PGUSER=postgres npm run test:ai-status
 pg_ctl -D ../radar-test-data stop
 ```
 
-Expected with the database: 58 Radar tests and 12 AI Status tests pass, none skipped.
+Expected with the database: 74 Radar tests and 12 AI Status tests pass, none skipped.
 
 ## Waiting for the owner
 
 1. Private production security checklist, handled separately
-2. Review of Phase 2B, and approval of Phase 3 as local work
-3. Confirmation that the official status APIs may be used (section 5.3 of the plan)
+2. Review of Phases 2B and 3, and approval of Phase 4 as local work
+3. Optional: permission to use the Codex and Cursor status sources (section 5.3 of the plan)
 4. Collector location, after the VPS checks in section 7.4 of the plan
 5. Dedicated `ai_dev_radar` database on the existing server
 6. GitHub token for the collector, created as described in section 6.2 of the plan
 7. Current Render plan, and whether merges to `master` deploy automatically
 
-Only item 2 blocks local Phase 3 work.
+Only item 2 blocks local Phase 4 work.

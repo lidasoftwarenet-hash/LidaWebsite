@@ -1,12 +1,12 @@
 # LiDa AI Dev Radar: revised architecture plan
 
-Revision 4, 1 January 2027. Includes the owner's decisions and the Phase 2A and 2B results.
+Revision 5, 1 January 2027. Includes the owner's decisions and the results of Phases 2A, 2B and 3.
 
 **Evidence:** facts here were read in source code, returned by live requests, or read in vendor documentation on 1 January 2027. Anything else is marked *assumption* or *unknown*.
 
 ## 1. Status and decisions
 
-Revision 4. **Phases 2A and 2B are complete on feature branches and have not been deployed.** To continue, start with `AI_DEV_RADAR_HANDOVER.md`. Production stays blocked by the items in section 16.
+Revision 5. **Phases 2A, 2B and 3 are complete on feature branches and have not been deployed.** To continue, start with `AI_DEV_RADAR_HANDOVER.md`. Production stays blocked by the items in section 16.
 
 | Topic | Decision |
 | --- | --- |
@@ -94,11 +94,11 @@ The read-only module still shares the backend's process and deployment. It only 
 | Tool | MVP | Releases | Pre-releases | Issues | Official status |
 | --- | --- | --- | --- | --- | --- |
 | Claude Code | Yes | Yes | Channel only (`next`) | Yes | Yes |
-| OpenAI Codex CLI | Yes | Yes | Yes | Yes | Yes |
+| OpenAI Codex CLI | Yes | Yes | Yes | Yes | Disabled, see section 5.3 |
 | GitHub Copilot | Yes | CLI versions, plus Copilot announcements | CLI only | CLI only | Yes |
 | Google Antigravity | Yes | CLI | None found | CLI only | None found |
 | Gemini CLI | Yes, with notice | Yes | Yes | Yes | None found |
-| Cursor | Yes | Dated changelog entries, mostly without versions | No usable source | **No usable source** | Yes |
+| Cursor | Yes | Dated changelog entries, mostly without versions | No usable source | **No usable source** | Disabled, see section 5.3 |
 | Cline | Yes | VS Code extension | None verified | Yes | None found |
 | Devin Desktop (formerly Windsurf) | Later | Official changelog | Separate page found, not evaluated | None found | Yes |
 | Antigravity App | Later | Official changelog | None found | No app-specific tracker verified | None found |
@@ -169,7 +169,18 @@ Cursor's download page shows minor versions up to 3.37, but it is an undocumente
 
 `status.cursor.com` redirects to the xAI page. OpenAI's incident list has no component data, so use its summary for current state.
 
-**Automated access:** the `robots.txt` files of `status.claude.com`, `www.githubstatus.com` and `status.x.ai` disallow `/api/` for crawlers. The summary URLs are status APIs intended for programs, and AI Status already reads the one on `status.claude.com`. Radar makes one request per interval and uses ETags where offered. This is an interpretation, not legal advice. The owner should confirm it before production (section 16).
+**Access verification, 1 January 2027.** Only sources with documented automated access are enabled:
+
+| Tool | Enabled | Evidence |
+| --- | --- | --- |
+| Claude Code | Yes | `status.claude.com/api` documents this URL for programmatic use. The component has the product's name |
+| Copilot | Yes | `www.githubstatus.com/api` documents this URL for programmatic use. The component has the product's name |
+| Codex | **No** | The URL works but is not documented. The page provider documents `/api/v1/summary` instead, which lists only active incidents |
+| Cursor | **No** | The URL is not documented, and `robots.txt` disallows `/api/`. The component `IDE` does not name Cursor, although `status.cursor.com` redirects to this page |
+
+The `robots.txt` files of the two enabled pages also disallow `/api/`. Their explicit API documentation is treated as permission. This is an interpretation, not legal advice.
+
+A disabled source is not collected, and its coverage is `unavailable`. To enable it, obtain permission or documentation, then set `isAccessVerified` in the registry.
 
 ### 5.4 Rejected sources
 
@@ -336,19 +347,21 @@ src/ai-dev-radar/
 
 **Kind:** `bug`, `regression` or `other`, using labels, GitHub issue type and template fields. Issues of kind `other` are not stored.
 
-Phase 2B stores a minimal result from mapped labels, GitHub issue types and, for Cline, one template heading. All evidence levels are `reported`. Versions from template fields are not stored, because issue bodies are not kept. Phase 3 must therefore read the recent issues again once.
+Kinds come from mapped labels, GitHub issue types and, for Cline, one template heading.
 
 | Evidence level | Rule | Display text |
 | --- | --- | --- |
 | `reported` | Default | User report, unconfirmed |
-| `reproduced` | Mapped reproduction label | Labelled as reproduced |
+| `reproduced` | Mapped reproduction label. None is mapped yet | Labelled as reproduced |
 | `acknowledged` | Mapped maintainer signal | Acknowledged by maintainers |
 | `fixed` | Closed as completed **and** referenced in release notes | Fix referenced in version X |
 
 - A closed issue is not automatically fixed.
 - A version is attributed only from a version field in the issue template, not from any number in the text.
 - Every result stores its rule and links to its source.
-- *Unknown:* whether people or bots apply each label. Review real examples per repository before enabling its mapping.
+- The version must also be a stored release of the tool. Otherwise it stays empty. Gemini CLI has no version field.
+- A fix reference must be in a line about a fix, name the same repository, and come from a release published after the issue was created.
+- Labels applied by bots do not raise the evidence level. In a sample of six Claude Code issues, bots applied `has repro` and `regression`. In three Cline issues, people applied `Investigation Needed`, which is mapped to `acknowledged`.
 
 ### 8.4 Version signals
 
@@ -361,6 +374,10 @@ Radar shows signals with their inputs. It never calls a version stable, safe or 
 | Elevated reports | At least 5 attributed regressions and twice the median of the previous 5 stable versions |
 | No unusual signal | No rule above applies and there is enough data |
 | Not enough data | Fewer than 3 earlier versions, or no issue source |
+
+Reports count if they were created within 7 days of the release and are not duplicates, so older versions do not gain reports only through age. Versions released before issue collection began have no counts.
+
+**Current limit:** only Claude Code labels regressions. The other tools show "Not enough data" unless one of the first two rules applies. Their bug counts are available separately.
 
 Rules are evaluated in this order, except "Not enough data", which overrides "Elevated reports" and "No unusual signal". Thresholds are assumptions to tune with real data. Tools are never ranked against each other, because popular tools naturally receive more reports.
 
@@ -392,9 +409,9 @@ Base path `/api/ai-dev-radar`, GET only, `Cache-Control: public, max-age=60` on 
 | `/tools/:toolId/compare` | `from`, `to` |
 | `/health` | None |
 
-`limit` defaults to 30, with a maximum of 100. Lists return `{ "items": [], "nextCursor": null }`.
+`limit` defaults to 30, with a maximum of 100. Lists return `{ "items": [], "nextCursor": null }`. The issue list also returns `coverage`, so an empty list is not mistaken for zero reports. Comparisons contain at most 100 releases and 100 fixes.
 
-One tool in `/overview` (values show the format):
+`/overview` returns `{ "tools": [] }`. One tool (values show the format):
 
 ```json
 {
@@ -405,7 +422,7 @@ One tool in `/overview` (values show the format):
     "releases": "changelog_only",
     "prereleases": "unavailable",
     "issues": "unavailable",
-    "serviceStatus": "official"
+    "serviceStatus": "unavailable"
   },
   "latestRelease": {
     "version": null,
@@ -414,12 +431,8 @@ One tool in `/overview` (values show the format):
     "sourceUrl": "https://cursor.com/changelog"
   },
   "channels": {},
-  "signal": { "code": "not_enough_data", "regressionReports": null },
-  "serviceStatus": {
-    "status": "operational",
-    "checkedAt": "2027-01-01T07:55:00.000Z",
-    "sourceUrl": "https://status.x.ai"
-  },
+  "signal": { "code": "not_enough_data", "bugReports": null, "regressionReports": null, "evaluatedOn": null },
+  "serviceStatus": null,
   "sources": [
     {
       "type": "rss_changelog",
@@ -458,7 +471,7 @@ Errors use `{ "statusCode": 404, "code": "TOOL_NOT_FOUND", "message": "…" }`. 
 
 ### 8.8 Monitoring
 
-- `/health` shows each source as current, stale, failing or disabled. It contains no internal error details.
+- `/overview` shows each source as current, stale or failing, without internal error details. `/health` contains only the connection state.
 - Logs record job start, completion, counts, duration and failures by tool and source. Tokens are never logged.
 - Warnings are logged after three consecutive failures, below 20% GitHub allowance, and above 80% of the storage limit. The storage warning is not implemented, because no limit has been decided.
 - No automated alerts are included. Adding an external uptime check needs approval.
@@ -578,14 +591,23 @@ Limits of this evidence:
 - Without a token, GitHub allowed only part of the first load: four of 30 days of Claude Code issues, and no history for the other five repositories. The complete load is covered by recorded responses only.
 - Token access, scheduled repetition over several days and systemd were not tested.
 
-### Phase 3: classification and API
+### Phase 3: classification and API (completed)
 
-- [ ] A review of up to 50 issues per repository finds at least 90% precision for `regression`
-- [ ] Each classification stores its rule and source link
-- [ ] A closed issue without release evidence is never shown as fixed
-- [ ] Missing coverage is `null` or `unavailable`, never zero
-- [ ] Every endpoint, limit and error matches section 8.6
-- [ ] API requests never trigger provider requests
+- [x] A review of up to 50 issues per repository finds at least 90% precision for `regression`
+- [x] Each classification stores its rule and source link
+- [x] A closed issue without release evidence is never shown as fixed
+- [x] Missing coverage is `null` or `unavailable`, never zero
+- [x] Every endpoint, limit and error matches section 8.6
+- [x] API requests never trigger provider requests
+
+| Check on 1 January 2027 | Result |
+| --- | --- |
+| Radar tests, including PostgreSQL 17 | 74 of 74 passed |
+| AI Status tests, including PostgreSQL 17 | 12 of 12 passed |
+| Backend build | Passed |
+| Regression review | At least 45 of the 50 newest Claude Code issues with the label report something that worked before |
+
+Only Claude Code has a regression label, so no other repository was reviewed for regressions. Signal thresholds have not been tuned with a complete issue history, which needs the GitHub token. A replay of captured real responses succeeded, but showed one weakness: earlier versions that were replaced quickly collect few reports, which lowers the median and can make a long-lived version look elevated. Review this before publishing signals.
 
 ### Phase 4: frontend and launch
 
@@ -608,7 +630,7 @@ Later candidates: RSS output, indexable page per tool, Copilot in VS Code.
 
 ## 14. Dependencies and release order
 
-No packages were added in Phases 2A and 2B.
+No packages were added in Phases 2A, 2B and 3.
 
 1. Complete the private production security checklist
 2. Verify Render and the VPS, then approve the collector location
@@ -639,21 +661,20 @@ To roll back, disable the collector schedule and set `AI_RADAR_ENABLED=false`. K
 | Item | State | Blocks |
 | --- | --- | --- |
 | Phase 2A code and tests | Complete, awaiting owner review | |
-| Phase 2B code and tests | Complete, awaiting owner review | |
-| Use of the status APIs (section 5.3) | **Owner to confirm** | Production status collection |
+| Phase 2B and 3 code and tests | Complete, awaiting owner review | |
+| Codex and Cursor status sources (section 5.3) | Disabled until access is verified | Only these two status displays |
 | Storage limit for the warning in section 8.8 | **Undecided** | |
 | Private production security checklist | **Owner** | Every production step |
 | Render plan and automatic deployment setting | **Unknown, owner** | Backend merge timing and production API expectations |
 | VPS capacity, maintenance and backups | **Unknown, owner** | Collector location |
 | PostgreSQL version and TLS | **Unknown, owner** | Production database setup |
 | GitHub token | Procedure ready | Production issue collection |
-| Label mapping review | Planned for Phase 3 | Launch of issue signals |
+| Signal thresholds | Review with a complete issue history | Launch of issue signals |
 
 ### Decisions needed
 
 1. Approve option B, subject to the VPS checks in section 7.4?
 2. Approve a dedicated `ai_dev_radar` database on the existing server?
-3. Confirm the use of the status APIs described in section 5.3?
-4. Approve Phase 3, classification and API, as local development?
+3. Approve Phase 4, the frontend, as local development?
 
-**Recommendation:** review Phase 2B, then start Phase 3 locally while the production requirements are verified.
+**Recommendation:** review Phases 2B and 3, then start Phase 4 locally while the production requirements are verified.
