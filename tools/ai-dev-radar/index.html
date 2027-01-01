@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Dev Radar: Should You Update Your AI Coding Tool? | LiDa Software</title>
+  <meta name="description" content="Track releases, known issues and version health for Claude Code, Codex, Copilot, Cursor, Gemini CLI, Antigravity and Cline, and decide when to update.">
+  <link rel="canonical" href="https://www.lidasoftware.online/tools/ai-dev-radar">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="LiDa Software">
+  <meta property="og:title" content="AI Dev Radar: Should You Update Your AI Coding Tool? | LiDa Software">
+  <meta property="og:description" content="Track releases, known issues and version health for Claude Code, Codex, Copilot, Cursor, Gemini CLI, Antigravity and Cline, and decide when to update.">
+  <meta property="og:url" content="https://www.lidasoftware.online/tools/ai-dev-radar">
+  <meta property="og:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <meta property="og:image:alt" content="LiDa Software logo">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="AI Dev Radar: Should You Update Your AI Coding Tool? | LiDa Software">
+  <meta name="twitter:description" content="Track releases, known issues and version health for Claude Code, Codex, Copilot, Cursor, Gemini CLI, Antigravity and Cline, and decide when to update.">
+  <meta name="twitter:image" content="https://www.lidasoftware.online/lida-logo.png">
+  <link rel="stylesheet" href="/components/tool-facts.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://www.lidasoftware.online/tools/ai-dev-radar#app",
+        "name": "AI Dev Radar",
+        "url": "https://www.lidasoftware.online/tools/ai-dev-radar",
+        "description": "Track releases, known issues and version health for Claude Code, Codex, Copilot, Cursor, Gemini CLI, Antigravity and Cline, and decide when to update.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://www.lidasoftware.online/#organization",
+          "name": "LiDa Software",
+          "url": "https://www.lidasoftware.online/"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "LiDa Software",
+            "item": "https://www.lidasoftware.online/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Tools",
+            "item": "https://www.lidasoftware.online/tools/toolSList/tools"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "AI Dev Radar",
+            "item": "https://www.lidasoftware.online/tools/ai-dev-radar"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="theme-color" content="#08080f" />
+  <meta name="language" content="en" />
+  <meta name="keywords"
+    content="AI coding tools, Claude Code releases, Codex CLI releases, Copilot CLI, Cursor changelog, Gemini CLI, Antigravity CLI, Cline, known issues, regressions, should I update" />
+  <meta name="author" content="LiDa Software" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/tools/ai-dev-radar/style.css?v=1" />
+  <script>
+    (function () {
+      var theme = 'system';
+      try { theme = JSON.parse(localStorage.getItem('lida_ai_dev_radar_v1')).theme; } catch (error) { theme = 'system'; }
+      var isDark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+    })();
+  </script>
+  <script src="/components/site-nav-v2.js" type="module"></script>
+  <script src="/components/site-footer-v2.js" defer></script>
+  <script src="/analytics.js" defer></script>
+</head>
+
+<body>
+
+  <site-nav-v2 active="projects"></site-nav-v2>
+
+  <main class="radar-page">
+    <header class="masthead">
+      <h1>AI Dev Radar</h1>
+      <p>See what changed in your AI coding tools, and whether now is a good time to update.</p>
+    </header>
+
+    <div class="toolbar">
+      <nav id="sectionNav" aria-label="Dashboard sections" hidden>
+        <a href="#releases">Releases</a>
+        <a href="#my-stack">My AI stack</a>
+        <a href="#tool">Should I update?</a>
+        <a href="#known-issues">Known issues</a>
+        <a href="#release-history">History</a>
+      </nav>
+      <div class="toolbar-controls">
+        <span class="muted" id="freshness"></span>
+        <fieldset class="segmented">
+          <legend class="visually-hidden">Theme</legend>
+          <label><input type="radio" name="theme" value="system" checked><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span>Light</span></label>
+          <label><input type="radio" name="theme" value="dark"><span>Dark</span></label>
+        </fieldset>
+        <button type="button" class="button" id="refreshButton">Refresh</button>
+      </div>
+    </div>
+
+    <noscript><p class="notice notice-warning">The live dashboard needs JavaScript. The explanation of the data below works without it.</p></noscript>
+    <p class="notice notice-info" id="localNotice" hidden>Local test environment. The data is a recorded sample unless you connected a backend, and issue counts are incomplete.</p>
+    <div class="notice" id="notice" role="status" hidden></div>
+    <p class="notice notice-warning" id="storageWarning" hidden>Your browser blocks storage for this page, so your stack and settings are lost when you close it.</p>
+
+    <div id="workspace" hidden>
+      <section class="panel tracker" id="releases" aria-labelledby="releasesTitle">
+        <div class="tracker-chart">
+          <h2 id="releasesTitle">Release tracker</h2>
+          <p class="muted">The closer to the centre, the newer the release. Select a tool to inspect it.</p>
+          <svg id="radarChart" viewBox="0 0 640 575" role="group" aria-label="Releases of the last 30 days by tool and age"></svg>
+          <div class="legend">
+            <span class="tone tone-good"><i class="dot"></i>No unusual signal</span>
+            <span class="tone tone-info"><i class="dot"></i>Too early</span>
+            <span class="tone tone-warning"><i class="dot"></i>Replaced quickly</span>
+            <span class="tone tone-critical"><i class="dot"></i>More reports than usual</span>
+            <span class="tone tone-neutral"><i class="dot"></i>Not enough data</span>
+          </div>
+        </div>
+        <ul class="tracker-list" id="trackerList"></ul>
+      </section>
+
+      <div class="columns">
+        <section class="panel" id="my-stack" aria-labelledby="stackTitle">
+          <div class="panel-heading">
+            <h2 id="stackTitle">My AI stack</h2>
+            <div id="stackAdd"></div>
+          </div>
+          <div id="stack"></div>
+        </section>
+        <section class="panel" aria-labelledby="changesTitle">
+          <h2 id="changesTitle">New since your last visit</h2>
+          <div id="changes"><div class="skeleton" role="status" aria-label="Loading"><span></span><span></span><span></span></div></div>
+        </section>
+      </div>
+
+      <section class="tool-section" id="tool" aria-labelledby="toolTitle">
+        <fieldset class="tool-picker">
+          <legend class="visually-hidden">Tool to inspect</legend>
+          <div id="toolPicker"></div>
+        </fieldset>
+        <div class="tool-heading">
+          <h2 id="toolTitle" tabindex="-1"></h2>
+          <div id="toolFacts"></div>
+        </div>
+        <div class="columns columns-tool">
+          <section class="panel" aria-labelledby="updateTitle">
+            <h3 id="updateTitle">Should I update?</h3>
+            <div id="updateCheck"></div>
+            <div id="versionLists"></div>
+          </section>
+          <section class="panel" aria-labelledby="healthTitle">
+            <h3 id="healthTitle">Version health</h3>
+            <div id="health"></div>
+          </section>
+        </div>
+        <section class="panel" id="known-issues" aria-labelledby="issuesTitle">
+          <div class="panel-heading">
+            <h3 id="issuesTitle">Known issues</h3>
+            <div class="filters" id="issueFilters">
+              <select id="issueKind" aria-label="Kind of issue">
+                <option value="">Bugs and regressions</option>
+                <option value="regression">Regressions</option>
+                <option value="bug">Bugs</option>
+              </select>
+              <select id="issueState" aria-label="Issue state">
+                <option value="">Open and closed</option>
+                <option value="open">Open</option>
+                <option value="closed">Closed</option>
+              </select>
+              <select id="issueEvidence" aria-label="Evidence">
+                <option value="">Any evidence</option>
+                <option value="reported">User reports</option>
+                <option value="acknowledged">Acknowledged</option>
+                <option value="fixed">Fix referenced</option>
+              </select>
+              <select id="issueVersion" aria-label="Affected version"><option value="">Any version</option></select>
+            </div>
+          </div>
+          <div id="issues"></div>
+          <button type="button" class="button more" id="moreIssues" hidden>Show more issues</button>
+        </section>
+      </section>
+
+      <section class="panel" id="release-history" aria-labelledby="historyTitle">
+        <div class="panel-heading">
+          <h2 id="historyTitle">Release history</h2>
+          <div class="filters">
+            <select id="historyTool" aria-label="Tool"><option value="">All tools</option></select>
+            <select id="historyType" aria-label="Type of event">
+              <option value="">Releases and incidents</option>
+              <option value="release">Releases</option>
+              <option value="service_status">Service incidents</option>
+            </select>
+            <label class="checkbox"><input type="checkbox" id="historyPrerelease"> Pre-releases</label>
+          </div>
+        </div>
+        <div id="history"></div>
+        <button type="button" class="button more" id="moreHistory" hidden>Show more history</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="tooltip" class="tooltip" aria-hidden="true" hidden></div>
+
+  <section class="lida-facts" aria-labelledby="lida-facts-title">
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <span aria-current="page">AI Dev Radar</span></nav>
+    <h2 id="lida-facts-title">About AI Dev Radar</h2>
+    <p>AI Dev Radar follows releases and public problem reports for seven AI coding tools: Claude Code, OpenAI Codex CLI, GitHub Copilot CLI, Cursor, Google Antigravity CLI, Gemini CLI and Cline. It helps you decide whether to update now or wait.</p>
+    <dl>
+      <dt>Who it is for</dt>
+      <dd>Developers who rely on AI coding tools and want to avoid a bad release.</dd>
+      <dt>Cost</dt>
+      <dd>Free, with no account required.</dd>
+      <dt>Where processing happens</dt>
+      <dd>The page reads public data from a LiDa backend service. Your stack, versions, theme and last visit stay in your browser.</dd>
+      <dt>Sources</dt>
+      <dd>Official GitHub repositories, npm release channels, published changelogs and provider status pages. Every release and issue links to its source.</dd>
+    </dl>
+    <h3>How is version health decided?</h3>
+    <p>Radar counts reports created within seven days of a release that name that version and are not duplicates. The rules are checked in this order:</p>
+    <ul>
+      <li><strong>Too early to tell:</strong> the version is less than 48 hours old.</li>
+      <li><strong>Replaced quickly:</strong> a newer stable version followed within 24 hours.</li>
+      <li><strong>Not enough data:</strong> there are no regression counts, or fewer than three earlier versions to compare.</li>
+      <li><strong>More reports than usual:</strong> at least five regression reports, and at least twice the median of up to five earlier versions.</li>
+      <li><strong>No unusual signal:</strong> none of the above.</li>
+    </ul>
+    <h3>What are the limits?</h3>
+    <p>Reports come from users and may be wrong or unconfirmed. “Fix referenced” means that a release note names the issue, not that LiDa tested the fix. Only Claude Code currently labels regressions, so most other versions show “Not enough data”. Cursor has no permitted public issue source and no version data. Missing data never means that a version is safe.</p>
+    <h3>Example</h3>
+    <p>Your editor suggests a Claude Code update. Add your installed version to the stack. If the new version has more regression reports than usual, read the known issues first, or wait for the next release.</p>
+    <p class="lida-facts-related">Related: <a href="/usecase-ai-dev-radar">When to update an AI coding tool</a> · <a href="/tools/ai-status">AI API Status</a> · <a href="/tools/ai-selector">AI Model Selector</a> · <a href="/dev-news">Developer news feed</a></p>
+  </section>
+
+  <site-footer-v2></site-footer-v2>
+
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <script type="module" src="/tools/ai-dev-radar/app.js?v=1"></script>
+</body>
+
+</html>

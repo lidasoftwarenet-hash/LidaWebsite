@@ -16,6 +16,23 @@
     "verificationStatus": "needs-review"
   },
   {
+    "id": "ai-dev-radar",
+    "category": "AI & Coding Assistants",
+    "name": "AI Dev Radar",
+    "description": "Releases, known issues and version health for 7 AI coding tools: Claude Code, Codex, Copilot, Cursor, Antigravity, Gemini CLI and Cline.",
+    "useCase": "Decide whether to update an AI coding tool now or wait, based on release age and public problem reports.",
+    "url": "../../tools/ai-dev-radar/index.html",
+    "tags": [
+      "ai",
+      "releases",
+      "monitoring",
+      "issues",
+      "versions"
+    ],
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
+  },
+  {
     "id": "ai-status",
     "category": "AI & Coding Assistants",
     "name": "AI API Status Dashboard",
