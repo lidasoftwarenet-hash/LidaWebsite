@@ -52,7 +52,7 @@ export const PRODUCTS = [
     createPlan('claude-ultra', 'Ultra', 200, CLAUDE_STAGES, { excludedStages: ['review'], allowance: unpublished('10x Pro usage every week, no 5-hour limit for verified accounts'), includedApiCredit: anthropicCredit(200) }),
   ]),
   createProduct('chatgpt', 'ChatGPT', {
-    monogram: 'G', includes: 'Codex', sourceUrl: 'https://learn.chatgpt.com/docs/pricing', extraUsageLabel: 'ChatGPT credits',
+    monogram: 'GPT', includes: 'Codex', sourceUrl: 'https://learn.chatgpt.com/docs/pricing', extraUsageLabel: 'ChatGPT credits',
     apiProvider: 'OpenAI', apiKeyStages: ['agent', 'automation'],
   }, [
     createPlan('chatgpt-go', 'Go', 8, ['chat', 'agent'], { allowance: unpublished('Lightweight coding tasks') }),
@@ -62,7 +62,7 @@ export const PRODUCTS = [
     createPlan('chatgpt-pro-500', 'Pro 500', 500, CHATGPT_STAGES, { allowance: unpublished('Currently no five-hour limit'), includedApiCredit: openAiCredit(500) }),
   ]),
   createProduct('copilot', 'GitHub Copilot', {
-    monogram: 'GH', icon: 'github-copilot', includes: 'Copilot CLI', sourceUrl: 'https://docs.github.com/en/copilot/concepts/billing/billing-for-individuals',
+    includes: 'Copilot CLI', sourceUrl: 'https://docs.github.com/en/copilot/concepts/billing/billing-for-individuals',
     extraUsageLabel: 'extra AI credits',
   }, [
     createPlan('copilot-free', 'Free', 0, ['completion', 'chat', 'agent'], { excludedStages: ['review'], allowance: unpublished('2,000 completions a month and an unspecified credit allowance') }),
@@ -71,7 +71,7 @@ export const PRODUCTS = [
     createPlan('copilot-max', 'Max', 100, COPILOT_STAGES, { unaffectedByLimit: ['completion'], allowance: publishedMoney('$200 of AI credits, $100 of it variable', 100, 100) }),
   ]),
   createProduct('grok', 'Grok Build', {
-    monogram: 'X', formerNames: ['Cursor'], includes: 'Grok', sourceUrl: 'https://docs.grok.com/x-subscription/pricing', extraUsageLabel: 'prepaid top-ups',
+    monogram: 'Gr', formerNames: ['Cursor'], includes: 'Grok', sourceUrl: 'https://docs.grok.com/x-subscription/pricing', extraUsageLabel: 'prepaid top-ups',
   }, [
     createPlan('grok-free', 'Free', 0, ['chat', 'agent']),
     createPlan('grok-plus', 'Plus', 8, ['chat', 'agent'], { annualPrice: 80, excludedStages: ['review'], allowance: unpublished('Shared weekly pool') }),
@@ -80,7 +80,7 @@ export const PRODUCTS = [
     createPlan('grok-ultra', 'Ultra', 200, GROK_FULL_STAGES, { annualPrice: 2000, allowance: unpublished('50x Plus usage') }),
   ]),
   createProduct('google', 'Google AI', {
-    monogram: 'A', includes: 'Antigravity', sourceUrl: 'https://gemini.google/us/subscriptions/?hl=en', extraUsageLabel: 'Google AI credits',
+    includes: 'Antigravity', sourceUrl: 'https://gemini.google/us/subscriptions/?hl=en', extraUsageLabel: 'Google AI credits',
   }, [
     createPlan('google-free', 'Free', 0, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Baseline quota, refreshed weekly') }),
     createPlan('google-plus', 'Plus', 4.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Weekly rate limit') }),
@@ -89,14 +89,14 @@ export const PRODUCTS = [
     createPlan('google-ultra-20x', 'Ultra 20x', 199.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('20x higher usage limits than Pro') }),
   ]),
   createProduct('devin', 'Devin', {
-    monogram: 'D', formerNames: ['Windsurf'], includes: 'Devin Desktop', sourceUrl: 'https://devin.ai/pricing', extraUsageLabel: 'on-demand credits at API pricing',
+    monogram: 'De', formerNames: ['Windsurf'], includes: 'Devin Desktop', sourceUrl: 'https://devin.ai/pricing', extraUsageLabel: 'on-demand credits at API pricing',
   }, [
     createPlan('devin-free', 'Free', 0, ['completion', 'agent'], { unaffectedByLimit: ['completion'], allowance: unpublished('Light quota') }),
     createPlan('devin-pro', 'Pro', 20, ['completion', 'agent'], { unaffectedByLimit: ['completion'], allowance: unpublished('Increased quotas') }),
     createPlan('devin-max', 'Max', 200, ['completion', 'agent'], { unaffectedByLimit: ['completion'], allowance: unpublished('Significantly higher quotas') }),
   ]),
   createProduct('kiro', 'Kiro', {
-    monogram: 'K', includes: 'Kiro CLI', sourceUrl: 'https://kiro.dev/pricing/', extraUsageLabel: 'add-on credits at $0.04 each',
+    monogram: 'Ki', includes: 'Kiro CLI', sourceUrl: 'https://kiro.dev/pricing/', extraUsageLabel: 'add-on credits at $0.04 each',
   }, [
     createPlan('kiro-free', 'Free', 0, ['chat', 'agent'], { allowance: publishedCredits(50) }),
     createPlan('kiro-pro', 'Pro', 20, KIRO_STAGES, { allowance: publishedCredits(1000) }),
@@ -105,11 +105,11 @@ export const PRODUCTS = [
     createPlan('kiro-power', 'Power', 200, KIRO_STAGES, { allowance: publishedCredits(10000) }),
   ]),
   createProduct('zed', 'Zed', {
-    monogram: 'Z', includes: 'the Zed editor', sourceUrl: 'https://zed.dev/pricing', extraUsageLabel: 'tokens at API list price plus 10%',
+    includes: 'the Zed editor', sourceUrl: 'https://zed.dev/pricing', extraUsageLabel: 'tokens at API list price plus 10%',
   }, [
     createPlan('zed-pro', 'Pro', 10, ['completion', 'chat'], { unaffectedByLimit: ['completion'], allowance: unpublished('$5 of tokens included') }),
   ]),
-  createProduct('replit', 'Replit', { monogram: 'R', includes: 'the Replit workspace', sourceUrl: 'https://replit.com/pricing' }, [
+  createProduct('replit', 'Replit', { monogram: 'Re', includes: 'the Replit workspace', sourceUrl: 'https://replit.com/pricing' }, [
     createPlan('replit-core', 'Core', 20, ['chat'], { annualPrice: 216, allowance: unpublished('$20 towards more powerful models') }),
     createPlan('replit-pro', 'Pro', 100, ['chat'], { annualPrice: 1080, allowance: unpublished('$100 of credits') }),
   ]),
@@ -131,6 +131,7 @@ export const API_CHANNELS = {
 
 export const findProduct = (productId) => PRODUCTS.find(({ id }) => id === productId) ?? null;
 export const findPlan = (planId) => PRODUCTS.flatMap(({ plans }) => plans).find(({ id }) => id === planId) ?? null;
+export const findEntryPlan = ({ plans }) => plans.find(({ monthlyPrice }) => monthlyPrice > 0);
 export const isOtherPlan = (planId) => planId.endsWith(OTHER_PLAN_SUFFIX);
 
 export function findPlanCoverage(plan, stageId) {

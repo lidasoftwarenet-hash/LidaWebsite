@@ -1,4 +1,5 @@
 const ESCAPED_CHARACTERS = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const KEEPS_OPEN_STATE = new Set(['DETAILS', 'DIALOG']);
 const LIVE_PROPERTIES = ['value', 'checked', 'disabled'];
 
 class SafeHtml {
@@ -70,7 +71,7 @@ function patchNode(current, next) {
 }
 
 function patchAttributes(current, next) {
-  const keepsOpenState = current.nodeName === 'DETAILS';
+  const keepsOpenState = KEEPS_OPEN_STATE.has(current.nodeName);
   for (const { name } of [...current.attributes]) {
     if (!next.hasAttribute(name) && !(keepsOpenState && name === 'open')) current.removeAttribute(name);
   }

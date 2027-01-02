@@ -12,21 +12,21 @@ Open http://127.0.0.1:5600/tools/ai-cost-lab. Add `--port=5700` to use another p
 
 ## A three-minute review
 
-1. Choose **Try a sample stack**. The board connects three plans and one API bill to five kinds of work.
-2. Under **Already included in your plans**, turn on **I have claimed this credit**. The total falls from $210 to $130. Turn it off again.
-3. Choose **Pull the plug** on Claude and try each simulation:
+1. Point at any tool to preview its cables, then choose **Plug in a sample**. The patch bay connects three plans and one API bill to five kinds of work.
+2. Under **Money already in your plans**, turn on **I have claimed this credit**. The total falls from $210 to $130. Turn it off again.
+3. Drag the Claude plug out, or press **Pull**, and try each simulation:
 
 | Simulation | How to reach it | Sample result |
 | --- | --- | --- |
-| Reaching a limit | It reached its usage limit | $210, unchanged. Two kinds of work stop |
-| Temporary loss | It is temporarily unavailable | $210, unchanged |
-| Cancelling | You cancelled the subscription | $110 |
+| Reaching a limit | Hit its limit | $210, unchanged. Two kinds of work stop |
+| Temporary loss | Went offline | $210, unchanged |
+| Cancelling | I cancelled it | $110 |
 | Switching | Switch tools, then GitHub Copilot | $210. The cables move to Copilot |
-| Paying for extra usage | Pay for extra usage, Most weeks, Estimate from Agent Lab | $227.56, estimated |
+| Paying for extra usage | Pay for extra, Most weeks, Estimate from Agent Lab | $227.56, estimated |
 | Upgrading | Upgrade to Ultra | $310 |
 | Waiting for the reset | Wait | $210. Work resumes after the reset |
 
-4. Switch to **Advanced**. Change the number of calls in Agent Lab, then create a scenario in Scenario Lab.
+4. Switch to **Advanced**. Drag a slider in Agent Lab, choose **Each call** on the chart, then start a scenario from a template in Scenario Lab.
 
 Screenshots are in `tests/screenshots/ai-cost-lab/`.
 
@@ -40,9 +40,13 @@ Screenshots are in `tests/screenshots/ai-cost-lab/`.
 | "What happened" is separate from "What you do next" | Reaching a limit and cancelling look alike but have opposite effects on the bill |
 | No sample loaded at first | Nobody should mistake sample numbers for their own. The sample is one click away and is labeled |
 | Solid, dashed and dotted cables | Plan, API and unconfirmed coverage do not depend on color alone. Every state also has a text label |
-| Stage list first on phones during a simulation | Cables need width. On a phone the list of affected work carries the same information |
-| Planned labs are plain text | They do not look like controls because they do nothing yet |
-| Monograms, except for GitHub Copilot | Only its icon has an open license that we have recorded |
+| A compact patch bay on phones, with plan settings below it | The cables are the idea of the product, so phones keep them |
+| Planned labs are not shown | They do nothing yet, so they only distracted |
+| Neutral interface colors | The cables and the four lab colors carry the meaning. Green is used only for savings and covered work |
+| The bay stays dark in the light theme | Cables stand out on it, and it makes the board look like equipment rather than another dashboard |
+| Cable thickness follows cost | The most expensive tool is visible before reading a number |
+| A slider beside every main number | Sliders invite exploration. The number field still accepts exact values, including values beyond the slider |
+| Official artwork for GitHub Copilot, Google Antigravity and Zed only | See Provider logos |
 | "Covers the same work", never "waste" | A backup can be a good reason to pay twice |
 
 ## Where the numbers come from
@@ -61,13 +65,52 @@ Official links open the provider's site without a referrer.
 
 ## Checks made on 2 January 2027
 
-- 33 calculation, state and isolation tests: `node --test tests/ai-cost-lab.test.mjs`. They include the Phase 1 reference cases R1 to R8 and R11 to R13. R9 and R10 belong to Team Lab.
-- axe-core with WCAG 2.2 A and AA rules and best practices: eight screens in both themes, no violations.
-- Ten widths from 320 to 1920 pixels on eight screens: no horizontal overflow, no text under 13 pixels and no button, menu or text field under 24 pixels.
-- Keyboard use, focus return, announcements, touch and reduced motion in Chromium. Main flow in Firefox and WebKit.
+- 36 calculation, state and isolation tests: `node --test tests/ai-cost-lab.test.mjs`. They include the Phase 1 reference cases R1 to R8 and R11 to R13. R9 and R10 belong to Team Lab.
+- axe-core with WCAG 2.2 A and AA rules and best practices: ten screens in both themes, no violations.
+- Ten widths from 320 to 1920 pixels on eleven screens, including very large amounts: no horizontal overflow, no text under 13 pixels and no button, menu or text field under 24 pixels.
+- Keyboard use, sliders, the model dialog, dragging a plug, focus return, announcements, touch and reduced motion in Chromium. Main flow in Firefox and WebKit.
 - Network, storage and address checks.
 
 Not done: tests with a real screen reader, physical phones, or people outside the project.
+
+## Provider logos
+
+Checked on the providers' own pages on 2 January 2027. This is our reading, not legal advice.
+
+| Provider | Finding | Shown |
+| --- | --- | --- |
+| GitHub Copilot | The brand rules require permission. The icon comes from Octicons, which has an MIT license | Icon |
+| Google Antigravity | Approved artwork only, with no implied partnership | Official symbol |
+| Zed | Allowed with conditions, including blue, white or black only | Official symbol |
+| Anthropic, OpenAI, AWS Kiro | Written permission required | Monogram |
+| xAI, Devin, Replit | No logo rules found | Monogram |
+
+Artwork is stored in `marks.js`, so a logo can replace a monogram after permission is given.
+
+## Compared with the first prototype
+
+| Before | Now |
+| --- | --- |
+| A three-line headline pushed the board down and the middle of the board was empty | One-line headline, live figures and the whole board fit in 1440 by 900 |
+| The total was a line of text and appeared only after adding a tool | Month, year, savings and covered work are always visible and update in place |
+| Green everywhere | Neutral surfaces, with color reserved for tools, labs and states |
+| Thin flat lines | Cables with weight, plugs and a short pulse when connected. They fall when pulled |
+| A Pull the plug link on each card | A socket on every tool that can be dragged or pressed |
+| Outlined letters | Solid tool tiles, with official artwork where permitted |
+| Text list of labs beside planned modules | Sidebar with an icon, a purpose and a color for each working lab |
+| Number fields only | Sliders, number fields and example workloads together |
+| Model menu with cut-off names | Searchable dialog with full names and prices |
+| Session and monthly cost apart | Session, month and year side by side |
+
+## Remaining UX weaknesses
+
+1. Six of nine tools still show monograms, so recognition is weaker than with logos.
+2. On phones the cable bay is narrow and the full page is long. Plan settings sit below the board.
+3. Claude and the Anthropic API share a color. Only the dashed line and the icon separate them.
+4. Crossing cables become harder to follow with more than about five tools. Pointing at a tool highlights its cables, but touch has no equivalent.
+5. The Agent Lab estimate shows four decimals, which looks more precise than an estimate is.
+6. On a laptop, choosing an answer that needs a second menu moves the board down by one row.
+7. "Work covered" and the star for essential work have not been tested with people outside the project.
 
 ## Deferred
 

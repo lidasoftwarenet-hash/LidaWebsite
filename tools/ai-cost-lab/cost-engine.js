@@ -148,7 +148,7 @@ export function calculateSession({ modelId, startTokens, growthTokens, outputTok
     tokens.read += read;
     tokens[isCached ? 'written' : 'fresh'] += remaining;
     tokens.output += outputTokens;
-    callCosts.push({ call, context, cost, cumulativeCost });
+    callCosts.push({ call, context, cost, cumulativeCost, parts: callParts });
     previousContext = context;
   }
   return { cost: cumulativeCost, callCosts, tokens, parts, problem: null };

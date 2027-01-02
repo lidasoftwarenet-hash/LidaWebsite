@@ -1,0 +1,71 @@
+import { lineChart } from './charts.js';
+import { kpi, numberField, selectField } from './controls.js';
+import { calculateAgentRun, calculateAllowanceCost, calculateBreakEvenSessions, calculatePlanPrice, findModel, MONTHS_PER_YEAR, projectMonths } from './cost-engine.js';
+import { html } from './dom.js';
+import { formatMoney, formatNumber } from './format.js';
+import { explanation, labHeader, labNumber, priceOrigin, problemMessage } from './lab-parts.js';
+import { findPlan, findProduct, PRODUCTS } from './plans.js';
+
+const CHART_STEPS = 40;
+const CHART_MARGIN = 1.15;
+const planOptions = PRODUCTS.flatMap((product) => product.plans.filter(({ monthlyPrice }) => monthlyPrice > 0)
+  .map(({ id, name, monthlyPrice }) => ({ value: id, label: `${product.name} ${name}, ${formatMoney(monthlyPrice)}` })));
+
+export function subscriptionLab(state, drafts, view, date) {
+  const { session } = state;
+  const plan = findPlan(state.breakEvenPlanId);
+  const model = findModel(session.modelId);
+  const run = calculateAgentRun(session, date);
+  const hasCost = run.cost > 0;
+  return html`${labHeader('subscription', 'Plan or pay per token?', 'Find the point where a flat monthly plan costs less than paying API rates for the same sessions.')}
+  <div class="lab-layout">
+    <form class="inputs" id="subscription-inputs">
+      ${selectField({ id: 'break-even-plan', field: 'break-even-plan', label: 'Plan', options: planOptions, selected: plan.id })}
+      ${labNumber(drafts, 'session', 'sessionsPerMonth', 'Your sessions a month', session.sessionsPerMonth, 'sessions', { id: 'plan-sessions', unit: 'sessions' })}
+      <p class="linked-session"><strong>${hasCost ? `${formatMoney(run.cost)} a session` : 'No session price'}</strong><span>${formatNumber(session.calls)} calls on ${model.name}</span><button type="button" class="link" id="edit-session" data-action="lab" data-target="agent">Change in Agent Lab</button></p>
+    </form>
+    <div class="output" id="subscription-output">${hasCost ? breakEvenResult(session, plan, run.cost) : problemMessage(run.problem ?? 'Enter a session with a cost above zero in Agent Lab.')}
+      ${allowanceSection(state, drafts)}${growthSection(state, drafts)}
+      ${explanation('subscription-explanation', ['Break-even is the plan price divided by the cost of one Agent Lab session, rounded up.', `This compares prices, not what a plan allows. ${plan.allowance.statement}. No session count is published.`, priceOrigin(model)])}</div>
+  </div>`;
+}
+
+function breakEvenResult(session, plan, costPerSession) {
+  const breakEven = calculateBreakEvenSessions(plan.monthlyPrice, costPerSession);
+  const payPerUse = costPerSession * session.sessionsPerMonth;
+  const difference = Math.abs(payPerUse - plan.monthlyPrice);
+  const isPlanCheaper = payPerUse > plan.monthlyPrice;
+  const largestCount = Math.ceil(Math.max(breakEven * 2, session.sessionsPerMonth * CHART_MARGIN));
+  const interval = Math.ceil(largestCount / CHART_STEPS);
+  const positions = Array.from({ length: Math.ceil(largestCount / interval) + 1 }, (_, index) => index * interval);
+  return html`<dl class="figures" id="break-even">
+      ${kpi({ id: 'break-even-sessions', label: 'Break-even', text: formatNumber(breakEven), size: 'large', detail: 'sessions a month' })}
+      ${kpi({ id: 'break-even-plan-price', label: 'With the plan', amount: plan.monthlyPrice, text: formatMoney(plan.monthlyPrice), detail: `${formatMoney(plan.monthlyPrice * MONTHS_PER_YEAR)} a year` })}
+      ${kpi({ id: 'break-even-api', label: 'Paying per token', amount: payPerUse, text: formatMoney(payPerUse), detail: `${formatMoney(payPerUse * MONTHS_PER_YEAR)} a year` })}</dl>
+    <section class="panel" id="break-even-panel"><h2>${isPlanCheaper ? `At ${formatNumber(session.sessionsPerMonth)} sessions, the plan price is ${formatMoney(difference)} lower` : `At ${formatNumber(session.sessionsPerMonth)} sessions, paying per token is ${formatMoney(difference)} lower`}</h2>
+      ${isPlanCheaper ? html`<p class="hint">Only if the plan lets you run that many. Its real limit is not published.</p>` : null}
+      ${lineChart({ id: 'break-even-chart', title: 'Monthly cost by number of sessions', positionName: 'Sessions', positions, formatValue: formatMoney, marker: { share: session.sessionsPerMonth / positions.at(-1), label: 'You' },
+        series: [{ name: 'Paying per token', tone: 'second', values: positions.map((count) => count * costPerSession) }, { name: 'Plan price', tone: 'first', values: positions.map(() => plan.monthlyPrice) }] })}</section>`;
+}
+
+function allowanceSection(state, drafts) {
+  const subscription = state.subscriptions.find(({ planId }) => findPlan(planId).allowance.kind === 'money');
+  const amount = subscription ? calculatePlanPrice(subscription).amount : null;
+  if (amount === null) return null;
+  const plan = findPlan(subscription.planId);
+  const { lowest, highest } = calculateAllowanceCost(amount, plan.allowance, state.allowanceUsage);
+  const isRange = highest > lowest;
+  return html`<section class="panel" id="allowance"><h2>Your ${findProduct(subscription.productId).name} ${plan.name} credits</h2><p class="hint">${plan.allowance.statement}. GitHub can change the variable part.</p>
+    <div class="inline-result">${numberField({ id: 'allowance-usage', field: 'allowance-usage', label: 'Credits you use a month', value: state.allowanceUsage, limit: 'price', draft: drafts.get('allowance-usage'), prefix: '$' })}
+    <p>You pay <strong>${formatMoney(lowest)}${isRange ? ` to ${formatMoney(highest)}` : ''}</strong> a month${isRange ? ', depending on the variable part' : ''}. Extra usage is charged only if you allow it.</p></div></section>`;
+}
+
+function growthSection(state, drafts) {
+  if (!state.apiSpending.some(({ amount }) => amount > 0)) return null;
+  const months = projectMonths(state, state.growthPercent);
+  const total = months.reduce((sum, { monthly }) => sum + monthly, 0);
+  return html`<section class="panel" id="growth"><h2>If your API usage keeps growing</h2>
+    <div class="inline-result">${labNumber(drafts, 'growth-percent', 'growthPercent', 'Growth a month', state.growthPercent, 'growth', { id: 'growth-percent', suffix: '%', unit: 'percent' })}
+      <p>Your whole stack would cost <strong>${formatMoney(total)}</strong> over ${MONTHS_PER_YEAR} months. A projection, not today's bill.</p></div>
+    ${lineChart({ id: 'growth-chart', title: 'Projected monthly cost of your stack', positionName: 'Month', positions: months.map(({ month }) => month), formatValue: formatMoney, series: [{ name: 'Your stack', tone: 'first', isFilled: true, values: months.map(({ monthly }) => monthly) }] })}</section>`;
+}

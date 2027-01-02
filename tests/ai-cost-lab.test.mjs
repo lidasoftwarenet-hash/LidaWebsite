@@ -9,6 +9,7 @@ import { applyScenario, calculateAgentRun, calculateAllowanceCost, calculateBrea
 import { findBenefits, reviewSubscriptions } from '../tools/ai-cost-lab/findings.js';
 import { formatMoney } from '../tools/ai-cost-lab/format.js';
 import { findNextPlan, findPlan, PRODUCTS } from '../tools/ai-cost-lab/plans.js';
+import { createSlider, findActivePreset, findSliderValue, SESSION_PRESETS, SLIDER_STEPS } from '../tools/ai-cost-lab/workloads.js';
 import { estimateBlockedWork, listResponses, simulatePull } from '../tools/ai-cost-lab/plug-simulator.js';
 import { addScenario, addSubscription, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource, sanitizeState, saveState,
   startPull, STORAGE_KEY, updateApiSpending, updatePull, updateSubscription } from '../tools/ai-cost-lab/state.js';
@@ -217,6 +218,29 @@ test('scenarios do not change the current stack', () => {
   assert.deepEqual(sample, before);
 });
 
+test('scenario templates start from the current stack', () => {
+  const calculate = (templateId) => calculateStack(applyScenario(sample, addScenario(sample, templateId).scenarios[0])).monthly;
+  assert.equal(calculate('blank'), 210);
+  assert.equal(calculate('doubleApi'), 290);
+  assertClose(calculate('priceRise'), 130 * 1.2 + 80);
+  assert.equal(calculate('dropLargest'), 110);
+});
+
+test('sliders cover their range and stay close to typed values', () => {
+  for (const [name, minimum, maximum] of [['calls', 1, 300], ['startTokens', 1_000, 200_000], ['apiMultiplier', 0, 5], ['priceChangePercent', -50, 100]]) {
+    assert.equal(findSliderValue(name, 0), minimum);
+    assert.equal(findSliderValue(name, SLIDER_STEPS), maximum);
+  }
+  assertClose(findSliderValue('startTokens', createSlider('startTokens', 20_000, '').position), 20_000, 1_000);
+  assert.equal(createSlider('calls', 2_000, '').position, SLIDER_STEPS);
+});
+
+test('the default session is the feature example', () => {
+  assert.equal(findActivePreset(SESSION_PRESETS, referenceSession), 'feature');
+  assert.equal(findActivePreset(SESSION_PRESETS, { ...referenceSession, calls: 51 }), null);
+  for (const { values } of Object.values(SESSION_PRESETS)) assert.ok(calculateSession({ ...referenceSession, ...values, date: TODAY }).cost > 0);
+});
+
 test('assignments fall back when their tool is removed', () => {
   const state = { ...sample, assignments: { agent: 'chatgpt' } };
   assert.equal(findAssignment(state, 'agent').sourceId, 'chatgpt');
@@ -226,7 +250,9 @@ test('assignments fall back when their tool is removed', () => {
 test('number fields reject unusable input with a reason', () => {
   assert.deepEqual(parseNumber('', 'price'), { value: null, problem: null });
   assert.equal(parseNumber('0', 'price').value, 0);
-  for (const [text, limit] of [['-1', 'price'], ['abc', 'price'], ['1.5', 'calls'], ['', 'calls'], ['Infinity', 'tokens'], ['99999999', 'tokens']]) {
+  assert.equal(parseNumber('20,000', 'tokens').value, 20_000);
+  assert.equal(parseNumber('1,250.50', 'price').value, 1250.5);
+  for (const [text, limit] of [['1,5', 'price'], ['20,00', 'tokens'], ['-1', 'price'], ['abc', 'price'], ['1.5', 'calls'], ['', 'calls'], ['Infinity', 'tokens'], ['99999999', 'tokens']]) {
     assert.ok(parseNumber(text, limit).problem, `${text} should be rejected`);
   }
 });

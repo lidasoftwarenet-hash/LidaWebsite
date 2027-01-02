@@ -1,5 +1,5 @@
-import { changePlan, findModel } from './cost-engine.js';
-import { API_CHANNELS, API_PROVIDERS, findPlan, findProduct, STAGES } from './plans.js';
+import { calculatePlanPrice, changePlan, findModel } from './cost-engine.js';
+import { API_CHANNELS, API_PROVIDERS, findEntryPlan, findPlan, findProduct, STAGES } from './plans.js';
 import { EVENTS, LIMIT_FREQUENCIES, listFallbacks, listResponses } from './plug-simulator.js';
 
 export const STORAGE_KEY = 'lida_ai_cost_lab_v1';
@@ -26,9 +26,12 @@ export const NUMBER_LIMITS = {
   multiplier: { minimum: 0, maximum: 20 },
 };
 
+const GROUPED_NUMBER = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/;
+const removeThousandsSeparators = (text) => (GROUPED_NUMBER.test(text) ? text.replaceAll(',', '') : text);
+
 export function parseNumber(text, limitName) {
   const { minimum, maximum, isInteger = false, isOptional = false } = NUMBER_LIMITS[limitName];
-  const trimmed = String(text).trim();
+  const trimmed = removeThousandsSeparators(String(text).trim());
   if (trimmed === '') return isOptional ? { value: null, problem: null } : { value: null, problem: 'Enter a number.' };
   const value = Number(trimmed);
   if (!Number.isFinite(value)) return { value: null, problem: 'Enter a number.' };
@@ -70,8 +73,7 @@ export function createSampleState(current) {
 export function addSubscription(state, productId) {
   const product = findProduct(productId);
   if (!product || state.subscriptions.some((subscription) => subscription.productId === productId)) return state;
-  const entryPlan = product.plans.find(({ monthlyPrice }) => monthlyPrice > 0);
-  return { ...state, subscriptions: [...state.subscriptions, createSubscription(productId, entryPlan.id)] };
+  return { ...state, subscriptions: [...state.subscriptions, createSubscription(productId, findEntryPlan(product).id)] };
 }
 
 export function removeSource(state, sourceId) {
@@ -108,10 +110,28 @@ export function updatePull(state, changes) {
   return reconcile({ ...state, pull: { ...state.pull, ...changes } });
 }
 
-export function addScenario(state) {
+export const SCENARIO_TEMPLATES = {
+  blank: 'Start from today',
+  doubleApi: 'Double the API usage',
+  priceRise: 'Raise plan prices by 20%',
+  dropLargest: 'Drop the most expensive plan',
+};
+const TEMPLATE_CHANGES = {
+  blank: () => ({}),
+  doubleApi: () => ({ apiMultiplier: 2 }),
+  priceRise: () => ({ priceChangePercent: 20 }),
+  dropLargest: (subscriptions) => {
+    const [largest] = subscriptions.filter(({ payer }) => payer === 'me')
+      .sort((first, second) => (calculatePlanPrice(second).amount ?? 0) - (calculatePlanPrice(first).amount ?? 0));
+    return largest ? { planChanges: { [largest.productId]: 'removed' } } : {};
+  },
+};
+
+export function addScenario(state, templateId = 'blank') {
   if (state.scenarios.length >= MAXIMUM_SCENARIOS) return state;
   const number = Math.max(0, ...state.scenarios.map(({ id }) => id)) + 1;
-  const scenario = { id: number, name: `Scenario ${number}`, planChanges: {}, apiMultiplier: 1, priceChangePercent: 0 };
+  const scenario = { id: number, name: `Scenario ${number}`, planChanges: {}, apiMultiplier: 1, priceChangePercent: 0,
+    ...TEMPLATE_CHANGES[templateId](state.subscriptions) };
   return { ...state, scenarios: [...state.scenarios, scenario] };
 }
 

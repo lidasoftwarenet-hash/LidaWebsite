@@ -1,38 +1,34 @@
 import { html } from './dom.js';
+import { formatNumber } from './format.js';
+import { icon } from './icons.js';
 
-export const ACTIVE_LABS = {
-  agent: 'Agent Lab',
-  token: 'Token Lab',
-  subscription: 'Subscription Lab',
-  scenario: 'Scenario Lab',
-};
+export const joinAttribute = (name, value) => (value ? html` ${name}="${value}"` : null);
 
-const joinAttribute = (name, value) => (value ? html` ${name}="${value}"` : null);
-
-export function segmentedControl({ id, legend, options, selected, isLegendHidden = false }) {
-  return html`<fieldset class="segments" id="${id}">
+export function segmentedControl({ id, legend, options, selected, isLegendHidden = false, hasIconsOnly = false }) {
+  return html`<fieldset class="segments${hasIconsOnly ? ' is-compact' : ''}" id="${id}">
     <legend class="${isLegendHidden ? 'visually-hidden' : ''}">${legend}</legend>
-    <div class="segments-track">${options.map(({ value, label }) => html`<label class="segment" id="${id}-${value}-label">
+    <div class="segments-track">${options.map(({ value, label, iconName }) => html`<label class="segment" id="${id}-${value}-label"${hasIconsOnly ? joinAttribute('title', label) : null}>
       <input type="radio" name="${id}" id="${id}-${value}" value="${value}" data-field="${id}"${value === selected ? html` checked` : null}>
-      <span>${label}</span></label>`)}</div>
+      <span>${iconName ? icon(iconName) : null}<span class="${hasIconsOnly ? 'visually-hidden' : ''}">${label}</span></span></label>`)}</div>
   </fieldset>`;
 }
 
 export function selectField({ id, field, target, label, options, selected, isLabelHidden = false }) {
   return html`<div class="field" id="${id}-field">
     <label for="${id}" class="${isLabelHidden ? 'visually-hidden' : ''}">${label}</label>
-    <select id="${id}" data-field="${field}"${joinAttribute('data-target', target)}>${options.map((option) => html`<option value="${option.value}"${option.value === selected ? html` selected` : null}>${option.label}</option>`)}</select>
+    <span class="select"><select id="${id}" data-field="${field}"${joinAttribute('data-target', target)}>${options.map((option) => html`<option value="${option.value}"${option.value === selected ? html` selected` : null}>${option.label}</option>`)}</select>${icon('choose')}</span>
   </div>`;
 }
 
-export function numberField({ id, field, target, label, value, limit, draft, prefix, suffix, hint, placeholder }) {
+export function numberField({ id, field, target, label, value, limit, draft, prefix, suffix, hint, placeholder, slider }) {
   const problem = draft?.problem;
   const describedBy = [problem ? `${id}-problem` : null, hint ? `${id}-hint` : null].filter(Boolean).join(' ');
-  return html`<div class="field" id="${id}-field">
+  return html`<div class="field${slider ? ' has-slider' : ''}" id="${id}-field">
     <label for="${id}">${label}</label>
     <div class="number${problem ? ' has-problem' : ''}">${prefix ? html`<span aria-hidden="true">${prefix}</span>` : null}<input
       type="text" inputmode="${limit === 'priceChange' ? 'text' : 'decimal'}" autocomplete="off" id="${id}" data-field="${field}" data-limit="${limit}"${joinAttribute('data-target', target)}${joinAttribute('placeholder', placeholder)}${joinAttribute('aria-describedby', describedBy)}${problem ? html` aria-invalid="true"` : null}
-      value="${draft ? draft.text : value ?? ''}">${suffix ? html`<span aria-hidden="true">${suffix}</span>` : null}</div>
+      value="${draft ? draft.text : value === null ? '' : formatNumber(value)}">${suffix ? html`<span aria-hidden="true">${suffix}</span>` : null}</div>
+    ${slider ? html`<input type="range" class="slider" id="${id}-slider" min="0" max="${slider.steps}" value="${slider.position}" aria-label="${label}" aria-valuetext="${slider.text}" data-slider="${slider.name}" data-field="${field}"${joinAttribute('data-target', target)} style="--filled:${(slider.position / slider.steps) * 100}%">` : null}
     ${problem ? html`<p class="problem" id="${id}-problem">${problem}</p>` : null}
     ${hint ? html`<p class="hint" id="${id}-hint">${hint}</p>` : null}
   </div>`;
@@ -42,10 +38,14 @@ export function switchField({ id, field, target, label, isOn }) {
   return html`<label class="switch" id="${id}-label"><input type="checkbox" role="switch" id="${id}" data-field="${field}"${joinAttribute('data-target', target)}${isOn ? html` checked` : null}><span class="switch-track" aria-hidden="true"></span><span>${label}</span></label>`;
 }
 
-export function actionButton({ id, action, target, label, accessibleName, style = 'quiet' }) {
-  return html`<button type="button" class="${style}" id="${id}" data-action="${action}"${joinAttribute('data-target', target)}${joinAttribute('aria-label', accessibleName)}>${label}</button>`;
+export function actionButton({ id, action, target, label, accessibleName, style = 'quiet', iconName }) {
+  return html`<button type="button" class="${style}" id="${id}" data-action="${action}"${joinAttribute('data-target', target)}${joinAttribute('aria-label', accessibleName)}>${iconName ? icon(iconName) : null}${label}</button>`;
 }
 
 export function sourceLink(url, label = 'Source') {
   return html`<a href="${url}" target="_blank" rel="noopener noreferrer">${label}<span class="visually-hidden"> (opens in a new tab)</span></a>`;
+}
+
+export function kpi({ id, label, amount, text, detail, tone, size }) {
+  return html`<div class="kpi" id="${id}" data-tone="${tone ?? ''}" data-size="${size ?? ''}"><dt>${label}</dt><dd><span class="kpi-value"${amount === undefined ? null : html` data-amount="${amount}"`}>${text}</span>${detail ? html`<span class="kpi-detail">${detail}</span>` : null}</dd></div>`;
 }

@@ -1,18 +1,27 @@
-import { drawCables } from './cables.js';
+import { clearPreview, drawCables, endCableDrag, moveCableDrag, previewConnections, startCableDrag, traceSource } from './cables.js';
 import { findPointerIndex, hideChartValue, showChartValue } from './charts.js';
-import { actionButton, segmentedControl, selectField, switchField } from './controls.js';
+import { actionButton, segmentedControl, switchField } from './controls.js';
 import { html, render } from './dom.js';
-import { findProduct } from './plans.js';
+import { formatMoney } from './format.js';
+import { icon } from './icons.js';
+import { modelDialog } from './lab-parts.js';
+import { findEntryPlan, findProduct } from './plans.js';
 import { addApiProvider, addScenario, addSubscription, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource,
   saveState, startPull, updateApiSpending, updatePull, updateScenario, updateSubscription } from './state.js';
 import { advancedView } from './views-advanced.js';
-import { boardView, listBoardStages } from './views-board.js';
+import { boardView, findCostShares, listBoardStages } from './views-board.js';
 import { simpleResults } from './views-simple.js';
+import { findSliderValue, SESSION_PRESETS, TOKEN_PRESETS } from './workloads.js';
 
 const application = document.getElementById('application');
 const announcement = document.getElementById('announcement');
 const drafts = new Map();
 const ARROW_STEPS = { ArrowLeft: -1, ArrowRight: 1 };
+const FIGURE_MILLISECONDS = 380;
+const THEMES = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' };
+const shownAmounts = new Map();
+const view = { agentChart: 'total', openModule: null, modelPicker: null };
+let isClickSuppressed = false;
 
 const saved = openStorage();
 let state = saved.state;
@@ -45,26 +54,59 @@ function show() {
   const date = findToday();
   document.documentElement.dataset.theme = state.theme;
   render(application, html`${pageHeader()}
-    <main id="main" class="page" tabindex="-1">${state.mode === 'simple' ? html`<div class="simple" id="simple">${boardView(state, drafts, date)}${simpleResults(state, drafts)}</div>` : advancedView(state, drafts, date)}</main>
+    <main id="main" class="page" tabindex="-1">${state.mode === 'simple' ? html`<div class="simple" id="simple">${boardView(state, drafts, view, date)}${simpleResults(state, drafts)}</div>` : advancedView(state, drafts, view, date)}</main>
     ${privacyFooter()}
+    ${view.modelPicker ? modelDialog(view.modelPicker, state[view.modelPicker.field].modelId) : null}
     ${notice ? html`<div class="notice" id="notice" role="status"><p>${notice.text}</p>${notice.previousState ? actionButton({ id: 'undo', action: 'undo', label: 'Undo', style: 'link' }) : null}${actionButton({ id: 'dismiss', action: 'dismiss', label: 'Close', style: 'link' })}</div>` : null}`);
+  const dialog = document.getElementById('model-dialog');
+  if (dialog && !dialog.open) dialog.showModal();
+  connectBoard(date);
+  animateFigures();
+}
+
+function connectBoard(date) {
   const board = document.getElementById('board');
-  if (board) drawCables(board, listBoardStages(state, date));
+  if (!board) return;
+  clearPreview(board);
+  drawCables(board, listBoardStages(state, date), findCostShares(state));
+}
+
+function animateFigures() {
+  const isStill = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  for (const figure of document.querySelectorAll('[data-amount]')) {
+    const key = figure.closest('.kpi').id;
+    const target = Number(figure.dataset.amount);
+    const previous = shownAmounts.get(key);
+    shownAmounts.set(key, target);
+    if (!isStill && previous !== undefined && previous !== target) countTo(figure, previous, target);
+  }
+}
+
+function countTo(figure, from, target) {
+  const finalText = figure.textContent;
+  const startedAt = performance.now();
+  const step = (now) => {
+    if (Number(figure.dataset.amount) !== target) return;
+    const elapsed = Math.min(1, Math.max(0, now - startedAt) / FIGURE_MILLISECONDS);
+    figure.textContent = elapsed === 1 ? finalText : formatMoney(Math.round(from + (target - from) * (1 - (1 - elapsed) ** 3)));
+    if (elapsed < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
 }
 
 function pageHeader() {
   return html`<header class="site-header" id="site-header"><div class="site-header-content">
-    <a class="brand" href="/tools/ai-cost-lab">LiDa AI Cost Lab</a>
+    <a class="brand" href="/tools/ai-cost-lab"><span class="brand-symbol" aria-hidden="true">${icon('plug')}</span>LiDa AI Cost Lab</a>
     ${segmentedControl({ id: 'mode', legend: 'Level of detail', isLegendHidden: true, options: [{ value: 'simple', label: 'Simple' }, { value: 'advanced', label: 'Advanced' }], selected: state.mode })}
-    ${selectField({ id: 'theme', field: 'theme', label: 'Color theme', isLabelHidden: true, options: [{ value: 'system', label: 'System theme' }, { value: 'light', label: 'Light theme' }, { value: 'dark', label: 'Dark theme' }], selected: state.theme })}
+    ${segmentedControl({ id: 'theme', legend: 'Color theme', isLegendHidden: true, hasIconsOnly: true, options: Object.entries(THEMES).map(([value, label]) => ({ value, label, iconName: value })), selected: state.theme })}
   </div></header>`;
 }
 
 function privacyFooter() {
-  return html`<footer class="privacy" id="privacy"><div class="page"><div><h2>Your numbers stay in this browser</h2><p>No account, no analytics and no ads on this page. ${isRemembered ? 'Your stack is saved on this device.' : 'Nothing is saved, so closing this tab clears your stack.'}</p></div>
+  return html`<footer class="privacy" id="privacy"><div class="page"><span class="privacy-symbol">${icon('lock')}</span><div><h2>Your numbers stay in this browser</h2><p>No account, no analytics and no ads on this page. ${isRemembered ? 'Your stack is saved on this device.' : 'Nothing is saved, so closing this tab clears your stack.'}</p></div>
     <div class="privacy-controls">${switchField({ id: 'remember', field: 'remember', label: 'Remember on this device', isOn: isRemembered })}
-    ${actionButton({ id: 'clear', action: 'clear', label: isRemembered ? 'Clear my stack and delete saved data' : 'Clear my stack', style: 'quiet' })}</div>
-    <p class="hint">Estimates in US dollars before tax. LiDa is not affiliated with the companies named here. This is a prototype.</p></div></footer>`;
+    ${actionButton({ id: 'clear', action: 'clear', label: isRemembered ? 'Clear and delete saved data' : 'Clear my stack', style: 'quiet' })}</div>
+    <p class="hint">Estimates in US dollars before tax. Names and logos belong to their owners and only identify the tools. LiDa is not affiliated with them. This is a prototype.</p></div></footer>`;
 }
 
 const actions = {
@@ -77,8 +119,26 @@ const actions = {
   sample: () => update(createSampleState(state)),
   clear: clearStack,
   lab: (target) => update({ ...state, activeLab: target }),
+  'toggle-details': (target) => {
+    view.openModule = view.openModule === target ? null : target;
+    show();
+  },
+  'open-models': (target) => {
+    view.modelPicker = { field: target, search: '' };
+    show();
+    document.getElementById('model-search').focus();
+    document.querySelector('#model-list [aria-current]').scrollIntoView({ block: 'center' });
+  },
+  'close-models': closeModels,
+  'choose-model': (target) => {
+    const { field } = view.modelPicker;
+    state = { ...state, [field]: { ...state[field], modelId: target } };
+    closeModels();
+    update(state);
+  },
+  'compare-model': (target) => changeToken({ modelId: target }),
   'go-simple': () => update({ ...state, mode: 'simple' }),
-  'add-scenario': () => update(addScenario(state)),
+  'add-scenario': (target) => update(addScenario(state, target)),
   'remove-scenario': (target) => replaceState({ ...state, scenarios: state.scenarios.filter(({ id }) => String(id) !== target) }, 'Scenario deleted.'),
   undo: () => {
     const { previousState } = notice;
@@ -90,6 +150,13 @@ const actions = {
     show();
   },
 };
+
+function closeModels() {
+  const { field } = view.modelPicker;
+  view.modelPicker = null;
+  show();
+  document.getElementById(`${field}-model`).focus();
+}
 
 function replaceState(nextState, text) {
   notice = { text, previousState: state };
@@ -123,7 +190,7 @@ function closeSimulation() {
 }
 
 function announceOutcome() {
-  announcement.textContent = `${document.getElementById('outcome').innerText} ${document.getElementById('total').innerText}`;
+  announcement.textContent = document.getElementById('outcome').dataset.announcement;
 }
 
 const changePull = (changes) => {
@@ -154,10 +221,14 @@ const fields = {
   'pull-fallback': (fallbackProductId) => changePull({ fallbackProductId }),
   'pull-extra': (extraCost) => changePull({ extraCost }),
   'pull-estimate': (usesLabEstimate) => changePull({ usesLabEstimate }),
-  'session-model': (modelId) => changeSession({ modelId }),
+  'session-preset': (presetId) => applyPreset('session', SESSION_PRESETS[presetId]),
+  'token-preset': (presetId) => applyPreset('token', TOKEN_PRESETS[presetId]),
+  'agent-chart-view': (value) => {
+    view.agentChart = value;
+    show();
+  },
   'session-cached': (isCached) => changeSession({ isCached }),
   session: (value, target) => changeSession({ [target]: value }),
-  'token-model': (modelId) => changeToken({ modelId }),
   token: (value, target) => changeToken({ [target]: value }),
   'break-even-plan': (breakEvenPlanId) => update({ ...state, breakEvenPlanId }),
   'allowance-usage': (allowanceUsage) => update({ ...state, allowanceUsage: allowanceUsage ?? 0 }),
@@ -166,6 +237,11 @@ const fields = {
   'scenario-api': (apiMultiplier, target) => update(updateScenario(state, Number(target), { apiMultiplier })),
   'scenario-price': (priceChangePercent, target) => update(updateScenario(state, Number(target), { priceChangePercent })),
 };
+
+function applyPreset(section, { values }) {
+  drafts.clear();
+  update({ ...state, [section]: { ...state[section], ...values } });
+}
 
 function changeRemembering(shouldRemember) {
   if (shouldRemember) {
@@ -187,12 +263,27 @@ function changeScenarioPlan(planId, target) {
 
 application.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
-  if (button) actions[button.dataset.action](button.dataset.target);
+  if (button && !isClickSuppressed) actions[button.dataset.action](button.dataset.target);
+  if (event.target.id === 'model-dialog') closeModels();
 });
 
+application.addEventListener('cancel', (event) => {
+  event.preventDefault();
+  closeModels();
+}, true);
+
 application.addEventListener('input', ({ target }) => {
-  const { field, limit, target: fieldTarget } = target.dataset;
+  const { field, limit, slider, target: fieldTarget } = target.dataset;
+  if (target.id === 'model-search') {
+    view.modelPicker.search = target.value;
+    show();
+  }
   if (!field) return;
+  if (slider) {
+    drafts.delete(target.id.replace(/-slider$/, ''));
+    fields[field](findSliderValue(slider, Number(target.value)), fieldTarget);
+    return;
+  }
   if (!limit) {
     fields[field](target.type === 'checkbox' ? target.checked : target.value, fieldTarget);
     return;
@@ -214,6 +305,39 @@ application.addEventListener('pointermove', (event) => {
   if (plot) showChartValue(plot, findPointerIndex(plot, event.clientX));
 });
 
+application.addEventListener('pointerdown', (event) => {
+  const outlet = event.target.closest('button.outlet');
+  if (!outlet || event.button !== 0 || state.pull) return;
+  outlet.setPointerCapture(event.pointerId);
+  startCableDrag(outlet.dataset.target, event);
+});
+
+application.addEventListener('pointermove', moveCableDrag);
+
+for (const type of ['pointerup', 'pointercancel']) {
+  application.addEventListener(type, (event) => {
+    const outlet = event.target.closest('button.outlet');
+    if (!endCableDrag(event)) return;
+    isClickSuppressed = true;
+    setTimeout(() => {
+      isClickSuppressed = false;
+    });
+    actions.pull(outlet.dataset.target);
+  });
+}
+
+function showConnections({ target }) {
+  const board = document.getElementById('board');
+  if (!board) return;
+  traceSource(board, target.closest('[data-trace]')?.dataset.trace ?? null);
+  const preview = target.closest('[data-preview]');
+  if (preview) previewConnections(board, preview, findEntryPlan(findProduct(preview.dataset.preview)).documentedStages);
+  else clearPreview(board);
+}
+
+application.addEventListener('pointerover', showConnections);
+application.addEventListener('focusin', showConnections);
+
 application.addEventListener('pointerout', (event) => {
   const plot = event.target.closest('[data-chart]');
   if (plot && !plot.contains(event.relatedTarget) && document.activeElement !== plot) hideChartValue(plot);
@@ -232,9 +356,6 @@ application.addEventListener('keydown', (event) => {
   }
 });
 
-new ResizeObserver(() => {
-  const board = document.getElementById('board');
-  if (board) drawCables(board, listBoardStages(state, findToday()));
-}).observe(application);
+new ResizeObserver(() => connectBoard(findToday())).observe(application);
 
 show();
