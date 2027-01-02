@@ -181,7 +181,7 @@ function optimizerSection({ optimizer, stack, state }) {
     table([column('Option', 18), column('Change', 34), amount('A month', 14), amount('Against today', 16), column('Work with a backup', 18)], [
       ['Today', 'None', showCosts(stack), 'Baseline', ''],
       ...options.map((option) => [option.name, describeAlternative(state, option), showCosts(option.costs), showDifference(-option.saving), nameStages(option.backedUpIds)])]),
-    note(`Rules: ${rules.join(', ')}. The cheapest option is not always the best one.`)];
+    note(`Rules: ${rules.join(', ')}.${state.budget !== null && stack.isLowerBound ? ' A price is missing, so the budget could not be checked.' : ''} The cheapest option is not always the best one.`)];
 }
 
 function scenariosSection({ scenarios, stack, state }) {

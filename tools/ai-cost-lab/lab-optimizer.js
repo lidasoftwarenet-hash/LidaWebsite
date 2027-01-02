@@ -58,10 +58,10 @@ function lockSwitch(state, subscription) {
     ${reason ? html`<p class="hint" id="lock-${subscription.productId}-reason">${reason}.</p>` : null}`;
 }
 
-function blockerNotice(state, { blockers: [blocker], cheapest, apiCost }) {
+function blockerNotice(state, { blockers: [blocker], cheapest, apiCost, current }) {
   const notice = BLOCKERS[blocker] ?? {
     title: `Nothing that fits costs ${formatMoney(state.budget)} or less`,
-    text: `The cheapest combination that follows your rules costs ${formatMoney(cheapest?.cost + apiCost)} a month${apiCost > 0 ? `, and ${formatMoney(apiCost)} of that is your API spending` : ''}.`,
+    text: `The cheapest combination that follows your rules costs ${current.isLowerBound ? 'at least ' : ''}${formatMoney(cheapest?.cost + apiCost)} a month${apiCost > 0 ? `, and ${formatMoney(apiCost)} of that is your API spending` : ''}.`,
   };
   return html`<section class="empty-state" id="optimizer-blocker"><h2>${notice.title}</h2><p>${notice.text}</p></section>`;
 }
@@ -71,6 +71,7 @@ function currentSummary(state, { current, hasBalanced, needsEssential }) {
   return html`<dl class="figures" id="optimizer-today">
       ${kpi({ id: 'optimizer-month', label: 'Today, a month', text: formatTotal(current.monthly, current.isLowerBound), size: 'large', tone: overBudget ? 'warning' : '', detail: overBudget ? `${formatMoney(current.monthly - state.budget)} over your budget` : current.isLowerBound ? 'A price is missing' : 'Your current stack' })}
       ${kpi({ id: 'optimizer-year', label: 'Today, a year', text: formatTotal(current.monthly * MONTHS_PER_YEAR, current.isLowerBound), detail: 'At the same pace' })}</dl>
+    ${state.budget !== null && current.isLowerBound ? html`<p class="hint" id="optimizer-unchecked">A price is missing, so we cannot confirm that these options fit your budget.</p>` : null}
     ${hasBalanced ? null : html`<p class="hint" id="optimizer-balanced">${needsEssential ? 'Star your essential work in the patch bay to also see a balanced option.' : 'No option within your rules gives all essential work a backup, so there is no balanced option.'}</p>`}`;
 }
 

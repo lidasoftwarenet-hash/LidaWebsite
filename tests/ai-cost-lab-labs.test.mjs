@@ -5,6 +5,7 @@ import { createInventory, createReport as createPriceReport, evaluatePage, hasAm
 import { addSnapshot, compareSnapshots, createSnapshot, MAXIMUM_SNAPSHOTS } from '../tools/ai-cost-lab/checkup.js';
 import { applyScenario, availableModels, calculateBreakEvenSessions, calculatePlanOffer, calculateSession, calculateStack, calculateTokenCost, estimateAgentRun, estimateTokenCost, findAssignment } from '../tools/ai-cost-lab/cost-engine.js';
 import { findBenefits } from '../tools/ai-cost-lab/findings.js';
+import { optimizerLab } from '../tools/ai-cost-lab/lab-optimizer.js';
 import { optimizeStack } from '../tools/ai-cost-lab/optimizer.js';
 import { CATALOG_VERIFIED, findPlan, findPriceAge, PRODUCTS } from '../tools/ai-cost-lab/plans.js';
 import { simulatePull } from '../tools/ai-cost-lab/plug-simulator.js';
@@ -29,6 +30,15 @@ function assertClose(actual, expected, tolerance = 1e-9) {
 const withOptimizer = (changes, state = sample) => ({ ...state, optimizer: { ...state.optimizer, ...changes } });
 const findStrategy = ({ alternatives }, strategyId) => alternatives.find(({ strategyIds }) => strategyIds.includes(strategyId));
 const withPlan = (planId, changes) => ({ ...createTeam(), plans: [{ ...createTeamEntry(planId, 0), ...changes }] });
+
+test('the optimizer does not promise that a stack with a missing price fits the budget', () => {
+  const unpriced = updateSubscription(addSubscription(sample, 'kiro'), 'kiro', { planId: 'kiro-other' });
+  const show = (state) => optimizerLab(state, new Map(), {}, TODAY).text;
+  assert.match(show({ ...unpriced, budget: 215 }), /cannot confirm that these options fit your budget/);
+  assert.match(show({ ...unpriced, budget: 100 }), /costs at least \$190 a month/);
+  assert.doesNotMatch(show({ ...sample, budget: 215 }), /cannot confirm/);
+  assert.doesNotMatch(show({ ...sample, budget: 100 }), /at least/);
+});
 
 test('a request separates cache reads, cache writes and thinking tokens', () => {
   const { result } = estimateTokenCost({ ...token, inputTokens: 20_000, cachedTokens: 12_000, writtenTokens: 5_000, outputTokens: 1_000, reasoningTokens: 3_000 }, TODAY);
