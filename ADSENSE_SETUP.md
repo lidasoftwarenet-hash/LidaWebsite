@@ -16,12 +16,12 @@ Keep ad-free applications on separate documents. A Navigation API transition, hi
 
 ## Production slot configuration
 
-Phase 3 maps the six supplied responsive Display units to all 33 reviewed positions across 30 pages. Both global flags remain `false`. Placement overrides are blank, so each position inherits the slot for its category.
+Phase 3 maps the six supplied responsive Display units to all 34 reviewed positions across 31 pages. Both global flags remain `false`. Placement overrides are blank, so each position inherits the slot for its category.
 
 | Category | AdSense slot ID | Positions |
 | --- | --- | ---: |
 | `LIDA_HOME` | `1503215827` | 1 |
-| `LIDA_ARTICLES` | `3732337075` | 22 |
+| `LIDA_ARTICLES` | `3732337075` | 23 |
 | `LIDA_TUTORIALS` | `4650812862` | 5 |
 | `LIDA_DEV_TOOLS` | `8294398614` | 2 |
 | `LIDA_DASHBOARDS` | `3550794669` | 2 |

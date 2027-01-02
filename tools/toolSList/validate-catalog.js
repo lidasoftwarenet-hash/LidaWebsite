@@ -47,6 +47,7 @@ const INTERNAL_PATH_PREFIX = '../../tools/';
 // Known internal HTML tool pages (relative paths used in tools.json)
 const KNOWN_INTERNAL_TOOLS = new Set([
     '../../tools/mcp-blueprint-generator/mcp-blueprint-generator.html',
+    '../../tools/ai-cost-lab/index.html',
     '../../tools/ai-dev-radar/index.html',
     '../../tools/ai-status/index.html',
     '../../tools/ai-hallucination-spotter/ai-hallucination-spotter.html',

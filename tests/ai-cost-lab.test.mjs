@@ -488,19 +488,51 @@ test('scenarios are compared only when a missing price cannot change the result'
   assert.equal(canCompareScenario(unpriced, addScenario(unpriced).scenarios[0]), true);
 });
 
-test('the prototype is not published, linked, tracked or connected', async () => {
-  assert.equal(isPublicPath('tools/ai-cost-lab'), false);
+test('the workspace is published without its documents, trackers, ads or connections', async () => {
+  assert.equal(isPublicPath('tools/ai-cost-lab'), true);
+  assert.equal(isPublicPath('tools/ai-cost-lab/PROTOTYPE.md'), false);
   const directory = new URL('../tools/ai-cost-lab/', import.meta.url);
   const page = await readFile(new URL('index.html', directory), 'utf8');
-  assert.match(page, /noindex, nofollow/);
+  assert.match(page, /<meta name="robots" content="index, follow">/);
+  assert.match(page, /default-src 'none'; script-src 'self';/);
   assert.match(page, /connect-src 'none'/);
+  assert.match(page, /<meta name="referrer" content="no-referrer">/);
+  const executableScripts = [...page.matchAll(/<script(?![^>]*ld\+json)[^>]*>/g)].map(([tag]) => tag);
+  assert.deepEqual(executableScripts, ['<script type="module" src="/tools/ai-cost-lab/app.js">']);
+  assert.doesNotMatch(page, /site-nav-v2|site-footer-v2|analytics\.js|_vercel|googleapis|gstatic|prototype/i);
   assert.equal(isPublicPath('.github'), false);
   const scripts = (await readdir(directory)).filter((name) => name.endsWith('.js'));
   for (const name of scripts) {
     const source = await readFile(new URL(name, directory), 'utf8');
     assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|sendBeacon|analytics\.js|adsbygoogle|history\.(push|replace)State|location\./, name);
   }
-  for (const file of ['../sitemap.xml', '../index.html', '../components/site-nav-v2.js', '../components/site-footer-v2.js', '../llms.txt']) {
-    assert.doesNotMatch(await readFile(new URL(file, import.meta.url), 'utf8'), /ai-cost-lab/, file);
+});
+
+test('the tool and its article are registered across the site', async () => {
+  const read = (file) => readFile(new URL(`../${file}`, import.meta.url), 'utf8');
+  for (const file of ['index.html', 'sitemap.xml', 'llms.txt', 'components/site-footer-v2.js', 'tools/toolSList/tools.html', 'tools/toolSList/validate-catalog.js',
+    'tools/ai-selector/index.html', 'tools/ai-dev-radar/index.html', 'tools/ai-status/index.html', 'tools/promptPilot/index.html', 'usecase-ai-cost-lab.html']) {
+    assert.match(await read(file), /tools\/ai-cost-lab/, file);
   }
+  const catalog = JSON.parse(await read('tools/toolSList/tools.json'));
+  assert.equal(catalog.filter(({ id }) => id === 'ai-cost-lab').length, 1);
+  assert.ok((await read('tools/toolSList/tools.html')).includes(`lists ${catalog.length} developer tools`));
+  const homepage = await read('index.html');
+  const card = homepage.slice(homepage.indexOf('<!-- LiDa AI Cost Lab -->'), homepage.indexOf('<!-- MCP Blueprint Generator -->'));
+  assert.match(card, /href="\/tools\/ai-cost-lab"/);
+  assert.doesNotMatch(card, /tool-usage/);
+});
+
+test('the article uses page analytics, and its figures match the engine', async () => {
+  const article = await readFile(new URL('../usecase-ai-cost-lab.html', import.meta.url), 'utf8');
+  assert.match(article, /<script src="\/analytics\.js" defer><\/script>/);
+  const calculate = (calls, isCached) => calculateSession({ modelId: 'claude-sonnet-5-6', startTokens: 20_000, growthTokens: 2_000, outputTokens: 500, calls, cacheMissEvery: 0, isCached, date: '2027-01-02', customPrices: {} }).cost;
+  for (const calls of [50, 100]) {
+    const [cached, uncached] = [true, false].map((isCached) => calculate(calls, isCached).toFixed(2));
+    assert.ok(article.includes(`<th scope="row">${calls} calls</th><td class="number">$${cached}</td><td class="number">$${uncached}</td>`), `${calls} calls`);
+  }
+  const claimed = updateSubscription(sample, 'claude', { creditClaimed: true });
+  const today = calculateStack(sample).monthly;
+  assert.deepEqual([today, calculateStack(claimed).monthly, calculateStack(removeSource(claimed, 'claude')).monthly], [210, 130, 110]);
+  assert.ok(article.includes(`$${(today + 20 * calculate(50, true)).toFixed(2)}`));
 });

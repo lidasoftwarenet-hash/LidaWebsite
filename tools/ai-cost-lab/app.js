@@ -68,6 +68,8 @@ function update(nextState, text = null, previousState = null) {
   show();
 }
 
+const hasUnsavedStack = () => !isRemembered && !state.isSample && state.subscriptions.length + state.apiSpending.length > 0;
+
 function setNotice(text, previousState = null) {
   clearTimeout(noticeTimer);
   notice = text ? { text, previousState } : null;
@@ -141,7 +143,7 @@ function countTo(figure, from, target) {
 
 function pageHeader() {
   return html`<header class="site-header" id="site-header"><div class="site-header-content">
-    <a class="brand" href="/tools/ai-cost-lab"><span class="brand-symbol" aria-hidden="true">${icon('plug')}</span><span class="brand-text">LiDa AI Cost Lab<span class="tagline">Build smarter. Spend smarter.</span></span></a>
+    <div class="brand"><span class="brand-symbol" aria-hidden="true">${icon('plug')}</span><span class="brand-text">LiDa AI Cost Lab<span class="tagline">Build smarter. Spend smarter.</span></span></div>
     ${segmentedControl({ id: 'mode', legend: 'Level of detail', isLegendHidden: true, options: [{ value: 'simple', label: 'Simple' }, { value: 'advanced', label: 'Advanced' }], selected: state.mode })}
     ${actionButton({ id: 'open-export', action: 'open-export', label: html`<span>Export</span>`, accessibleName: 'Export', iconName: 'download' })}
     ${segmentedControl({ id: 'theme', legend: 'Color theme', isLegendHidden: true, hasIconsOnly: true, options: Object.entries(THEMES).map(([value, label]) => ({ value, label, iconName: value })), selected: state.theme })}
@@ -153,7 +155,7 @@ function privacyFooter() {
     <div class="privacy-controls">${switchField({ id: 'remember', field: 'remember', label: 'Remember on this device', isOn: isRemembered })}
     ${actionButton({ id: 'open-data', action: 'open-export', target: 'backup', label: 'Export or import', style: 'quiet' })}
     ${actionButton({ id: 'clear', action: 'clear', label: isRemembered ? 'Clear and delete saved data' : 'Clear my stack', style: 'quiet' })}</div>
-    <p class="hint">Estimates in US dollars before tax. Names and logos belong to their owners and only identify the tools. LiDa is not affiliated with them. This is a prototype.</p></div></footer>`;
+    <p class="hint">Estimates in US dollars before tax. Names and logos belong to their owners and only identify the tools. LiDa is not affiliated with them.</p></div></footer>`;
 }
 
 const actions = {
@@ -610,6 +612,10 @@ application.addEventListener('cancel', (event) => {
 }, true);
 
 window.addEventListener('resize', scaleReportPreview);
+
+window.addEventListener('beforeunload', (event) => {
+  if (hasUnsavedStack()) event.preventDefault();
+});
 
 application.addEventListener('input', ({ target }) => {
   const { field, limit, slider, target: fieldTarget } = target.dataset;

@@ -6,9 +6,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const repositoryRoot = fileURLToPath(new URL('..', import.meta.url));
 const DEFAULT_PORT = 5600;
 const APPLICATION_PATH = '/tools/ai-cost-lab';
-const SHARED_FILES = new Set(['/tools/ai-selector/data.js', '/tools/ai-selector/engine.js', '/tools/ai-dev-radar/tool-icons.js']);
+const SHARED_FILES = new Set(['/tools/ai-selector/data.js', '/tools/ai-selector/engine.js', '/tools/ai-dev-radar/tool-icons.js', '/favicon.ico']);
 const APPLICATION_FILE = /^\/tools\/ai-cost-lab\/(fonts\/)?[a-z-]+\.(js|css|woff2)$/;
-const CONTENT_TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2' };
+const CONTENT_TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.ico': 'image/x-icon' };
 
 function findServedPath(pathname) {
   if (pathname === APPLICATION_PATH || pathname === `${APPLICATION_PATH}/`) return `${APPLICATION_PATH}/index.html`;

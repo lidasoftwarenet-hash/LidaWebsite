@@ -37,7 +37,6 @@ export const excludedRootEntries = new Set([
 ]);
 
 const excludedPaths = new Set([
-  'tools/ai-cost-lab',
   'tools/ai-hallucination-spotter/server',
   'tools/ai-selector/browser_test.py',
   'tools/docker-lens/docker-lens-tests.js',
