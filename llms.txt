@@ -16,7 +16,7 @@ LiDa Software is not affiliated with Microsoft's open-source LIDA Python library
 
 - [About LiDa Software](https://www.lidasoftware.online/about): Background, founder and naming.
 - [Dev Toolbox](https://www.lidasoftware.online/tools/toolSList/tools): Browse 179 developer tools in 18 categories, from AI coding assistants to databases. Search, filter by pricing, and see which entries have been verified.
-- [Guides](https://www.lidasoftware.online/guides): Free interactive guides to AI agents, the Model Context Protocol, retrieval-augmented generation, vector similarity and prompt injection.
+- [Learning Center](https://www.lidasoftware.online/guides): Free interactive guides to AI agents, the Model Context Protocol, retrieval-augmented generation, vector similarity and prompt injection, with every use case article and the career resources.
 - [Tutorials](https://www.lidasoftware.online/tutorials): Browse free developer tutorials on AI agents, MCP, RAG, vector search and prompt injection, with interactive examples and no account.
 - [Engineering](https://www.lidasoftware.online/engineering): How LiDa Software is built: platform structure, local-first processing, product decisions and engineering trade-offs, explained by its developer.
 - [Software Engineering Services](https://www.lidasoftware.online/powers-your-business/you-business): Freelance and contract engineering by Hen Faibish: backend, frontend, AI integration, cloud, DevOps, automation and developer tooling.

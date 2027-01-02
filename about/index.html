@@ -86,138 +86,116 @@
             font-family: 'Inter', sans-serif;
             background-color: #0a0a0f;
             color: #e0e0e0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 24px;
-            text-align: center;
+            padding-top: 64px;
         }
 
         .container {
-            max-width: 600px;
-            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 56px 20px 32px;
         }
 
         .logo {
-            width: 120px;
-            height: auto;
-            margin-bottom: 32px;
+            display: block;
+            margin-bottom: 24px;
+            border-radius: 16px;
         }
 
         h1 {
-            font-weight: 800;
-            font-size: 2.5rem;
-            margin-bottom: 24px;
-            color: #ffffff;
-            letter-spacing: -0.02em;
-        }
-
-        p {
-            font-size: 1.125rem;
-            line-height: 1.6;
-            color: #b0b0d0;
             margin-bottom: 16px;
+            color: #fff;
+            font-size: clamp(1.9rem, 5vw, 2.5rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.15;
         }
 
-        p:last-child {
-            margin-bottom: 0;
+        .container h2 {
+            margin: 36px 0 12px;
+            color: #fff;
+            font-size: 1.35rem;
         }
 
-        .motto {
-            margin-top: 8px;
-            color: #a78bfa;
+        .container p,
+        .container li {
+            margin-bottom: 12px;
+            color: #b8b8d4;
+            font-size: 1.05rem;
+            line-height: 1.65;
+        }
+
+        .container .lead {
+            color: #dcdcf0;
+            font-size: 1.2rem;
+        }
+
+        .container ul {
+            padding-left: 22px;
+        }
+
+        .container a {
+            color: #b9a8ff;
+            text-underline-offset: 3px;
+        }
+
+        .container .motto {
+            color: #b9a8ff;
             font-weight: 600;
-        }
-
-        a.back-link {
-            display: inline-block;
-            margin-top: 32px;
-            color: #667eea;
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color .2s;
-        }
-
-        a.back-link:hover {
-            color: #a78bfa;
-        }
-
-        @media (max-width: 480px) {
-            body {
-                padding: 20px 16px;
-            }
-
-            h1 {
-                font-size: 1.9rem;
-                margin-bottom: 18px;
-            }
-
-            p {
-                font-size: 1rem;
-                line-height: 1.65;
-            }
-
-            .logo {
-                width: 90px;
-                margin-bottom: 24px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            h1 {
-                font-size: 1.65rem;
-            }
-
-            p {
-                font-size: 0.95rem;
-            }
         }
     </style>
 <script src="/analytics.js" defer></script>
+  <script src="/components/site-nav-v2.js" type="module"></script>
+  <script src="/components/site-footer-v2.js" defer></script>
 </head>
 
 <body>
-    <div class="container">
-        <img src="https://www.lidasoftware.online/lida-logo.png" alt="LiDa Software Logo" class="logo">
-
-        <h1>LiDa Software</h1>
-
-        <p>
+    <site-nav-v2 active="engineering"></site-nav-v2>
+    <main class="container">
+        <img src="/lida-logo.png" alt="" width="88" height="88" class="logo">
+        <h1>About LiDa Software</h1>
+        <p class="lead">
             LiDa Software is an independent developer platform by Hen Faibish, offering free developer tools, guides, tutorials, and engineering resources.
         </p>
-        <p>
-            Built to help developers work faster with practical, focused tools and clear technical content.
-        </p>
+
+        <h2>What you can find here</h2>
+        <ul>
+            <li><a href="/tools/toolSList/tools">Developer tools</a> for formatting, validation, architecture and design. Most run entirely in your browser.</li>
+            <li><a href="/#ai-workspace">AI tools</a> that help you choose a model, plan a budget, follow releases and check provider incidents.</li>
+            <li><a href="/guides">A Learning Center</a> with interactive tutorials, use case articles and interview preparation.</li>
+            <li><a href="/powers-your-business/you-business">Engineering services</a> for teams that need to build or integrate software.</li>
+        </ul>
+
+        <h2>Why it exists</h2>
         <p>
             The project started from a simple idea: build practical tools that solve real problems developers face every
-            day, without unnecessary accounts, tracking, paywalls, or noise.
-        </p>
-        <p>
-            The tools focus on clean workflows, fast usage, and real engineering utility, including formatting,
-            validation, automation, AI-assisted productivity, and developer experience improvements.
+            day, without unnecessary accounts, paywalls, or noise.
         </p>
         <p>
             LiDa Software is also a long-term engineering project where I explore product thinking, frontend
             architecture, reusable components, local-first behavior, AI integrations, and continuous improvement.
         </p>
-        <p class="motto">
-            ⚡ Motto: build useful tools, keep them simple, and improve them over time.
+        <p class="motto">Motto: build useful tools, keep them simple, and improve them over time.</p>
+
+        <h2>Privacy</h2>
+        <p>
+            Tools marked as local process what you paste in your browser. The site measures page views, and a few
+            dashboards read data from a LiDa backend. The <a href="/privacy">Privacy Policy</a> explains the details,
+            including planned advertising.
         </p>
-        <p style="margin-top: 20px; padding: 14px 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-left: 3px solid rgba(102,126,234,0.5); border-radius: 8px; font-size: 0.88rem; color: #7070a0; line-height: 1.7;">
-            <strong style="color: #a0a0c0;">A note on naming:</strong> "LiDa" is a portmanteau of the founder's children's names &mdash; <strong style="color: #a0a0c0;">Li</strong>a and <strong style="color: #a0a0c0;">Da</strong>niel.
-            LiDa Software is an independent developer platform at <strong style="color: #a0a0c0;">lidasoftware.online</strong>.
+
+        <h2>The name</h2>
+        <p>
+            "LiDa" is a portmanteau of the founder's children's names: <strong>Li</strong>a and <strong>Da</strong>niel.
+            LiDa Software is an independent developer platform at <strong>lidasoftware.online</strong>.
         </p>
-        <a href="/" class="back-link">← Back to LiDa Software</a>
-    </div>
+    </main>
 
 <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
   <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <span aria-current="page">About LiDa Software</span></nav>
   <p class="lida-facts-related">Related: <a href="/engineering">Engineering</a> · <a href="/tools/toolSList/tools">All tools</a> · <a href="/usecase-open-source-benefits">Why open tools help developers</a> · <a href="/ai-policy">AI Usage Policy</a></p>
 </section>
 
+    <site-footer-v2></site-footer-v2>
 </body>
 
 </html>
