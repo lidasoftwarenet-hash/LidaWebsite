@@ -2,10 +2,10 @@
 
 2 January 2027, branch `feat/ai-cost-lab-prototype`. Nothing is merged or released. Ads are off and no check is scheduled.
 
-## 1. Owner decisions before Phase 6
+## 1. Owner decisions
 
-1. Approve the release, the article, the privacy policy text and the preview. This is the only step that blocks the release.
-2. Approve or decline the page-view proposal in section 4. The release does not depend on it.
+1. The owner approved release preparation on 2 January 2027. The owner merges the pull request by hand. That merge publishes the tool.
+2. The tool is released without analytics. The page-view proposal in section 4 is a separate future pull request.
 3. Before ads are ever activated, decide how to protect saved stacks (section 5).
 
 ## 2. Phase verification
@@ -62,7 +62,7 @@ The article uses the existing `/analytics.js`, so it counts article page views. 
 
 Article visits, clicks on the launch button and visits to the workspace are three different numbers.
 
-### Proposal: one anonymous page view (not implemented, needs approval)
+### Future pull request: one page view (not part of this release)
 
 The existing service can be used without a new backend. A separate file, `visit.js`, would send one request when the page opens in production:
 
@@ -76,7 +76,15 @@ The existing service can be used without a new backend. A separate file, `visit.
 
 **What it costs.** Today the browser itself blocks every connection made by scripts. Afterwards one address is open, so for that address the promise depends on our code and tests. These texts would have to change first: "no analytics on this page" in the workspace, the article and the privacy policy.
 
-**What must be checked first.** `/analytics.js` always sends a random visitor ID. Whether the service accepts an event without one is not known, because the backend is not in this repository and no test event was sent. If it requires an ID, there are two choices:
+**What is known about the service.** The owner's review of the backend code found that `anonymous_visitor_id` is optional, and that the service uses the IP address and browser details (User Agent) to create a daily visitor hash. This project did not check that code.
+
+**Before that pull request:**
+
+1. Confirm that the deployed service and its database accept an event without an ID.
+2. Describe the daily visitor hash in the privacy policy. Because of it, the event must not be called fully anonymous, although it contains no ID.
+3. Check whether the current policy text should mention the hash for the pages that already use this service.
+
+If the deployed service does need an ID, there are two choices:
 
 | Choice | Effect |
 | --- | --- |
@@ -85,7 +93,7 @@ The existing service can be used without a new backend. A separate file, `visit.
 
 **Limits of the number.** It counts page views, not people. Reloads count again. Ad blockers, blocked scripts and a sleeping server cause missing views, and some bots are counted. The service receives the IP address with the request, as on other pages. The service's cross-origin check accepted the production site and refused an isolated frame, so a sandboxed frame is not an option.
 
-**Recommendation.** Release without it. Add it as a small separate change if the service accepts events without an ID.
+**Size.** One new file, one policy address, the texts above and the test. No backend change.
 
 ## 5. Privacy and advertising
 
@@ -162,8 +170,12 @@ Only after approval by the owner.
 
 ## 10. Rollback
 
-1. Fastest: in Vercel, promote the previous production deployment.
-2. Then revert the merge with `git revert -m 1 <merge commit>` in a pull request. For a squash merge, leave out `-m 1`.
-3. Check that both addresses return 404 and that the homepage card is gone.
+Report the problem and its severity first. The owner decides on a rollback.
+
+1. **Default, keeps later changes:** revert only this merge with `git revert -m 1 <merge commit>` in a pull request, then merge it. For a squash merge, leave out `-m 1`.
+2. **Urgent:** in Vercel, roll back to the previous production deployment. This also removes every change released after it. Vercel may then stop publishing new merges until the rollback is undone, so complete step 1 and restore normal publishing.
+3. Check that both addresses return 404, that the homepage card is gone, and that the other tools work.
+
+A full revert also brings back the unconfirmed Command A price in AI Model Selector.
 
 There is no database, server or stored visitor data to restore. Copies that visitors saved stay in their own browsers.

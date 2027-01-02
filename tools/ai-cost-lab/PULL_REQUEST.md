@@ -1,6 +1,6 @@
 # Add LiDa AI Cost Lab
 
-**Draft. Do not merge before the owner approves Phase 6.** Merging publishes the tool.
+**Merging publishes the tool.** The owner merges by hand.
 
 ## What it does
 
@@ -28,7 +28,7 @@ Plans and cache rules are in the tool. Model prices come from the AI Model Selec
 - The workspace has no analytics, ads or external files, and its policy blocks connections from scripts
 - Saving is off by default. The page explains that other pages of the site could technically read a saved stack
 - Exports: printable PDF report, CSV and JSON backup, all created in the browser
-- The article counts page views with the existing script. Visits to the workspace are not measured. The report contains a proposal that needs approval
+- The article counts page views with the existing script. Visits to the workspace are not measured. One page-view event is documented as a separate future pull request
 
 ## AdSense
 
@@ -47,9 +47,15 @@ One prepared article placement. `ADS_ENABLED` and `CMP_AND_DASHBOARD_READY` stay
 
 - Not tested with a real screen reader, a physical phone, Google Sheets or Safari
 - US dollars before tax
+- Providers rarely publish fixed limits, so the tool does not predict when one is reached
+- Saved stacks are not isolated from other pages of the site. Decide how to protect them before ads are activated
 
-## Before release
+## Rollback
 
-- Owner approval of the tool, article, privacy policy text and preview
+1. Revert only this merge: `git revert -m 1 <merge commit>` in a pull request. For a squash merge, leave out `-m 1`.
+2. If it is urgent, roll back to the previous production deployment in Vercel first. This also removes every change released after it.
+3. Check that both addresses return 404 and that the other tools work.
+
+There is no database, backend or server data to restore.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
