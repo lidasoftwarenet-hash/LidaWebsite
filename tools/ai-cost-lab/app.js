@@ -151,7 +151,7 @@ function pageHeader() {
 }
 
 function privacyFooter() {
-  return html`<footer class="privacy" id="privacy"><div class="page"><span class="privacy-symbol">${icon('lock')}</span><div><h2>Your numbers stay in this browser</h2><p>No account, no analytics and no ads on this page. ${isRemembered ? 'Your stack is saved on this device.' : 'Nothing is saved, so closing this tab clears your stack.'}</p></div>
+  return html`<footer class="privacy" id="privacy"><div class="page"><span class="privacy-symbol">${icon('lock')}</span><div><h2>Your numbers stay in this browser</h2><p>No account, no analytics and no ads on this page. ${isRemembered ? 'Your stack is saved on this device.' : 'Nothing is saved, so closing this tab clears your stack.'}</p><p class="hint">A saved stack is not encrypted. Other pages of this website share the same browser storage and could technically read it.</p></div>
     <div class="privacy-controls">${switchField({ id: 'remember', field: 'remember', label: 'Remember on this device', isOn: isRemembered })}
     ${actionButton({ id: 'open-data', action: 'open-export', target: 'backup', label: 'Export or import', style: 'quiet' })}
     ${actionButton({ id: 'clear', action: 'clear', label: isRemembered ? 'Clear and delete saved data' : 'Clear my stack', style: 'quiet' })}</div>
