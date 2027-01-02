@@ -87,7 +87,7 @@ main:focus { outline: none; }
 .site-strip a { display: inline-flex; align-items: center; min-height: 32px; text-decoration: none; }
 .site-strip a:hover { color: var(--text); text-decoration: underline; }
 .site-strip-guide { margin-left: auto; }
-.opening-fallback { padding-block: 80px; }
+.opening-fallback { min-height: 100vh; padding-block: 80px; }
 
 .site-header { background: var(--surface); border-bottom: 1px solid var(--line); }
 .site-header-content { max-width: 1360px; margin: 0 auto; padding: 9px 32px; display: flex; align-items: center; gap: 14px; }
