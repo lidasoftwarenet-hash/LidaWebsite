@@ -1,0 +1,27 @@
+name: AI Cost Lab price check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare the catalog with the official pages
+        run: node scripts/check-ai-cost-lab-prices.mjs --output=price-check.md
+      - name: Show the report
+        run: cat price-check.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ai-cost-lab-price-check
+          path: price-check.md
