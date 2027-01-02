@@ -107,6 +107,14 @@ test('every active catalog model has the expected caching status and an official
   }
 });
 
+test('Command A has no official price, so it is unknown until the visitor enters one', () => {
+  const token = { ...createState().token, modelId: 'command-a-03-2025' };
+  assert.equal(estimateTokenCost(token, TODAY).result.total, null);
+  const entered = estimateTokenCost(token, TODAY, { 'command-a-03-2025': { input: 2.5, output: 10 } });
+  assert.ok(entered.result.total > 0);
+  assert.deepEqual([findModel('qwen4-35b-a3b').input, findModel('qwen4-35b-a3b').output], [0.06, 0.36]);
+});
+
 test('every active catalog model shows all results that its prices allow', () => {
   for (const model of availableModels) {
     const shortSession = { modelId: model.id, calls: 5 };

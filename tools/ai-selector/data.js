@@ -198,8 +198,8 @@ export const models = [
         { endpoint: 'https://api.moonshot.ai/v1/chat/completions', note: 'Requires a top-up of at least $1.' }),
     entry('Cohere','Command A+','command-a-plus-05-2026',128000,64000,null,'reasoning agents image fast',[co,'https://docs.cohere.com/docs/command-a-plus'],
         { endpoint: 'https://api.cohere.com/v2/chat', note: 'Free within key rate limits. Check quotas before estimating production cost.' }),
-    entry('Cohere','Command A','command-a-03-2025',256000,8000,[2.5,10,null],'agents tools rag',[co,'https://docs.cohere.com/docs/command-a'],
-        { endpoint: 'https://api.cohere.com/v2/chat' }),
+    entry('Cohere','Command A','command-a-03-2025',256000,8000,null,'agents tools rag',[co,'https://docs.cohere.com/docs/command-a','https://cohere.com/pricing'],
+        { endpoint: 'https://api.cohere.com/v2/chat', note: 'Billed per token, but the official pricing page lists no price for it. Checked January 2, 2027.' }),
     entry('Cohere','Command R+ (08-2024)','command-r-plus-08-2024',128000,4000,[2.5,10,null],'',[co,'https://cohere.com/pricing'],
         { endpoint: 'https://api.cohere.com/v2/chat' }),
 

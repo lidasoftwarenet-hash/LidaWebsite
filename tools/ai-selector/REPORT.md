@@ -18,7 +18,7 @@ This is a curated general-purpose text and coding catalog. It does not cover eve
 - Qwen3.7-Max changes from $1.25/$3.75 to $2.50/$7.50 on Alibaba Cloud International. Plus uses the pre-discount $0.40/$1.60 list rate up to 256K instead of $0.32/$1.28. Above that it uses $1.20/$4.80. Actual discounts can differ.
 - Mistral Small 4 moves from 128K to 256K. Medium 3.5 and Large 3 move to the archive. The unsupported generic Codestral 2 label was removed. The archive documents the specific Codestral 25.08 release separately.
 - The old Llama 4 prices lacked a named host. Scout and Maverick now show self-hosted weights without an API rate or universal output cap. GPT-OSS prices and throughput refer to Groq hosting.
-- Command A+ no longer borrows Command A prices. Cohere describes free use within key limits. The old Command R+ alias is deprecated and the distinct August 2024 model is live. Sonar support ended and some traffic transfers to Perplexity's Agent API. IBM Granite 3 was omitted because the family label did not identify a particular model or deployment.
+- Command A+ no longer borrows Command A prices. Cohere describes free use within key limits. On January 2, 2027, Command A lost its $2.50/$10 rate. Cohere says it is billed per token but publishes no amount. The old Command R+ alias is deprecated and the distinct August 2024 model is live. Sonar support ended and some traffic transfers to Perplexity's Agent API. IBM Granite 3 was omitted because the family label did not identify a particular model or deployment.
 
 ## Recommendation and cost method
 
@@ -84,7 +84,7 @@ Amounts are short-context US dollars per million text tokens, in input / output 
 | MiniMax | [MiniMax-M4-Highspeed](https://platform.minimax.io/docs/guides/text-models-matrix) | `MiniMax-M4-Highspeed` | GA | 1.6 / 6.2 / 0.1 | 1,000,000 / 256,000 |
 | Moonshot AI | [Kimi K3.2 Flash](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart) | `kimi-k3.2-flash` | GA | 0.3 / 1.2 / 0.006 | 1,048,576 / — |
 | Moonshot AI | [Kimi K3.1 Pro](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) | `kimi-k3.1-pro` | GA | — / — / — | 1,048,576 / — |
-| Cohere | [Command A](https://docs.cohere.com/docs/models) | `command-a-03-2025` | GA | 2.5 / 10 / — | 256,000 / 8,000 |
+| Cohere | [Command A](https://docs.cohere.com/docs/models) | `command-a-03-2025` | GA | — / — / — | 256,000 / 8,000 |
 | Cohere | [Command R+ (08-2024)](https://docs.cohere.com/docs/models) | `command-r-plus-08-2024` | GA | 2.5 / 10 / — | 128,000 / 4,000 |
 | Mistral | [Codestral 25.08](https://docs.mistral.ai/models/codestral-25-08) | `codestral-2508` | Deprecated | — / — / — | — / — |
 

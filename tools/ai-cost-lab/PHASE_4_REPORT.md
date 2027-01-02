@@ -82,9 +82,9 @@ Expected values were calculated separately from the application, with exact frac
 | Result | Models |
 | --- | --- |
 | Full result with caching | 46 |
-| Full result, no caching discount published | 3: Mistral Small 4, Command A, Command R+ |
+| Full result, no caching discount published | 2: Mistral Small 4, Command R+ |
 | Cost without caching, cache price not confirmed | 6: the Qwen models |
-| Token counts only until you enter a price | 4: Llama 4 Scout, Llama 4 Maverick, Kimi K3.1 Pro, Command A+ |
+| Token counts only until you enter a price | 5: Llama 4 Scout, Llama 4 Maverick, Kimi K3.1 Pro, Command A+, Command A (since Phase 5.1) |
 
 ## 7. Checks
 
