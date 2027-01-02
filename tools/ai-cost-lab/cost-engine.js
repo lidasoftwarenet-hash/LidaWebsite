@@ -1,6 +1,6 @@
 import { models } from '../ai-selector/data.js';
 import { active, quote } from '../ai-selector/engine.js';
-import { findCacheWriteRule } from './cache-rules.js';
+import { findCachePolicy, isCachingSupported } from './cache-rules.js';
 import { API_CHANNELS, CATALOG_VERIFIED, findPlan, findPlanCoverage, findProduct, STAGES } from './plans.js';
 
 export const MONTHS_PER_YEAR = 12;
@@ -8,8 +8,8 @@ const TOKENS_PER_MILLION = 1_000_000;
 const PERCENT = 100;
 const FREQUENCY_ORDER = { daily: 0, weekly: 1, unsure: 2, rarely: 3 };
 
-export const pricedModels = models.filter((model) => active(model) && model.input !== null && model.output !== null);
-export const findModel = (modelId) => pricedModels.find(({ id }) => id === modelId) ?? null;
+export const availableModels = models.filter(active);
+export const findModel = (modelId) => availableModels.find(({ id }) => id === modelId) ?? null;
 export const listNeededStages = ({ unneededStages }) => STAGES.filter(({ id }) => !unneededStages.includes(id));
 export const createApiSourceId = (provider) => `api:${provider}`;
 
@@ -101,58 +101,89 @@ function listSourceIds({ subscriptions, apiSpending }, stageId) {
   return stageId === 'automation' ? [...apiIds, ...planIds] : [...planIds, ...apiIds];
 }
 
-export function calculateTokenCost({ modelId, inputTokens, cachedTokens, outputTokens, requests, date }) {
-  const model = findModel(modelId);
+export function findPrices(model, { inputTokens = 0, outputTokens = 0, customPrices = {}, date }) {
   const { prices } = quote(model, { input: inputTokens, output: outputTokens, runs: 1, cache: 0, offPeak: false, date });
-  const limitProblem = findContextProblem(model, inputTokens, outputTokens);
-  if (limitProblem) return { prices, perRequest: null, total: null, parts: null, problem: limitProblem };
-  if (cachedTokens > inputTokens) return { prices, perRequest: null, total: null, parts: null, problem: 'Cached tokens cannot exceed input tokens.' };
-  if (cachedTokens > 0 && prices.cached === null) {
-    return { prices, perRequest: null, total: null, parts: null, problem: 'The catalog has no cached price for this request.' };
-  }
+  const custom = customPrices[model.id] ?? {};
+  const policy = findCachePolicy(model, date);
+  const input = custom.input ?? prices.input;
+  const multiplyInput = (multiplier) => (input === null || multiplier === null ? null : input * multiplier);
+  return {
+    input,
+    output: custom.output ?? prices.output,
+    cached: custom.cached ?? prices.cached ?? multiplyInput(policy.readMultiplier),
+    write: custom.write ?? multiplyInput(policy.writeMultiplier),
+  };
+}
+
+const listMissing = (prices, names) => names.filter((name) => prices[name] === null);
+
+function findPriceProblem(prices, cacheNames) {
+  const missingBase = listMissing(prices, ['input', 'output']);
+  if (missingBase.length > 0) return { kind: 'price', missing: missingBase };
+  const missingCache = listMissing(prices, cacheNames);
+  return missingCache.length > 0 ? { kind: 'cachePrice', missing: missingCache } : null;
+}
+
+export function calculateTokenCost({ modelId, inputTokens, cachedTokens, outputTokens, requests, date, customPrices }) {
+  const model = findModel(modelId);
+  const prices = findPrices(model, { inputTokens, outputTokens, customPrices, date });
+  const problem = findContextProblem(model, inputTokens, outputTokens)
+    ?? (cachedTokens > inputTokens ? { kind: 'cachedTokens' } : null)
+    ?? findPriceProblem(prices, cachedTokens > 0 ? ['cached'] : []);
+  if (problem) return { prices, perRequest: null, total: null, parts: null, problem };
   const parts = {
     input: ((inputTokens - cachedTokens) * prices.input) / TOKENS_PER_MILLION,
-    cached: (cachedTokens * (prices.cached ?? 0)) / TOKENS_PER_MILLION,
+    cached: cachedTokens > 0 ? (cachedTokens * prices.cached) / TOKENS_PER_MILLION : 0,
     output: (outputTokens * prices.output) / TOKENS_PER_MILLION,
   };
   const perRequest = parts.input + parts.cached + parts.output;
   return { prices, perRequest, total: perRequest * requests, parts, problem: null };
 }
 
+const canRunWithoutCache = (problem) => problem?.kind === 'cachePrice' || problem?.kind === 'cachedTokens';
+
+export function estimateTokenCost(token, date, customPrices) {
+  const usesCache = token.cachedTokens > 0 && isCachingSupported(findModel(token.modelId), date);
+  const requested = calculateTokenCost({ ...token, cachedTokens: usesCache ? token.cachedTokens : 0, date, customPrices });
+  if (!canRunWithoutCache(requested.problem)) return { result: requested, usesCache: usesCache && !requested.problem, problem: requested.problem };
+  return { result: calculateTokenCost({ ...token, cachedTokens: 0, date, customPrices }), usesCache: false, problem: requested.problem };
+}
+
 function findContextProblem(model, contextTokens, outputTokens) {
-  if (model.maxInput && contextTokens > model.maxInput) return `The input is above the ${model.maxInput.toLocaleString('en-US')} token limit of ${model.name}.`;
-  if (model.maxOutput && outputTokens > model.maxOutput) return `The output is above the ${model.maxOutput.toLocaleString('en-US')} token limit of ${model.name}.`;
+  const createProblem = (message) => ({ kind: 'context', message });
+  if (model.maxInput && contextTokens > model.maxInput) return createProblem(`The input is above the ${model.maxInput.toLocaleString('en-US')} token limit of ${model.name}.`);
+  if (model.maxOutput && outputTokens > model.maxOutput) return createProblem(`The output is above the ${model.maxOutput.toLocaleString('en-US')} token limit of ${model.name}.`);
   if (model.context && contextTokens + outputTokens > model.context) {
-    return `The conversation outgrows the ${model.context.toLocaleString('en-US')} token context of ${model.name}.`;
+    return createProblem(`The conversation outgrows the ${model.context.toLocaleString('en-US')} token context of ${model.name}.`);
   }
   return null;
 }
 
-export function calculateSession({ modelId, startTokens, growthTokens, outputTokens, calls, cacheMissEvery, isCached, retryPercent = 0, date }) {
+const addRetries = (calls, retryPercent) => Math.ceil(calls * (1 + retryPercent / PERCENT));
+
+export function calculateSession({ modelId, startTokens, growthTokens, outputTokens, calls, cacheMissEvery, isCached, retryPercent = 0, date, customPrices }) {
   const model = findModel(modelId);
-  const callCount = Math.ceil(calls * (1 + retryPercent / PERCENT));
-  const writeRule = isCached ? findCacheWriteRule(model, date) : null;
-  const unavailable = (problem) => ({ cost: null, callCosts: [], tokens: null, parts: null, problem });
-  const largestContext = startTokens + (callCount - 1) * growthTokens;
-  const contextProblem = findContextProblem(model, largestContext, outputTokens);
+  const callCount = addRetries(calls, retryPercent);
+  const unavailable = (problem, tokens = null) => ({ cost: null, callCosts: [], tokens, parts: null, problem });
+  const contextProblem = findContextProblem(model, startTokens + (callCount - 1) * growthTokens, outputTokens);
   if (contextProblem) return unavailable(contextProblem);
-  if (isCached && !writeRule) return unavailable(`The cache-write price for ${model.name} has not been verified. Turn caching off to see a price.`);
 
   const tokens = { read: 0, written: 0, fresh: 0, output: 0 };
   const parts = { read: 0, written: 0, fresh: 0, output: 0 };
   const callCosts = [];
+  let problem = null;
   let cumulativeCost = 0;
   let previousContext = 0;
   for (let call = 1; call <= callCount; call++) {
     const context = startTokens + (call - 1) * growthTokens;
-    const { prices } = quote(model, { input: context, output: outputTokens, runs: 1, cache: 0, offPeak: false, date });
+    const prices = findPrices(model, { inputTokens: context, outputTokens, customPrices, date });
     const isCold = call === 1 || (cacheMissEvery > 0 && (call - 1) % cacheMissEvery === 0);
     const read = isCached && !isCold ? previousContext : 0;
-    if (read > 0 && prices.cached === null) return unavailable('The catalog has no cached price for part of this session.');
     const remaining = context - read;
+    problem ??= findPriceProblem(prices, isCached ? ['cached', 'write'] : []);
     const callParts = {
-      read: (read * (prices.cached ?? 0)) / TOKENS_PER_MILLION,
-      written: isCached ? (remaining * prices.input * writeRule.multiplier) / TOKENS_PER_MILLION : 0,
+      read: read > 0 ? (read * prices.cached) / TOKENS_PER_MILLION : 0,
+      written: isCached ? (remaining * prices.write) / TOKENS_PER_MILLION : 0,
       fresh: isCached ? 0 : (remaining * prices.input) / TOKENS_PER_MILLION,
       output: (outputTokens * prices.output) / TOKENS_PER_MILLION,
     };
@@ -165,16 +196,41 @@ export function calculateSession({ modelId, startTokens, growthTokens, outputTok
     callCosts.push({ call, context, cost, cumulativeCost, parts: callParts });
     previousContext = context;
   }
-  return { cost: cumulativeCost, callCosts, tokens, parts, problem: null };
+  return problem ? unavailable(problem, tokens) : { cost: cumulativeCost, callCosts, tokens, parts, problem: null };
 }
 
-export function calculateAgentRun(session, date) {
-  const main = calculateSession({ ...session, date });
+export function calculateAgentRun(session, date, customPrices) {
+  const main = calculateSession({ ...session, date, customPrices });
   if (main.cost === null || session.subagents === 0) return { main, subagentCost: 0, cost: main.cost, problem: main.problem };
-  const subagent = calculateSession({ ...session, calls: session.subagentCalls, date });
+  const subagent = calculateSession({ ...session, calls: session.subagentCalls, date, customPrices });
   if (subagent.cost === null) return { main, subagentCost: null, cost: null, problem: subagent.problem };
   const subagentCost = subagent.cost * session.subagents;
   return { main, subagentCost, cost: main.cost + subagentCost, problem: null };
+}
+
+export function countFittingCalls(model, { startTokens, growthTokens, outputTokens }) {
+  if (findContextProblem(model, startTokens, outputTokens)) return 0;
+  const largestContext = Math.min(model.maxInput ?? Infinity, (model.context ?? Infinity) - outputTokens);
+  return growthTokens === 0 ? Infinity : Math.floor((largestContext - startTokens) / growthTokens) + 1;
+}
+
+function shortenSession(session, callLimit) {
+  const limitCalls = (calls) => Math.min(addRetries(calls, session.retryPercent), callLimit);
+  return { ...session, calls: limitCalls(session.calls), subagentCalls: limitCalls(session.subagentCalls), retryPercent: 0 };
+}
+
+export function estimateAgentRun(session, date, customPrices) {
+  const model = findModel(session.modelId);
+  const wantsCache = session.isCached && isCachingSupported(model, date);
+  const requested = calculateAgentRun({ ...session, isCached: wantsCache }, date, customPrices);
+  const contextProblem = requested.problem?.kind === 'context' ? requested.problem : null;
+  const callLimit = contextProblem ? countFittingCalls(model, session) : null;
+  if (callLimit === 0) return { run: requested, withoutCache: requested, usesCache: false, cacheProblem: null, contextProblem, callLimit };
+  const countedSession = contextProblem ? shortenSession(session, callLimit) : session;
+  const counted = contextProblem ? calculateAgentRun({ ...countedSession, isCached: wantsCache }, date, customPrices) : requested;
+  const withoutCache = wantsCache ? calculateAgentRun({ ...countedSession, isCached: false }, date, customPrices) : counted;
+  const cacheProblem = counted.problem?.kind === 'cachePrice' ? counted.problem : null;
+  return { run: cacheProblem ? withoutCache : counted, withoutCache, usesCache: wantsCache && counted.cost !== null, cacheProblem, contextProblem, callLimit };
 }
 
 export function calculateBreakEvenSessions(monthlyPrice, costPerSession) {

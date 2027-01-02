@@ -3,16 +3,16 @@ import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { models } from '../tools/ai-selector/data.js';
 import { isPublicPath } from '../scripts/public-files.mjs';
-import { findCacheWriteRule } from '../tools/ai-cost-lab/cache-rules.js';
-import { applyScenario, calculateAgentRun, calculateAllowanceCost, calculateBreakEvenSessions, calculateCreditSaving, calculatePlanPrice, calculateSession,
-  calculateStack, calculateTokenCost, canCompareScenario, findAssignment, findModel, listMissingPrices, listNeededStages, projectMonths } from '../tools/ai-cost-lab/cost-engine.js';
+import { findCachePolicy, isCachingSupported } from '../tools/ai-cost-lab/cache-rules.js';
+import { availableModels, applyScenario, calculateAgentRun, calculateAllowanceCost, calculateBreakEvenSessions, calculateCreditSaving, calculatePlanPrice, calculateSession,
+  calculateStack, calculateTokenCost, canCompareScenario, countFittingCalls, estimateAgentRun, estimateTokenCost, findAssignment, findModel, findPrices, listMissingPrices, listNeededStages, projectMonths } from '../tools/ai-cost-lab/cost-engine.js';
 import { findBenefits, reviewSubscriptions } from '../tools/ai-cost-lab/findings.js';
 import { formatEstimate, formatMoney, formatPrice, formatTotal } from '../tools/ai-cost-lab/format.js';
 import { findNextPlan, findPlan, PRODUCTS } from '../tools/ai-cost-lab/plans.js';
 import { createSlider, findActivePreset, findSliderValue, SESSION_PRESETS, SLIDER_STEPS } from '../tools/ai-cost-lab/workloads.js';
 import { estimateBlockedWork, listResponses, simulatePull } from '../tools/ai-cost-lab/plug-simulator.js';
-import { addApiProvider, addScenario, addSubscription, assignSource, changeNeed, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource, sanitizeState, saveState,
-  startPull, STORAGE_KEY, updateApiSpending, updatePull, updateSubscription } from '../tools/ai-cost-lab/state.js';
+import { addApiProvider, addScenario, addSubscription, assignSource, changeNeed, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeCustomPrices, removeSource, sanitizeState, saveState,
+  startPull, STORAGE_KEY, updateApiSpending, updateCustomPrice, updatePull, updateSubscription } from '../tools/ai-cost-lab/state.js';
 
 const TODAY = '2027-01-02';
 const referenceSession = createState().session;
@@ -67,8 +67,8 @@ test('R7: an announced price starts on its date and not before', () => {
 });
 
 test('R8: blocked work uses the stated share of sessions', () => {
-  assertClose(estimateBlockedWork(referenceSession, 'mostWeeks', TODAY), 17.564);
-  assert.equal(estimateBlockedWork(referenceSession, 'unsure', TODAY), null);
+  assertClose(estimateBlockedWork(referenceSession, 'mostWeeks', TODAY).amount, 17.564);
+  assert.deepEqual(estimateBlockedWork(referenceSession, 'unsure', TODAY), { amount: null, missing: 'frequency', isCacheLeftOut: false });
 });
 
 test('R11: growth applies the monthly credit in each month', () => {
@@ -91,24 +91,168 @@ test('R13: break-even sessions are rounded up', () => {
   assert.equal(calculateBreakEvenSessions(20, 0), null);
 });
 
-test('unverified cache-write prices give no result instead of a wrong one', () => {
-  const model = models.find(({ provider }) => provider === 'Mistral') ?? models.find(({ id }) => id === 'mistral-5-flash');
-  assert.equal(findCacheWriteRule(model, TODAY), null);
-  const result = calculateSession({ ...referenceSession, modelId: model.id, date: TODAY });
-  assert.equal(result.cost, null);
-  assert.match(result.problem, /not been verified/);
+const estimateSession = (changes, customPrices) => estimateAgentRun({ ...referenceSession, ...changes }, TODAY, customPrices);
+const CACHE_STATUS_BY_MODEL = {
+  unverified: ['qwen4-max', 'qwen4-35b-a3b', 'qwen3.8-flash', 'qwen3.7-plus', 'qwen3.8-max', 'qwen3.7-max', 'llama-4-scout', 'llama-4-maverick'],
+  unsupported: ['mistral-small-2603', 'command-a-plus-05-2026', 'command-a-03-2025', 'command-r-plus-08-2024'],
+};
+
+test('every active catalog model has the expected caching status and an official source', () => {
+  for (const model of availableModels) {
+    const { status, writeMultiplier, sourceUrl } = findCachePolicy(model, TODAY);
+    const expected = Object.keys(CACHE_STATUS_BY_MODEL).find((name) => CACHE_STATUS_BY_MODEL[name].includes(model.id)) ?? 'documented';
+    assert.equal(status, expected, model.id);
+    assert.equal(writeMultiplier !== null, status === 'documented', model.id);
+    if (model.host !== 'Self-hosted') assert.match(sourceUrl, /^https:\/\//, model.id);
+  }
+});
+
+test('every active catalog model shows all results that its prices allow', () => {
+  for (const model of availableModels) {
+    const shortSession = { modelId: model.id, calls: 5 };
+    const { run, withoutCache, usesCache, cacheProblem } = estimateSession(shortSession);
+    const isPriced = model.input !== null && model.output !== null;
+    const { status } = findCachePolicy(model, TODAY);
+    assert.equal(run.cost > 0, isPriced, model.id);
+    assert.equal(withoutCache.cost > 0, isPriced, model.id);
+    assert.ok(withoutCache.main.tokens.fresh > 0, model.id);
+    assert.equal(usesCache, isPriced && status === 'documented', model.id);
+    assert.equal(cacheProblem !== null, isPriced && status === 'unverified', model.id);
+    if (!isPriced) assert.equal(run.problem.kind, 'price', model.id);
+    const { result, problem } = estimateTokenCost({ modelId: model.id, inputTokens: 20_000, cachedTokens: 10_000, outputTokens: 1_000, requests: 10 }, TODAY);
+    assert.equal(result.total > 0, isPriced, model.id);
+    assert.equal(problem === null, isPriced && status !== 'unverified', model.id);
+  }
+});
+
+test('long requests keep their cached price on every model with documented caching', () => {
+  for (const model of availableModels.filter(({ tier, input }) => tier && input !== null)) {
+    const prices = findPrices(model, { inputTokens: model.tier.above + 1, outputTokens: 1_000, date: TODAY });
+    assert.equal(prices.input, model.tier.input, model.id);
+    assert.equal(prices.cached === null, findCachePolicy(model, TODAY).status !== 'documented', model.id);
+  }
+  assertClose(findPrices(findModel('gpt-5.6-sol'), { inputTokens: 300_000, date: TODAY }).cached, 1);
+});
+
+test('a separate cache-write fee is charged only where it is documented', () => {
+  const findWriteShare = (modelId) => {
+    const prices = findPrices(findModel(modelId), { date: TODAY });
+    return prices.write / prices.input;
+  };
+  for (const modelId of ['claude-sonnet-5-6', 'gpt-6.2-sol', 'gpt-5.6-luna']) assertClose(findWriteShare(modelId), 1.25);
+  for (const modelId of ['deepseek-flash', 'grok-4.7', 'mistral-5-flash', 'zai-glm-5-4', 'openai/gpt-oss-120b', 'MiniMax-M4', 'kimi-k3.2-flash', 'gemini-3.8-flash']) assertClose(findWriteShare(modelId), 1);
+});
+
+test('a missing cache price leaves only the cache results unknown', () => {
+  const estimate = estimateSession({ modelId: 'qwen4-max' });
+  assert.deepEqual(estimate.cacheProblem, { kind: 'cachePrice', missing: ['cached', 'write'] });
+  assert.equal(estimate.usesCache, false);
+  assert.equal(estimate.run.cost, estimateSession({ modelId: 'qwen4-max', isCached: false }).run.cost);
+  assertClose(estimate.run.cost, (3_450_000 * 1.5 + 25_000 * 4.5) / 1_000_000);
+  assert.equal(estimate.run.main.callCosts.length, 50);
+  const token = { modelId: 'qwen4-max', inputTokens: 20_000, cachedTokens: 10_000, outputTokens: 1_000, requests: 10 };
+  assert.deepEqual(estimateTokenCost(token, TODAY).problem, { kind: 'cachePrice', missing: ['cached'] });
+  assertClose(estimateTokenCost(token, TODAY).result.total, 0.345);
+});
+
+test('a model without caching is calculated in full and is not reported as a missing price', () => {
+  const model = findModel('mistral-small-2603');
+  assert.equal(isCachingSupported(model, TODAY), false);
+  const estimate = estimateSession({ modelId: model.id });
+  assert.equal(estimate.cacheProblem, null);
+  assert.equal(estimate.run.cost, estimateSession({ modelId: model.id, isCached: false }).run.cost);
+  const { result, problem, usesCache } = estimateTokenCost({ modelId: model.id, inputTokens: 20_000, cachedTokens: 10_000, outputTokens: 0, requests: 1 }, TODAY);
+  assert.equal(problem, null);
+  assert.equal(usesCache, false);
+  assertClose(result.total, 0.003);
+});
+
+test('a model without a list price counts tokens and never shows zero dollars', () => {
+  const { run } = estimateSession({ modelId: 'llama-4-scout' });
+  assert.equal(run.cost, null);
+  assert.deepEqual(run.problem, { kind: 'price', missing: ['input', 'output'] });
+  assert.equal(run.main.tokens.output, 25_000);
+  assert.deepEqual(estimateSession({ modelId: 'llama-4-scout' }, { 'llama-4-scout': { input: 1 } }).run.problem.missing, ['output']);
+});
+
+test('entered prices fill gaps, apply to one model and leave the catalog alone', () => {
+  const catalogBefore = JSON.stringify(models);
+  let state = updateCustomPrice(createState(), 'qwen4-max', 'cached', 0.15);
+  assert.deepEqual(estimateSession({ modelId: 'qwen4-max' }, state.customPrices).cacheProblem.missing, ['write']);
+  state = updateCustomPrice(state, 'qwen4-max', 'write', 1.875);
+  const estimate = estimateSession({ modelId: 'qwen4-max' }, state.customPrices);
+  assert.equal(estimate.cacheProblem, null);
+  assertClose(estimate.run.cost, (3_332_000 * 0.15 + 118_000 * 1.875 + 25_000 * 4.5) / 1_000_000);
+  assert.ok(estimate.run.cost < estimate.withoutCache.cost);
+  assert.equal(estimateSession({ modelId: 'qwen3.8-max' }, state.customPrices).cacheProblem.missing.length, 2);
+  assert.equal(JSON.stringify(models), catalogBefore);
+  assert.deepEqual(removeCustomPrices(state, 'qwen4-max').customPrices, {});
+  const emptied = updateCustomPrice(updateCustomPrice(state, 'qwen4-max', 'write', null), 'qwen4-max', 'cached', null);
+  assert.deepEqual(emptied.customPrices, {});
+});
+
+test('an entered zero is a price, an empty field is not', () => {
+  const free = { 'llama-4-scout': { input: 0, output: 0 } };
+  assert.equal(estimateSession({ modelId: 'llama-4-scout' }, free).run.cost, 0);
+  const input = updateCustomPrice(createState(), 'claude-sonnet-5-6', 'input', 1).customPrices;
+  const prices = findPrices(findModel('claude-sonnet-5-6'), { customPrices: input, date: TODAY });
+  assertClose(prices.write, 1.25);
+  assertClose(prices.cached, 0.1);
+});
+
+test('saved prices are checked before use', () => {
+  const customPrices = { 'qwen4-max': { cached: 0.15, write: -1, output: 'free', unknown: 2 }, 'missing-model': { input: 1 }, 'deepseek-flash': { input: null } };
+  assert.deepEqual(sanitizeState({ ...createState(), customPrices }).customPrices, { 'qwen4-max': { cached: 0.15 } });
+  assert.deepEqual(sanitizeState({ ...createState(), customPrices: undefined }).customPrices, {});
+  const saved = updateCustomPrice(createState(), 'qwen4-max', 'write', 1.9);
+  assert.deepEqual(sanitizeState(JSON.parse(JSON.stringify(saved))), saved);
+});
+
+test('switching models keeps every input, including the caching choice', () => {
+  const session = { ...referenceSession, calls: 33, cacheMissEvery: 7 };
+  const before = estimateAgentRun(session, TODAY).run.cost;
+  for (const modelId of ['mistral-small-2603', 'qwen4-max', 'llama-4-scout']) {
+    const restored = sanitizeState({ ...createState(), session: { ...session, modelId } }).session;
+    assert.deepEqual(restored, { ...session, modelId });
+    assert.equal(estimateAgentRun({ ...restored, modelId: session.modelId }, TODAY).run.cost, before);
+  }
+});
+
+test('a session that outgrows the context is calculated up to the last call that fits', () => {
+  const session = { ...referenceSession, growthTokens: 100_000 };
+  const model = findModel(session.modelId);
+  const callLimit = countFittingCalls(model, session);
+  const estimate = estimateAgentRun(session, TODAY);
+  assert.equal(callLimit, 10);
+  assert.equal(estimate.callLimit, callLimit);
+  assert.equal(estimate.contextProblem.kind, 'context');
+  assert.equal(estimate.run.main.callCosts.length, callLimit);
+  assert.ok(estimate.run.cost > 0);
+  assert.equal(calculateSession({ ...session, calls: callLimit + 1, date: TODAY }).cost, null);
+  const tooLong = estimateAgentRun({ ...session, startTokens: 1_500_000 }, TODAY);
+  assert.equal(tooLong.callLimit, 0);
+  assert.equal(tooLong.run.cost, null);
+});
+
+test('blocked work falls back to the price without caching and says why a number is missing', () => {
+  const estimate = (changes) => estimateBlockedWork({ ...referenceSession, ...changes }, 'mostWeeks', TODAY);
+  const qwen = estimate({ modelId: 'qwen4-max' });
+  assert.equal(qwen.isCacheLeftOut, true);
+  assertClose(qwen.amount, estimateSession({ modelId: 'qwen4-max' }).run.cost * 20);
+  assert.equal(estimate({ modelId: 'llama-4-scout' }).missing, 'price');
+  assert.equal(estimate({ growthTokens: 100_000 }).missing, 'context');
 });
 
 test('Gemini 4 cache writes change on the announced date', () => {
   const model = findModel('gemini-4-carbon');
-  assert.equal(findCacheWriteRule(model, '2027-01-11').multiplier, 1);
-  assert.equal(findCacheWriteRule(model, '2027-01-12').multiplier, 1.25);
+  assert.equal(findCachePolicy(model, '2027-01-11').writeMultiplier, 1);
+  assert.equal(findCachePolicy(model, '2027-01-12').writeMultiplier, 1.25);
 });
 
 test('a session that outgrows the context has no price', () => {
   const result = calculateSession({ ...referenceSession, growthTokens: 100_000, date: TODAY });
   assert.equal(result.cost, null);
-  assert.match(result.problem, /token/);
+  assert.equal(result.problem.kind, 'context');
 });
 
 test('subagents add their own sessions', () => {

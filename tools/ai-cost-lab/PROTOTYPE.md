@@ -58,9 +58,39 @@ Screenshots are in `tests/screenshots/ai-cost-lab/`.
 
 - Model prices: the AI Model Selector catalog, unchanged, through its own `quote` function.
 - Plans, credits and documented capabilities: `plans.js`, checked against official pages on 2 January 2027. A capability that the official page does not state is shown as not confirmed.
-- Cache writes: `cache-rules.js`. Only Anthropic, Gemini 4 and four OpenAI models are verified. Other models show no price while caching is on.
+- Cache prices: the catalog for cached input, `cache-rules.js` for everything else. See the next section.
 - Limit frequency: "Sometimes", "Most weeks" and "Most days" stand for 5%, 20% and 40% of working days. These are our assumptions and the page says so.
 - The default agent session is hypothetical.
+
+## When a price is missing
+
+The labs calculate everything the known prices allow. Only the results that need the missing price say "Unknown".
+
+| Situation | What the page shows |
+|---|---|
+| Caching exists, but a cache price is not confirmed | Cost, month, year and chart without caching. The caching saving is unknown. Buttons to calculate without caching or to enter the price |
+| No caching discount is published | Full results. The caching switch is off and locked, with the reason. The choice returns with the next model that has caching |
+| No list price at all | Token counts and a button to enter prices. Never $0 |
+| The session outgrows the model | Results up to the last call that fits |
+| More cached tokens than input tokens | Results without caching |
+
+Entered prices belong to one model, are labelled as yours, and never change the AI Model Selector catalog. An empty field means the list price, and an entered 0 means free. Cache writes follow an entered input price unless a write price is entered too.
+
+Cache rules per provider, read on the official pages on 2 January 2027:
+
+| Provider | New tokens written to the cache | Status |
+|---|---|---|
+| Anthropic | 1.25 times the input price, 5 minutes | Documented |
+| OpenAI, GPT-5.6 and later | 1.25 times the input price, 30 minutes | Documented |
+| Google Gemini 4 | Input price, then 1.25 times from 12 January 2027 | Documented |
+| Google Gemini 3, implicit caching | Input price, no storage fee | Documented |
+| DeepSeek, xAI, MiniMax, Mistral, GLM on Mistral, gpt-oss on Groq | Input price, no extra fee listed | Documented |
+| Kimi K3 | Billed separately, at the same price as input for 5 minutes | Documented |
+| Qwen on Alibaba Cloud | Caching supported. The page gives example rates, not a price for each model | Not confirmed |
+| Mistral Small 4, Cohere | No cached price is published | No caching discount |
+| Llama, self-hosted | Depends on the host | Not confirmed |
+
+Longer cache lifetimes and Gemini explicit caching, which has a storage fee, are not calculated.
 
 ## Privacy
 
@@ -70,11 +100,12 @@ Official links open the provider's site without a referrer.
 
 ## Checks made on 2 January 2027
 
-- 42 calculation, state and isolation tests: `node --test tests/ai-cost-lab.test.mjs`. They include the Phase 1 reference cases R1 to R8 and R11 to R13. R9 and R10 belong to Team Lab.
+- 54 calculation, state and isolation tests: `node --test tests/ai-cost-lab.test.mjs`. They include the Phase 1 reference cases R1 to R8 and R11 to R13. R9 and R10 belong to Team Lab. Three of them run every active catalog model through the caching and missing-price cases.
 - axe-core with WCAG 2.2 A and AA rules and best practices: seventeen screens in both themes, no violations.
 - Ten widths from 320 to 1920 pixels on seventeen screens, including one tool, no needed work, only free or unpriced tools, eleven sources and very large amounts: no horizontal overflow, no text under 13 pixels and no button, menu or text field under 24 pixels.
 - Keyboard use, sliders, the model dialog, dragging a plug, focus return, announcements, touch and reduced motion in Chromium. Main flow in Firefox and WebKit.
 - Dark by default on a light device, theme choice, unknown totals, needed work, notices that expire, highlighting by touch, cables staying off the cards, menu labels that fit from 320 to 1440 pixels, and a board that stays in place between simulations.
+- Missing prices, models without caching, entered prices, sessions that are too long and model switching: fourteen more screens, with the same axe, width and behaviour checks.
 - Network, storage and address checks.
 
 Not done: tests with a real screen reader, physical phones, or people outside the project.
@@ -179,7 +210,7 @@ Before activation, check each site's terms on automated access.
 1. Watch five developers use Pull the Plug without help. Ask what the falling cables mean and what they would do next.
 2. Decide whether to keep the slim header or make the LiDa navigation safe for this page.
 3. Approve the source inventory and run the checker by hand before scheduling it.
-4. Verify cache-write prices for the remaining models.
+4. Add the gaps found in the AI Model Selector catalog: Kimi K3.1 Pro prices, cached prices for GPT-5.6 above 272,000 tokens, and Qwen cache prices once they are confirmed.
 5. Build Team Lab next. Its reference cases R9 and R10 are ready, and team plans change the result most.
 6. Write the explanatory article, then review ad placement there.
 7. Remove `tools/ai-cost-lab` from `excludedPaths` and `noindex` only after approval.

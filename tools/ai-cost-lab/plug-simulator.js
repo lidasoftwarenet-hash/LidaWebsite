@@ -1,4 +1,4 @@
-import { calculateAgentRun, calculatePlanPrice, calculateStack, changePlan, findAssignment, findSourceCoverage, listNeededStages, MONTHS_PER_YEAR } from './cost-engine.js';
+import { calculatePlanPrice, calculateStack, changePlan, estimateAgentRun, findAssignment, findSourceCoverage, listNeededStages, MONTHS_PER_YEAR } from './cost-engine.js';
 import { formatMoney } from './format.js';
 import { findNextPlan, findPlan, findProduct } from './plans.js';
 
@@ -38,11 +38,13 @@ export function listResponses(stack, pull) {
   });
 }
 
-export function estimateBlockedWork(session, limitFrequency, date) {
+export function estimateBlockedWork(session, limitFrequency, date, customPrices) {
   const { blockedPercent } = LIMIT_FREQUENCIES[limitFrequency];
-  const { cost } = calculateAgentRun(session, date);
-  if (blockedPercent === null || cost === null) return null;
-  return (session.sessionsPerMonth * blockedPercent * cost) / PERCENT;
+  const { run, cacheProblem, contextProblem } = estimateAgentRun(session, date, customPrices);
+  const isCacheLeftOut = cacheProblem !== null;
+  if (run.cost === null || contextProblem) return { amount: null, missing: contextProblem ? 'context' : 'price', isCacheLeftOut };
+  if (blockedPercent === null) return { amount: null, missing: 'frequency', isCacheLeftOut };
+  return { amount: (session.sessionsPerMonth * blockedPercent * run.cost) / PERCENT, missing: null, isCacheLeftOut };
 }
 
 export function simulatePull(stack, pull, date) {
@@ -85,8 +87,8 @@ function createChangedStack(stack, pull, nextPlan) {
 
 function findExtraCost(stack, pull, date) {
   if (!pull.usesLabEstimate || pull.event !== 'limit') return { amount: pull.extraCost, kind: pull.extraCost === null ? 'unknown' : 'entered' };
-  const amount = estimateBlockedWork(stack.session, pull.limitFrequency, date);
-  return { amount, kind: amount === null ? 'unknown' : 'estimated' };
+  const estimate = estimateBlockedWork(stack.session, pull.limitFrequency, date, stack.customPrices);
+  return { ...estimate, kind: estimate.amount === null ? 'unknown' : 'estimated' };
 }
 
 function simulateStage({ stack, pull, product, plan, nextPlan, stageId }) {
@@ -144,6 +146,7 @@ function listNotes({ stack, pull, product, plan, nextPlan, before, after, extraC
   if (pull.response === 'switch') add('unknown', 'Results and capacity can differ between tools. Documented support does not mean equal quality.');
   if (pull.response === 'pay' && extraCost.amount === null) add('unknown', 'The cost of extra usage is missing, so the total is a minimum.');
   if (pull.response === 'pay' && extraCost.kind === 'estimated') add('assumption', 'Extra usage comes from your Agent Lab session. It assumes those sessions match your blocked work.');
+  if (extraCost.kind === 'estimated' && extraCost.isCacheLeftOut) add('unknown', 'The cache price of your Agent Lab model is missing, so the estimate leaves caching out.');
   if (pull.response === 'pay' && pull.event === 'limit' && credit) add('fact', 'Included API credits do not pay for extra plan usage.');
   if (pull.response === 'upgrade') {
     add('unknown', `${nextPlan.name} has a higher allowance, but it may still run out.`);

@@ -10,6 +10,7 @@ const DEFAULT_MODEL = 'claude-sonnet-5-6';
 export const FREQUENCIES = { daily: 'Use daily', weekly: 'Use weekly', rarely: 'Use rarely', unsure: 'Usage not sure' };
 export const PAYERS = { me: 'I pay', employer: 'My employer pays' };
 const THEMES = ['system', 'light', 'dark'];
+const CUSTOM_PRICE_NAMES = ['input', 'cached', 'write', 'output'];
 const LAB_IDS = ['subscription', 'token', 'agent', 'scenario'];
 
 export const NUMBER_LIMITS = {
@@ -49,7 +50,7 @@ export function createState() {
     token: { modelId: DEFAULT_MODEL, inputTokens: 20_000, cachedTokens: 0, outputTokens: 1_000, requests: 100 },
     session: { modelId: DEFAULT_MODEL, startTokens: 20_000, growthTokens: 2_000, outputTokens: 500, calls: 50, cacheMissEvery: 0, isCached: true,
       retryPercent: 0, subagents: 0, subagentCalls: 20, sessionsPerMonth: 100 },
-    breakEvenPlanId: 'claude-pro', allowanceUsage: 27, growthPercent: 10, scenarios: [],
+    customPrices: {}, breakEvenPlanId: 'claude-pro', allowanceUsage: 27, growthPercent: 10, scenarios: [],
   };
 }
 
@@ -74,6 +75,18 @@ export function addSubscription(state, productId) {
   const product = findProduct(productId);
   if (!product || state.subscriptions.some((subscription) => subscription.productId === productId)) return state;
   return { ...state, subscriptions: [...state.subscriptions, createSubscription(productId, findEntryPlan(product).id)] };
+}
+
+export function updateCustomPrice(state, modelId, priceName, price) {
+  const { [modelId]: previousPrices, ...otherModels } = state.customPrices;
+  const { [priceName]: _previousPrice, ...otherPrices } = previousPrices ?? {};
+  const prices = price === null ? otherPrices : { ...otherPrices, [priceName]: price };
+  return { ...state, customPrices: Object.keys(prices).length > 0 ? { ...otherModels, [modelId]: prices } : otherModels };
+}
+
+export function removeCustomPrices(state, modelId) {
+  const { [modelId]: _previousPrices, ...customPrices } = state.customPrices;
+  return { ...state, customPrices };
 }
 
 export function removeSource(state, sourceId) {
@@ -219,6 +232,16 @@ function readScenario(source, index) {
   };
 }
 
+function readCustomPrices(source) {
+  const readPrices = (prices) => Object.fromEntries(CUSTOM_PRICE_NAMES
+    .map((priceName) => [priceName, readNumber(asObject(prices)[priceName], 'price', null)])
+    .filter(([, price]) => price !== null));
+  return Object.fromEntries(Object.entries(asObject(source))
+    .filter(([modelId]) => findModel(modelId))
+    .map(([modelId, prices]) => [modelId, readPrices(prices)])
+    .filter(([, prices]) => Object.keys(prices).length > 0));
+}
+
 export function sanitizeState(source) {
   const defaults = createState();
   if (!isObject(source) || source.schemaVersion !== SCHEMA_VERSION) return defaults;
@@ -239,6 +262,7 @@ export function sanitizeState(source) {
     session: { modelId: readModel(source.session), isCached: asObject(source.session).isCached !== false, ...readFields(source.session, defaults.session,
       { startTokens: 'tokens', growthTokens: 'tokens', outputTokens: 'tokens', calls: 'calls', cacheMissEvery: 'missInterval',
         retryPercent: 'percent', subagents: 'subagents', subagentCalls: 'calls', sessionsPerMonth: 'sessions' }) },
+    customPrices: readCustomPrices(source.customPrices),
     breakEvenPlanId: findPlan(source.breakEvenPlanId)?.monthlyPrice > 0 ? source.breakEvenPlanId : defaults.breakEvenPlanId,
     allowanceUsage: readNumber(source.allowanceUsage, 'price', defaults.allowanceUsage) ?? defaults.allowanceUsage,
     growthPercent: readNumber(source.growthPercent, 'growth', defaults.growthPercent),

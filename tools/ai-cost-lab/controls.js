@@ -1,5 +1,5 @@
 import { html } from './dom.js';
-import { formatNumber } from './format.js';
+import { formatFieldValue } from './format.js';
 import { icon } from './icons.js';
 
 export const joinAttribute = (name, value) => (value ? html` ${name}="${value}"` : null);
@@ -29,15 +29,15 @@ export function numberField({ id, field, target, label, value, limit, draft, pre
     <label for="${id}">${label}</label>
     <div class="number${problem ? ' has-problem' : ''}">${prefix ? html`<span aria-hidden="true">${prefix}</span>` : null}<input
       type="text" inputmode="${limit === 'priceChange' ? 'text' : 'decimal'}" autocomplete="off" id="${id}" data-field="${field}" data-limit="${limit}"${joinAttribute('data-target', target)}${joinAttribute('placeholder', placeholder)}${joinAttribute('aria-describedby', describedBy)}${problem ? html` aria-invalid="true"` : null}
-      value="${draft ? draft.text : value === null ? '' : formatNumber(value)}">${suffix ? html`<span aria-hidden="true">${suffix}</span>` : null}</div>
+      value="${draft ? draft.text : value === null ? '' : formatFieldValue(value)}">${suffix ? html`<span aria-hidden="true">${suffix}</span>` : null}</div>
     ${slider ? html`<input type="range" class="slider" id="${id}-slider" min="0" max="${slider.steps}" value="${slider.position}" aria-label="${label}" aria-valuetext="${slider.text}" data-slider="${slider.name}" data-field="${field}"${joinAttribute('data-target', target)} style="--filled:${(slider.position / slider.steps) * 100}%">` : null}
     ${problem ? html`<p class="problem" id="${id}-problem">${problem}</p>` : null}
     ${hint ? html`<p class="hint" id="${id}-hint">${hint}</p>` : null}
   </div>`;
 }
 
-export function switchField({ id, field, target, label, isOn }) {
-  return html`<label class="switch" id="${id}-label"><input type="checkbox" role="switch" id="${id}" data-field="${field}"${joinAttribute('data-target', target)}${isOn ? html` checked` : null}><span class="switch-track" aria-hidden="true"></span><span>${label}</span></label>`;
+export function switchField({ id, field, target, label, isOn, isDisabled = false, describedBy }) {
+  return html`<label class="switch" id="${id}-label"><input type="checkbox" role="switch" id="${id}" data-field="${field}"${joinAttribute('data-target', target)}${joinAttribute('aria-describedby', describedBy)}${isOn ? html` checked` : null}${isDisabled ? html` disabled` : null}><span class="switch-track" aria-hidden="true"></span><span>${label}</span></label>`;
 }
 
 export function actionButton({ id, action, target, label, accessibleName, style = 'quiet', iconName }) {

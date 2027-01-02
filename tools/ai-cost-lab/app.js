@@ -7,8 +7,8 @@ import { icon } from './icons.js';
 import { modelDialog } from './lab-parts.js';
 import { isApiSource } from './marks.js';
 import { findEntryPlan, findProduct } from './plans.js';
-import { addApiProvider, addScenario, addSubscription, assignSource, changeNeed, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource,
-  saveState, startPull, updateApiSpending, updatePull, updateScenario, updateSubscription } from './state.js';
+import { addApiProvider, addScenario, addSubscription, assignSource, changeNeed, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeCustomPrices, removeSource,
+  saveState, startPull, updateApiSpending, updateCustomPrice, updatePull, updateScenario, updateSubscription } from './state.js';
 import { advancedView } from './views-advanced.js';
 import { boardView, findCostShares, listBoardStages, toKey } from './views-board.js';
 import { simpleResults } from './views-simple.js';
@@ -167,6 +167,16 @@ const actions = {
     closeModels();
     update(state);
   },
+  'without-cache': (target) => {
+    drafts.delete('token-cachedTokens');
+    update(target === 'session' ? { ...state, session: { ...state.session, isCached: false } } : { ...state, token: { ...state.token, cachedTokens: 0 } });
+    document.getElementById(target === 'session' && state.activeLab === 'subscription' ? 'edit-session' : `${target}-model`).focus({ preventScroll: true });
+  },
+  'enter-prices': openPriceEditor,
+  'reset-prices': (target) => {
+    replaceState(removeCustomPrices(state, state[target].modelId), 'Back to list prices.');
+    document.querySelector(`#${target}-prices summary`).focus({ preventScroll: true });
+  },
   'compare-model': (target) => changeToken({ modelId: target }),
   'go-simple': () => update({ ...state, mode: 'simple' }),
   'add-scenario': (target) => update(addScenario(state, target)),
@@ -195,11 +205,18 @@ function openPriceField(sourceId) {
   fields.find((field) => field.getClientRects().length > 0).focus();
 }
 
+function openPriceEditor(section) {
+  update({ ...state, activeLab: section === 'session' ? 'agent' : 'token' });
+  const editor = document.getElementById(`${section}-prices`);
+  editor.open = true;
+  (editor.querySelector('[placeholder="Not listed"]') ?? editor.querySelector('input')).focus();
+}
+
 function closeModels() {
   const { field } = view.modelPicker;
   view.modelPicker = null;
   show();
-  document.getElementById(`${field}-model`).focus();
+  (document.getElementById(`${field}-model`) ?? document.getElementById('edit-session')).focus();
 }
 
 function replaceState(nextState, text) {
@@ -275,6 +292,8 @@ const fields = {
   'session-cached': (isCached) => changeSession({ isCached }),
   session: (value, target) => changeSession({ [target]: value }),
   token: (value, target) => changeToken({ [target]: value }),
+  'session-price': (price, target) => update(updateCustomPrice(state, state.session.modelId, target, price)),
+  'token-price': (price, target) => update(updateCustomPrice(state, state.token.modelId, target, price)),
   'break-even-plan': (breakEvenPlanId) => update({ ...state, breakEvenPlanId }),
   'allowance-usage': (allowanceUsage) => update({ ...state, allowanceUsage: allowanceUsage ?? 0 }),
   'growth-percent': (growthPercent) => update({ ...state, growthPercent }),

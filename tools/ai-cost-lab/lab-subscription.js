@@ -1,9 +1,9 @@
 import { lineChart } from './charts.js';
 import { kpi, numberField, selectField } from './controls.js';
-import { calculateAgentRun, calculateAllowanceCost, calculateBreakEvenSessions, calculatePlanPrice, calculateStack, findModel, MONTHS_PER_YEAR, projectMonths } from './cost-engine.js';
+import { calculateAllowanceCost, calculateBreakEvenSessions, calculatePlanPrice, calculateStack, estimateAgentRun, findModel, MONTHS_PER_YEAR, projectMonths } from './cost-engine.js';
 import { html } from './dom.js';
 import { formatEstimate, formatMoney, formatNumber, formatTotal } from './format.js';
-import { explanation, labHeader, labNumber, priceOrigin, problemMessage } from './lab-parts.js';
+import { contextNotice, explanation, labHeader, labNumber, missingCacheNotice, missingPriceNotice, priceOrigin, resultNotice } from './lab-parts.js';
 import { findPlan, findProduct, PRODUCTS } from './plans.js';
 
 const CHART_STEPS = 40;
@@ -12,27 +12,38 @@ const planOptions = PRODUCTS.flatMap((product) => product.plans.filter(({ monthl
   .map(({ id, name, monthlyPrice }) => ({ value: id, label: `${product.name} ${name}, ${formatMoney(monthlyPrice)}` })));
 
 export function subscriptionLab(state, drafts, view, date) {
-  const { session } = state;
+  const { session, customPrices } = state;
   const plan = findPlan(state.breakEvenPlanId);
   const model = findModel(session.modelId);
-  const run = calculateAgentRun(session, date);
+  const { run, cacheProblem, contextProblem, callLimit } = estimateAgentRun(session, date, customPrices);
   const hasCost = run.cost > 0;
+  const countedCalls = contextProblem ? `first ${formatNumber(callLimit)}` : formatNumber(session.calls);
   return html`${labHeader('subscription', 'Plan or pay per token?', 'Find the point where a flat monthly plan costs less than paying API rates for the same sessions.')}
   <div class="lab-layout">
     <form class="inputs" id="subscription-inputs">
       ${selectField({ id: 'break-even-plan', field: 'break-even-plan', label: 'Plan', options: planOptions, selected: plan.id })}
       ${labNumber(drafts, 'session', 'sessionsPerMonth', 'Your sessions a month', session.sessionsPerMonth, 'sessions', { id: 'plan-sessions', unit: 'sessions' })}
-      <p class="linked-session"><strong>${hasCost ? `${formatEstimate(run.cost)} a session` : 'No session price'}</strong><span>${formatNumber(session.calls)} calls on ${model.name}</span><button type="button" class="link" id="edit-session" data-action="lab" data-target="agent">Change in Agent Lab</button></p>
+      <p class="linked-session"><strong>${hasCost ? `${formatEstimate(run.cost)} a session` : 'No session price'}</strong><span>${countedCalls} calls on ${model.name}${cacheProblem ? ', without caching' : ''}</span><button type="button" class="link" id="edit-session" data-action="lab" data-target="agent">Change in Agent Lab</button></p>
     </form>
-    <div class="output" id="subscription-output">${hasCost ? breakEvenResult(session, plan, run.cost) : problemMessage(run.problem ?? 'Enter a session with a cost above zero in Agent Lab.')}
+    <div class="output" id="subscription-output">${contextProblem ? contextNotice('session', contextProblem, callLimit === 0 ? 'Even the first call does not fit, so the session has no cost.' : `The comparison uses the first ${formatNumber(callLimit)} calls, which still fit.`) : null}
+      ${cacheProblem ? missingCacheNotice('session', model, cacheProblem, date) : null}
+      ${run.problem?.kind === 'price' ? missingPriceNotice('session', model, run.problem) : null}
+      ${run.cost === 0 ? resultNotice({ id: 'session-free', title: 'This session costs nothing', text: 'Enter a session with a cost above zero in Agent Lab to find the break-even point.' }) : null}
+      ${hasCost ? breakEvenResult(session, plan, run.cost) : planPriceOnly(plan)}
       ${allowanceSection(state, drafts)}${growthSection(state, drafts)}
       ${explanation('subscription-explanation', 'Compares prices only. A plan can stop you before you reach this many sessions.', [
         { term: 'Break-even', text: 'The plan price divided by the cost of one Agent Lab session, rounded up.' },
         { term: 'Plan limits', text: `${plan.allowance.statement}. No session count is published.` },
         { term: 'Growth', text: 'Only API spending grows. Plan prices stay the same.' },
-        { term: 'Prices', text: priceOrigin(model) }])}</div>
+        { term: 'Prices', text: priceOrigin(model, customPrices) }])}</div>
   </div>`;
 }
+
+const planPriceFigure = (plan) => kpi({ id: 'break-even-plan-price', label: 'With the plan', amount: plan.monthlyPrice, text: formatMoney(plan.monthlyPrice), detail: `${formatMoney(plan.monthlyPrice * MONTHS_PER_YEAR)} a year` });
+
+const planPriceOnly = (plan) => html`<dl class="figures" id="break-even">
+  ${planPriceFigure(plan)}
+  ${kpi({ id: 'break-even-sessions', label: 'Break-even', text: 'Unknown', detail: 'Needs a session cost' })}</dl>`;
 
 function breakEvenResult(session, plan, costPerSession) {
   const breakEven = calculateBreakEvenSessions(plan.monthlyPrice, costPerSession);
@@ -44,7 +55,7 @@ function breakEvenResult(session, plan, costPerSession) {
   const positions = Array.from({ length: Math.ceil(largestCount / interval) + 1 }, (_, index) => index * interval);
   return html`<dl class="figures" id="break-even">
       ${kpi({ id: 'break-even-sessions', label: 'Break-even', text: formatNumber(breakEven), size: 'large', detail: 'sessions a month' })}
-      ${kpi({ id: 'break-even-plan-price', label: 'With the plan', amount: plan.monthlyPrice, text: formatMoney(plan.monthlyPrice), detail: `${formatMoney(plan.monthlyPrice * MONTHS_PER_YEAR)} a year` })}
+      ${planPriceFigure(plan)}
       ${kpi({ id: 'break-even-api', label: 'Paying per token', amount: payPerUse, text: formatEstimate(payPerUse), detail: `${formatEstimate(payPerUse * MONTHS_PER_YEAR)} a year` })}</dl>
     <section class="panel" id="break-even-panel"><h2>${isPlanCheaper ? `At ${formatNumber(session.sessionsPerMonth)} sessions, the plan costs ${formatEstimate(difference)} less` : `At ${formatNumber(session.sessionsPerMonth)} sessions, paying per token costs ${formatEstimate(difference)} less`}</h2>
       ${isPlanCheaper ? html`<p class="hint">Only if the plan lets you run that many. Its real limit is not published.</p>` : null}

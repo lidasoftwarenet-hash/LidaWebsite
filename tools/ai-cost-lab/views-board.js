@@ -133,7 +133,7 @@ function simulationFigures({ product, before, after, difference, isDifferenceKno
   const isUnknown = after.isLowerBound && after.monthly === 0;
   const direction = difference > 0 ? 'more' : 'less';
   const tone = isUnknown ? 'warning' : !isDifferenceKnown || isUnchanged(difference) ? '' : difference > 0 ? 'warning' : 'good';
-  const missingText = extraCost.kind === 'unknown' ? 'Extra cost not entered' : `${product.name} price is missing`;
+  const missingText = extraCost.kind === 'unknown' ? 'Extra cost is unknown' : `${product.name} price is missing`;
   const changeText = isUnchanged(difference) ? 'Same as today' : `${formatMoney(Math.abs(difference))} ${direction} than ${formatTotal(before.monthly, before.isLowerBound)}`;
   const yearText = isUnchanged(difference) ? 'No change' : `${formatMoney(Math.abs(after.annual - before.annual))} ${direction}`;
   return html`<dl class="figures is-simulating" id="figures">
@@ -166,11 +166,13 @@ function simulationControls(state, simulation, drafts) {
   </div>`;
 }
 
+const ESTIMATE_GAPS = { frequency: 'Choose how often', price: 'No price in Agent Lab', context: 'Session too long in Agent Lab' };
+
 function extraCostFields(pull, { extraCost }, drafts) {
   const isLimit = pull.event === 'limit';
   const isEstimated = pull.usesLabEstimate && isLimit;
   return html`${isEstimated
-    ? html`<p class="estimate" id="estimate"><span>Estimated extra</span><strong>${extraCost.amount === null ? 'Choose how often' : `${formatEstimate(extraCost.amount)} a month`}</strong></p>`
+    ? html`<p class="estimate" id="estimate"><span>${extraCost.isCacheLeftOut ? 'Estimated extra, without caching' : 'Estimated extra'}</span><strong>${extraCost.amount === null ? ESTIMATE_GAPS[extraCost.missing] : `${formatEstimate(extraCost.amount)} a month`}</strong></p>`
     : numberField({ id: 'pull-extra', field: 'pull-extra', label: 'Extra cost a month', value: pull.extraCost, limit: 'price', draft: drafts.get('pull-extra'), prefix: '$', placeholder: 'Unknown' })}
     ${isLimit ? switchField({ id: 'pull-estimate', field: 'pull-estimate', label: 'Estimate from Agent Lab', isOn: pull.usesLabEstimate }) : null}`;
 }

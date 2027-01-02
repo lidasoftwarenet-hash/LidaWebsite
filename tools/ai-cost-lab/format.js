@@ -35,6 +35,10 @@ export function formatTotal(amount, isLowerBound) {
 
 export const formatPrice = (amount) => (amount === 0 ? 'Free' : formatMoney(amount));
 
+const FIELD_DECIMALS = 6;
+
+export const formatFieldValue = (value) => value.toLocaleString(LOCALE, { maximumFractionDigits: FIELD_DECIMALS });
+
 export const formatNumber = (value) => value.toLocaleString(LOCALE);
 
 export function formatDate(isoDate) {
