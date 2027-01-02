@@ -63,7 +63,7 @@ The homepage's remaining contrast failure includes the usage badges, which were 
 
 - All 20 usage badges, their values and the homepage statistics match `main` when compared at the same time. The counter script is unchanged.
 - The badges take their values from the source order of the cards. The source order is therefore unchanged, and named slots set the displayed order. Browsers without declarative shadow DOM show the source order.
-- No new external hosts, analytics, events, ad placements or consent changes. The catalog and homepage contact one fewer host each.
+- No new external hosts, analytics, events, ad placements or consent changes. The catalog no longer loads Tailwind from a CDN.
 - AI Cost Lab still makes no external requests, and its files were not changed.
 - Authentication and private pages were not changed. Search contains only sitemap pages and contact links.
 
