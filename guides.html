@@ -793,23 +793,44 @@
         height: 22px;
       }
     }
+
+    .learning-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+    .learning-jump a { padding: 10px 18px; border: 1px solid rgba(139, 124, 240, 0.45); border-radius: 10px; color: #f1f1fa; font-weight: 600; text-decoration: none; }
+    .learning-jump a:hover { background: rgba(102, 126, 234, 0.16); }
+    .learning-section { padding: 48px 20px; scroll-margin-top: 64px; }
+    .learning-section > h2 { margin-bottom: 8px; color: #fff; font-size: 1.75rem; letter-spacing: -0.02em; }
+    .learning-section > p { max-width: 720px; margin-bottom: 28px; color: #a5a5c6; }
+    .learning-columns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; align-items: start; }
+    .learning-columns h3 { margin-bottom: 4px; padding-bottom: 12px; border-bottom: 1px solid rgba(139, 124, 240, 0.35); color: #fff; font-size: 1.1rem; }
+    .learning-columns ul { margin: 0; padding: 0; list-style: none; }
+    .learning-columns li { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.07); color: #a5a5c6; font-size: 0.9rem; }
+    .learning-columns li > a:first-child { display: block; color: #f1f1fa; font-size: 1rem; font-weight: 600; text-decoration: none; }
+    .learning-columns li > a:first-child:hover { color: #b9a8ff; }
+    .learning-columns li a + a, .learning-tool { color: #b9a8ff; }
+    .learning-section :focus-visible, .learning-jump :focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; border-radius: 4px; }
+    @media (max-width: 900px) { .learning-columns { grid-template-columns: minmax(0, 1fr); gap: 28px; } .learning-section { padding: 32px 20px; } }
   </style>
   <script src="/components/site-nav-v2.js" type="module"></script>
   <script src="/components/site-footer-v2.js" defer></script>
   <script src="/analytics.js" defer></script>
 </head>
 
-<body>
+<body style="padding-top: 64px;">
   <site-nav-v2 active="guides"></site-nav-v2>
 
   <!-- Hero Section -->
   <header class="hero">
     <div class="container hero-content">
-      <h1 class="hero-title">Guides</h1>
+      <h1 class="hero-title">Learning Center</h1>
       <p class="hero-subtitle">
-        Practical, interactive software engineering guides. Learn by reading short explanations, trying examples, and
-        playing with small focused sandboxes.
+        Interactive tutorials that explain how AI systems work, practical articles for everyday development tasks, and help
+        with planning your career. Free, with no account.
       </p>
+      <nav class="learning-jump" aria-label="Learning Center sections">
+        <a href="#tutorials-hub-content">Interactive tutorials</a>
+        <a href="#articles">Use case articles</a>
+        <a href="#career">Career and interview preparation</a>
+      </nav>
       <div style="margin-top: -10px; font-size: 0.95rem; color: #7070a0; font-weight: 500; margin-bottom: 24px;">
         New guides will be added only when they are useful and complete.
       </div>
@@ -817,7 +838,7 @@
   </header>
 
   <!-- Tutorials Index Section -->
-  <main class="container section-padding" id="tutorials-hub-content" style="min-height: 100vh;">
+  <main class="container section-padding" id="tutorials-hub-content" style="min-height: 100vh; scroll-margin-top: 64px;">
     <!-- Static summary for search engines and AI indexers; replaced by JS-rendered content when JS is active -->
     <noscript>
       <section aria-label="Tutorial catalog summary" style="padding:40px 0;">
@@ -835,8 +856,87 @@
     <!-- Dynamic Content injected via Javascript -->
   </main>
 
+  <section class="container learning-section" id="articles" aria-labelledby="articles-title">
+    <h2 id="articles-title">Use case articles</h2>
+    <p>Short articles that solve one task each. Every article names the free tool it uses. To learn a concept step by step, use the interactive tutorials above.</p>
+    <div class="learning-columns">
+      <div>
+        <h3>AI engineering</h3>
+        <ul>
+          <li><a href="/usecase-ai-model-selector">How to choose a model with AI Model Selector</a>Uses <a class="learning-tool" href="/tools/ai-selector">AI Model Selector</a></li>
+          <li><a href="/usecase-ai-cost-lab">What an AI coding stack really costs</a>Uses <a class="learning-tool" href="/tools/ai-cost-lab">AI Cost Lab</a></li>
+          <li><a href="/usecase-ai-dev-radar">When to update an AI coding tool</a>Uses <a class="learning-tool" href="/tools/ai-dev-radar">AI Dev Radar</a></li>
+          <li><a href="/usecase-ai-status">How to check whether an AI API is down</a>Uses <a class="learning-tool" href="/tools/ai-status">AI API Status</a></li>
+          <li><a href="/usecase-proptPilot">From vague request to structured prompt</a>Uses <a class="learning-tool" href="/tools/promptPilot">PromptPilot</a></li>
+          <li><a href="/usecase-mcp-blueprint-generator">How to scaffold an MCP server</a>Uses <a class="learning-tool" href="/tools/mcp-blueprint-generator/mcp-blueprint-generator">MCP Blueprint Generator</a></li>
+          <li><a href="/usecase-ai-code-diff">How to review AI code changes</a>Uses <a class="learning-tool" href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff Viewer</a></li>
+          <li><a href="/usecase-ai-hallucination-spotter">How to catch errors in AI-generated code</a>Uses <a class="learning-tool" href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a></li>
+          <li><a href="/usecase-vector-sandbox">Why similarity scores matter in RAG</a>Uses <a class="learning-tool" href="/tools/vector-sandbox">Vector Similarity Sandbox</a></li>
+          <li><a href="/usecase-virtual-team-kit">How to build software with an AI development team</a>Uses <a class="learning-tool" href="/virtual-team-kit">Virtual Team Kit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Software architecture</h3>
+        <ul>
+          <li><a href="/usecase-architecture-compatibility">How to validate your tech stack</a>Uses <a class="learning-tool" href="/tools/architecture-compatibility-tool/architecture-compatibility">Architecture Compatibility Tool</a></li>
+          <li><a href="/usecase-system-graph-visualizer">How to visualize system architecture</a>Uses <a class="learning-tool" href="/tools/graphVisualizer/graph-visualizer">System Graph Visualizer</a></li>
+          <li><a href="/usecase-system-graph-app">How to build a system graph from JSON</a>Uses <a class="learning-tool" href="/tools/graphVisualizer/graph-app">System Graph App</a></li>
+          <li><a href="/usecase-dockerfile-compose-validator">How to validate Dockerfiles and Compose files</a>Uses <a class="learning-tool" href="/tools/docker-lens">DockerLens</a></li>
+          <li><a href="/usecase-jenkins-visualizer">How to visualize and simulate Jenkins pipelines</a>Uses <a class="learning-tool" href="/tools/jenkinsPipelineVisualizer">Jenkins Pipeline Visualizer</a></li>
+          <li><a href="/usecase-json-to-protobuf">How to convert JSON to a Protobuf schema</a>Uses <a class="learning-tool" href="/tools/jsonToProtobuf">JSON to Protobuf Converter</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Developer workflows</h3>
+        <ul>
+          <li><a href="/usecase-json-beautifier">How to validate and format JSON</a>Uses <a class="learning-tool" href="/tools/jsonBeautifier/json-beautifier">JSON Beautifier</a></li>
+          <li><a href="/usecase-json-to-zod-converter">How to convert JSON to Zod schemas</a>Uses <a class="learning-tool" href="/tools/jsonToZod/json-to-zod-converter">JSON to Zod Converter</a></li>
+          <li><a href="/usecase-env-validator">How to compare .env files and detect secrets</a>Uses <a class="learning-tool" href="/tools/envValidator">Environment Variable Validator</a></li>
+          <li><a href="/usecase-timestamp-converter">How to convert Unix timestamps</a>Uses <a class="learning-tool" href="/tools/timeStampConvert/time-stamp-convert">Timestamp Converter</a></li>
+          <li><a href="/usecase-git-cheat">How to use Git Cheat Sheet Pro</a>Uses <a class="learning-tool" href="/tools/gitCheat/git-cheat">Git Cheat Sheet</a></li>
+          <li><a href="/usecase-palette-forge">From color idea to production tokens</a>Uses <a class="learning-tool" href="/palette-forge">PaletteForge</a></li>
+          <li><a href="/usecase-api-monitor">How to monitor API requests in Chrome</a>Uses <a class="learning-tool" href="/api-Monitor">API Data</a></li>
+          <li><a href="/usecase-local-storage">How to view and edit localStorage</a>Uses <a class="learning-tool" href="/local-storage">Local Storage Viewer</a></li>
+          <li><a href="/usecase-dummy-data">How to generate dummy data for Java classes</a>Uses <a class="learning-tool" href="/dummy-generate">Dummy Data Generator</a></li>
+          <li><a href="/usecase-bookmark-organization">How to organize bookmarks for development</a>Uses <a class="learning-tool" href="/link-manager">Advanced Link Manager</a></li>
+          <li><a href="/usecase-open-source-benefits">Why open-source tools make developers faster</a>Uses <a class="learning-tool" href="/tools/toolSList/tools">Dev Toolbox</a></li>
+          <li><a href="/usecase-lida-mix-play">How to organize a local MP3 library</a>Uses <a class="learning-tool" href="/lida-mix-play">LidaMixPlay</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="container learning-section" id="career" aria-labelledby="career-title">
+    <h2 id="career-title">Career and interview preparation</h2>
+    <p>Longer resources for planning what to learn next and preparing for a job change.</p>
+    <div class="learning-columns">
+      <div>
+        <h3>Plan your learning</h3>
+        <ul>
+          <li><a href="/ai-learning-dashboard">AI developer learning roadmap</a>Seven stages, from foundations to products, with progress tracking</li>
+          <li><a href="/usecase-tutorials">How the tutorials work</a>Who they are for and a suggested order</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Prepare for interviews</h3>
+        <ul>
+          <li><a href="/interview-prep">Interview preparation</a>Coding questions, system design and behavioral answers</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Read the eBook</h3>
+        <ul>
+          <li><a href="/book">Coding with Robots</a>A short, free eBook about using AI tools as a developer</li>
+          <li><a href="/codding-with-robots">What is inside the eBook</a>Chapters and who it is for</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="container" id="learning-library"></div>
+
   <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
-    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <span aria-current="page">Guides</span></nav>
+    <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <span aria-current="page">Learning Center</span></nav>
     <p class="lida-facts-related">Related: <a href="/ai-learning-dashboard">AI developer learning roadmap</a> · <a href="/interview-prep">Interview preparation guide</a> · <a href="/tutorials">Tutorial library</a></p>
   </section>
 
@@ -902,7 +1002,7 @@
     const tutorials = [
       {
         title: 'Understanding Vector Similarity',
-        category: 'AI Engineering Guides',
+        category: 'Interactive AI tutorials',
         categoryIcon: 'psychology',
         path: '/tools/vector-sandbox',
         icon: '📐',
@@ -921,7 +1021,7 @@
       },
       {
         title: 'Understanding RAG',
-        category: 'AI Engineering Guides',
+        category: 'Interactive AI tutorials',
         categoryIcon: 'dns',
         path: '/tutorials/rag',
         icon: '🤖',
@@ -940,7 +1040,7 @@
       },
       {
         title: 'Understanding MCP: Model Context Protocol',
-        category: 'AI Engineering Guides',
+        category: 'Interactive AI tutorials',
         categoryIcon: 'hub',
         path: '/tutorials/mcp/mcp',
         icon: '🔌',
@@ -959,7 +1059,7 @@
       },
       {
         title: 'Understanding AI Agents',
-        category: 'AI Engineering Guides',
+        category: 'Interactive AI tutorials',
         categoryIcon: 'smart_toy',
         path: '/tutorials/agent/agent',
         icon: '🤖',
@@ -978,7 +1078,7 @@
       },
       {
         title: 'LLM Guardrails & Prompt Injection',
-        category: 'AI Engineering Guides',
+        category: 'Interactive AI tutorials',
         categoryIcon: 'security',
         path: '/tutorials/prompt/guardrails',
         icon: '🛡️',
@@ -1155,7 +1255,7 @@
       // Render "How these tutorials work" section
       const howItWorksHTML = `
             <section class="how-it-works-section" style="margin-top: 80px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 60px; margin-bottom: 20px;">
-              <h2 style="font-size: 2rem; color: #fff; font-weight: 800; text-align: center; margin-bottom: 16px; letter-spacing: -0.02em;">How these guides work</h2>
+              <h2 style="font-size: 2rem; color: #fff; font-weight: 800; text-align: center; margin-bottom: 16px; letter-spacing: -0.02em;">How these tutorials work</h2>
               <p style="text-align: center; color: #9090b0; max-width: 600px; margin: 0 auto 40px auto; font-size: 1.05rem;">
                 We design our learning guides with a strict focus on practicality and clear understanding.
               </p>
@@ -1189,7 +1289,8 @@
               </div>
             </section>
         `;
-      mainContainer.insertAdjacentHTML('beforeend', howItWorksHTML);
+      const libraryContainer = document.getElementById('learning-library');
+      libraryContainer.insertAdjacentHTML('beforeend', howItWorksHTML);
 
       // Render "Living Library" growing roadmap section
       const livingLibraryHTML = `
@@ -1329,47 +1430,11 @@
           }
         </style>
       `;
-      mainContainer.insertAdjacentHTML('beforeend', livingLibraryHTML);
-    }
-
-    function initShareFunctionality() {
-      const shareUrl = window.location.href;
-      const shareTitle = 'Interactive Tutorials | LiDa Software';
-      const shareText = 'Check out these practical, interactive software engineering tutorials from LiDa Software!';
-
-      document.getElementById('share-facebook').addEventListener('click', (e) => {
-        e.preventDefault();
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`, '_blank', 'width=600,height=400');
-      });
-
-      document.getElementById('share-linkedin').addEventListener('click', (e) => {
-        e.preventDefault();
-        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`, '_blank', 'width=600,height=400');
-      });
-
-      document.getElementById('share-twitter').addEventListener('click', (e) => {
-        e.preventDefault();
-        window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`, '_blank', 'width=600,height=400');
-      });
-
-      document.getElementById('share-copy').addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(shareUrl);
-          const btn = document.getElementById('share-copy');
-          const originalHTML = btn.innerHTML;
-          btn.innerHTML = 'Copied!';
-          setTimeout(() => {
-            btn.innerHTML = originalHTML;
-          }, 2000);
-        } catch (err) {
-          console.error('Failed to copy:', err);
-        }
-      });
+      libraryContainer.insertAdjacentHTML('beforeend', livingLibraryHTML);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       renderTutorialsHub();
-      initShareFunctionality();
     });
   </script>
 

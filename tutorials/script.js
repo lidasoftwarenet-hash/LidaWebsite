@@ -19,7 +19,22 @@ function init() {
     setupEventListeners();
 }
 
-// Render
+const topicNames = { ai: 'AI engineering', java: 'Java' };
+
+function renderThumbnail(tutorial) {
+    if (tutorial.url) return '';
+    return `
+      <div class="card-thumb">
+        <img src="${tutorial.thumbnail}" alt="" loading="lazy">
+        <div class="card-duration">${tutorial.duration}</div>
+      </div>`;
+}
+
+function renderStartAction(tutorial) {
+    if (tutorial.url) return `<a href="${tutorial.url}" class="watch-btn">Start tutorial →</a>`;
+    return `<button onclick="openVideoPopup('${tutorial.video}', '${tutorial.title}')" class="watch-btn">Watch video →</button>`;
+}
+
 // Render
 function renderTutorials(data) {
     grid.innerHTML = '';
@@ -38,14 +53,11 @@ function renderTutorials(data) {
         card.style.animation = `fadeInUp 0.5s ease-out ${index * 0.1}s backwards`;
 
         card.innerHTML = `
-      <div class="card-thumb">
-        <img src="${tutorial.thumbnail}" alt="${tutorial.title}" loading="lazy">
-        <div class="card-duration">${tutorial.duration}</div>
-      </div>
+      ${renderThumbnail(tutorial)}
       
       <div class="card-content">
         <div class="card-header">
-          <span class="card-topic">${tutorial.topic}</span>
+          <span class="card-topic">${topicNames[tutorial.topic]}</span>
           
           <div class="card-actions">
              <div class="share-dropdown" style="position: relative;">
@@ -67,7 +79,6 @@ function renderTutorials(data) {
                   </button>
                 </div>
              </div>
-             <button class="action-btn" title="Save" aria-label="Save to favorites">♡</button>
           </div>
         </div>
         
@@ -75,11 +86,8 @@ function renderTutorials(data) {
         <p class="card-desc">${tutorial.description}</p>
         
         <div class="card-footer">
-          <span class="card-level ${tutorial.level}">${tutorial.level}</span>
-          <button onclick="openVideoPopup('${tutorial.video}', '${tutorial.title}')" class="watch-btn">
-            Watch Now 
-            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </button>
+          <span class="card-level ${tutorial.level}">${tutorial.level}${tutorial.url ? `, ${tutorial.duration}` : ''}</span>
+          ${renderStartAction(tutorial)}
         </div>
       </div>
     `;
@@ -109,8 +117,15 @@ function renderTutorials(data) {
 }
 
 // Share Functions
+function getTutorialAddress(id) {
+    const tutorial = tutorials.find(item => String(item.id) === String(id));
+    return tutorial.url
+        ? `${window.location.origin}${tutorial.url}`
+        : `${window.location.origin}${window.location.pathname}?tutorial=${id}`;
+}
+
 function shareTo(platform, title, id) {
-    const url = encodeURIComponent(`${window.location.origin}${window.location.pathname}?tutorial=${id}`);
+    const url = encodeURIComponent(getTutorialAddress(id));
     const text = encodeURIComponent(`Check out this tutorial: ${title}`);
     let shareUrl = '';
 
@@ -130,7 +145,7 @@ function shareTo(platform, title, id) {
 }
 
 function copyLink(id, btn) {
-    const url = `${window.location.origin}${window.location.pathname}?tutorial=${id}`;
+    const url = getTutorialAddress(id);
     navigator.clipboard.writeText(url).then(() => {
         const originalText = btn.querySelector('span').innerText;
         btn.querySelector('span').innerText = 'Copied!';
@@ -162,7 +177,7 @@ function setupEventListeners() {
 
     gridBtn.addEventListener('click', () => {
         currentView = 'grid';
-        grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(320px, 1fr))';
+        grid.style.gridTemplateColumns = 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))';
         gridBtn.classList.add('active');
         gridBtn.style.background = 'rgba(102, 126, 234, 0.2)';
         gridBtn.style.color = '#fff';
@@ -187,40 +202,6 @@ function setupEventListeners() {
         gridBtn.style.color = '#9090b0';
 
         filterTutorials(); // Re-render
-    });
-}
-
-// --- Shared / Layout Scripts (Navbar, Mobile Menu, WhatsApp) ---
-
-// Navbar scroll effect
-const navbar = document.getElementById('navbar');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        navbar.classList.remove('scrolled');
-    }
-});
-
-
-// Mobile menu toggle
-const mobileMenuToggle = document.getElementById('mobileMenuToggle');
-const navLinks = document.getElementById('navLinks');
-
-if (mobileMenuToggle) {
-    mobileMenuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-    });
-}
-
-
-// Close mobile menu when clicking on a link
-if (navLinks) {
-    const navLinkItems = navLinks.querySelectorAll('a');
-    navLinkItems.forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-        });
     });
 }
 
@@ -316,44 +297,6 @@ if (videoPopup) {
         }
     });
 }
-
-// Easter Egg: Click logo 5 times to show toast
-(function () {
-    const logoElement = document.querySelector('.nav-logo');
-    const toastElement = document.getElementById('easterEggToast');
-
-    if (!logoElement || !toastElement) return;
-
-    let clickCount = 0;
-    let lastClickTime = 0;
-    const clickTimeout = 2000; // Reset after 2 seconds
-
-    logoElement.addEventListener('click', function (e) {
-        e.preventDefault();
-        const currentTime = Date.now();
-
-        // Reset count if too much time has passed between clicks
-        if (currentTime - lastClickTime > clickTimeout) {
-            clickCount = 0;
-        }
-
-        clickCount++;
-        lastClickTime = currentTime;
-
-        // Show toast after 5 clicks
-        if (clickCount >= 5) {
-            toastElement.classList.add('show');
-
-            // Hide toast after 3 seconds
-            setTimeout(() => {
-                toastElement.classList.remove('show');
-            }, 3000);
-
-            // Reset count
-            clickCount = 0;
-        }
-    });
-})();
 
 // Run
 init(); // Start the tutorials logic logic
