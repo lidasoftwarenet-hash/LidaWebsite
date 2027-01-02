@@ -2,7 +2,7 @@ import { stackedBar } from './charts.js';
 import { kpi } from './controls.js';
 import { calculateTokenCost, findModel, MONTHS_PER_YEAR, pricedModels } from './cost-engine.js';
 import { html } from './dom.js';
-import { formatMoney, formatNumber } from './format.js';
+import { formatEstimate, formatMoney, formatNumber } from './format.js';
 import { announcedChanges, explanation, labHeader, labNumber, modelButton, presetPicker, priceOrigin, problemMessage } from './lab-parts.js';
 import { findActivePreset, TOKEN_PRESETS } from './workloads.js';
 
@@ -19,13 +19,17 @@ export function tokenLab({ token }, drafts, view, date) {
       ${modelButton('token', token.modelId)}
       ${presetPicker('token-preset', TOKEN_PRESETS, findActivePreset(TOKEN_PRESETS, token))}
       ${field('inputTokens', 'Input tokens', 'tokens', { unit: 'tokens' })}
-      ${field('cachedTokens', 'Of those, read from cache', 'tokens', { hasSlider: false })}
+      ${field('cachedTokens', 'Cached input tokens', 'tokens', { hasSlider: false })}
       ${field('outputTokens', 'Output tokens', 'tokens', { unit: 'tokens', hint: 'Include thinking tokens.' })}
       ${field('requests', 'Requests a month', 'requests', { unit: 'requests' })}
     </form>
     <div class="output" id="token-output">${result.problem ? problemMessage(result.problem) : tokenResult(token, result, date)}
       ${announcedChanges(model, date)}
-      ${explanation('token-explanation', ['Each part is its token count multiplied by the price per million tokens. Long-context prices apply when the input passes the limit in the catalog.', 'Cache writes are not included here. Agent Lab calculates them.', priceOrigin(model)])}</div>
+      ${explanation('token-explanation', 'Uses list prices, without batch or volume discounts.', [
+        { term: 'Each part', text: 'Its token count multiplied by the price per million tokens.' },
+        { term: 'Long input', text: 'Higher prices apply when the input passes the limit in the catalog.' },
+        { term: 'Cache writes', text: 'Not included here. Agent Lab calculates them.' },
+        { term: 'Prices', text: priceOrigin(model) }])}</div>
   </div>`;
 }
 
@@ -36,13 +40,13 @@ function tokenResult(token, result, date) {
     { name: 'Output', tone: 'third', tokens: token.outputTokens, price: result.prices.output, amount: result.parts.output },
   ];
   return html`<dl class="figures" id="token-figures">
-      ${kpi({ id: 'token-request', label: 'One request', amount: result.perRequest, text: formatMoney(result.perRequest), size: 'large', detail: 'At list price' })}
-      ${kpi({ id: 'token-month', label: 'A month', amount: result.total, text: formatMoney(result.total), detail: `${formatNumber(token.requests)} requests` })}
-      ${kpi({ id: 'token-year', label: 'A year', amount: result.total * MONTHS_PER_YEAR, text: formatMoney(result.total * MONTHS_PER_YEAR), detail: 'At the same pace' })}</dl>
+      ${kpi({ id: 'token-request', label: 'One request', amount: result.perRequest, text: formatEstimate(result.perRequest), size: 'large', detail: 'At list price' })}
+      ${kpi({ id: 'token-month', label: 'A month', amount: result.total, text: formatEstimate(result.total), detail: `${formatNumber(token.requests)} requests` })}
+      ${kpi({ id: 'token-year', label: 'A year', amount: result.total * MONTHS_PER_YEAR, text: formatEstimate(result.total * MONTHS_PER_YEAR), detail: 'At the same pace' })}</dl>
     <section class="panel" id="token-parts"><h2>${describeBalance(token, result)}</h2>
       <div class="balance"><span>Tokens</span>${stackedBar(parts.map(({ tokens, tone }) => ({ amount: tokens, tone })))}<span>Cost</span>${stackedBar(parts.map(({ amount, tone }) => ({ amount, tone })))}</div>
       <table><caption class="visually-hidden">Cost of one request</caption><thead><tr><th scope="col">Part</th><th scope="col" class="amount">Tokens</th><th scope="col" class="amount">Per million</th><th scope="col" class="amount">Cost</th></tr></thead>
-        <tbody>${parts.map(({ name, tone, tokens, price, amount }) => html`<tr><th scope="row"><span class="line-name"><span class="swatch" data-tone="${tone}" aria-hidden="true"></span>${name}</span></th><td class="amount">${formatNumber(tokens)}</td><td class="amount">${price === null ? 'Not listed' : formatMoney(price)}</td><td class="amount">${formatMoney(amount)}</td></tr>`)}</tbody></table></section>
+        <tbody>${parts.map(({ name, tone, tokens, price, amount }) => html`<tr><th scope="row"><span class="line-name"><span class="swatch" data-tone="${tone}" aria-hidden="true"></span>${name}</span></th><td class="amount">${formatNumber(tokens)}</td><td class="amount">${price === null ? 'Not listed' : formatMoney(price)}</td><td class="amount">${formatEstimate(amount)}</td></tr>`)}</tbody></table></section>
     ${modelComparison(token, date)}`;
 }
 
@@ -61,5 +65,5 @@ function modelComparison(token, date) {
   if (compared.length < 2) return null;
   const largest = Math.max(...compared.map(({ total }) => total));
   return html`<section class="panel" id="token-comparison"><h2>The same work on ${provider} models</h2><p class="hint">Price only. Models differ in quality and may need a different number of tokens.</p>
-    <ul class="comparison">${compared.map(({ model, total }) => html`<li><button type="button" id="compare-${model.id.replaceAll(/[^a-z0-9-]/gi, '-')}" data-action="compare-model" data-target="${model.id}"${model.id === token.modelId ? html` aria-current="true"` : null}><span>${model.name}</span><span class="bar-track" aria-hidden="true"><span class="bar" style="width:${largest > 0 ? (total / largest) * PERCENT : 0}%"></span></span><span class="amount">${formatMoney(total)}<span class="visually-hidden"> a month</span></span></button></li>`)}</ul></section>`;
+    <ul class="comparison">${compared.map(({ model, total }) => html`<li><button type="button" id="compare-${model.id.replaceAll(/[^a-z0-9-]/gi, '-')}" data-action="compare-model" data-target="${model.id}"${model.id === token.modelId ? html` aria-current="true"` : null}><span>${model.name}</span><span class="bar-track" aria-hidden="true"><span class="bar" style="width:${largest > 0 ? (total / largest) * PERCENT : 0}%"></span></span><span class="amount">${formatEstimate(total)}<span class="visually-hidden"> a month</span></span></button></li>`)}</ul></section>`;
 }

@@ -1,6 +1,6 @@
-import { calculateAgentRun, calculateStack, changePlan, findAssignment, findSourceCoverage, MONTHS_PER_YEAR } from './cost-engine.js';
+import { calculateAgentRun, calculatePlanPrice, calculateStack, changePlan, findAssignment, findSourceCoverage, listNeededStages, MONTHS_PER_YEAR } from './cost-engine.js';
 import { formatMoney } from './format.js';
-import { findNextPlan, findPlan, findProduct, STAGES } from './plans.js';
+import { findNextPlan, findPlan, findProduct } from './plans.js';
 
 const PERCENT = 100;
 
@@ -50,22 +50,24 @@ export function simulatePull(stack, pull, date) {
   const subscription = stack.subscriptions.find(({ productId }) => productId === pull.productId);
   const plan = findPlan(subscription.planId);
   const nextPlan = findNextPlan(subscription.planId);
-  const stages = STAGES.map(({ id }) => simulateStage({ stack, pull, product, plan, nextPlan, stageId: id }));
+  const stages = listNeededStages(stack).map(({ id }) => simulateStage({ stack, pull, product, plan, nextPlan, stageId: id }));
   const before = calculateStack(stack);
   const baseAfter = calculateStack(createChangedStack(stack, pull, nextPlan));
   const extraCost = pull.response === 'pay' ? findExtraCost(stack, pull, date) : { amount: 0, kind: 'none' };
+  const isCancelledPriceMissing = pull.event === 'cancelled' && subscription.payer === 'me' && calculatePlanPrice(subscription).amount === null;
   const monthlyAfter = baseAfter.monthly + (extraCost.amount ?? 0);
   return {
     product, plan, nextPlan, stages, extraCost,
     before: { monthly: before.monthly, annual: before.monthly * MONTHS_PER_YEAR, isLowerBound: before.isLowerBound },
     after: { monthly: monthlyAfter, annual: monthlyAfter * MONTHS_PER_YEAR, isLowerBound: baseAfter.isLowerBound || extraCost.amount === null },
     difference: monthlyAfter - before.monthly,
+    isDifferenceKnown: extraCost.amount !== null && !isCancelledPriceMissing,
     notes: listNotes({ stack, pull, product, plan, nextPlan, before, after: baseAfter, extraCost }),
   };
 }
 
 export function describeStages(stack) {
-  return STAGES.map(({ id }) => {
+  return listNeededStages(stack).map(({ id }) => {
     const { sourceId, coverage } = findAssignment(stack, id);
     const status = sourceId === null ? 'idle' : coverage === 'documented' ? 'active' : 'uncertain';
     return { stageId: id, status, sourceId, previousSourceId: sourceId, isEssential: stack.essentials.includes(id) };
@@ -91,7 +93,7 @@ function simulateStage({ stack, pull, product, plan, nextPlan, stageId }) {
   const { sourceId, coverage } = findAssignment(stack, stageId);
   const isEssential = stack.essentials.includes(stageId);
   const describe = (status, currentSourceId, note) => ({ stageId, status, previousSourceId: sourceId, sourceId: currentSourceId, note, isEssential });
-  if (sourceId === null) return describe('idle', null, 'Nothing covers this yet');
+  if (sourceId === null) return describe('idle', null, 'No tool was connected');
   if (sourceId !== pull.productId) return describe(coverage === 'documented' ? 'active' : 'uncertain', sourceId, 'Not affected');
   if (pull.event === 'limit' && plan.unaffectedByLimit.includes(stageId)) {
     return describe('active', sourceId, 'Keeps working. Documented as unlimited');
@@ -106,7 +108,7 @@ function simulateStage({ stack, pull, product, plan, nextPlan, stageId }) {
 function simulateSwitch({ stack, pull, stageId, describe }) {
   const fallbackCoverage = findSourceCoverage(stack, pull.fallbackProductId, stageId);
   const fallbackName = findProduct(pull.fallbackProductId)?.name;
-  if (fallbackCoverage === 'documented') return describe('moved', pull.fallbackProductId, `${fallbackName} documents this. Capacity unknown`);
+  if (fallbackCoverage === 'documented') return describe('moved', pull.fallbackProductId, 'Documented. Capacity unknown');
   if (fallbackCoverage === 'unconfirmed') return describe('uncertain', pull.fallbackProductId, `Not confirmed for your ${fallbackName} plan`);
   return describe(...findStoppedState(pull.event, `${fallbackName} does not include this`));
 }

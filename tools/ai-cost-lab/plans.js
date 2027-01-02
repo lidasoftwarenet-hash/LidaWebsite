@@ -123,9 +123,9 @@ export const API_PROVIDERS = [
 ];
 
 export const API_CHANNELS = {
-  direct: { label: 'My own apps, scripts or agents', stages: ['automation'] },
-  interactive: { label: 'Claude Code or Codex with a key', stages: ['agent'] },
-  cloud: { label: 'Bedrock, Vertex AI or Foundry', stages: ['automation'] },
+  direct: { label: 'My own apps or scripts', stages: ['automation'] },
+  interactive: { label: 'Claude Code or Codex', stages: ['agent'] },
+  cloud: { label: 'Bedrock, Vertex or Foundry', stages: ['automation'] },
   unsure: { label: 'Not sure', stages: [] },
 };
 

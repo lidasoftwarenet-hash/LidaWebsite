@@ -1,19 +1,21 @@
 const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
-const LAYERS = ['cable-shadow', 'cable-body', 'cable-shine', 'cable-pulse'];
+const LAYERS = ['cable-shadow', 'cable-body', 'cable-pulse'];
 const MOVE_MILLISECONDS = 460;
 const FALL_MILLISECONDS = 1000;
 const SURGE_MILLISECONDS = 900;
 const SWING_DAMPING = 5.5;
 const SWING_SPEED = 11;
-const CABLE_SPACING = 9;
-const MINIMUM_THICKNESS = 4;
-const MAXIMUM_THICKNESS = 11;
-const SAG = 26;
+const LOOSE_STAGGER = 10;
+const MINIMUM_THICKNESS = 3;
+const MAXIMUM_THICKNESS = 9;
+const MAXIMUM_SAG = 16;
+const SAG_SHARE = 0.05;
 const LOOSE_REACH = 0.3;
-const LOOSE_DROP = 62;
+const LOOSE_DROP = 44;
 const BOARD_MARGIN = 20;
-const MINIMUM_GAP = 24;
-const PLUG_RADIUS = 6;
+const MINIMUM_GAP = 12;
+const PLUG_RADIUS = 4.5;
+const GATE_MARGIN = 14;
 const PULL_DISTANCE = 56;
 
 const drawnCables = new Map();
@@ -22,6 +24,9 @@ let pulledBy = null;
 
 const prefersStillness = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const findVisible = (board, selector) => [...board.querySelectorAll(selector)].find((element) => element.getClientRects().length > 0);
+
+const findCenter = (box, boardBox) => ({ x: box.left + box.width / 2 - boardBox.left, y: box.top + box.height / 2 - boardBox.top });
+const findSag = (start, end) => Math.min(MAXIMUM_SAG, (end.x - start.x) * SAG_SHARE);
 
 export function drawCables(board, stages, costShares) {
   const layer = board.querySelector('.cables');
@@ -34,8 +39,6 @@ export function drawCables(board, stages, costShares) {
 }
 
 function createTargets(board, boardBox, stages, costShares) {
-  const connectedCounts = new Map();
-  for (const { sourceId } of stages) connectedCounts.set(sourceId, (connectedCounts.get(sourceId) ?? 0) + 1);
   const usedOutlets = new Map();
   return stages.flatMap(({ stageId, status, sourceId, previousSourceId }) => {
     const cableSourceId = sourceId ?? previousSourceId;
@@ -46,9 +49,8 @@ function createTargets(board, boardBox, stages, costShares) {
     const socketBox = socket.getBoundingClientRect();
     const outletIndex = usedOutlets.get(cableSourceId) ?? 0;
     usedOutlets.set(cableSourceId, outletIndex + 1);
-    const offset = (outletIndex - ((connectedCounts.get(cableSourceId) ?? 1) - 1) / 2) * CABLE_SPACING;
-    const start = { x: outletBox.left + outletBox.width / 2 - boardBox.left, y: outletBox.top + outletBox.height / 2 - boardBox.top + offset };
-    const end = { x: socketBox.left + socketBox.width / 2 - boardBox.left, y: socketBox.top + socketBox.height / 2 - boardBox.top };
+    const start = findCenter(outletBox, boardBox);
+    const end = findCenter(socketBox, boardBox);
     if (end.x - start.x < MINIMUM_GAP) return [];
     const isLoose = sourceId === null;
     return [{ stageId, status, sourceId: cableSourceId, tool: outlet.dataset.tool, isApi: cableSourceId.startsWith('api:'), isLoose, start,
@@ -59,13 +61,14 @@ function createTargets(board, boardBox, stages, costShares) {
 
 function createPluggedPoints(start, end) {
   const bend = (end.x - start.x) * 0.5;
-  return [start.x, start.y, start.x + bend, start.y + SAG, end.x - bend, end.y + SAG, end.x, end.y];
+  const sag = findSag(start, end);
+  return [start.x, start.y, start.x + bend, start.y + sag, end.x - bend, end.y + sag, end.x, end.y];
 }
 
 function createLoosePoints(start, end, boardHeight, outletIndex) {
   const reach = (end.x - start.x) * (LOOSE_REACH + outletIndex * 0.07);
-  const bottom = Math.min(end.y + LOOSE_DROP + outletIndex * CABLE_SPACING, boardHeight - BOARD_MARGIN);
-  return [end.x - reach, bottom, end.x - reach, end.y + SAG / 2, end.x - reach * 0.6, end.y, end.x, end.y];
+  const bottom = Math.min(end.y + LOOSE_DROP + outletIndex * LOOSE_STAGGER, boardHeight - BOARD_MARGIN);
+  return [end.x - reach, bottom, end.x - reach, end.y + findSag(start, end), end.x - reach * 0.6, end.y, end.x, end.y];
 }
 
 function removeMissingCables(targets) {
@@ -163,31 +166,60 @@ function placeCable(cable, points) {
 
 export function traceSource(board, sourceId) {
   const isConnected = [...drawnCables.values()].some((cable) => cable.sourceId === sourceId && !cable.isLoose);
+  const tracedId = isConnected ? sourceId : null;
   board.classList.toggle('is-tracing', isConnected);
-  for (const { group } of drawnCables.values()) group.classList.toggle('is-traced', isConnected && group.dataset.source === sourceId);
+  for (const { group } of drawnCables.values()) group.classList.toggle('is-traced', group.dataset.source === tracedId);
+  for (const element of board.querySelectorAll('[data-trace]')) element.classList.toggle('is-linked', element.dataset.trace === tracedId);
 }
 
 export function previewConnections(board, button, stageIds) {
-  const layer = board.querySelector('.previews');
-  const boardBox = board.getBoundingClientRect();
-  const buttonBox = button.getBoundingClientRect();
-  layer.setAttribute('viewBox', `0 0 ${boardBox.width} ${boardBox.height}`);
-  const start = { x: buttonBox.right - boardBox.left, y: buttonBox.top + buttonBox.height / 2 - boardBox.top };
-  layer.dataset.tool = button.dataset.tool;
-  layer.replaceChildren(...stageIds.map((stageId) => {
-    const socketBox = findVisible(board, `[data-socket="${stageId}"]`).getBoundingClientRect();
-    const end = { x: socketBox.left + socketBox.width / 2 - boardBox.left, y: socketBox.top + socketBox.height / 2 - boardBox.top };
-    const [startX, startY, firstX, firstY, secondX, secondY, endX, endY] = createPluggedPoints(start, end);
-    const path = document.createElementNS(SVG_NAMESPACE, 'path');
-    path.setAttribute('d', `M${startX} ${startY}C${firstX} ${firstY} ${secondX} ${secondY} ${endX} ${endY}`);
-    return path;
-  }));
-  for (const stage of board.querySelectorAll('.stage')) stage.classList.toggle('is-previewed', stageIds.includes(stage.dataset.stage));
+  const neededIds = stageIds.filter((stageId) => findVisible(board, `[data-socket="${stageId}"]`));
+  drawPreviews(board, neededIds, button.dataset.tool, (end, laneBox, boardBox) => createPreviewShape(button.getBoundingClientRect(), laneBox, boardBox, end));
+  for (const stage of board.querySelectorAll('.stage')) stage.classList.toggle('is-previewed', neededIds.includes(stage.dataset.stage));
 }
 
 export function clearPreview(board) {
-  board.querySelector('.previews').replaceChildren();
   for (const stage of board.querySelectorAll('.stage.is-previewed')) stage.classList.remove('is-previewed');
+  if (!board.classList.contains('is-empty')) {
+    board.querySelector('.previews').replaceChildren();
+    return;
+  }
+  const stageIds = [...board.querySelectorAll('.stage[data-status="idle"]')].map(({ dataset }) => dataset.stage);
+  drawPreviews(board, stageIds, '', (end, laneBox, boardBox) => {
+    const start = { x: laneBox.left - boardBox.left, y: laneBox.top + laneBox.height / 2 - boardBox.top };
+    return createHorizontalShape(start, end);
+  });
+}
+
+function drawPreviews(board, stageIds, tool, createShape) {
+  const layer = board.querySelector('.previews');
+  const lane = findVisible(board, '.lane');
+  const boardBox = board.getBoundingClientRect();
+  layer.setAttribute('viewBox', `0 0 ${boardBox.width} ${boardBox.height}`);
+  layer.dataset.tool = tool;
+  layer.replaceChildren(...(lane ? stageIds : []).map((stageId) => {
+    const end = findCenter(findVisible(board, `[data-socket="${stageId}"]`).getBoundingClientRect(), boardBox);
+    const path = document.createElementNS(SVG_NAMESPACE, 'path');
+    path.setAttribute('d', createShape(end, lane.getBoundingClientRect(), boardBox));
+    return path;
+  }));
+}
+
+function createPreviewShape(buttonBox, laneBox, boardBox, end) {
+  const laneLeft = laneBox.left - boardBox.left;
+  if (buttonBox.top < laneBox.bottom) {
+    const y = buttonBox.top + buttonBox.height / 2 - boardBox.top;
+    return `M${buttonBox.right - boardBox.left} ${y}H${laneLeft}${createHorizontalShape({ x: laneLeft, y }, end).replace(/^M[^C]+/, '')}`;
+  }
+  const center = buttonBox.left + buttonBox.width / 2 - boardBox.left;
+  const gate = Math.min(laneLeft + laneBox.width / 2, Math.max(laneLeft + GATE_MARGIN, center));
+  const gateY = laneBox.bottom - boardBox.top + GATE_MARGIN / 2;
+  return `M${center} ${buttonBox.top - boardBox.top}V${gateY}H${gate}C${gate} ${end.y} ${gate} ${end.y} ${end.x} ${end.y}`;
+}
+
+function createHorizontalShape(start, end) {
+  const middle = (start.x + end.x) / 2;
+  return `M${start.x} ${start.y}C${middle} ${start.y} ${middle} ${end.y} ${end.x} ${end.y}`;
 }
 
 export function startCableDrag(sourceId, event) {

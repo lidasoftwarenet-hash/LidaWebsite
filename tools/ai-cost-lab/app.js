@@ -5,11 +5,12 @@ import { html, render } from './dom.js';
 import { formatMoney } from './format.js';
 import { icon } from './icons.js';
 import { modelDialog } from './lab-parts.js';
+import { isApiSource } from './marks.js';
 import { findEntryPlan, findProduct } from './plans.js';
-import { addApiProvider, addScenario, addSubscription, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource,
+import { addApiProvider, addScenario, addSubscription, assignSource, changeNeed, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource,
   saveState, startPull, updateApiSpending, updatePull, updateScenario, updateSubscription } from './state.js';
 import { advancedView } from './views-advanced.js';
-import { boardView, findCostShares, listBoardStages } from './views-board.js';
+import { boardView, findCostShares, listBoardStages, toKey } from './views-board.js';
 import { simpleResults } from './views-simple.js';
 import { findSliderValue, SESSION_PRESETS, TOKEN_PRESETS } from './workloads.js';
 
@@ -18,15 +19,20 @@ const announcement = document.getElementById('announcement');
 const drafts = new Map();
 const ARROW_STEPS = { ArrowLeft: -1, ArrowRight: 1 };
 const FIGURE_MILLISECONDS = 380;
+const NOTICE_MILLISECONDS = 6_000;
+const UNDO_MILLISECONDS = 12_000;
+const NOTICE_IN_USE_MILLISECONDS = 2_000;
 const THEMES = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' };
 const shownAmounts = new Map();
-const view = { agentChart: 'total', openModule: null, modelPicker: null };
+const finalTexts = new WeakMap();
+const view = { agentChart: 'total', openModule: null, modelPicker: null, tracedSource: null };
 let isClickSuppressed = false;
+let noticeTimer = null;
 
 const saved = openStorage();
 let state = saved.state;
 let isRemembered = saved.isRemembered;
-let notice = saved.problem ? { text: saved.problem, previousState: null } : null;
+let notice = null;
 
 function openStorage() {
   try {
@@ -41,12 +47,26 @@ function findToday() {
   return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((part) => String(part).padStart(2, '0')).join('-');
 }
 
-function update(nextState) {
+function update(nextState, text = null, previousState = null) {
   state = nextState;
-  if (isRemembered && !saveState(window.localStorage, state)) {
-    isRemembered = false;
-    notice = { text: 'This browser could not save your stack. It is still open here.', previousState: null };
+  const isSaved = !isRemembered || saveState(window.localStorage, state);
+  isRemembered &&= isSaved;
+  setNotice(isSaved ? text : 'This browser could not save your stack. It is still open here.', previousState);
+  show();
+}
+
+function setNotice(text, previousState = null) {
+  clearTimeout(noticeTimer);
+  notice = text ? { text, previousState } : null;
+  if (notice) noticeTimer = setTimeout(expireNotice, previousState ? UNDO_MILLISECONDS : NOTICE_MILLISECONDS);
+}
+
+function expireNotice() {
+  if (document.getElementById('notice').matches(':hover, :focus-within')) {
+    noticeTimer = setTimeout(expireNotice, NOTICE_IN_USE_MILLISECONDS);
+    return;
   }
+  setNotice(null);
   show();
 }
 
@@ -69,6 +89,7 @@ function connectBoard(date) {
   if (!board) return;
   clearPreview(board);
   drawCables(board, listBoardStages(state, date), findCostShares(state));
+  traceSource(board, view.tracedSource);
 }
 
 function animateFigures() {
@@ -78,17 +99,17 @@ function animateFigures() {
     const target = Number(figure.dataset.amount);
     const previous = shownAmounts.get(key);
     shownAmounts.set(key, target);
+    finalTexts.set(figure, figure.textContent);
     if (!isStill && previous !== undefined && previous !== target) countTo(figure, previous, target);
   }
 }
 
 function countTo(figure, from, target) {
-  const finalText = figure.textContent;
   const startedAt = performance.now();
   const step = (now) => {
     if (Number(figure.dataset.amount) !== target) return;
     const elapsed = Math.min(1, Math.max(0, now - startedAt) / FIGURE_MILLISECONDS);
-    figure.textContent = elapsed === 1 ? finalText : formatMoney(Math.round(from + (target - from) * (1 - (1 - elapsed) ** 3)));
+    figure.textContent = elapsed === 1 ? finalTexts.get(figure) : formatMoney(Math.round(from + (target - from) * (1 - (1 - elapsed) ** 3)));
     if (elapsed < 1) requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
@@ -116,6 +137,16 @@ const actions = {
   pull: (target) => openSimulation(startPull(state, target)),
   'try-cancel': (target) => openSimulation(updatePull(startPull(state, target), { event: 'cancelled' })),
   'plug-back': closeSimulation,
+  trace: (target) => {
+    view.tracedSource = view.tracedSource === target ? null : target;
+    show();
+  },
+  'fill-price': openPriceField,
+  need: (target) => {
+    update(changeNeed(state, target, true));
+    document.getElementById(`assign-${target}`).focus({ preventScroll: true });
+  },
+  skip: skipStage,
   sample: () => update(createSampleState(state)),
   clear: clearStack,
   lab: (target) => update({ ...state, activeLab: target }),
@@ -141,15 +172,28 @@ const actions = {
   'add-scenario': (target) => update(addScenario(state, target)),
   'remove-scenario': (target) => replaceState({ ...state, scenarios: state.scenarios.filter(({ id }) => String(id) !== target) }, 'Scenario deleted.'),
   undo: () => {
-    const { previousState } = notice;
-    notice = null;
-    update(previousState);
+    update(notice.previousState);
   },
   dismiss: () => {
-    notice = null;
+    setNotice(null);
     show();
   },
 };
+
+function skipStage(stageId) {
+  update(changeNeed(state, stageId, false));
+  document.getElementById(`need-${stageId}`).focus({ preventScroll: true });
+}
+
+function openPriceField(sourceId) {
+  const key = toKey(sourceId);
+  const fieldName = isApiSource(sourceId) ? key.replace('api-', 'amount-') : `price-${key}`;
+  if (!isApiSource(sourceId)) view.openModule = sourceId;
+  show();
+  document.getElementById(`editor-${key}`).open = true;
+  const fields = [document.getElementById(fieldName), document.getElementById(`compact-${fieldName}`)];
+  fields.find((field) => field.getClientRects().length > 0).focus();
+}
 
 function closeModels() {
   const { field } = view.modelPicker;
@@ -159,9 +203,8 @@ function closeModels() {
 }
 
 function replaceState(nextState, text) {
-  notice = { text, previousState: state };
   drafts.clear();
-  update(nextState);
+  update(nextState, text, state);
 }
 
 function clearStack() {
@@ -169,14 +212,15 @@ function clearStack() {
   const isDeleted = !isRemembered || deleteSavedState(window.localStorage);
   isRemembered = false;
   drafts.clear();
-  notice = { text: isDeleted ? 'Your stack is cleared.' : 'Your stack is cleared, but the browser did not delete the saved copy.', previousState };
-  update({ ...createState(), mode: state.mode, theme: state.theme });
+  Object.assign(view, { openModule: null, tracedSource: null });
+  update({ ...createState(), mode: state.mode, theme: state.theme }, isDeleted ? 'Your stack is cleared.' : 'Your stack is cleared, but the browser did not delete the saved copy.', previousState);
 }
 
 function openSimulation(nextState) {
-  const wasOpen = state.pull !== null;
+  view.tracedSource = null;
   update(nextState);
-  if (!wasOpen) document.getElementById('opening').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const opening = document.getElementById('opening');
+  if (opening.getBoundingClientRect().top < 0) opening.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   document.getElementById(`pull-${state.pull.productId}`).focus({ preventScroll: true });
   announceOutcome();
 }
@@ -212,7 +256,8 @@ const fields = {
   price: (priceOverride, target) => update(updateSubscription(state, target, { priceOverride })),
   'api-amount': (amount, target) => update(updateApiSpending(state, target, { amount })),
   'api-channel': (channel, target) => update(updateApiSpending(state, target, { channel })),
-  assign: (sourceId, target) => update({ ...state, assignments: { ...state.assignments, [target]: sourceId } }),
+  assign: (sourceId, target) => (sourceId === 'unneeded' ? skipStage(target) : update(assignSource(state, target, sourceId))),
+  needed: (isNeeded, target) => update(changeNeed(state, target, isNeeded)),
   essential: (isEssential, target) => update({ ...state, essentials: isEssential ? [...state.essentials, target] : state.essentials.filter((stageId) => stageId !== target) }),
   budget: (budget) => update({ ...state, budget }),
   'pull-event': (event) => changePull({ event }),
@@ -250,7 +295,7 @@ function changeRemembering(shouldRemember) {
     return;
   }
   isRemembered = !deleteSavedState(window.localStorage);
-  notice = { text: isRemembered ? 'The browser did not delete the saved copy.' : 'The saved copy is deleted. Your stack stays open in this tab.', previousState: null };
+  setNotice(isRemembered ? 'The browser did not delete the saved copy.' : 'The saved copy is deleted. Your stack stays open in this tab.');
   show();
 }
 
@@ -326,10 +371,10 @@ for (const type of ['pointerup', 'pointercancel']) {
   });
 }
 
-function showConnections({ target }) {
+function showConnections({ target, pointerType }) {
   const board = document.getElementById('board');
-  if (!board) return;
-  traceSource(board, target.closest('[data-trace]')?.dataset.trace ?? null);
+  if (!board || pointerType === 'touch') return;
+  traceSource(board, target.closest('[data-trace]')?.dataset.trace ?? view.tracedSource);
   const preview = target.closest('[data-preview]');
   if (preview) previewConnections(board, preview, findEntryPlan(findProduct(preview.dataset.preview)).documentedStages);
   else clearPreview(board);
@@ -358,4 +403,5 @@ application.addEventListener('keydown', (event) => {
 
 new ResizeObserver(() => connectBoard(findToday())).observe(application);
 
+setNotice(saved.problem);
 show();

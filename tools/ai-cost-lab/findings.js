@@ -1,6 +1,6 @@
-import { calculateCreditSaving, calculatePlanPrice, calculateStack, findEligibleApiSpend, findSourceCoverage } from './cost-engine.js';
+import { calculateCreditSaving, calculatePlanPrice, calculateStack, findEligibleApiSpend, findSourceCoverage, listNeededStages } from './cost-engine.js';
 import { formatMoney } from './format.js';
-import { findPlan, findProduct, isOtherPlan, STAGES } from './plans.js';
+import { findPlan, findProduct, isOtherPlan } from './plans.js';
 
 const DEVIN_CHATGPT_SOURCE = 'https://docs.devin.ai/admin/billing/chatgpt';
 const PAID_DEVIN_PLANS = new Set(['devin-pro', 'devin-max']);
@@ -66,13 +66,15 @@ function describeDevinConnection({ subscriptions }) {
 }
 
 export function reviewSubscriptions(stack) {
+  const neededStages = listNeededStages(stack);
   return stack.subscriptions.flatMap((subscription) => {
     const plan = findPlan(subscription.planId);
     const { amount } = calculatePlanPrice(subscription);
     if (subscription.payer !== 'me' || !amount || plan.documentedStages.length === 0) return [];
     const others = stack.subscriptions.filter(({ productId }) => productId !== subscription.productId);
     const coveringProducts = new Set();
-    const isFullyCovered = plan.documentedStages.every((stageId) => {
+    const usedStages = neededStages.filter(({ id }) => plan.documentedStages.includes(id));
+    const isFullyCovered = usedStages.every(({ id: stageId }) => {
       const covering = others.filter(({ productId }) => findSourceCoverage(stack, productId, stageId) === 'documented');
       covering.forEach(({ productId }) => coveringProducts.add(findProduct(productId).name));
       return covering.length > 0;
@@ -82,7 +84,7 @@ export function reviewSubscriptions(stack) {
     return [{
       productId: subscription.productId, name: `${findProduct(subscription.productId).name} ${plan.name}`, saving,
       isRarelyUsed: subscription.frequency === 'rarely', coveredBy: [...coveringProducts],
-      stageNames: STAGES.filter(({ id }) => plan.documentedStages.includes(id)).map(({ name }) => name.toLowerCase()),
+      stageNames: usedStages.map(({ name }) => name.toLowerCase()),
     }];
   }).sort((first, second) => Number(second.isRarelyUsed) - Number(first.isRarelyUsed) || second.saving - first.saving);
 }

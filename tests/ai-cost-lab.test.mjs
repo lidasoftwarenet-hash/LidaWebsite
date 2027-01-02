@@ -5,13 +5,13 @@ import { models } from '../tools/ai-selector/data.js';
 import { isPublicPath } from '../scripts/public-files.mjs';
 import { findCacheWriteRule } from '../tools/ai-cost-lab/cache-rules.js';
 import { applyScenario, calculateAgentRun, calculateAllowanceCost, calculateBreakEvenSessions, calculateCreditSaving, calculatePlanPrice, calculateSession,
-  calculateStack, calculateTokenCost, findAssignment, findModel, projectMonths } from '../tools/ai-cost-lab/cost-engine.js';
+  calculateStack, calculateTokenCost, canCompareScenario, findAssignment, findModel, listMissingPrices, listNeededStages, projectMonths } from '../tools/ai-cost-lab/cost-engine.js';
 import { findBenefits, reviewSubscriptions } from '../tools/ai-cost-lab/findings.js';
-import { formatMoney } from '../tools/ai-cost-lab/format.js';
+import { formatEstimate, formatMoney, formatPrice, formatTotal } from '../tools/ai-cost-lab/format.js';
 import { findNextPlan, findPlan, PRODUCTS } from '../tools/ai-cost-lab/plans.js';
 import { createSlider, findActivePreset, findSliderValue, SESSION_PRESETS, SLIDER_STEPS } from '../tools/ai-cost-lab/workloads.js';
 import { estimateBlockedWork, listResponses, simulatePull } from '../tools/ai-cost-lab/plug-simulator.js';
-import { addScenario, addSubscription, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource, sanitizeState, saveState,
+import { addApiProvider, addScenario, addSubscription, assignSource, changeNeed, createSampleState, createState, deleteSavedState, parseNumber, readSavedState, removeSource, sanitizeState, saveState,
   startPull, STORAGE_KEY, updateApiSpending, updatePull, updateSubscription } from '../tools/ai-cost-lab/state.js';
 
 const TODAY = '2027-01-02';
@@ -293,6 +293,55 @@ test('the plan catalog is complete and consistent', () => {
 
 test('money keeps small amounts visible', () => {
   assert.deepEqual([0, 0.8782, 20, 17.564, -80, 0.00001].map(formatMoney), ['$0', '$0.8782', '$20', '$17.56', '-$80', 'under $0.0001']);
+});
+
+test('new visitors get the dark theme and a chosen theme is kept', () => {
+  assert.equal(createState().theme, 'dark');
+  assert.equal(sanitizeState({ ...createState(), theme: 'light' }).theme, 'light');
+  assert.equal(sanitizeState({ ...createState(), theme: 'system' }).theme, 'system');
+  assert.equal(sanitizeState({ ...createState(), theme: 'neon' }).theme, 'dark');
+});
+
+test('a missing price is never shown as zero or as free', () => {
+  const unpriced = addApiProvider(createState(), 'OpenAI');
+  const stack = calculateStack(unpriced);
+  assert.deepEqual(listMissingPrices(unpriced), ['api:OpenAI']);
+  assert.equal(formatTotal(stack.monthly, stack.isLowerBound), 'Unknown');
+  assert.equal(formatTotal(190, true), '$190+');
+  assert.equal(formatTotal(190, false), '$190');
+  assert.equal(formatPrice(0), 'Free');
+  const free = calculateStack(updateSubscription(addSubscription(createState(), 'copilot'), 'copilot', { planId: 'copilot-free' }));
+  assert.equal(free.isLowerBound, false);
+  assert.equal(formatTotal(free.monthly, free.isLowerBound), '$0');
+});
+
+test('estimates use readable precision', () => {
+  assert.equal(formatEstimate(0.8782), '$0.88');
+  assert.equal(formatEstimate(0.0042), '$0.0042');
+  assert.equal(formatEstimate(1053.84), '$1,054');
+});
+
+test('work that is not needed is never reported as lost', () => {
+  const withoutPlanning = changeNeed(sample, 'chat', false);
+  assert.equal(listNeededStages(withoutPlanning).length, listNeededStages(sample).length - 1);
+  const simulation = pullClaude({}, withoutPlanning);
+  assert.equal(findStage(simulation, 'chat'), undefined);
+  assert.deepEqual(changeNeed(withoutPlanning, 'chat', true).unneededStages, []);
+  assert.ok(!sanitizeState(JSON.parse(JSON.stringify(withoutPlanning))).unneededStages.includes('unknown'));
+  assert.deepEqual(sanitizeState({ ...sample, unneededStages: ['chat', 'unknown'] }).unneededStages, ['chat']);
+});
+
+test('choosing a tool for unneeded work marks it as needed again', () => {
+  const restored = assignSource(changeNeed(sample, 'chat', false), 'chat', 'chatgpt');
+  assert.equal(findAssignment(restored, 'chat').sourceId, 'chatgpt');
+});
+
+test('scenarios are compared only when a missing price cannot change the result', () => {
+  const unpriced = addApiProvider(sample, 'OpenAI');
+  const doubled = addScenario(unpriced, 'doubleApi').scenarios[0];
+  assert.equal(canCompareScenario(unpriced, doubled), false);
+  assert.equal(canCompareScenario(sample, addScenario(sample, 'doubleApi').scenarios[0]), true);
+  assert.equal(canCompareScenario(unpriced, addScenario(unpriced).scenarios[0]), true);
 });
 
 test('the prototype is not published, linked, tracked or connected', async () => {

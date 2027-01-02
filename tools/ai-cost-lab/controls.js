@@ -13,17 +13,19 @@ export function segmentedControl({ id, legend, options, selected, isLegendHidden
   </fieldset>`;
 }
 
+const selectOption = ({ value, label }, selected) => html`<option value="${value}"${value === selected ? html` selected` : null}>${label}</option>`;
+
 export function selectField({ id, field, target, label, options, selected, isLabelHidden = false }) {
   return html`<div class="field" id="${id}-field">
     <label for="${id}" class="${isLabelHidden ? 'visually-hidden' : ''}">${label}</label>
-    <span class="select"><select id="${id}" data-field="${field}"${joinAttribute('data-target', target)}>${options.map((option) => html`<option value="${option.value}"${option.value === selected ? html` selected` : null}>${option.label}</option>`)}</select>${icon('choose')}</span>
+    <span class="select"><select id="${id}" data-field="${field}"${joinAttribute('data-target', target)}>${options.map((option) => (option.group ? html`<optgroup label="${option.group}">${option.options.map((member) => selectOption(member, selected))}</optgroup>` : selectOption(option, selected)))}</select>${icon('choose')}</span>
   </div>`;
 }
 
-export function numberField({ id, field, target, label, value, limit, draft, prefix, suffix, hint, placeholder, slider }) {
+export function numberField({ id, field, target, label, value, limit, draft, prefix, suffix, hint, placeholder, slider, isRow = false }) {
   const problem = draft?.problem;
   const describedBy = [problem ? `${id}-problem` : null, hint ? `${id}-hint` : null].filter(Boolean).join(' ');
-  return html`<div class="field${slider ? ' has-slider' : ''}" id="${id}-field">
+  return html`<div class="field${slider || isRow ? ' is-row' : ''}" id="${id}-field">
     <label for="${id}">${label}</label>
     <div class="number${problem ? ' has-problem' : ''}">${prefix ? html`<span aria-hidden="true">${prefix}</span>` : null}<input
       type="text" inputmode="${limit === 'priceChange' ? 'text' : 'decimal'}" autocomplete="off" id="${id}" data-field="${field}" data-limit="${limit}"${joinAttribute('data-target', target)}${joinAttribute('placeholder', placeholder)}${joinAttribute('aria-describedby', describedBy)}${problem ? html` aria-invalid="true"` : null}

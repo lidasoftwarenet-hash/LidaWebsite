@@ -12,7 +12,7 @@ Open http://127.0.0.1:5600/tools/ai-cost-lab. Add `--port=5700` to use another p
 
 ## A three-minute review
 
-1. Point at any tool to preview its cables, then choose **Plug in a sample**. The patch bay connects three plans and one API bill to five kinds of work.
+1. Untick any work you do not need, and point at a tool to preview its cables. Then choose **Plug in a sample**. The patch bay connects three plans and one API bill to five kinds of work.
 2. Under **Money already in your plans**, turn on **I have claimed this credit**. The total falls from $210 to $130. Turn it off again.
 3. Drag the Claude plug out, or press **Pull**, and try each simulation:
 
@@ -43,7 +43,12 @@ Screenshots are in `tests/screenshots/ai-cost-lab/`.
 | A compact patch bay on phones, with plan settings below it | The cables are the idea of the product, so phones keep them |
 | Planned labs are not shown | They do nothing yet, so they only distracted |
 | Neutral interface colors | The cables and the four lab colors carry the meaning. Green is used only for savings and covered work |
-| The bay stays dark in the light theme | Cables stand out on it, and it makes the board look like equipment rather than another dashboard |
+| One surface for the board, with a faint dot grid only where cables run | The earlier black panel looked like an empty or disabled screen. The connection area now follows the theme |
+| Dark theme for every new visitor | Light and System stay one click away. A choice lasts for the visit, and across visits only with **Remember on this device** |
+| People say which work they need | Work they do not do is left out of the coverage figure and is never called missing |
+| A missing price shows as Unknown, or as a minimum such as $190+ | A plain $0 would look free. Free plans say Free in the statement |
+| Warnings appear only where something stopped | A dashed outline on the unplugged tool and a light tint on stopped work, instead of red frames around the board |
+| Notices close after 6 seconds, or 12 with Undo | They wait while someone points at them, and disappear when the mode changes |
 | Cable thickness follows cost | The most expensive tool is visible before reading a number |
 | A slider beside every main number | Sliders invite exploration. The number field still accepts exact values, including values beyond the slider |
 | Official artwork for GitHub Copilot, Google Antigravity and Zed only | See Provider logos |
@@ -65,10 +70,11 @@ Official links open the provider's site without a referrer.
 
 ## Checks made on 2 January 2027
 
-- 36 calculation, state and isolation tests: `node --test tests/ai-cost-lab.test.mjs`. They include the Phase 1 reference cases R1 to R8 and R11 to R13. R9 and R10 belong to Team Lab.
-- axe-core with WCAG 2.2 A and AA rules and best practices: ten screens in both themes, no violations.
-- Ten widths from 320 to 1920 pixels on eleven screens, including very large amounts: no horizontal overflow, no text under 13 pixels and no button, menu or text field under 24 pixels.
+- 42 calculation, state and isolation tests: `node --test tests/ai-cost-lab.test.mjs`. They include the Phase 1 reference cases R1 to R8 and R11 to R13. R9 and R10 belong to Team Lab.
+- axe-core with WCAG 2.2 A and AA rules and best practices: seventeen screens in both themes, no violations.
+- Ten widths from 320 to 1920 pixels on seventeen screens, including one tool, no needed work, only free or unpriced tools, eleven sources and very large amounts: no horizontal overflow, no text under 13 pixels and no button, menu or text field under 24 pixels.
 - Keyboard use, sliders, the model dialog, dragging a plug, focus return, announcements, touch and reduced motion in Chromium. Main flow in Firefox and WebKit.
+- Dark by default on a light device, theme choice, unknown totals, needed work, notices that expire, highlighting by touch, cables staying off the cards, menu labels that fit from 320 to 1440 pixels, and a board that stays in place between simulations.
 - Network, storage and address checks.
 
 Not done: tests with a real screen reader, physical phones, or people outside the project.
@@ -102,15 +108,29 @@ Artwork is stored in `marks.js`, so a logo can replace a monogram after permissi
 | Model menu with cut-off names | Searchable dialog with full names and prices |
 | Session and monthly cost apart | Session, month and year side by side |
 
+## Changed in the final polish
+
+| Before | Now |
+| --- | --- |
+| Theme followed the device | Dark navy for new visitors, with Light and System |
+| A black perforated panel, also in the light theme | A board on the page surface with a faint dot grid behind the cables |
+| Tall, mostly empty board with one or two tools | Work rows take one line, and the tools to add move under your own |
+| Cables ended inside cards and crossed controls | Cables run only between connection points on the card edges. Previews pass behind other tools |
+| Unknown prices counted as $0 | Unknown, or a minimum with a link that opens the missing price |
+| Unused work counted as missing | Left out once it is marked as not needed |
+| A star with no explanation | A sentence below the list, and the word Essential during a simulation |
+| Highlighting by pointer only | Select a tool name, by touch, mouse or keyboard |
+| Notices stayed until closed | Small, in the corner, and temporary |
+| $0.8782 a session | $0.88, with exact rates in the tables |
+
 ## Remaining UX weaknesses
 
 1. Six of nine tools still show monograms, so recognition is weaker than with logos.
-2. On phones the cable bay is narrow and the full page is long. Plan settings sit below the board.
+2. On phones with many tools the page is long, and cables from the lower tools run a long way up.
 3. Claude and the Anthropic API share a color. Only the dashed line and the icon separate them.
-4. Crossing cables become harder to follow with more than about five tools. Pointing at a tool highlights its cables, but touch has no equivalent.
-5. The Agent Lab estimate shows four decimals, which looks more precise than an estimate is.
-6. On a laptop, choosing an answer that needs a second menu moves the board down by one row.
-7. "Work covered" and the star for essential work have not been tested with people outside the project.
+4. With eight or more tools, the list of work ends well above the list of tools.
+5. Between 941 and 1240 pixels the short hint above the cables is hidden to save space.
+6. The words "needed" and "essential" have not been tested with people outside the project.
 
 ## Deferred
 

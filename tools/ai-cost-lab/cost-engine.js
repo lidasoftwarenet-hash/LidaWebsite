@@ -1,7 +1,7 @@
 import { models } from '../ai-selector/data.js';
 import { active, quote } from '../ai-selector/engine.js';
 import { findCacheWriteRule } from './cache-rules.js';
-import { API_CHANNELS, CATALOG_VERIFIED, findPlan, findPlanCoverage, findProduct } from './plans.js';
+import { API_CHANNELS, CATALOG_VERIFIED, findPlan, findPlanCoverage, findProduct, STAGES } from './plans.js';
 
 export const MONTHS_PER_YEAR = 12;
 const TOKENS_PER_MILLION = 1_000_000;
@@ -10,6 +10,7 @@ const FREQUENCY_ORDER = { daily: 0, weekly: 1, unsure: 2, rarely: 3 };
 
 export const pricedModels = models.filter((model) => active(model) && model.input !== null && model.output !== null);
 export const findModel = (modelId) => pricedModels.find(({ id }) => id === modelId) ?? null;
+export const listNeededStages = ({ unneededStages }) => STAGES.filter(({ id }) => !unneededStages.includes(id));
 export const createApiSourceId = (provider) => `api:${provider}`;
 
 export function calculatePlanPrice(subscription, priceMultiplier = 1) {
@@ -60,6 +61,19 @@ export function calculateStack({ subscriptions, apiSpending, priceMultiplier = 1
     lines, unknownCount, monthly: sumKnown(personalLines), isLowerBound: unknownCount > 0,
     employerMonthly: sumKnown(lines.filter(({ payer }) => payer === 'employer')),
   };
+}
+
+export function listMissingPrices(stack) {
+  return calculateStack(stack).lines.filter(({ payer, amount }) => payer === 'me' && amount === null).map(({ id }) => id);
+}
+
+export function canCompareScenario(stack, scenario) {
+  const missingToday = listMissingPrices(stack);
+  const missingLater = new Set(listMissingPrices(applyScenario(stack, scenario)));
+  const isSameSet = missingToday.length === missingLater.size && missingToday.every((sourceId) => missingLater.has(sourceId));
+  const hasMissingApi = missingToday.some((sourceId) => sourceId.startsWith(createApiSourceId('')));
+  const hasMissingPlan = missingToday.some((sourceId) => !sourceId.startsWith(createApiSourceId('')));
+  return isSameSet && !(hasMissingApi && scenario.apiMultiplier !== 1) && !(hasMissingPlan && scenario.priceChangePercent !== 0);
 }
 
 export function findSourceCoverage({ subscriptions, apiSpending }, sourceId, stageId) {

@@ -44,8 +44,8 @@ export function parseNumber(text, limitName) {
 
 export function createState() {
   return {
-    schemaVersion: SCHEMA_VERSION, mode: 'simple', theme: 'system', isSample: false,
-    subscriptions: [], apiSpending: [], assignments: {}, essentials: [], budget: null, pull: null, activeLab: 'agent',
+    schemaVersion: SCHEMA_VERSION, mode: 'simple', theme: 'dark', isSample: false,
+    subscriptions: [], apiSpending: [], assignments: {}, unneededStages: [], essentials: [], budget: null, pull: null, activeLab: 'agent',
     token: { modelId: DEFAULT_MODEL, inputTokens: 20_000, cachedTokens: 0, outputTokens: 1_000, requests: 100 },
     session: { modelId: DEFAULT_MODEL, startTokens: 20_000, growthTokens: 2_000, outputTokens: 500, calls: 50, cacheMissEvery: 0, isCached: true,
       retryPercent: 0, subagents: 0, subagentCalls: 20, sessionsPerMonth: 100 },
@@ -100,6 +100,15 @@ export function addApiProvider(state, provider) {
 
 export function updateApiSpending(state, provider, changes) {
   return { ...state, apiSpending: state.apiSpending.map((entry) => (entry.provider === provider ? { ...entry, ...changes } : entry)) };
+}
+
+export function changeNeed(state, stageId, isNeeded) {
+  const otherStages = state.unneededStages.filter((unneededId) => unneededId !== stageId);
+  return { ...state, unneededStages: isNeeded ? otherStages : [...otherStages, stageId] };
+}
+
+export function assignSource(state, stageId, sourceId) {
+  return { ...state, assignments: { ...state.assignments, [stageId]: sourceId } };
 }
 
 export function startPull(state, productId) {
@@ -164,6 +173,8 @@ const chooseKey = (value, choices, fallback) => (typeof value === 'string' && Ob
 const chooseItem = (value, choices, fallback) => (choices.includes(value) ? value : fallback);
 const removeDuplicates = (items, property) => items.filter((item, index) => items.findIndex((other) => other[property] === item[property]) === index);
 
+const readStageIds = (values) => STAGES.map(({ id }) => id).filter((id) => asArray(values).includes(id));
+
 function readNumber(value, limitName, fallback) {
   if (value === null && NUMBER_LIMITS[limitName].isOptional) return null;
   if (typeof value !== 'number') return fallback;
@@ -218,10 +229,10 @@ export function sanitizeState(source) {
     .filter(([stageId, sourceId]) => STAGES.some(({ id }) => id === stageId) && typeof sourceId === 'string'));
   return reconcile({
     ...defaults,
-    mode: chooseItem(source.mode, ['simple', 'advanced'], 'simple'), theme: chooseItem(source.theme, THEMES, 'system'), isSample: source.isSample === true,
+    mode: chooseItem(source.mode, ['simple', 'advanced'], 'simple'), theme: chooseItem(source.theme, THEMES, 'dark'), isSample: source.isSample === true,
     subscriptions: removeDuplicates(asArray(source.subscriptions).flatMap(readSubscription), 'productId'),
     apiSpending: removeDuplicates(asArray(source.apiSpending).flatMap(readApiEntry), 'provider'),
-    assignments, essentials: STAGES.map(({ id }) => id).filter((id) => asArray(source.essentials).includes(id)),
+    assignments, unneededStages: readStageIds(source.unneededStages), essentials: readStageIds(source.essentials),
     budget: readNumber(source.budget, 'price', null), pull: readPull(source.pull), activeLab: chooseItem(source.activeLab, LAB_IDS, 'agent'),
     token: { modelId: readModel(source.token), ...readFields(source.token, defaults.token,
       { inputTokens: 'tokens', cachedTokens: 'tokens', outputTokens: 'tokens', requests: 'requests' }) },

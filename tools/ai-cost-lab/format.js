@@ -1,4 +1,8 @@
 const SMALL_AMOUNT = 1;
+const PRECISE_LIMIT = 0.1;
+const CENTS_LIMIT = 1_000;
+const COMPACT_AXIS_LIMIT = 10_000;
+const COMPACT_LIMIT = 1_000_000;
 const LOCALE = 'en-US';
 
 export function formatMoney(amount) {
@@ -10,6 +14,26 @@ export function formatMoney(amount) {
   const digits = isWhole ? 0 : 2;
   return `${sign}$${size.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
 }
+
+export function formatEstimate(amount) {
+  const size = Math.abs(amount);
+  if (size < PRECISE_LIMIT && size >= 0.0001) return `${amount < 0 ? '-' : ''}$${size.toLocaleString(LOCALE, { maximumSignificantDigits: 2 })}`;
+  if (size >= COMPACT_LIMIT) return formatCompact(amount);
+  if (size < 0.0001) return formatMoney(amount);
+  const digits = size >= CENTS_LIMIT ? 0 : 2;
+  return `${amount < 0 ? '-' : ''}$${size.toLocaleString(LOCALE, { minimumFractionDigits: digits, maximumFractionDigits: digits })}`;
+}
+
+const formatCompact = (amount) => amount.toLocaleString(LOCALE, { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 2 });
+
+export const formatAxis = (amount) => (amount >= COMPACT_AXIS_LIMIT ? formatCompact(amount) : formatMoney(amount));
+
+export function formatTotal(amount, isLowerBound) {
+  if (!isLowerBound) return formatMoney(amount);
+  return amount > 0 ? `${formatMoney(amount)}+` : 'Unknown';
+}
+
+export const formatPrice = (amount) => (amount === 0 ? 'Free' : formatMoney(amount));
 
 export const formatNumber = (value) => value.toLocaleString(LOCALE);
 

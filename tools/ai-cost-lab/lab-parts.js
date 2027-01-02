@@ -13,7 +13,7 @@ export function labHeader(iconName, title, text) {
 
 export function labNumber(drafts, field, target, label, value, limit, { id = `${field}-${target}`, hasSlider = true, unit = '', ...details } = {}) {
   const slider = hasSlider ? createSlider(target, value, `${formatNumber(value)} ${unit}`.trim()) : null;
-  return numberField({ id, field, target, label, value, limit, draft: drafts.get(id), slider, ...details });
+  return numberField({ id, field, target, label, value, limit, draft: drafts.get(id), slider, isRow: true, ...details });
 }
 
 export function presetPicker(field, presets, activePreset) {
@@ -42,11 +42,11 @@ export function modelDialog({ field, search }, selectedModelId) {
 export const problemMessage = (problem) => html`<div class="unavailable"><h2>No price for this combination</h2><p>${problem}</p></div>`;
 
 export function announcedChanges(model, date) {
-  return findAnnouncedChanges(model, date).map(({ from, description }) => html`<p class="announced"><strong>Changes on ${formatDate(from)}:</strong> ${description}. Not used in this result.</p>`);
+  return findAnnouncedChanges(model, date).map(({ from, description }) => html`<p class="announced"><strong>Changes on ${formatDate(from)}:</strong> ${description}. This result uses today's price.</p>`);
 }
 
-export function explanation(id, paragraphs) {
-  return html`<details class="explanation" id="${id}"><summary>How we calculate this</summary><div>${paragraphs.filter(Boolean).map((paragraph) => html`<p>${paragraph}</p>`)}</div></details>`;
+export function explanation(id, summary, entries) {
+  return html`<section class="explanation" id="${id}"><p>${summary}</p><details id="${id}-details"><summary>How we calculate this</summary><dl>${entries.filter(({ text }) => text).map(({ term, text }) => html`<div><dt>${term}</dt><dd>${text}</dd></div>`)}</dl></details></section>`;
 }
 
 export function priceOrigin(model) {
