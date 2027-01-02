@@ -1,0 +1,5 @@
+﻿Type,Provider,Tool,Subscription plan,Billing period,Monthly cost before credits,Applied credits a month,Net monthly cost to you,Net yearly cost to you,Price status,Paid by,Self-reported usage,Workflow assignment,API use,Official source,Currency,Basis,Plan prices verified on,Data
+Subscription,Anthropic,Claude,Max,Monthly,100,0,100,1200,List price,Me,Use daily,"Planning chat; Agent coding",,https://claude.com/pricing,USD,Current expenses,2027-01-02,Demonstration data
+Subscription,OpenAI,ChatGPT,Plus,Monthly,20,0,20,240,List price,Me,Use weekly,,,https://learn.chatgpt.com/docs/pricing,USD,Current expenses,2027-01-02,Demonstration data
+Subscription,GitHub,GitHub Copilot,Pro,Monthly,10,0,10,120,List price,Me,Use daily,"Code completion; Pull request review",,https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing,USD,Current expenses,2027-01-02,Demonstration data
+API spending,Anthropic,Anthropic API,,By usage,80,0,80,960,Entered by you,Me,,Automation,My own apps or scripts,,USD,Current expenses,2027-01-02,Demonstration data

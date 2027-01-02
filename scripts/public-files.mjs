@@ -1,6 +1,7 @@
 // Development files that must never be part of the published site.
 export const excludedRootEntries = new Set([
   '.git',
+  '.github',
   '.gitignore',
   '.claude',
   '.idea',

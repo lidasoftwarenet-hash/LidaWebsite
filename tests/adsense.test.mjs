@@ -28,7 +28,7 @@ test('production advertising switches stay off with configured category slots', 
 test('all reviewed positions resolve to their production category slots', () => {
   const expected = {
     LIDA_HOME: { slot: '1503215827', positions: 1 },
-    LIDA_ARTICLES: { slot: '3732337075', positions: 22 },
+    LIDA_ARTICLES: { slot: '3732337075', positions: 23 },
     LIDA_TUTORIALS: { slot: '4650812862', positions: 5 },
     LIDA_DEV_TOOLS: { slot: '8294398614', positions: 2 },
     LIDA_DASHBOARDS: { slot: '3550794669', positions: 2 },
@@ -36,7 +36,7 @@ test('all reviewed positions resolve to their production category slots', () => 
   };
   assert.deepEqual(categorySlotIds,
     Object.fromEntries(Object.entries(expected).map(([category, { slot }]) => [category, slot])));
-  assert.equal(Object.keys(adPages).length, 30);
+  assert.equal(Object.keys(adPages).length, 31);
 
   const counts = {};
   for (const [route, page] of Object.entries(adPages)) {
@@ -122,6 +122,18 @@ test('AI Dev Radar pages have one placement each, in static text after the dashb
   }
 });
 
+test('AI Cost Lab has one placement in its article and none in the private workspace', () => {
+  const route = '/usecase-ai-cost-lab';
+  const page = adPages[route];
+  assert.equal(page.category, 'LIDA_ARTICLES');
+  assert.equal(page.placements.length, 1);
+  const html = readFileSync(new URL('../' + page.file, import.meta.url), 'utf8');
+  assert.equal(html.split(`>${page.placements[0].before}</h2>`).length, 2);
+  assert.equal(Object.hasOwn(adPages, '/tools/ai-cost-lab'), false);
+  assert.deepEqual(eligiblePlacements(new URL(ADS_ORIGIN + '/tools/ai-cost-lab')), []);
+  assert.equal(hasSafeAdReferrer(ADS_ORIGIN + '/tools/ai-cost-lab'), false);
+});
+
 test('allowlist and inventory cover exact, unique reviewed files', () => {
   const inventory = readFileSync(new URL('../ADSENSE_PLACEMENT_INVENTORY.md', import.meta.url), 'utf8');
   const ids = new Set();
@@ -135,7 +147,7 @@ test('allowlist and inventory cover exact, unique reviewed files', () => {
       ids.add(placement.id);
     }
   }
-  assert.equal(ids.size, 33);
+  assert.equal(ids.size, 34);
   for (const url of ['https://lidasoftware.online/', ADS_ORIGIN + '/?secret=1', ADS_ORIGIN + '/#private',
     ADS_ORIGIN + '/?utm_source=newsletter', ADS_ORIGIN + '/#projects',
     ADS_ORIGIN + '/parents', ADS_ORIGIN + '/it-academy/profile', ADS_ORIGIN + '/engineering?']) {

@@ -16,6 +16,23 @@
     "verificationStatus": "needs-review"
   },
   {
+    "id": "ai-cost-lab",
+    "category": "AI & Coding Assistants",
+    "name": "LiDa AI Cost Lab",
+    "description": "Add up AI coding subscriptions and API costs, find included credits, and simulate a tool reaching its limit, going offline or being cancelled.",
+    "useCase": "Plan an AI coding budget, compare alternative stacks, and estimate agent session and token costs. Runs in your browser.",
+    "url": "../../tools/ai-cost-lab/index.html",
+    "tags": [
+      "ai",
+      "pricing",
+      "budget",
+      "subscriptions",
+      "tokens"
+    ],
+    "pricing": "Free",
+    "verificationStatus": "needs-review"
+  },
+  {
     "id": "ai-dev-radar",
     "category": "AI & Coding Assistants",
     "name": "AI Dev Radar",

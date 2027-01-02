@@ -1,13 +1,13 @@
 # LiDa Software AdSense placement inventory
 
-Reviewed from the production base and Vercel routing on 1 January 2027. Eligibility is LiDa's editorial and implementation decision. Google site approval and a final policy and privacy review are required before serving ads.
+Reviewed from the production base and Vercel routing on 2 January 2027. Eligibility is LiDa's editorial and implementation decision. Google site approval and a final policy and privacy review are required before serving ads.
 
 ## Scope and totals
 
-- 101 tracked HTML documents. The static publishing rules serve 95, and Vercel separately builds one protected IT Academy shell. Five source documents are redirects, tests or developer previews excluded from output.
-- 74 sitemap URLs. The inventory also covers unlisted static pages, application route patterns, routing aliases, API endpoints, private areas and 404 behavior.
-- 26 application surfaces within those documents and route families. Counted separately from page totals, these are the 21 standalone tools, catalogs and dashboards in the application subset below, the AI Learning Dashboard, two interview study apps, HEN NEWS and IT Academy. The three tutorial simulators prepared for ads are part of their tutorial documents. Product and extension landing pages are counted as documents.
-- 30 eligible pages with 33 prepared responsive display positions. The other 66 deployed HTML documents or app shells are excluded or on hold. The five unpublished documents have no inventory.
+- 103 tracked HTML documents. The static publishing rules serve 97, and Vercel separately builds one protected IT Academy shell. Five source documents are redirects, tests or developer previews excluded from output.
+- 76 sitemap URLs. The inventory also covers unlisted static pages, application route patterns, routing aliases, API endpoints, private areas and 404 behavior.
+- 27 application surfaces within those documents and route families. Counted separately from page totals, these are the 22 standalone tools, catalogs and dashboards in the application subset below, the AI Learning Dashboard, two interview study apps, HEN NEWS and IT Academy. The three tutorial simulators prepared for ads are part of their tutorial documents. Product and extension landing pages are counted as documents.
+- 31 eligible pages with 34 prepared responsive display positions. The other 67 deployed HTML documents or app shells are excluded or on hold. The five unpublished documents have no inventory.
 - Current analytics evidence includes the Render visitor-ID and page/referrer endpoint, Google Analytics tags, and Cloudflare Web Analytics rewrites. No authenticated GA, Render, Cloudflare or Search Console counts or export were available here, so no traffic ranking or revenue forecast was inferred. Use verified landing-page data to sequence a future rollout.
 
 ## Responsive ad unit recommendations
@@ -15,7 +15,7 @@ Reviewed from the production base and Vercel routing on 1 January 2027. Eligibil
 | Category | Pages | Positions | Suggested grouping |
 | --- | ---: | ---: | --- |
 | LIDA_HOME | 1 | 1 | Homepage only |
-| LIDA_ARTICLES | 21 | 22 | Original technical articles and substantive product documentation |
+| LIDA_ARTICLES | 22 | 23 | Original technical articles and substantive product documentation |
 | LIDA_TUTORIALS | 3 | 5 | Original long-form tutorial pages |
 | LIDA_DEV_TOOLS | 2 | 2 | Controlled stack picker and curated toolbox |
 | LIDA_DASHBOARDS | 2 | 2 | Public AI API Status and AI Dev Radar methodology areas |
@@ -74,6 +74,7 @@ All prepared placements are in-flow banners. No examined page has an existing de
 | [AI Hallucination Spotter for Generated Code · LiDa Software](https://www.lidasoftware.online/tools/ai-hallucination-spotter/ai-hallucination-spotter) · Sitemap | Tool workspace | Analyze pasted code for heuristic findings | **Excluded · 0**. | Pasted code may be proprietary. Use the independent worked-example article. |
 | [AI Model Selector: Compare LLM Costs and Specs · LiDa Software](https://www.lidasoftware.online/tools/ai-selector) · Sitemap | Tool workspace | Model catalog, estimated API costs and prompt/code tokenizer | **Excluded · 0**. | Arbitrary prompts and code can contain private data. Use the cost-methodology article. |
 | [AI API Status: Is OpenAI, Claude or Gemini Down? · LiDa Software](https://www.lidasoftware.online/tools/ai-status) · Sitemap | Public dashboard | Status, history, indicative speed and methodology for provider feeds | **Eligible · 1**. Before “How fresh is the data?”. | Original aggregation of public operational data with documented interpretation. Place within explanatory copy below the dashboard and sharing controls. |
+| [LiDa AI Cost Lab: AI Coding Subscription and API Costs · LiDa Software](https://www.lidasoftware.online/tools/ai-cost-lab) · Sitemap | Tool workspace | Personal subscription, API cost, team and time-value calculations | **Excluded · 0**. | The visitor enters financial information. Third-party code on this page could read it, so the page policy blocks it. Use the public article. |
 | [AI Dev Radar: Should You Update Your AI Coding Tool? · LiDa Software](https://www.lidasoftware.online/tools/ai-dev-radar) · Sitemap | Public dashboard | Releases, public problem reports, version comparison and methodology for AI coding tools | **Eligible · 1**. Before “How is version health decided?”. | Place within explanatory copy below the dashboard, filters and release history. The chosen tools and installed versions stay in local storage and are never passed to ads. Recheck that the dashboard has live data before activation. |
 | [AI Code Diff Viewer · LiDa Software](https://www.lidasoftware.online/tools/aiCodeDiff/the-code-diff-viewer) · Sitemap | Tool workspace | Compare source revisions and export analysis | **Excluded · 0**. | Pasted files can contain private source. Use the separate diff article. |
 | [Architecture Compatibility Tool · LiDa Software](https://www.lidasoftware.online/tools/architecture-compatibility-tool/architecture-compatibility) · Sitemap | Interactive tool | Preset and controlled stack choices, compatibility rules, findings and examples | **Eligible · 1**. Before “Example”. | Public, controlled choices. Suppress on share URLs with query or hash. Place within the bottom explanation after the workspace. |
@@ -102,6 +103,7 @@ All prepared placements are in-flow banners. No examined page has an existing de
 | [LLM Guardrails & Prompt Injection Guide · LiDa Software](https://www.lidasoftware.online/tutorials/prompt/guardrails) · Sitemap | Sensitive simulator tutorial | Security theory and firewall demonstrations accepting arbitrary prompt text | **Excluded · 0**. | Do not put a third-party script in the free-text simulator document. A separately published read-only guide is eligible for review. |
 | [Understanding RAG: Retrieval-Augmented Generation · LiDa Software](https://www.lidasoftware.online/tutorials/rag) · Sitemap | Simulator tutorial | Original RAG lesson with sample corpus, controlled settings, failure analysis and exercises | **Eligible · 2**. Before the RAG settings lesson and Before glossary. | Two positions after the sandbox in the explanatory lessons. Keep ads outside settings, results and copyable demo controls. |
 | [How to Review AI Code Changes with a Diff Viewer · LiDa Software](https://www.lidasoftware.online/usecase-ai-code-diff) · Sitemap | Technical article | Diff workflows, statistics, file formats and use cases | **Eligible · 1**. Before “Use Cases”. | Public explanation. The actual code editor remains ad-free. |
+| [What an AI Coding Stack Really Costs · LiDa Software](https://www.lidasoftware.online/usecase-ai-cost-lab) · Sitemap | Technical article | Subscription, token, caching, agent and limit costs with worked examples | **Eligible · 1**. Before “What the numbers cannot tell you”. | Public guide with sample numbers only. Keep the placement away from both launch actions. Before activation, decide how to protect plans that visitors chose to save in site storage, as described in the AI Cost Lab Phase 5 report. |
 | [When to Update an AI Coding Tool · LiDa Software](https://www.lidasoftware.online/usecase-ai-dev-radar) · Sitemap | Technical article | Release age, replaced versions, regression reports and data limits | **Eligible · 1**. Before “What the data cannot tell you”. | Public guide. Keep the placement away from both dashboard launch actions. |
 | [How to Catch Errors in AI-Generated Code · LiDa Software](https://www.lidasoftware.online/usecase-ai-hallucination-spotter) · Sitemap | Technical article | Worked Python and JavaScript examples and limitations | **Eligible · 1**. Before “Real Example: JavaScript Hallucination”. | Public example code, no workspace or user source data. |
 | [How to Choose an LLM with AI Model Selector · LiDa Software](https://www.lidasoftware.online/usecase-ai-model-selector) · Sitemap | Technical article | Model catalog coverage, token-cost methodology and worked calculation | **Eligible · 1**. Before “How the Estimate Works”. | Public methodology and limitations. Check stale pricing and catalog claims periodically. |
@@ -134,7 +136,7 @@ All prepared placements are in-flow banners. No examined page has an existing de
 
 ## Application surfaces, runtime routes and boundaries
 
-The 21 standalone application entries counted here are AI Hallucination Spotter, AI Model Selector, AI API Status, AI Dev Radar, AI Code Diff Viewer, Architecture Compatibility, DockerLens, Environment Variable Validator, Git Cheat Sheet, System Graph App, Jenkins Pipeline Visualizer, JSON Formatter, JSON Beautifier, JSON to Protobuf, JSON to Zod, MCP Blueprint Generator, PromptPilot, Timestamp Converter, Dev Toolbox, Vector Sandbox and PaletteForge.
+The 22 standalone application entries counted here are AI Hallucination Spotter, AI Model Selector, AI API Status, AI Dev Radar, AI Cost Lab, AI Code Diff Viewer, Architecture Compatibility, DockerLens, Environment Variable Validator, Git Cheat Sheet, System Graph App, Jenkins Pipeline Visualizer, JSON Formatter, JSON Beautifier, JSON to Protobuf, JSON to Zod, MCP Blueprint Generator, PromptPilot, Timestamp Converter, Dev Toolbox, Vector Sandbox and PaletteForge.
 
 | Entry or route family | Behavior and exclusion |
 | --- | --- |

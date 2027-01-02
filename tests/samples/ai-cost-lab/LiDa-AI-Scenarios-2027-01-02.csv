@@ -1,0 +1,6 @@
+﻿Kind,Scenario,Net monthly cost,Net yearly cost,Estimated monthly savings,Estimated yearly savings,Total status,Work you lose,Assumptions,Currency,Basis,Plan prices verified on,Data
+Current,Today,210,2520,0,0,Complete,,,USD,Hypothetical,2027-01-02,Demonstration data
+Hypothetical,Scenario 1,110,1320,100,1200,Complete,,Cancel Claude Max.,USD,Hypothetical,2027-01-02,Demonstration data
+Hypothetical,Scenario 2,236,2832,-26,-312,Complete,,Plan prices are 20% higher.,USD,Hypothetical,2027-01-02,Demonstration data
+Budget Optimizer,Economy and Balanced,190,2280,20,240,Complete,,Cancel ChatGPT Plus.,USD,Hypothetical,2027-01-02,Demonstration data
+Budget Optimizer,Resilient,214.99,2579.88,-4.99,-59.88,Complete,,Add Google AI Plus.,USD,Hypothetical,2027-01-02,Demonstration data

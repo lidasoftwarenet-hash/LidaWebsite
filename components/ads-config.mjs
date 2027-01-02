@@ -52,6 +52,8 @@ export const adPages = Object.freeze({
   '/local-storage': sitePage('local-storage.html', 'LIDA_ARTICLES',
     ['storage-before-platforms', '.section.tech-stack']),
   '/usecase-ai-code-diff': article('usecase-ai-code-diff.html', ['diff-before-uses', 'Use Cases']),
+  '/usecase-ai-cost-lab': article('usecase-ai-cost-lab.html',
+    ['cost-article-before-limits', 'What the numbers cannot tell you']),
   '/usecase-ai-dev-radar': article('usecase-ai-dev-radar.html',
     ['radar-article-before-limits', 'What the data cannot tell you']),
   '/usecase-ai-hallucination-spotter': article('usecase-ai-hallucination-spotter.html',
