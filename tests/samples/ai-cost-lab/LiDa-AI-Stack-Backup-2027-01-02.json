@@ -1,0 +1,227 @@
+{
+  "format": "lida-ai-cost-lab",
+  "schemaVersion": 1,
+  "exportedOn": "2027-01-02",
+  "planPricesVerified": "2027-01-02",
+  "modelPricesVerified": "2026-12-28",
+  "cacheRulesVerified": "2027-01-02",
+  "state": {
+    "schemaVersion": 1,
+    "mode": "advanced",
+    "theme": "dark",
+    "isSample": true,
+    "subscriptions": [
+      {
+        "productId": "claude",
+        "planId": "claude-max",
+        "priceOverride": null,
+        "billing": "monthly",
+        "frequency": "daily",
+        "payer": "me",
+        "creditClaimed": false,
+        "customStages": []
+      },
+      {
+        "productId": "chatgpt",
+        "planId": "chatgpt-plus",
+        "priceOverride": null,
+        "billing": "monthly",
+        "frequency": "weekly",
+        "payer": "me",
+        "creditClaimed": false,
+        "customStages": []
+      },
+      {
+        "productId": "copilot",
+        "planId": "copilot-pro",
+        "priceOverride": null,
+        "billing": "monthly",
+        "frequency": "daily",
+        "payer": "me",
+        "creditClaimed": false,
+        "customStages": []
+      }
+    ],
+    "apiSpending": [
+      {
+        "provider": "Anthropic",
+        "amount": 80,
+        "channel": "direct"
+      }
+    ],
+    "assignments": {},
+    "unneededStages": [],
+    "essentials": [
+      "agent"
+    ],
+    "backups": {},
+    "lockedTools": [],
+    "budget": 250,
+    "pull": null,
+    "activeLab": "scenario",
+    "workingDays": 21,
+    "token": {
+      "modelId": "claude-sonnet-5-6",
+      "inputTokens": 20000,
+      "cachedTokens": 0,
+      "writtenTokens": 0,
+      "outputTokens": 1000,
+      "reasoningTokens": 0,
+      "requests": 100
+    },
+    "comparedModelIds": [],
+    "session": {
+      "modelId": "claude-sonnet-5-6",
+      "startTokens": 20000,
+      "growthTokens": 2000,
+      "outputTokens": 500,
+      "calls": 50,
+      "cacheMissEvery": 0,
+      "isCached": true,
+      "retryPercent": 0,
+      "trimAtTokens": 0,
+      "subagents": 0,
+      "subagentCalls": 20,
+      "subagentModelId": null,
+      "sessionsPerMonth": 100
+    },
+    "customPrices": {},
+    "breakEvenPlanId": "claude-pro",
+    "allowanceUsage": 27,
+    "growthPercent": 10,
+    "scenarios": [
+      {
+        "name": "Scenario 1",
+        "planChanges": {
+          "claude": "removed"
+        },
+        "addedPlans": {},
+        "apiMultiplier": 1,
+        "priceChangePercent": 0,
+        "unavailableId": null,
+        "session": {
+          "modelId": null,
+          "isCached": null,
+          "calls": null,
+          "sessionsPerMonth": null
+        },
+        "workflowModelId": null,
+        "developers": null,
+        "id": 1
+      },
+      {
+        "name": "Scenario 2",
+        "planChanges": {},
+        "addedPlans": {},
+        "apiMultiplier": 1,
+        "priceChangePercent": 20,
+        "unavailableId": null,
+        "session": {
+          "modelId": null,
+          "isCached": null,
+          "calls": null,
+          "sessionsPerMonth": null
+        },
+        "workflowModelId": null,
+        "developers": null,
+        "id": 2
+      }
+    ],
+    "offer": {
+      "isAnnual": false,
+      "discountPercent": 0,
+      "extraCharges": 0,
+      "usesCredit": false
+    },
+    "optimizer": {
+      "allowsNewTools": true,
+      "allowsFreePlans": false,
+      "keepsDailyPlans": true,
+      "needsBackup": false
+    },
+    "workflow": {
+      "stages": {
+        "planning": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "light",
+          "tasks": 20
+        },
+        "implementation": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "light",
+          "tasks": 20
+        },
+        "agent": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "medium",
+          "tasks": 20
+        },
+        "debugging": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "light",
+          "tasks": 20
+        },
+        "review": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "light",
+          "tasks": 20
+        },
+        "testing": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "light",
+          "tasks": 20
+        },
+        "documentation": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "light",
+          "tasks": 20
+        },
+        "automation": {
+          "isActive": null,
+          "runsOn": "board",
+          "modelId": "claude-sonnet-5-6",
+          "size": "light",
+          "tasks": 20
+        }
+      },
+      "routeModelId": null,
+      "routedStages": []
+    },
+    "roi": {
+      "tasks": null,
+      "savedMinutes": null,
+      "reviewMinutes": null,
+      "correctionMinutes": null,
+      "hourlyValue": null,
+      "subscriptionCost": null,
+      "apiCost": null
+    },
+    "team": {
+      "developers": 5,
+      "plans": [],
+      "apiSpending": {
+        "Anthropic": 0,
+        "OpenAI": 0,
+        "other": 0
+      },
+      "claimedCredits": [],
+      "heavyDevelopers": 1,
+      "heavySharePercent": 50
+    },
+    "snapshots": []
+  }
+}

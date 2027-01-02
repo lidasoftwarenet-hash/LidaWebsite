@@ -1,6 +1,6 @@
 # LiDa AI Cost Lab: prototype for review
 
-Results, checks, price maintenance and limitations are in [PHASE_4_REPORT.md](PHASE_4_REPORT.md).
+Results, checks, price maintenance and limitations are in [PHASE_4_REPORT.md](PHASE_4_REPORT.md). Export and import are in its section 12.
 
 An interactive prototype. It is not linked, not indexed and not copied to the published site.
 
@@ -29,8 +29,9 @@ Open http://127.0.0.1:5600/tools/ai-cost-lab. Add `--port=5700` to use another p
 | Waiting for the reset | Wait | $210. Work resumes after the reset |
 
 4. Switch to **Advanced**. Drag a slider in Agent Lab, choose **Each call** on the chart, then open Budget Optimizer, save an alternative as a scenario, and compare it in Scenario Lab.
+5. Press **Export** in the header. Look through the report preview, print it as a PDF, then switch to the spreadsheet and the backup. Open the backup again to see the check before anything is replaced.
 
-Screenshots are in `tests/screenshots/ai-cost-lab/`.
+Screenshots are in `tests/screenshots/ai-cost-lab/`. Sample exports are in `tests/samples/ai-cost-lab/`.
 
 ## UX decisions
 

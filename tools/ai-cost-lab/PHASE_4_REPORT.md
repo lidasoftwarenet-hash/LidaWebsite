@@ -47,7 +47,7 @@ State on 2 January 2027, branch `feat/ai-cost-lab-prototype`. Not merged, not de
 | ROI Lab | Own numbers only, losses, break-even |
 | Team Lab | Eleven team plans, seat types, minimums, pooled credits, heavy users, one developer more or fewer |
 | Monthly AI Checkup | One saved copy a month, changes in cost, tools, usage and list prices, deletion |
-| Export and import | Full file with a schema version, readable summary, unusable files refused with a reason |
+| Export and import | PDF report, CSV files and a JSON backup with a check before import. See section 12 |
 
 Saving is off until **Remember on this device** is on.
 
@@ -158,3 +158,40 @@ Found in other parts of the site and not changed: cached prices for GPT-5.6 abov
 3. Close the AI Model Selector gaps in a separate change.
 4. Run the price check by hand for a month before considering a schedule.
 5. Publish only after the blockers above are closed.
+
+## 12. Phase 4.1: export, reports and import
+
+Sections 7 and 8 describe Phase 4. The results below replace them for export and import.
+
+| Format | What it does |
+| --- | --- |
+| PDF report | Real pages with a page preview, A4 or US Letter, optional title, up to 14 parts. The button opens the browser print window, and says so |
+| CSV spreadsheet | Up to eight files: costs, scenarios and savings, workflow coverage, Pull the Plug, team, history, workflow steps, agent calls |
+| JSON backup | The complete state with the schema version and the dates of the three price catalogs |
+| Import | Shows what is open now beside what is in the file, lists replaced values and older catalogs, and waits for confirmation. Undo is available |
+
+Only parts with data are offered. The former Markdown summary is replaced by the report.
+
+How the numbers stay the same as on screen: `report-data.js` calls the functions the labs use and the report and the CSV files only format its results. Tests compare them with the engine for list prices, claimed credits, employer-paid plans, entered prices and missing prices.
+
+| Check | Result |
+| --- | --- |
+| Export tests | 12, part of the repository suite |
+| PDF pages in Chromium, A4 and Letter | The PDF has the same number of pages as the preview. Nothing is clipped and no heading is left alone at the end of a page, for the sample and for a stack with 15 tools, ten scenarios and 24 checkups |
+| Spreadsheet safety | UTF-8 with a byte order mark, quotes, line breaks, formula characters including full-width ones, negative numbers, empty cells for unknown prices |
+| Files that are refused or cleaned | Damaged JSON, another format, another version, over 1 MB, prototype keys, deep nesting, invalid values |
+| Storage | An import never turns on **Remember on this device** |
+| Accessibility and widths | Nine export states with axe-core in both themes, and at ten widths |
+| Firefox and WebKit | Preview, page fit, backup and import |
+| Network | Every request went to the page's own address |
+
+Samples made from the sample stack are in `tests/samples/ai-cost-lab/`, and screenshots 15 to 17 are in `tests/screenshots/ai-cost-lab/`.
+
+Limits:
+
+- The PDF comes from the browser. The result was checked as a PDF in Chromium only. Other browsers may ignore the paper choice, so check it in the print window.
+- The sample PDF was made with the same page and print styles through an automated Chromium, not by a person using the print window.
+- The CSV files were not opened in Excel or Google Sheets. Their format is covered by tests.
+- Long names are shortened in the charts and written in full in the tables.
+- A report always uses the current price catalog. Saved checkups keep the prices of their own month.
+- After an import, totals use the current catalog. The check before the import says so when the dates differ.
