@@ -62,15 +62,29 @@ function listNewOptions(stack, rules, date) {
     .map((product) => listCheapestPlans(product, rules, date).map(({ id }) => createOption(stack, createSubscription(product.id, id), 'added')));
 }
 
-function listCombinations(ownedChoices, newChoices) {
-  let combinations = [[]];
-  for (const choices of ownedChoices) combinations = combinations.flatMap((combination) => choices.map((choice) => [...combination, choice]));
+const countNewTools = (combination) => combination.filter(({ kind }) => kind === 'added').length;
+
+function listCombinations(ownedChoices, newChoices, measure) {
+  let measuredOnes = [measure([])];
+  const extend = (choices, candidates) => candidates.flatMap(({ combination }) => choices.map((choice) => measure([...combination, choice])));
+  for (const choices of ownedChoices) measuredOnes = keepCheapest(extend(choices, measuredOnes));
   for (const choices of newChoices) {
-    const extended = combinations.filter((combination) => combination.filter(({ kind }) => kind === 'added').length < MAXIMUM_NEW_TOOLS)
-      .flatMap((combination) => choices.map((choice) => [...combination, choice]));
-    combinations = [...combinations, ...extended];
+    const extendable = measuredOnes.filter(({ combination }) => countNewTools(combination) < MAXIMUM_NEW_TOOLS);
+    measuredOnes = keepCheapest([...measuredOnes, ...extend(choices, extendable)]);
   }
-  return combinations;
+  return measuredOnes;
+}
+
+function keepCheapest(measuredOnes) {
+  const cheapest = new Map();
+  for (const measured of measuredOnes) {
+    const coverage = [countNewTools(measured.combination), measured.missingIds, measured.backedUpIds].join('|');
+    const best = cheapest.get(coverage);
+    if (best && compareCost(measured, best) >= 0) continue;
+    cheapest.delete(coverage);
+    cheapest.set(coverage, measured);
+  }
+  return [...cheapest.values()];
 }
 
 function listApiCoverage(stack) {
@@ -108,7 +122,7 @@ export function optimizeStack(stack, date) {
   const emptyStack = { ...stack, subscriptions: [] };
   const apiCost = calculateStack(emptyStack).monthly;
   const ownedChoices = stack.subscriptions.map((subscription) => listOwnedOptions(stack, subscription, rules, date));
-  const measured = listCombinations(ownedChoices, listNewOptions(stack, rules, date)).map((combination) => measureCombination(combination, apiCoverage, neededIds));
+  const measured = listCombinations(ownedChoices, listNewOptions(stack, rules, date), (combination) => measureCombination(combination, apiCoverage, neededIds));
   const covering = measured.filter(({ missingIds }) => missingIds.length === 0);
   const protectedOnes = covering.filter(({ backedUpIds }) => !rules.needsBackup || essentialIds.every((stageId) => backedUpIds.includes(stageId)));
   const canCheckBudget = stack.budget !== null;
