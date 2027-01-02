@@ -1,54 +1,65 @@
-import { calculateStack, estimateAgentRun, findModel, MONTHS_PER_YEAR, applyScenario } from './cost-engine.js';
-import { findBenefits } from './findings.js';
-import { formatEstimate, formatMoney, formatNumber, formatTotal } from './format.js';
+import { verified as MODEL_PRICES_VERIFIED } from '../ai-selector/data.js';
+import { CACHE_RULES_VERIFIED } from './cache-rules.js';
+import { calculateStack } from './cost-engine.js';
+import { formatList, formatMoney, formatNumber } from './format.js';
+import { findSourceName } from './marks.js';
 import { CATALOG_VERIFIED } from './plans.js';
-import { sanitizeState, SCHEMA_VERSION } from './state.js';
+import { isCalendarDate, sanitizeState, SCHEMA_VERSION } from './state.js';
 
 export const EXPORT_FORMAT = 'lida-ai-cost-lab';
 export const MAXIMUM_FILE_BYTES = 1_000_000;
+export const TOO_LARGE = 'This file is too large to be an AI Cost Lab backup.';
+const VERSION_LENGTH = 10;
+const CATALOGS = [
+  { field: 'planPricesVerified', name: 'Plan prices', now: CATALOG_VERIFIED },
+  { field: 'modelPricesVerified', name: 'Model prices', now: MODEL_PRICES_VERIFIED },
+  { field: 'cacheRulesVerified', name: 'Cache rules', now: CACHE_RULES_VERIFIED },
+];
+
+const readDate = (date) => (isCalendarDate(date) ? date : null);
+const isGroup = (value) => typeof value === 'object' && value !== null;
 
 export function createExport(state, date) {
-  return JSON.stringify({ format: EXPORT_FORMAT, schemaVersion: SCHEMA_VERSION, exportedOn: date, planPricesVerified: CATALOG_VERIFIED, state }, null, 2);
+  const catalogs = Object.fromEntries(CATALOGS.map(({ field, now }) => [field, now]));
+  return JSON.stringify({ format: EXPORT_FORMAT, schemaVersion: SCHEMA_VERSION, exportedOn: date, ...catalogs, state }, null, 2);
 }
 
 export function readExport(text) {
   const reject = (problem) => ({ state: null, problem });
-  if (new TextEncoder().encode(text).length > MAXIMUM_FILE_BYTES) return reject('This file is too large to be an AI Cost Lab export.');
+  if (new TextEncoder().encode(text).length > MAXIMUM_FILE_BYTES) return reject(TOO_LARGE);
   let source;
   try {
     source = JSON.parse(text);
   } catch (error) {
-    if (error instanceof SyntaxError) return reject('This file is not valid JSON.');
+    if (error instanceof SyntaxError) return reject('This file is not valid JSON. It may be damaged or cut off.');
     throw error;
   }
-  if (source?.format !== EXPORT_FORMAT || typeof source.state !== 'object' || source.state === null) return reject('This file is not an AI Cost Lab export.');
-  if (source.schemaVersion !== SCHEMA_VERSION || source.state.schemaVersion !== SCHEMA_VERSION) return reject(`This file uses version ${String(source.schemaVersion).slice(0, 10)}. This page reads version ${SCHEMA_VERSION}.`);
-  return { state: sanitizeState(source.state), problem: null };
+  if (source?.format !== EXPORT_FORMAT || !isGroup(source.state)) return reject('This file is not an AI Cost Lab backup.');
+  if (source.schemaVersion !== SCHEMA_VERSION || source.state.schemaVersion !== SCHEMA_VERSION) return reject(`This file uses version ${String(source.schemaVersion).slice(0, VERSION_LENGTH)}. This page reads version ${SCHEMA_VERSION}.`);
+  const state = sanitizeState(source.state);
+  const catalogs = Object.fromEntries(CATALOGS.map(({ field }) => [field, readDate(source[field])]));
+  return { state, problem: null, exportedOn: readDate(source.exportedOn), catalogs, isComplete: keepsEveryValue(source.state, state), stack: calculateStack(state) };
 }
 
-export function createReport(state, date) {
-  const current = calculateStack(state);
-  const { run, cacheProblem, contextProblem, subagentProblem } = estimateAgentRun(state.session, date, state.customPrices);
-  const hasSessionCost = run.cost !== null && !contextProblem && !subagentProblem;
-  const kinds = { documented: 'list price', entered: 'entered by you', unknown: 'price missing', claimed: 'credit you claimed' };
-  const lines = [
-    '# AI cost summary', '', `Created on ${date} with LiDa AI Cost Lab. US dollars before tax. Plan prices checked on ${CATALOG_VERIFIED}.`, '',
-    '## What you pay a month', '',
-    ...current.lines.map(({ label, amount, kind, payer }) => `- ${label}: ${amount === null ? 'unknown' : formatMoney(amount)} (${kinds[kind]}${payer === 'employer' ? ', paid by your employer' : ''})`),
-    `- **You pay: ${formatTotal(current.monthly, current.isLowerBound)} a month, ${formatTotal(current.monthly * MONTHS_PER_YEAR, current.isLowerBound)} over 12 months at this rate**`,
+function keepsEveryValue(original, accepted) {
+  if (!isGroup(original) || !isGroup(accepted)) return original === accepted;
+  const names = Object.keys(accepted);
+  return names.length === Object.keys(original).length && names.every((name) => Object.hasOwn(original, name) && keepsEveryValue(original[name], accepted[name]));
+}
+
+export function findCatalogChanges({ catalogs }) {
+  return CATALOGS.filter(({ field, now }) => catalogs[field] && catalogs[field] !== now).map(({ field, name, now }) => ({ name, previous: catalogs[field], now }));
+}
+
+export function describeContents({ subscriptions, apiSpending, scenarios, snapshots, team, customPrices, budget }) {
+  const nameAll = (names) => (names.length > 0 ? formatList(names) : 'None');
+  return [
+    { name: 'Tools', text: nameAll(subscriptions.map(({ productId }) => findSourceName(productId))) },
+    { name: 'API spending', text: nameAll(apiSpending.map(({ provider }) => provider)) },
+    { name: 'Budget', text: budget === null ? 'None' : `${formatMoney(budget)} a month` },
+    { name: 'Scenarios', text: formatNumber(scenarios.length) },
+    { name: 'Monthly checkups', text: formatNumber(snapshots.length) },
+    { name: 'Team plans', text: formatNumber(team.plans.length) },
+    { name: 'Models with your own prices', text: formatNumber(Object.keys(customPrices).length) },
   ];
-  const benefits = findBenefits(state);
-  if (benefits.length > 0) lines.push('', '## Benefits to check', '', ...benefits.map(({ title, detail }) => `- ${title}. ${detail}`));
-  if (state.scenarios.length > 0) {
-    lines.push('', '## Scenarios', '', ...state.scenarios.map((scenario) => {
-      const costs = calculateStack(applyScenario(state, scenario));
-      return `- ${scenario.name}: ${formatTotal(costs.monthly, costs.isLowerBound)} a month`;
-    }));
-  }
-  if (state.snapshots.length > 0) lines.push('', '## Monthly checkups', '', ...state.snapshots.map(({ month, monthly, isLowerBound }) => `- ${month}: ${formatTotal(monthly, isLowerBound)}`));
-  lines.push('', '## Assumptions', '',
-    `- Agent session: ${formatNumber(state.session.calls)} calls on ${findModel(state.session.modelId).name}, ${hasSessionCost ? `estimated at ${formatEstimate(run.cost)}${cacheProblem ? ' without caching' : ''}` : 'cost unknown'}.`,
-    '- Estimates use list prices or prices you entered. They are not a bill.',
-    '- Plan limits are mostly unpublished, so this summary does not say how much work a plan allows.', '');
-  return lines.join('\n');
 }

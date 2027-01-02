@@ -12,7 +12,7 @@ const UNCHANGED_LIMIT = 0.005;
 const CHART_MINIMUM = 2;
 const BYTES_PER_KILOBYTE = 1024;
 const MONTH_LENGTH = 7;
-const formatMonth = (month) => new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const formatMonth = (month, length = 'long') => new Date(`${month}-01T00:00:00Z`).toLocaleDateString('en-GB', { month: length, year: 'numeric', timeZone: 'UTC' });
 const isUnchanged = (difference) => Math.abs(difference) < UNCHANGED_LIMIT;
 const nameTools = (tools) => formatList(tools.map(nameSubscription));
 const describeFrequency = (frequency) => FREQUENCIES[frequency].toLowerCase();
@@ -24,7 +24,7 @@ export function checkupLab(state, drafts, view, date) {
       ${takeCheckup(state, view, date)}
       ${snapshots.length >= CHART_MINIMUM ? changes(snapshots.at(-2), snapshots.at(-1)) : null}
       ${snapshots.length ? history(snapshots) : null}
-      ${dataControls(state, view)}
+      ${dataControls(state, view.isRemembered)}
       ${explanation('checkup-explanation', 'A checkup is a copy of your totals, tools and answers on one day. It is not read from your accounts.', [
         { term: 'One a month', text: 'Saving again in the same month replaces that month.' },
         { term: 'Price changes', text: 'Found by comparing the list prices this page used on both days.' },
@@ -70,7 +70,7 @@ function describeBudget({ monthly, budget }) {
 }
 
 function history(snapshots) {
-  const months = snapshots.map(({ month }) => formatMonth(month));
+  const months = snapshots.map(({ month }) => formatMonth(month, 'short'));
   return html`<section class="panel" id="checkup-history"><h2>Your checkups</h2>
     ${snapshots.length >= CHART_MINIMUM ? columnChart({ id: 'checkup-chart', title: 'Monthly total in each checkup', positionName: 'Month', positions: months, formatValue: formatMoney, series: [{ name: 'You paid', tone: 'first', values: snapshots.map(({ monthly }) => monthly) }] }) : null}
     <table><caption class="visually-hidden">Saved checkups</caption><thead><tr><th scope="col">Month</th><th scope="col" class="amount">You paid</th><th scope="col"><span class="visually-hidden">Delete</span></th></tr></thead>
@@ -78,12 +78,10 @@ function history(snapshots) {
     ${actionButton({ id: 'remove-snapshots', action: 'remove-snapshots', label: 'Delete all checkups', style: 'link' })}</section>`;
 }
 
-function dataControls(state, { isRemembered, importProblem }) {
+function dataControls(state, isRemembered) {
   const kilobytes = Math.max(1, Math.round(new TextEncoder().encode(JSON.stringify(state)).length / BYTES_PER_KILOBYTE));
-  return html`<section class="panel" id="data-controls"><h2>Export, import and storage</h2>
-    <p class="hint">Files are created on your device and are not uploaded. They contain your prices, budget and hourly value, so share them with care.</p>
-    <div class="button-row">${actionButton({ id: 'export-data', action: 'export-data', label: 'Export everything' })}${actionButton({ id: 'export-report', action: 'export-report', label: 'Download a readable summary' })}
-      <label class="quiet file-button" id="import-label"><input type="file" id="import-file" accept="application/json,.json" data-import${importProblem ? html` aria-invalid="true" aria-describedby="import-problem"` : null}>Import a file</label></div>
-    ${importProblem ? html`<p class="problem" id="import-problem" role="alert">${importProblem}</p>` : null}
-    <p class="hint" id="storage-size">${isRemembered ? `This browser stores about ${kilobytes} KB for this page.` : 'This browser stores nothing for this page.'} Importing replaces what is open here. You can undo it.</p></section>`;
+  return html`<section class="panel" id="data-controls"><h2>Reports, backups and storage</h2>
+    <p>Create a PDF report, download a spreadsheet, or save and open a backup.</p>
+    <div class="button-row">${actionButton({ id: 'open-export-lab', action: 'open-export', label: 'Export or import', iconName: 'download' })}</div>
+    <p class="hint" id="storage-size">${isRemembered ? `This browser stores about ${kilobytes} KB for this page.` : 'This browser stores nothing for this page.'}</p></section>`;
 }

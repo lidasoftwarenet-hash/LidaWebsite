@@ -3,18 +3,22 @@ import { createSnapshot } from './checkup.js';
 import { findPointerIndex, hideChartValue, showChartValue } from './charts.js';
 import { actionButton, segmentedControl, switchField } from './controls.js';
 import { html, render } from './dom.js';
+import { exportDialog, findReportTitle, hasReport, openExportCenter } from './export-center.js';
 import { formatDate, formatMoney } from './format.js';
 import { icon } from './icons.js';
 import { modelDialog, planDialog } from './lab-parts.js';
 import { isApiSource } from './marks.js';
 import { optimizeStack, STRATEGIES } from './optimizer.js';
 import { CATALOG_VERIFIED, findEntryPlan, findPriceAge, findProduct } from './plans.js';
+import { createReportBlocks } from './report-document.js';
+import { layOutReport } from './report-pages.js';
 import { ROI_EXAMPLE } from './roi.js';
+import { createCsv } from './spreadsheets.js';
 import { addApiProvider, addCustomTool, addScenario, addScenarioWith, addSubscription, addTeamPlan, assignSource, changeBackup, changeComparedModel, changeLock, changeNeed, changeRoutedStage, changeTeamClaim,
   changeWorkflowStage, createSampleState, createState, deleteSavedState, duplicateScenario, parseNumber, readSavedState, removeCustomPrices, removeSource, removeTeamPlan, saveSnapshot, saveState, startPull,
   updateApiSpending, updateCustomPrice, updatePull, updateScenario, updateSubscription, updateTeam, updateTeamPlan } from './state.js';
 import { resizeTeam } from './team.js';
-import { createExport, createReport, MAXIMUM_FILE_BYTES, readExport } from './transfer.js';
+import { createExport, MAXIMUM_FILE_BYTES, readExport, TOO_LARGE } from './transfer.js';
 import { advancedView } from './views-advanced.js';
 import { boardView, findCostShares, listBoardStages, toKey } from './views-board.js';
 import { simpleResults } from './views-simple.js';
@@ -24,6 +28,7 @@ import { verified as MODEL_PRICES_VERIFIED } from '../ai-selector/data.js';
 
 const application = document.getElementById('application');
 const announcement = document.getElementById('announcement');
+const printArea = document.getElementById('print-area');
 const drafts = new Map();
 const ARROW_STEPS = { ArrowLeft: -1, ArrowRight: 1 };
 const FIGURE_MILLISECONDS = 380;
@@ -33,7 +38,7 @@ const NOTICE_IN_USE_MILLISECONDS = 2_000;
 const THEMES = { system: 'System theme', light: 'Light theme', dark: 'Dark theme' };
 const shownAmounts = new Map();
 const finalTexts = new WeakMap();
-const view = { agentChart: 'total', openModule: null, modelPicker: null, tracedSource: null, openScenario: null, customTool: { name: '', problem: null }, importProblem: null, isRemembered: false };
+const view = { agentChart: 'total', openModule: null, modelPicker: null, tracedSource: null, openScenario: null, customTool: { name: '', problem: null }, exportCenter: null, isRemembered: false };
 let isClickSuppressed = false;
 let noticeTimer = null;
 
@@ -86,9 +91,11 @@ function show() {
     <main id="main" class="page" tabindex="-1">${priceAgeNotice(date)}${state.mode === 'simple' ? html`<div class="simple" id="simple">${boardView(state, drafts, view, date)}${simpleResults(state, drafts)}</div>` : advancedView(state, drafts, view, date)}</main>
     ${privacyFooter()}
     ${view.modelPicker ? (view.modelPicker.field === 'plan' ? planDialog : modelDialog)(view.modelPicker, findPickedModel(view.modelPicker.field)) : null}
+    ${view.exportCenter ? exportDialog(view.exportCenter, isRemembered) : null}
     ${notice ? html`<div class="notice" id="notice" role="status"><p>${notice.text}</p>${notice.previousState ? actionButton({ id: 'undo', action: 'undo', label: 'Undo', style: 'link' }) : null}${actionButton({ id: 'dismiss', action: 'dismiss', label: 'Close', style: 'link' })}</div>` : null}`);
-  const dialog = document.getElementById('model-dialog');
+  const dialog = application.querySelector('dialog');
   if (dialog && !dialog.open) dialog.showModal();
+  scaleReportPreview();
   connectBoard(date);
   animateFigures();
 }
@@ -136,6 +143,7 @@ function pageHeader() {
   return html`<header class="site-header" id="site-header"><div class="site-header-content">
     <a class="brand" href="/tools/ai-cost-lab"><span class="brand-symbol" aria-hidden="true">${icon('plug')}</span><span class="brand-text">LiDa AI Cost Lab<span class="tagline">Build smarter. Spend smarter.</span></span></a>
     ${segmentedControl({ id: 'mode', legend: 'Level of detail', isLegendHidden: true, options: [{ value: 'simple', label: 'Simple' }, { value: 'advanced', label: 'Advanced' }], selected: state.mode })}
+    ${actionButton({ id: 'open-export', action: 'open-export', label: html`<span>Export</span>`, accessibleName: 'Export', iconName: 'download' })}
     ${segmentedControl({ id: 'theme', legend: 'Color theme', isLegendHidden: true, hasIconsOnly: true, options: Object.entries(THEMES).map(([value, label]) => ({ value, label, iconName: value })), selected: state.theme })}
   </div></header>`;
 }
@@ -143,7 +151,7 @@ function pageHeader() {
 function privacyFooter() {
   return html`<footer class="privacy" id="privacy"><div class="page"><span class="privacy-symbol">${icon('lock')}</span><div><h2>Your numbers stay in this browser</h2><p>No account, no analytics and no ads on this page. ${isRemembered ? 'Your stack is saved on this device.' : 'Nothing is saved, so closing this tab clears your stack.'}</p></div>
     <div class="privacy-controls">${switchField({ id: 'remember', field: 'remember', label: 'Remember on this device', isOn: isRemembered })}
-    ${actionButton({ id: 'open-data', action: 'open-lab', target: 'checkup', label: 'Export or import', style: 'quiet' })}
+    ${actionButton({ id: 'open-data', action: 'open-export', target: 'backup', label: 'Export or import', style: 'quiet' })}
     ${actionButton({ id: 'clear', action: 'clear', label: isRemembered ? 'Clear and delete saved data' : 'Clear my stack', style: 'quiet' })}</div>
     <p class="hint">Estimates in US dollars before tax. Names and logos belong to their owners and only identify the tools. LiDa is not affiliated with them. This is a prototype.</p></div></footer>`;
 }
@@ -222,8 +230,17 @@ const actions = {
   'save-snapshot': () => update(saveSnapshot(state, createSnapshot(state, findToday())), isRemembered ? 'Checkup saved on this device.' : 'Checkup saved for this visit.'),
   'remove-snapshot': (target) => replaceState({ ...state, snapshots: state.snapshots.filter(({ month }) => month !== target) }, 'Checkup deleted.'),
   'remove-snapshots': () => replaceState({ ...state, snapshots: [] }, 'All checkups are deleted.'),
-  'export-data': () => downloadFile(`lida-ai-cost-lab-${findToday()}.json`, 'application/json', createExport(state, findToday())),
-  'export-report': () => downloadFile(`lida-ai-cost-summary-${findToday()}.md`, 'text/markdown', createReport(state, findToday())),
+  'open-export': openExport,
+  'close-export': closeExport,
+  'print-report': printReport,
+  'download-spreadsheet': () => {
+    const { spreadsheets, spreadsheetId, data } = view.exportCenter;
+    const spreadsheet = spreadsheets.find(({ id }) => id === spreadsheetId);
+    downloadFile(`${spreadsheet.fileName}-${data.date}.csv`, 'text/csv;charset=utf-8', createCsv(spreadsheet));
+  },
+  'download-backup': () => downloadFile(`LiDa-AI-Stack-Backup-${findToday()}.json`, 'application/json', createExport(state, findToday())),
+  'cancel-import': () => changeExport({ incoming: null, feedback: 'Nothing was replaced.' }),
+  'confirm-import': confirmImport,
   'remove-scenario': (target) => replaceState({ ...state, scenarios: state.scenarios.filter(({ id }) => String(id) !== target) }, 'Scenario deleted.'),
   undo: () => {
     update(notice.previousState);
@@ -304,22 +321,71 @@ function downloadFile(name, type, text) {
   const link = Object.assign(document.createElement('a'), { href: url, download: name });
   link.click();
   setTimeout(() => URL.revokeObjectURL(url));
-  setNotice(`${name} is ready in your downloads. It contains your financial numbers.`);
+  changeExport({ feedback: `${name} was sent to your downloads.` });
+}
+
+function openExport(format) {
+  view.exportCenter = { ...openExportCenter(state, findToday()), openedBy: document.activeElement.id };
+  changeExport({ format: format ?? 'report' });
+}
+
+function changeExport(changes) {
+  view.exportCenter = { ...view.exportCenter, feedback: null, ...changes };
+  const { data, paper, sectionIds, format } = view.exportCenter;
+  const title = findReportTitle(view.exportCenter);
+  const isPrintable = format === 'report' && hasReport(view.exportCenter);
+  if (isPrintable) view.exportCenter.sheets = layOutReport(printArea, createReportBlocks(data, { title, sectionIds }), { title, paper, date: data.date, isSample: data.isSample });
+  else printArea.replaceChildren();
   show();
+}
+
+function closeExport() {
+  const { openedBy } = view.exportCenter;
+  view.exportCenter = null;
+  printArea.replaceChildren();
+  show();
+  document.getElementById(openedBy)?.focus();
+}
+
+function scaleReportPreview() {
+  const preview = document.getElementById('report-preview');
+  const page = preview?.querySelector('.sheet');
+  if (page) preview.style.setProperty('--preview-scale', Math.min(1, preview.querySelector('.sheet-frame').clientWidth / printArea.querySelector('.sheet').offsetWidth));
+}
+
+function printReport() {
+  const pageTitle = document.title;
+  window.addEventListener('afterprint', () => {
+    document.title = pageTitle;
+  }, { once: true });
+  document.title = `LiDa-AI-Cost-Report-${view.exportCenter.data.date}`;
+  changeExport({ feedback: 'The print window was opened.' });
+  window.print();
 }
 
 async function importFile(input) {
   const [file] = input.files;
   if (!file) return;
-  const { state: imported, problem } = file.size > MAXIMUM_FILE_BYTES ? { state: null, problem: 'This file is too large to be an AI Cost Lab export.' } : readExport(await file.text());
+  const incoming = await readImport(file);
   input.value = '';
-  view.importProblem = problem;
-  if (problem) {
-    show();
-    return;
+  if (view.exportCenter) changeExport(incoming.problem ? { incoming: null, importProblem: incoming.problem } : { incoming, importProblem: null });
+}
+
+async function readImport(file) {
+  if (file.size > MAXIMUM_FILE_BYTES) return { problem: TOO_LARGE };
+  try {
+    return readExport(await file.text());
+  } catch (error) {
+    console.error('The backup file could not be read.', error);
+    return { problem: 'This browser could not read the file. Try again or choose another one.' };
   }
+}
+
+function confirmImport() {
+  const { state: imported } = view.exportCenter.incoming;
+  closeExport();
   view.openScenario = null;
-  replaceState({ ...imported, theme: state.theme, mode: state.mode, activeLab: state.activeLab }, 'Your file is open.');
+  replaceState({ ...imported, theme: state.theme, mode: state.mode, activeLab: state.activeLab }, 'Your backup is open.');
 }
 
 function skipStage(stageId) {
@@ -361,7 +427,7 @@ function clearStack() {
   const isDeleted = !isRemembered || deleteSavedState(window.localStorage);
   isRemembered = false;
   drafts.clear();
-  Object.assign(view, { openModule: null, tracedSource: null, openScenario: null, importProblem: null });
+  Object.assign(view, { openModule: null, tracedSource: null, openScenario: null });
   update({ ...createState(), mode: state.mode, theme: state.theme }, isDeleted ? 'Your stack is cleared.' : 'Your stack is cleared, but the browser did not delete the saved copy.', previousState);
 }
 
@@ -394,6 +460,14 @@ const changeSession = (changes) => update({ ...state, session: { ...state.sessio
 const changeToken = (changes) => update({ ...state, token: { ...state.token, ...changes } });
 
 const fields = {
+  'export-format': (format) => changeExport({ format, importProblem: null }),
+  'report-title': (title) => changeExport({ title }),
+  'report-paper': (paper) => changeExport({ paper }),
+  'report-section': (isIncluded, target) => {
+    const { sections, sectionIds } = view.exportCenter;
+    changeExport({ sectionIds: sections.map(({ id }) => id).filter((id) => (id === target ? isIncluded : sectionIds.includes(id))) });
+  },
+  spreadsheet: (spreadsheetId) => changeExport({ spreadsheetId }),
   mode: (value) => update({ ...state, mode: value }),
   theme: (value) => update({ ...state, theme: value }),
   remember: changeRemembering,
@@ -525,12 +599,17 @@ application.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action]');
   if (button && !isClickSuppressed) actions[button.dataset.action](button.dataset.target);
   if (event.target.id === 'model-dialog') closeModels();
+  if (event.target.id === 'export-dialog') closeExport();
 });
 
 application.addEventListener('cancel', (event) => {
+  if (event.target.nodeName !== 'DIALOG') return;
   event.preventDefault();
-  closeModels();
+  if (view.exportCenter) closeExport();
+  else closeModels();
 }, true);
+
+window.addEventListener('resize', scaleReportPreview);
 
 application.addEventListener('input', ({ target }) => {
   const { field, limit, slider, target: fieldTarget } = target.dataset;

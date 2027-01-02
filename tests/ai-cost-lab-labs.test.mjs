@@ -14,7 +14,7 @@ import { addCustomTool, addScenario, addScenarioWith, addSubscription, changeBac
   removeSource, sanitizeState, saveSnapshot, startPull, updatePull, updateSubscription } from '../tools/ai-cost-lab/state.js';
 import { calculateTeam, createTeam, createTeamEntry, resizeTeam, splitTeamUsage } from '../tools/ai-cost-lab/team.js';
 import { TEAM_PLANS } from '../tools/ai-cost-lab/team-plans.js';
-import { createExport, createReport, MAXIMUM_FILE_BYTES, readExport } from '../tools/ai-cost-lab/transfer.js';
+import { createExport, MAXIMUM_FILE_BYTES, readExport } from '../tools/ai-cost-lab/transfer.js';
 import { applyWorkflowSpending, calculateWorkflow } from '../tools/ai-cost-lab/workflow.js';
 
 const TODAY = '2027-01-02';
@@ -289,7 +289,8 @@ test('an export restores everything, and unusable files are refused', () => {
   const state = saveSnapshot(addScenario(addCustomTool(sample, 'My Editor').state, 'doubleApi'), createSnapshot(sample, TODAY));
   const full = { ...state, team: withPlan('chatgpt-business', { seats: { standard: 2, premium: 1 }, seatPrices: { premium: 90 } }), roi: { ...state.roi, tasks: 3, hourlyValue: 20 } };
   const text = createExport(full, TODAY);
-  assert.deepEqual(readExport(text), { state: full, problem: null });
+  const restored = readExport(text);
+  assert.deepEqual([restored.state, restored.problem, restored.isComplete, restored.exportedOn], [full, null, true, TODAY]);
   const change = (changes) => JSON.stringify({ ...JSON.parse(text), ...changes });
   for (const unusable of ['{', '[]', 'null', '{}', change({ format: 'other' }), change({ schemaVersion: 2 }), change({ state: null }), 'x'.repeat(MAXIMUM_FILE_BYTES + 1)]) {
     const { state: rejected, problem } = readExport(unusable);
@@ -318,13 +319,6 @@ test('a state saved by an earlier prototype opens with the new defaults', () => 
   for (const field of ['trimAtTokens', 'subagentModelId']) delete earlier.session[field];
   for (const field of ['writtenTokens', 'reasoningTokens']) delete earlier.token[field];
   assert.deepEqual(sanitizeState(earlier), sample);
-});
-
-test('the readable summary marks unknown prices and estimates', () => {
-  const report = createReport(updateSubscription(sample, 'chatgpt', { planId: 'chatgpt-other' }), TODAY);
-  assert.match(report, /ChatGPT Other or older plan: unknown \(price missing\)/);
-  assert.match(report, /You pay: \$190\+ a month/);
-  assert.match(report, /not a bill/);
 });
 
 test('every model gives a cost or a stated reason in every lab', () => {

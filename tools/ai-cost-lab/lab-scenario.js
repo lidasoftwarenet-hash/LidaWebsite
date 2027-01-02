@@ -6,14 +6,13 @@ import { formatEstimate, formatList, formatMoney, formatTotal } from './format.j
 import { emptyStack, explanation, labHeader, optionalModel } from './lab-parts.js';
 import { findToolColor, isApiSource, sourceMark } from './marks.js';
 import { findPlan, findProduct, isCustomProduct, PRODUCTS, STAGES } from './plans.js';
-import { evaluateScenario } from './scenarios.js';
+import { evaluateScenario, nameScenario } from './scenarios.js';
 import { MAXIMUM_SCENARIOS, SCENARIO_NAME_LENGTH, SCENARIO_TEMPLATES } from './state.js';
 import { createSlider } from './workloads.js';
 
 const UNCHANGED_LIMIT = 0.005;
 const isUnchanged = (difference) => Math.abs(difference) < UNCHANGED_LIMIT;
 const nameStages = (stageIds) => formatList(stageIds.map((stageId) => STAGES.find(({ id }) => id === stageId).name.toLowerCase()));
-export const nameScenario = ({ id, name }) => name.trim() || `Scenario ${id}`;
 
 export function scenarioLab(state, drafts, view, date) {
   const current = calculateStack(state);

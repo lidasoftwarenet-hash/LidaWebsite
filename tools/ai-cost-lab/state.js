@@ -216,7 +216,7 @@ const TEMPLATE_CHANGES = {
   },
 };
 
-const createScenario = (number, details = {}) => ({
+export const createScenario = (number, details = {}) => ({
   name: `Scenario ${number}`, planChanges: {}, addedPlans: {}, apiMultiplier: 1, priceChangePercent: 0, unavailableId: null,
   session: { modelId: null, isCached: null, calls: null, sessionsPerMonth: null }, workflowModelId: null, developers: null, ...details, id: number,
 });
@@ -391,6 +391,7 @@ function readTeam(source) {
 
 const MONTH_PATTERN = /^\d{4}-(0[1-9]|1[0-2])$/;
 const DATE_PATTERN = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+export const isCalendarDate = (date) => typeof date === 'string' && DATE_PATTERN.test(date);
 const readAmount = (value) => (Number.isFinite(value) ? value : null);
 
 function readSnapshotTool(source) {
@@ -401,7 +402,7 @@ function readSnapshotTool(source) {
 
 function readSnapshot(source) {
   const { month, takenOn, planPricesVerified, modelPricesVerified, monthly, apiMonthly, isLowerBound, budget, sessionMonthly, tools, benefitIds } = asObject(source);
-  const hasDates = [takenOn, planPricesVerified, modelPricesVerified].every((date) => typeof date === 'string' && DATE_PATTERN.test(date));
+  const hasDates = [takenOn, planPricesVerified, modelPricesVerified].every(isCalendarDate);
   if (typeof month !== 'string' || !MONTH_PATTERN.test(month) || !hasDates || !Number.isFinite(monthly)) return [];
   return [{
     month, takenOn, planPricesVerified, modelPricesVerified, monthly, apiMonthly: readAmount(apiMonthly) ?? 0, isLowerBound: isLowerBound === true, budget: readAmount(budget), sessionMonthly: readAmount(sessionMonthly),

@@ -1,8 +1,11 @@
-import { applyScenario, calculateStack, canCompareScenario, estimateAgentRun, MONTHS_PER_YEAR } from './cost-engine.js';
-import { findPlan } from './plans.js';
+import { applyScenario, calculateStack, canCompareScenario, estimateAgentRun, findModel, MONTHS_PER_YEAR } from './cost-engine.js';
+import { formatList, formatNumber } from './format.js';
+import { findPlan, findProduct, nameSubscription } from './plans.js';
 import { describeStages } from './plug-simulator.js';
 import { calculateTeam, resizeTeam } from './team.js';
 import { calculateWorkflow, WORKFLOW_STAGES } from './workflow.js';
+
+export const nameScenario = ({ id, name }) => name.trim() || `Scenario ${id}`;
 
 const removeUnchanged = (changes) => Object.fromEntries(Object.entries(changes).filter(([, value]) => value !== null));
 
@@ -51,4 +54,30 @@ export function evaluateScenario(state, scenario, date) {
     lostCredits: state.subscriptions.filter(({ productId, planId }) => findPlan(planId).includedApiCredit && !keepsCredit(scenario.planChanges[productId])).map(({ planId }) => findPlan(planId).includedApiCredit),
     work: estimateScenarioWork(state, scenario, date),
   };
+}
+
+function describeSessionChanges({ modelId, isCached, calls, sessionsPerMonth }) {
+  const changes = [
+    modelId ? `use ${findModel(modelId).name}` : null, isCached === null ? null : `run ${isCached ? 'with' : 'without'} caching`,
+    calls === null ? null : `take ${formatNumber(calls)} calls`, sessionsPerMonth === null ? null : `happen ${formatNumber(sessionsPerMonth)} times a month`,
+  ].filter(Boolean);
+  return changes.length > 0 ? [`Agent sessions ${formatList(changes)}.`] : [];
+}
+
+export function describeScenario({ subscriptions }, scenario) {
+  const { planChanges, addedPlans, apiMultiplier, priceChangePercent, unavailableId, session, workflowModelId, developers } = scenario;
+  const describePlanChange = ([productId, planId]) => {
+    const previous = subscriptions.find((subscription) => subscription.productId === productId);
+    return planId === 'removed' ? `Cancel ${nameSubscription(previous)}.` : `Move ${findProduct(productId).name} from ${findPlan(previous.planId).name} to ${findPlan(planId).name}.`;
+  };
+  return [
+    ...Object.entries(planChanges).map(describePlanChange),
+    ...Object.entries(addedPlans).map(([productId, planId]) => `Add ${nameSubscription({ productId, planId })}.`),
+    ...(apiMultiplier === 1 ? [] : [`API spending is ${formatNumber(apiMultiplier)} times today.`]),
+    ...(priceChangePercent === 0 ? [] : [`Plan prices are ${formatNumber(Math.abs(priceChangePercent))}% ${priceChangePercent > 0 ? 'higher' : 'lower'}.`]),
+    ...(unavailableId ? [`${findProduct(unavailableId).name} is unavailable, but still paid for.`] : []),
+    ...describeSessionChanges(session),
+    ...(workflowModelId ? [`Workflow steps on an API use ${findModel(workflowModelId).name}.`] : []),
+    ...(developers === null ? [] : [`The team has ${formatNumber(developers)} ${developers === 1 ? 'developer' : 'developers'}.`]),
+  ];
 }
