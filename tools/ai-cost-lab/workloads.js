@@ -9,6 +9,7 @@ const SLIDERS = {
   requests: { minimum: 1, maximum: 100_000, isLogarithmic: true },
   sessionsPerMonth: { minimum: 1, maximum: 1_000, isLogarithmic: true },
   growthPercent: { minimum: 0, maximum: 50 },
+  developers: { minimum: 1, maximum: 200, isLogarithmic: true },
   apiMultiplier: { minimum: 0, maximum: 5, decimals: 1 },
   priceChangePercent: { minimum: -50, maximum: 100 },
 };

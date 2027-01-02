@@ -1,7 +1,7 @@
 import { models } from '../ai-selector/data.js';
 import { active, quote } from '../ai-selector/engine.js';
 import { findCachePolicy, isCachingSupported } from './cache-rules.js';
-import { API_CHANNELS, CATALOG_VERIFIED, findPlan, findPlanCoverage, findProduct, STAGES } from './plans.js';
+import { API_CHANNELS, CATALOG_VERIFIED, findPlan, findPlanCoverage, findProduct, isCustomProduct, nameSubscription, STAGES } from './plans.js';
 
 export const MONTHS_PER_YEAR = 12;
 const TOKENS_PER_MILLION = 1_000_000;
@@ -38,7 +38,7 @@ export function calculateStack({ subscriptions, apiSpending, priceMultiplier = 1
     const product = findProduct(subscription.productId);
     const { amount, kind } = calculatePlanPrice(subscription, priceMultiplier);
     return {
-      id: product.id, label: `${product.name} ${findPlan(subscription.planId).name}`, amount, kind, payer: subscription.payer,
+      id: product.id, label: nameSubscription(subscription), amount, kind, payer: subscription.payer,
       sourceUrl: kind === 'documented' ? product.sourceUrl : null, verified: kind === 'documented' ? CATALOG_VERIFIED : null,
     };
   });
@@ -58,7 +58,7 @@ export function calculateStack({ subscriptions, apiSpending, priceMultiplier = 1
   const sumKnown = (items) => items.reduce((sum, { amount }) => sum + (amount ?? 0), 0);
   const unknownCount = personalLines.filter(({ amount }) => amount === null).length;
   return {
-    lines, unknownCount, monthly: sumKnown(personalLines), isLowerBound: unknownCount > 0,
+    lines, unknownCount, monthly: sumKnown(personalLines), gross: sumKnown(personalLines.filter(({ kind }) => kind !== 'claimed')), isLowerBound: unknownCount > 0,
     employerMonthly: sumKnown(lines.filter(({ payer }) => payer === 'employer')),
   };
 }
@@ -76,9 +76,14 @@ export function canCompareScenario(stack, scenario) {
   return isSameSet && !(hasMissingApi && scenario.apiMultiplier !== 1) && !(hasMissingPlan && scenario.priceChangePercent !== 0);
 }
 
+export function findSubscriptionCoverage({ productId, planId, customStages }, stageId) {
+  if (isCustomProduct(productId)) return customStages.includes(stageId) ? 'documented' : 'unconfirmed';
+  return findPlanCoverage(findPlan(planId), stageId);
+}
+
 export function findSourceCoverage({ subscriptions, apiSpending }, sourceId, stageId) {
   const subscription = subscriptions.find(({ productId }) => productId === sourceId);
-  if (subscription) return findPlanCoverage(findPlan(subscription.planId), stageId);
+  if (subscription) return findSubscriptionCoverage(subscription, stageId);
   const entry = apiSpending.find(({ provider }) => createApiSourceId(provider) === sourceId);
   if (!entry) return 'excluded';
   return API_CHANNELS[entry.channel].stages.includes(stageId) ? 'documented' : 'unconfirmed';
@@ -124,29 +129,36 @@ function findPriceProblem(prices, cacheNames) {
   return missingCache.length > 0 ? { kind: 'cachePrice', missing: missingCache } : null;
 }
 
-export function calculateTokenCost({ modelId, inputTokens, cachedTokens, outputTokens, requests, date, customPrices }) {
+export function calculateTokenCost({ modelId, inputTokens, cachedTokens, writtenTokens = 0, outputTokens, reasoningTokens = 0, requests, date, customPrices }) {
   const model = findModel(modelId);
-  const prices = findPrices(model, { inputTokens, outputTokens, customPrices, date });
-  const problem = findContextProblem(model, inputTokens, outputTokens)
-    ?? (cachedTokens > inputTokens ? { kind: 'cachedTokens' } : null)
-    ?? findPriceProblem(prices, cachedTokens > 0 ? ['cached'] : []);
+  const allOutputTokens = outputTokens + reasoningTokens;
+  const freshTokens = inputTokens - cachedTokens - writtenTokens;
+  const prices = findPrices(model, { inputTokens, outputTokens: allOutputTokens, customPrices, date });
+  const neededCachePrices = [cachedTokens > 0 ? 'cached' : null, writtenTokens > 0 ? 'write' : null].filter(Boolean);
+  const problem = findContextProblem(model, inputTokens, allOutputTokens)
+    ?? (freshTokens < 0 ? { kind: 'cachedTokens' } : null)
+    ?? findPriceProblem(prices, neededCachePrices);
   if (problem) return { prices, perRequest: null, total: null, parts: null, problem };
+  const calculatePart = (tokens, price) => (tokens > 0 ? (tokens * price) / TOKENS_PER_MILLION : 0);
   const parts = {
-    input: ((inputTokens - cachedTokens) * prices.input) / TOKENS_PER_MILLION,
-    cached: cachedTokens > 0 ? (cachedTokens * prices.cached) / TOKENS_PER_MILLION : 0,
-    output: (outputTokens * prices.output) / TOKENS_PER_MILLION,
+    input: calculatePart(freshTokens, prices.input),
+    cached: calculatePart(cachedTokens, prices.cached),
+    written: calculatePart(writtenTokens, prices.write),
+    output: calculatePart(outputTokens, prices.output),
+    reasoning: calculatePart(reasoningTokens, prices.output),
   };
-  const perRequest = parts.input + parts.cached + parts.output;
+  const perRequest = Object.values(parts).reduce((sum, part) => sum + part, 0);
   return { prices, perRequest, total: perRequest * requests, parts, problem: null };
 }
 
 const canRunWithoutCache = (problem) => problem?.kind === 'cachePrice' || problem?.kind === 'cachedTokens';
 
 export function estimateTokenCost(token, date, customPrices) {
-  const usesCache = token.cachedTokens > 0 && isCachingSupported(findModel(token.modelId), date);
-  const requested = calculateTokenCost({ ...token, cachedTokens: usesCache ? token.cachedTokens : 0, date, customPrices });
+  const withoutCache = { ...token, cachedTokens: 0, writtenTokens: 0 };
+  const usesCache = (token.cachedTokens > 0 || token.writtenTokens > 0) && isCachingSupported(findModel(token.modelId), date);
+  const requested = calculateTokenCost({ ...(usesCache ? token : withoutCache), date, customPrices });
   if (!canRunWithoutCache(requested.problem)) return { result: requested, usesCache: usesCache && !requested.problem, problem: requested.problem };
-  return { result: calculateTokenCost({ ...token, cachedTokens: 0, date, customPrices }), usesCache: false, problem: requested.problem };
+  return { result: calculateTokenCost({ ...withoutCache, date, customPrices }), usesCache: false, problem: requested.problem };
 }
 
 function findContextProblem(model, contextTokens, outputTokens) {
@@ -161,11 +173,16 @@ function findContextProblem(model, contextTokens, outputTokens) {
 
 const addRetries = (calls, retryPercent) => Math.ceil(calls * (1 + retryPercent / PERCENT));
 
-export function calculateSession({ modelId, startTokens, growthTokens, outputTokens, calls, cacheMissEvery, isCached, retryPercent = 0, date, customPrices }) {
+const countCallsBeforeTrim = ({ startTokens, growthTokens, trimAtTokens = 0 }) => (trimAtTokens > 0 && growthTokens > 0
+  ? Math.max(1, Math.floor((trimAtTokens - startTokens) / growthTokens) + 1)
+  : Infinity);
+
+export function calculateSession({ modelId, startTokens, growthTokens, outputTokens, calls, cacheMissEvery, isCached, retryPercent = 0, trimAtTokens = 0, date, customPrices }) {
   const model = findModel(modelId);
   const callCount = addRetries(calls, retryPercent);
+  const callsBeforeTrim = countCallsBeforeTrim({ startTokens, growthTokens, trimAtTokens });
   const unavailable = (problem, tokens = null) => ({ cost: null, callCosts: [], tokens, parts: null, problem });
-  const contextProblem = findContextProblem(model, startTokens + (callCount - 1) * growthTokens, outputTokens);
+  const contextProblem = findContextProblem(model, startTokens + (Math.min(callCount, callsBeforeTrim) - 1) * growthTokens, outputTokens);
   if (contextProblem) return unavailable(contextProblem);
 
   const tokens = { read: 0, written: 0, fresh: 0, output: 0 };
@@ -175,9 +192,10 @@ export function calculateSession({ modelId, startTokens, growthTokens, outputTok
   let cumulativeCost = 0;
   let previousContext = 0;
   for (let call = 1; call <= callCount; call++) {
-    const context = startTokens + (call - 1) * growthTokens;
+    const callsSinceTrim = (call - 1) % callsBeforeTrim;
+    const context = startTokens + callsSinceTrim * growthTokens;
     const prices = findPrices(model, { inputTokens: context, outputTokens, customPrices, date });
-    const isCold = call === 1 || (cacheMissEvery > 0 && (call - 1) % cacheMissEvery === 0);
+    const isCold = callsSinceTrim === 0 || (cacheMissEvery > 0 && (call - 1) % cacheMissEvery === 0);
     const read = isCached && !isCold ? previousContext : 0;
     const remaining = context - read;
     problem ??= findPriceProblem(prices, isCached ? ['cached', 'write'] : []);
@@ -199,42 +217,57 @@ export function calculateSession({ modelId, startTokens, growthTokens, outputTok
   return problem ? unavailable(problem, tokens) : { cost: cumulativeCost, callCosts, tokens, parts, problem: null };
 }
 
-export function calculateAgentRun(session, date, customPrices) {
-  const main = calculateSession({ ...session, date, customPrices });
-  if (main.cost === null || session.subagents === 0) return { main, subagentCost: 0, cost: main.cost, problem: main.problem };
-  const subagent = calculateSession({ ...session, calls: session.subagentCalls, date, customPrices });
-  if (subagent.cost === null) return { main, subagentCost: null, cost: null, problem: subagent.problem };
-  const subagentCost = subagent.cost * session.subagents;
-  return { main, subagentCost, cost: main.cost + subagentCost, problem: null };
-}
-
 export function countFittingCalls(model, { startTokens, growthTokens, outputTokens }) {
   if (findContextProblem(model, startTokens, outputTokens)) return 0;
   const largestContext = Math.min(model.maxInput ?? Infinity, (model.context ?? Infinity) - outputTokens);
   return growthTokens === 0 ? Infinity : Math.floor((largestContext - startTokens) / growthTokens) + 1;
 }
 
-function shortenSession(session, callLimit) {
-  const limitCalls = (calls) => Math.min(addRetries(calls, session.retryPercent), callLimit);
-  return { ...session, calls: limitCalls(session.calls), subagentCalls: limitCalls(session.subagentCalls), retryPercent: 0 };
-}
+const nameProblem = (problem, kinds, modelId) => (kinds.includes(problem?.kind) ? { ...problem, modelId } : null);
 
-export function estimateAgentRun(session, date, customPrices) {
+function estimateSession(session, date, customPrices) {
   const model = findModel(session.modelId);
   const wantsCache = session.isCached && isCachingSupported(model, date);
-  const requested = calculateAgentRun({ ...session, isCached: wantsCache }, date, customPrices);
-  const contextProblem = requested.problem?.kind === 'context' ? requested.problem : null;
+  const calculate = (values, isCached) => calculateSession({ ...values, isCached, date, customPrices });
+  const requested = calculate(session, wantsCache);
+  const contextProblem = nameProblem(requested.problem, ['context'], model.id);
   const callLimit = contextProblem ? countFittingCalls(model, session) : null;
-  if (callLimit === 0) return { run: requested, withoutCache: requested, usesCache: false, cacheProblem: null, contextProblem, callLimit };
-  const countedSession = contextProblem ? shortenSession(session, callLimit) : session;
-  const counted = contextProblem ? calculateAgentRun({ ...countedSession, isCached: wantsCache }, date, customPrices) : requested;
-  const withoutCache = wantsCache ? calculateAgentRun({ ...countedSession, isCached: false }, date, customPrices) : counted;
-  const cacheProblem = counted.problem?.kind === 'cachePrice' ? counted.problem : null;
+  const countedSession = callLimit ? { ...session, calls: Math.min(addRetries(session.calls, session.retryPercent), callLimit), retryPercent: 0 } : session;
+  const counted = callLimit ? calculate(countedSession, wantsCache) : requested;
+  const withoutCache = wantsCache && callLimit !== 0 ? calculate(countedSession, false) : counted;
+  const cacheProblem = nameProblem(counted.problem, ['cachePrice'], model.id);
   return { run: cacheProblem ? withoutCache : counted, withoutCache, usesCache: wantsCache && counted.cost !== null, cacheProblem, contextProblem, callLimit };
 }
 
+export function estimateAgentRun(session, date, customPrices) {
+  const main = estimateSession(session, date, customPrices);
+  const subagent = session.subagents > 0
+    ? estimateSession({ ...session, modelId: session.subagentModelId ?? session.modelId, calls: session.subagentCalls }, date, customPrices)
+    : null;
+  const addSubagents = (mainRun, subagentRun) => {
+    const subagentCost = subagentRun ? (subagentRun.cost === null ? null : subagentRun.cost * session.subagents) : 0;
+    return { main: mainRun, subagentCost, cost: mainRun.cost === null ? null : mainRun.cost + (subagentCost ?? 0), problem: nameProblem(mainRun.problem, ['price', 'context', 'cachePrice'], session.modelId) };
+  };
+  return {
+    run: addSubagents(main.run, subagent?.run),
+    withoutCache: addSubagents(main.withoutCache, subagent?.withoutCache),
+    usesCache: main.usesCache || subagent?.usesCache === true,
+    cacheProblem: main.cacheProblem ?? subagent?.cacheProblem ?? null,
+    contextProblem: main.contextProblem ?? subagent?.contextProblem ?? null,
+    callLimit: main.contextProblem ? main.callLimit : subagent?.callLimit ?? null,
+    subagentProblem: nameProblem(subagent?.run.problem, ['price', 'context'], session.subagentModelId ?? session.modelId),
+  };
+}
+
+export function calculatePlanOffer(plan, { isAnnual, discountPercent, extraCharges, usesCredit }, apiSpending) {
+  const listPrice = isAnnual && plan.annualPrice !== null ? plan.annualPrice / MONTHS_PER_YEAR : plan.monthlyPrice;
+  const price = listPrice * (1 - discountPercent / PERCENT);
+  const credit = usesCredit ? calculateCreditSaving({ planId: plan.id }, apiSpending) : 0;
+  return { price, extraCharges, credit, total: price + extraCharges - credit };
+}
+
 export function calculateBreakEvenSessions(monthlyPrice, costPerSession) {
-  return costPerSession > 0 ? Math.ceil(monthlyPrice / costPerSession) : null;
+  return costPerSession > 0 ? Math.max(0, Math.ceil(monthlyPrice / costPerSession)) : null;
 }
 
 export function calculateAllowanceCost(planPrice, allowance, usageAmount) {
@@ -254,15 +287,20 @@ export function projectMonths(stack, monthlyGrowthPercent, monthCount = MONTHS_P
 }
 
 export function applyScenario(stack, scenario) {
-  const subscriptions = stack.subscriptions
+  const keptSubscriptions = stack.subscriptions
     .filter(({ productId }) => scenario.planChanges[productId] !== 'removed')
     .map((subscription) => {
       const planId = scenario.planChanges[subscription.productId];
       return planId ? changePlan(subscription, planId) : subscription;
     });
+  const addedSubscriptions = Object.entries(scenario.addedPlans).map(([productId, planId]) => createSubscription(productId, planId));
   const apiSpending = stack.apiSpending.map((entry) => ({ ...entry, amount: entry.amount === null ? null : entry.amount * scenario.apiMultiplier }));
-  return { ...stack, subscriptions, apiSpending, priceMultiplier: 1 + scenario.priceChangePercent / PERCENT };
+  return { ...stack, subscriptions: [...keptSubscriptions, ...addedSubscriptions], apiSpending, priceMultiplier: 1 + scenario.priceChangePercent / PERCENT };
 }
+
+export const createSubscription = (productId, planId, details = {}) => ({
+  productId, planId, priceOverride: null, billing: 'monthly', frequency: 'unsure', payer: 'me', creditClaimed: false, customStages: [], ...details,
+});
 
 export function changePlan(subscription, planId) {
   const hadCredit = findPlan(subscription.planId).includedApiCredit !== null;

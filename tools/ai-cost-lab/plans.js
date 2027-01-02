@@ -1,5 +1,13 @@
 export const CATALOG_VERIFIED = '2027-01-02';
 export const OTHER_PLAN_SUFFIX = '-other';
+export const CUSTOM_NAME_LENGTH = 24;
+const CUSTOM_PREFIX = 'custom-';
+const CUSTOM_NAME_PATTERN = new RegExp(`^[\\p{L}\\p{N}][\\p{L}\\p{N}.+_-]{0,${CUSTOM_NAME_LENGTH - 1}}$`, 'u');
+const MONOGRAM_LENGTH = 2;
+const GOOGLE_CREDIT_SOURCE = 'https://gemini.google/us/subscriptions/?hl=en';
+const AGING_DAYS = 45;
+const STALE_DAYS = 90;
+const MILLISECONDS_PER_DAY = 86_400_000;
 
 export const STAGES = [
   { id: 'completion', name: 'Code completion', explanation: 'Suggestions while you type' },
@@ -10,7 +18,7 @@ export const STAGES = [
 ];
 
 const CLAUDE_CREDIT_TERMS = 'https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans';
-const OPENAI_CREDIT_TERMS = 'https://developers.openai.com/api/docs/guides/api-credits-for-chatgpt-subscribers';
+const OPENAI_CREDIT_TERMS = 'https://developers.openai.com/api/docs/guides/chatgpt-api-credits';
 
 const unpublished = (statement) => ({ kind: 'unpublished', statement });
 const publishedMoney = (statement, guaranteedAmount, variableAmount = 0) => ({ kind: 'money', statement, guaranteedAmount, variableAmount });
@@ -18,6 +26,7 @@ const publishedCredits = (creditCount) => ({ kind: 'credits', statement: `${cred
 
 const anthropicCredit = (amount) => ({ amount, provider: 'Anthropic', termsUrl: CLAUDE_CREDIT_TERMS,
   covers: 'Claude API, Agent SDK and Managed Agents', excludes: 'interactive Claude Code, extra plan usage, Bedrock, Vertex AI and Foundry' });
+const googleCloudCredit = (amount) => ({ amount, name: 'Google Cloud credits', sourceUrl: GOOGLE_CREDIT_SOURCE });
 const openAiCredit = (amount) => ({ amount, provider: 'OpenAI', termsUrl: OPENAI_CREDIT_TERMS,
   covers: 'paid OpenAI API usage', excludes: 'Codex, including Codex with an API key' });
 
@@ -25,7 +34,7 @@ function createPlan(id, name, monthlyPrice, documentedStages, details = {}) {
   return {
     id, name, monthlyPrice, documentedStages,
     annualPrice: null, unaffectedByLimit: [], excludedStages: [], allowance: unpublished('No fixed amount published'),
-    includedApiCredit: null, ...details,
+    includedApiCredit: null, cloudCredit: null, ...details,
   };
 }
 
@@ -62,7 +71,7 @@ export const PRODUCTS = [
     createPlan('chatgpt-pro-500', 'Pro 500', 500, CHATGPT_STAGES, { allowance: unpublished('Currently no five-hour limit'), includedApiCredit: openAiCredit(500) }),
   ]),
   createProduct('copilot', 'GitHub Copilot', {
-    includes: 'Copilot CLI', sourceUrl: 'https://docs.github.com/en/copilot/concepts/billing/billing-for-individuals',
+    includes: 'Copilot CLI', sourceUrl: 'https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing',
     extraUsageLabel: 'extra AI credits',
   }, [
     createPlan('copilot-free', 'Free', 0, ['completion', 'chat', 'agent'], { excludedStages: ['review'], allowance: unpublished('2,000 completions a month and an unspecified credit allowance') }),
@@ -84,9 +93,9 @@ export const PRODUCTS = [
   }, [
     createPlan('google-free', 'Free', 0, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Baseline quota, refreshed weekly') }),
     createPlan('google-plus', 'Plus', 4.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Weekly rate limit') }),
-    createPlan('google-pro', 'Pro', 19.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Refreshed every 5 hours, up to a weekly limit') }),
-    createPlan('google-ultra', 'Ultra', 99.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Higher 5-hour and weekly limits') }),
-    createPlan('google-ultra-20x', 'Ultra 20x', 199.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('20x higher usage limits than Pro') }),
+    createPlan('google-pro', 'Pro', 19.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Refreshed every 5 hours, up to a weekly limit'), cloudCredit: googleCloudCredit(10) }),
+    createPlan('google-ultra', 'Ultra', 99.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('Higher 5-hour and weekly limits'), cloudCredit: googleCloudCredit(40) }),
+    createPlan('google-ultra-20x', 'Ultra 20x', 199.99, ANTIGRAVITY_STAGES, { unaffectedByLimit: ['completion'], allowance: unpublished('20x higher usage limits than Pro'), cloudCredit: googleCloudCredit(100) }),
   ]),
   createProduct('devin', 'Devin', {
     monogram: 'De', formerNames: ['Windsurf'], includes: 'Devin Desktop', sourceUrl: 'https://devin.ai/pricing', extraUsageLabel: 'on-demand credits at API pricing',
@@ -129,8 +138,45 @@ export const API_CHANNELS = {
   unsure: { label: 'Not sure', stages: [] },
 };
 
-export const findProduct = (productId) => PRODUCTS.find(({ id }) => id === productId) ?? null;
-export const findPlan = (planId) => PRODUCTS.flatMap(({ plans }) => plans).find(({ id }) => id === planId) ?? null;
+export const isCustomProduct = (productId) => typeof productId === 'string' && productId.startsWith(CUSTOM_PREFIX);
+
+export function createCustomProductId(name) {
+  const identifier = name.trim().replaceAll(/\s+/g, '_');
+  return CUSTOM_NAME_PATTERN.test(identifier) ? `${CUSTOM_PREFIX}${identifier}` : null;
+}
+
+function createCustomProduct(productId) {
+  const identifier = productId.slice(CUSTOM_PREFIX.length);
+  if (!CUSTOM_NAME_PATTERN.test(identifier)) return null;
+  return {
+    id: productId, name: identifier.replaceAll('_', ' '), monogram: identifier.slice(0, MONOGRAM_LENGTH), formerNames: [], includes: null, sourceUrl: null,
+    extraUsageLabel: null, apiProvider: null, apiKeyStages: [],
+    plans: [createPlan(`${productId}${OTHER_PLAN_SUFFIX}`, 'Your tool', null, [], { allowance: unpublished('You added this tool, so we know only what you entered') })],
+  };
+}
+
+export function findProduct(productId) {
+  if (isCustomProduct(productId)) return createCustomProduct(productId);
+  return PRODUCTS.find(({ id }) => id === productId) ?? null;
+}
+
+export function findPlan(planId) {
+  if (isCustomProduct(planId)) return createCustomProduct(planId.slice(0, -OTHER_PLAN_SUFFIX.length))?.plans.find(({ id }) => id === planId) ?? null;
+  return PRODUCTS.flatMap(({ plans }) => plans).find(({ id }) => id === planId) ?? null;
+}
+
+export function findProductByName(name) {
+  const wanted = name.trim().toLowerCase();
+  return PRODUCTS.find((product) => [product.name, product.includes, ...product.formerNames].some((known) => known.toLowerCase() === wanted)) ?? null;
+}
+
+export const nameSubscription = ({ productId, planId }) => (isCustomProduct(productId) ? findProduct(productId).name : `${findProduct(productId).name} ${findPlan(planId).name}`);
+
+export function findPriceAge(verifiedDate, date) {
+  const days = Math.floor((Date.parse(date) - Date.parse(verifiedDate)) / MILLISECONDS_PER_DAY);
+  if (days > STALE_DAYS) return 'stale';
+  return days > AGING_DAYS ? 'aging' : 'fresh';
+}
 export const findEntryPlan = ({ plans }) => plans.find(({ monthlyPrice }) => monthlyPrice > 0);
 export const isOtherPlan = (planId) => planId.endsWith(OTHER_PLAN_SUFFIX);
 

@@ -1,5 +1,6 @@
 import { calculatePlanPrice, calculateStack, changePlan, estimateAgentRun, findAssignment, findSourceCoverage, listNeededStages, MONTHS_PER_YEAR } from './cost-engine.js';
 import { formatMoney } from './format.js';
+import { findSourceName } from './marks.js';
 import { findNextPlan, findPlan, findProduct } from './plans.js';
 
 const PERCENT = 100;
@@ -108,10 +109,12 @@ function simulateStage({ stack, pull, product, plan, nextPlan, stageId }) {
 }
 
 function simulateSwitch({ stack, pull, stageId, describe }) {
-  const fallbackCoverage = findSourceCoverage(stack, pull.fallbackProductId, stageId);
-  const fallbackName = findProduct(pull.fallbackProductId)?.name;
-  if (fallbackCoverage === 'documented') return describe('moved', pull.fallbackProductId, 'Documented. Capacity unknown');
-  if (fallbackCoverage === 'unconfirmed') return describe('uncertain', pull.fallbackProductId, `Not confirmed for your ${fallbackName} plan`);
+  const backupId = stack.backups[stageId];
+  const fallbackId = backupId && backupId !== pull.productId ? backupId : pull.fallbackProductId;
+  const fallbackCoverage = findSourceCoverage(stack, fallbackId, stageId);
+  const fallbackName = findSourceName(fallbackId);
+  if (fallbackCoverage === 'documented') return describe('moved', fallbackId, fallbackId === backupId ? 'Your chosen backup. Capacity unknown' : 'Documented. Capacity unknown');
+  if (fallbackCoverage === 'unconfirmed') return describe('uncertain', fallbackId, `Not confirmed for ${fallbackName}`);
   return describe(...findStoppedState(pull.event, `${fallbackName} does not include this`));
 }
 

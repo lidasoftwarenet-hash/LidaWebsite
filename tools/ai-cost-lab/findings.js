@@ -1,6 +1,6 @@
 import { calculateCreditSaving, calculatePlanPrice, calculateStack, findEligibleApiSpend, findSourceCoverage, listNeededStages } from './cost-engine.js';
 import { formatMoney } from './format.js';
-import { findPlan, findProduct, isOtherPlan } from './plans.js';
+import { findPlan, findProduct, isOtherPlan, nameSubscription, STAGES } from './plans.js';
 
 const DEVIN_CHATGPT_SOURCE = 'https://docs.devin.ai/admin/billing/chatgpt';
 const PAID_DEVIN_PLANS = new Set(['devin-pro', 'devin-max']);
@@ -8,6 +8,7 @@ const PAID_DEVIN_PLANS = new Set(['devin-pro', 'devin-max']);
 export function findBenefits(stack) {
   return [
     ...stack.subscriptions.flatMap((subscription) => describeCredit(stack, subscription)),
+    ...stack.subscriptions.flatMap(describeCloudCredit),
     ...describeKeyUsage(stack),
     ...describeDevinConnection(stack),
   ];
@@ -44,6 +45,15 @@ function describeCredit(stack, subscription) {
     detail: `You have not entered any ${credit.provider} API spending, so there is no saving to show. The credit is there if you build something.` }];
 }
 
+function describeCloudCredit(subscription) {
+  const { cloudCredit } = findPlan(subscription.planId);
+  if (!cloudCredit) return [];
+  return [{ id: `cloud:${subscription.productId}`, kind: 'credit', productId: subscription.productId, status: 'information', canClaim: false, saving: null, sourceUrl: cloudCredit.sourceUrl,
+    title: `${nameSubscription(subscription)} includes $${cloudCredit.amount} of ${cloudCredit.name} a month`,
+    detail: 'We do not count this as a saving, because the page does not say which Gemini API spending it covers.',
+    terms: 'It comes with the Google Developer Program benefits of your plan. Check in your Google Cloud billing account what it can pay for.' }];
+}
+
 function describeKeyUsage({ subscriptions, apiSpending }) {
   return subscriptions.flatMap(({ productId, planId }) => {
     const product = findProduct(productId);
@@ -68,12 +78,12 @@ function describeDevinConnection({ subscriptions }) {
 export function reviewSubscriptions(stack) {
   const neededStages = listNeededStages(stack);
   return stack.subscriptions.flatMap((subscription) => {
-    const plan = findPlan(subscription.planId);
+    const coveredStages = STAGES.filter(({ id }) => findSourceCoverage(stack, subscription.productId, id) === 'documented');
     const { amount } = calculatePlanPrice(subscription);
-    if (subscription.payer !== 'me' || !amount || plan.documentedStages.length === 0) return [];
+    if (subscription.payer !== 'me' || !amount || coveredStages.length === 0) return [];
     const others = stack.subscriptions.filter(({ productId }) => productId !== subscription.productId);
     const coveringProducts = new Set();
-    const usedStages = neededStages.filter(({ id }) => plan.documentedStages.includes(id));
+    const usedStages = coveredStages.filter((stage) => neededStages.includes(stage));
     const isFullyCovered = usedStages.every(({ id: stageId }) => {
       const covering = others.filter(({ productId }) => findSourceCoverage(stack, productId, stageId) === 'documented');
       covering.forEach(({ productId }) => coveringProducts.add(findProduct(productId).name));
@@ -82,7 +92,7 @@ export function reviewSubscriptions(stack) {
     if (!isFullyCovered) return [];
     const saving = calculateStack(stack).monthly - calculateStack({ ...stack, subscriptions: others }).monthly;
     return [{
-      productId: subscription.productId, name: `${findProduct(subscription.productId).name} ${plan.name}`, saving,
+      productId: subscription.productId, name: nameSubscription(subscription), saving,
       isRarelyUsed: subscription.frequency === 'rarely', coveredBy: [...coveringProducts],
       stageNames: usedStages.map(({ name }) => name.toLowerCase()),
     }];

@@ -3,15 +3,25 @@ import { html } from './dom.js';
 import { formatTotal } from './format.js';
 import { icon } from './icons.js';
 import { agentLab } from './lab-agent.js';
+import { checkupLab } from './lab-checkup.js';
+import { optimizerLab } from './lab-optimizer.js';
+import { roiLab } from './lab-roi.js';
 import { scenarioLab } from './lab-scenario.js';
 import { subscriptionLab } from './lab-subscription.js';
+import { teamLab } from './lab-team.js';
 import { tokenLab } from './lab-token.js';
+import { workflowLab } from './lab-workflow.js';
 
 const LABS = {
   agent: { name: 'Agent Lab', purpose: 'Cost of a session', view: agentLab },
   token: { name: 'Token Lab', purpose: 'Cost of a request', view: tokenLab },
+  workflow: { name: 'Workflow Lab', purpose: 'Cost of each step', view: workflowLab },
+  optimizer: { name: 'Budget Optimizer', purpose: 'Find a better stack', view: optimizerLab },
   subscription: { name: 'Subscription Lab', purpose: 'Plan or pay per token', view: subscriptionLab },
   scenario: { name: 'Scenario Lab', purpose: 'Compare alternatives', view: scenarioLab },
+  roi: { name: 'ROI Lab', purpose: 'Time and money back', view: roiLab },
+  team: { name: 'Team Lab', purpose: 'Seats and shared credits', view: teamLab },
+  checkup: { name: 'Monthly Checkup', purpose: 'Changes and your data', view: checkupLab },
 };
 
 export function advancedView(state, drafts, view, date) {

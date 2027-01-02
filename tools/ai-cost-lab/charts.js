@@ -18,6 +18,7 @@ function findNiceMaximum(largest) {
   return NICE_STEPS.find((candidate) => candidate * magnitude >= roughStep) * magnitude * GRID_LINES;
 }
 
+const formatPosition = (position) => (typeof position === 'number' ? formatNumber(position) : position);
 const findHorizontal = (index, count) => (count > 1 ? (index / (count - 1)) * PLOT_WIDTH : PLOT_WIDTH / 2);
 const findVertical = (value, maximum) => PLOT_HEIGHT - (value / maximum) * PLOT_HEIGHT;
 
@@ -60,7 +61,7 @@ function chartFrame({ id, title, series, positions, positionName, formatValue, h
       <div class="reader" id="${id}-reader" data-unmanaged hidden></div>
       <p class="visually-hidden" id="${id}-announcement" aria-live="polite" data-unmanaged></p>
     </div>
-    <div class="positions" aria-hidden="true">${listTickIndexes(positions.length).map((index) => html`<span style="left:${findShare(index, positions.length, kind) * 100}%">${formatNumber(positions[index])}</span>`)}</div><p class="axis-name" aria-hidden="true">${positionName}</p>
+    <div class="positions" aria-hidden="true">${listTickIndexes(positions.length).map((index) => html`<span style="left:${findShare(index, positions.length, kind) * 100}%">${formatPosition(positions[index])}</span>`)}</div><p class="axis-name" aria-hidden="true">${positionName}</p>
     <details id="${id}-table"><summary>Show as a table</summary><div class="table-scroll" tabindex="0" role="region" aria-label="${title}, table"><table>
       <thead><tr><th scope="col">${positionName}</th>${series.map(({ name }) => html`<th scope="col" class="amount">${name}</th>`)}</tr></thead>
       <tbody>${listTableIndexes(positions.length).map((index) => html`<tr><th scope="row">${positions[index]}</th>${series.map(({ values }) => html`<td class="amount">${formatValue(values[index])}</td>`)}</tr>`)}</tbody>
@@ -104,7 +105,7 @@ export function showChartValue(plot, requestedIndex) {
   if (differenceName && series.length > 1) rows.push({ name: differenceName, tone: '', text: `${Math.round((1 - series[0].values[index] / series[1].values[index]) * PERCENT)}%` });
   const reader = plot.querySelector('.reader');
   const panel = createSpan('reader-panel', '');
-  panel.append(createSpan('reader-title', `${positionName} ${formatNumber(positions[index])}`), ...rows.map(({ name, tone, text }) => {
+  panel.append(createSpan('reader-title', typeof positions[index] === 'number' ? `${positionName} ${formatNumber(positions[index])}` : positions[index]), ...rows.map(({ name, tone, text }) => {
     const row = createSpan('reader-row', '');
     const key = createSpan('legend-key', '');
     key.dataset.tone = tone;

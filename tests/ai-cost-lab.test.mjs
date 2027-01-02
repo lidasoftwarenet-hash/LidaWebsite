@@ -4,7 +4,7 @@ import test from 'node:test';
 import { models } from '../tools/ai-selector/data.js';
 import { isPublicPath } from '../scripts/public-files.mjs';
 import { findCachePolicy, isCachingSupported } from '../tools/ai-cost-lab/cache-rules.js';
-import { availableModels, applyScenario, calculateAgentRun, calculateAllowanceCost, calculateBreakEvenSessions, calculateCreditSaving, calculatePlanPrice, calculateSession,
+import { availableModels, applyScenario, calculateAllowanceCost, calculateBreakEvenSessions, calculateCreditSaving, calculatePlanPrice, calculateSession,
   calculateStack, calculateTokenCost, canCompareScenario, countFittingCalls, estimateAgentRun, estimateTokenCost, findAssignment, findModel, findPrices, listMissingPrices, listNeededStages, projectMonths } from '../tools/ai-cost-lab/cost-engine.js';
 import { findBenefits, reviewSubscriptions } from '../tools/ai-cost-lab/findings.js';
 import { formatEstimate, formatMoney, formatPrice, formatTotal } from '../tools/ai-cost-lab/format.js';
@@ -145,7 +145,7 @@ test('a separate cache-write fee is charged only where it is documented', () => 
 
 test('a missing cache price leaves only the cache results unknown', () => {
   const estimate = estimateSession({ modelId: 'qwen4-max' });
-  assert.deepEqual(estimate.cacheProblem, { kind: 'cachePrice', missing: ['cached', 'write'] });
+  assert.deepEqual(estimate.cacheProblem, { kind: 'cachePrice', missing: ['cached', 'write'], modelId: 'qwen4-max' });
   assert.equal(estimate.usesCache, false);
   assert.equal(estimate.run.cost, estimateSession({ modelId: 'qwen4-max', isCached: false }).run.cost);
   assertClose(estimate.run.cost, (3_450_000 * 1.5 + 25_000 * 4.5) / 1_000_000);
@@ -170,7 +170,7 @@ test('a model without caching is calculated in full and is not reported as a mis
 test('a model without a list price counts tokens and never shows zero dollars', () => {
   const { run } = estimateSession({ modelId: 'llama-4-scout' });
   assert.equal(run.cost, null);
-  assert.deepEqual(run.problem, { kind: 'price', missing: ['input', 'output'] });
+  assert.deepEqual(run.problem, { kind: 'price', missing: ['input', 'output'], modelId: 'llama-4-scout' });
   assert.equal(run.main.tokens.output, 25_000);
   assert.deepEqual(estimateSession({ modelId: 'llama-4-scout' }, { 'llama-4-scout': { input: 1 } }).run.problem.missing, ['output']);
 });
@@ -256,7 +256,7 @@ test('a session that outgrows the context has no price', () => {
 });
 
 test('subagents add their own sessions', () => {
-  const run = calculateAgentRun({ ...referenceSession, subagents: 2, subagentCalls: 50 }, TODAY);
+  const { run } = estimateAgentRun({ ...referenceSession, subagents: 2, subagentCalls: 50 }, TODAY);
   assertClose(run.cost, 0.8782 * 3);
 });
 
@@ -494,6 +494,7 @@ test('the prototype is not published, linked, tracked or connected', async () =>
   const page = await readFile(new URL('index.html', directory), 'utf8');
   assert.match(page, /noindex, nofollow/);
   assert.match(page, /connect-src 'none'/);
+  assert.equal(isPublicPath('.github'), false);
   const scripts = (await readdir(directory)).filter((name) => name.endsWith('.js'));
   for (const name of scripts) {
     const source = await readFile(new URL(name, directory), 'utf8');

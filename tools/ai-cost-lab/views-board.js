@@ -1,11 +1,11 @@
-import { actionButton, kpi, numberField, segmentedControl, selectField, sourceLink, switchField } from './controls.js';
+import { actionButton, kpi, numberField, segmentedControl, selectField, sourceLink, switchField, textField } from './controls.js';
 import { calculatePlanPrice, calculateStack, createApiSourceId, findSourceCoverage, listMissingPrices, MONTHS_PER_YEAR } from './cost-engine.js';
 import { html } from './dom.js';
 import { findBenefits } from './findings.js';
 import { formatEstimate, formatList, formatMoney, formatPrice, formatTotal } from './format.js';
 import { icon } from './icons.js';
 import { findSourceName, findToolColor, sourceMark } from './marks.js';
-import { API_CHANNELS, API_PROVIDERS, findPlan, findProduct, PRODUCTS, STAGES } from './plans.js';
+import { API_CHANNELS, API_PROVIDERS, CUSTOM_NAME_LENGTH, findPlan, findProduct, isCustomProduct, nameSubscription, PRODUCTS, STAGES } from './plans.js';
 import { describeStages, EVENTS, LIMIT_FREQUENCIES, listFallbacks, listResponses, simulatePull } from './plug-simulator.js';
 import { createSampleState, FREQUENCIES, PAYERS } from './state.js';
 
@@ -38,15 +38,22 @@ export function boardView(state, drafts, view, date) {
       ${simulation ? simulationControls(state, simulation, drafts) : null}
       <svg class="previews" data-unmanaged aria-hidden="true"></svg>
       <div class="sources" id="sources">
-        <h2>${hasSources ? 'Your tools' : 'Pick the tools you pay for'}</h2>
-        ${hasSources ? html`<ul class="modules">${state.subscriptions.map((subscription) => subscriptionModule(state, subscription, drafts, view, sourceCount >= DENSE_SOURCES))}${state.apiSpending.map((entry) => apiModule(entry, drafts, view))}</ul>` : toolCabinet()}
+        <div class="sources-header"><h2>${hasSources ? 'Your tools' : 'Pick the tools you pay for'}</h2>${sourceCount >= DENSE_SOURCES && !simulation ? focusControl(state, view) : null}</div>
+        ${hasSources ? html`<ul class="modules">${state.subscriptions.map((subscription) => subscriptionModule(state, subscription, drafts, view, sourceCount >= DENSE_SOURCES))}${state.apiSpending.map((entry) => apiModule(entry, drafts, view))}</ul>` : toolCabinet(view)}
       </div>
       <div class="lane" id="lane"><p>${findLaneHint(simulation, stages, hasSources, view.tracedSource)}</p></div>
       ${stageColumn(state, stages, hasSources, simulation !== null)}
-      ${simulation ? simulationNotes(simulation) : hasSources ? toolRail(state) : null}
+      ${simulation ? simulationNotes(simulation) : hasSources ? toolRail(state, view) : null}
       <svg class="cables" data-unmanaged aria-hidden="true"></svg>
     </section>
     ${hasSources && !simulation ? compactEditors(state, drafts) : null}`;
+}
+
+const cableLegend = () => html`<p class="legend-note" id="cable-legend">A thicker cable means the whole tool costs more, not that one job does. Dashed cables are API spending.</p>`;
+
+function focusControl(state, view) {
+  const sourceIds = [...state.subscriptions.map(({ productId }) => productId), ...state.apiSpending.map(({ provider }) => createApiSourceId(provider))];
+  return selectField({ id: 'focus', field: 'focus', label: 'Focus on one tool', isLabelHidden: true, selected: view.tracedSource ?? 'all', options: [{ value: 'all', label: 'Show all tools' }, ...sourceIds.map((sourceId) => ({ value: sourceId, label: `Focus on ${findSourceName(sourceId)}` }))] });
 }
 
 function findLaneHint(simulation, stages, hasSources, tracedSource) {
@@ -159,7 +166,7 @@ function simulationControls(state, simulation, drafts) {
     ${segmentedControl({ id: 'pull-response', legend: 'What do you do?', options: listResponses(state, pull).map((value) => ({ value, ...responses[value] })), selected: pull.response })}
     <div class="follow-up" id="follow-up">
       ${pull.event === 'limit' ? selectField({ id: 'pull-frequency', field: 'pull-frequency', label: 'How often?', options: toOptions(LIMIT_FREQUENCIES), selected: pull.limitFrequency }) : null}
-      ${pull.response === 'switch' ? selectField({ id: 'pull-fallback', field: 'pull-fallback', label: 'Switch to', options: fallbacks.map(({ productId, planId }) => ({ value: productId, label: `${findProduct(productId).name} ${findPlan(planId).name}` })), selected: pull.fallbackProductId }) : null}
+      ${pull.response === 'switch' ? selectField({ id: 'pull-fallback', field: 'pull-fallback', label: 'Switch to', options: fallbacks.map(({ productId, planId }) => ({ value: productId, label: nameSubscription({ productId, planId }) })), selected: pull.fallbackProductId }) : null}
       ${pull.response === 'pay' ? extraCostFields(pull, simulation, drafts) : null}
     </div>
     <p class="bill-change" id="bill-change">${describeChange(simulation)}</p>
@@ -218,7 +225,7 @@ function outletButton(product, isPulled) {
 
 function subscriptionFields({ productId, planId, frequency }, prefix) {
   const product = findProduct(productId);
-  return html`${selectField({ id: `${prefix}plan-${productId}`, field: 'plan', target: productId, label: `${product.name} plan`, isLabelHidden: true, selected: planId, options: product.plans.map(({ id, name, monthlyPrice }) => ({ value: id, label: monthlyPrice === null || monthlyPrice === 0 ? name : `${name}, ${formatMoney(monthlyPrice)}` })) })}
+  return html`${isCustomProduct(productId) ? null : selectField({ id: `${prefix}plan-${productId}`, field: 'plan', target: productId, label: `${product.name} plan`, isLabelHidden: true, selected: planId, options: product.plans.map(({ id, name, monthlyPrice }) => ({ value: id, label: monthlyPrice === null || monthlyPrice === 0 ? name : `${name}, ${formatMoney(monthlyPrice)}` })) })}
     ${selectField({ id: `${prefix}frequency-${productId}`, field: 'frequency', target: productId, label: `How often you use ${product.name}`, isLabelHidden: true, selected: frequency, options: toOptions(FREQUENCIES) })}`;
 }
 
@@ -226,12 +233,21 @@ function subscriptionDetails(product, subscription, drafts, prefix) {
   const plan = findPlan(subscription.planId);
   const priceId = `${prefix}price-${product.id}`;
   return html`<div class="module-details" id="${prefix}details-${product.id}">
-    <p class="hint">${product.formerNames.length ? `Formerly ${product.formerNames.join(', ')}. ` : ''}Comes with ${product.includes}. ${plan.allowance.statement}. ${sourceLink(product.sourceUrl, 'Official pricing')}</p>
-    ${numberField({ id: priceId, field: 'price', target: product.id, label: 'What you really pay a month', value: subscription.priceOverride, limit: 'price', draft: drafts.get(priceId), prefix: '$', placeholder: 'List price', hint: 'For tax, discounts or older prices.' })}
+    ${isCustomProduct(product.id) ? customStageFields(subscription, prefix) : html`<p class="hint">${product.formerNames.length ? `Formerly ${product.formerNames.join(', ')}. ` : ''}Comes with ${product.includes}. ${plan.allowance.statement}. ${sourceLink(product.sourceUrl, 'Official pricing')}</p>`}
+    ${numberField({ id: priceId, field: 'price', target: product.id, label: 'What you really pay a month', value: subscription.priceOverride, limit: 'price', draft: drafts.get(priceId), prefix: '$', placeholder: isCustomProduct(product.id) ? 'Unknown' : 'List price', hint: isCustomProduct(product.id) ? 'Enter 0 if it is free.' : 'For tax, discounts or older prices.' })}
     ${selectField({ id: `${prefix}payer-${product.id}`, field: 'payer', target: product.id, label: 'Who pays', options: toOptions(PAYERS), selected: subscription.payer })}
     ${plan.annualPrice !== null && subscription.priceOverride === null ? switchField({ id: `${prefix}annual-${product.id}`, field: 'annual', target: product.id, label: `Billed yearly, ${formatMoney(plan.annualPrice)}`, isOn: subscription.billing === 'annual' }) : null}
     ${actionButton({ id: `${prefix}remove-${product.id}`, action: 'remove', target: product.id, label: `Remove ${product.name}`, style: 'link' })}
   </div>`;
+}
+
+function customStageFields({ productId, customStages }, prefix) {
+  return html`<fieldset class="option-list" id="${prefix}stages-${productId}"><legend>What do you use it for?</legend>${STAGES.map(({ id, name }) => switchField({ id: `${prefix}custom-stage-${productId}-${id}`, field: 'custom-stage', target: `${productId}:${id}`, label: name, isOn: customStages.includes(id) }))}</fieldset>`;
+}
+
+function customToolForm({ customTool }) {
+  return html`<div class="custom-tool" id="custom-tool">${textField({ id: 'custom-name', field: 'custom-name', label: 'Add another tool', value: customTool.name, maximumLength: CUSTOM_NAME_LENGTH, placeholder: 'Its name', problem: customTool.problem })}
+    ${actionButton({ id: 'add-custom', action: 'add-custom', label: 'Add', accessibleName: 'Add this tool' })}</div>`;
 }
 
 function apiModule(entry, drafts, view) {
@@ -254,11 +270,11 @@ function apiAmountField({ provider, amount }, drafts, prefix) {
 
 const apiChannelField = ({ provider, channel }, prefix) => selectField({ id: `${prefix}channel-${toKey(provider)}`, field: 'api-channel', target: provider, label: 'Used for', selected: channel, options: toOptions(API_CHANNELS) });
 
-function toolCabinet() {
+function toolCabinet(view) {
   return html`<ul class="cabinet">${PRODUCTS.map((product) => {
     const entryPrice = Math.min(...product.plans.filter(({ monthlyPrice }) => monthlyPrice > 0).map(({ monthlyPrice }) => monthlyPrice));
     return html`<li><button type="button" class="tool" id="add-${product.id}" data-action="add" data-target="${product.id}" data-tool="${product.id}" data-preview="${product.id}">${sourceMark(product.id)}<span class="tool-text"><strong>${product.name}</strong><span>${product.formerNames.length ? `was ${product.formerNames[0]}` : `from ${formatMoney(entryPrice)}`}</span></span></button></li>`;
-  })}</ul>${apiPicker(API_PROVIDERS)}`;
+  })}</ul>${apiPicker(API_PROVIDERS)}${customToolForm(view)}`;
 }
 
 function apiPicker(providers) {
@@ -266,13 +282,13 @@ function apiPicker(providers) {
   return html`<div class="api-picker"><p>Add API spending</p><ul>${providers.map(({ name }) => html`<li>${actionButton({ id: `add-api-${toKey(name)}`, action: 'add-api', target: name, label: name === 'Other API' ? 'Other' : name, accessibleName: `${name === 'Other API' ? 'Other' : name}: add API spending`, style: 'chip' })}</li>`)}</ul></div>`;
 }
 
-function toolRail(state) {
+function toolRail(state, view) {
   const added = new Set(state.subscriptions.map(({ productId }) => productId));
   const addedProviders = new Set(state.apiSpending.map(({ provider }) => provider));
   const available = PRODUCTS.filter(({ id }) => !added.has(id));
-  return html`<div class="rail" id="rail">
+  return html`<div class="rail" id="rail">${cableLegend()}
     ${available.length ? html`<div class="rail-tools"><p>Add a tool</p><ul>${available.map((product) => html`<li><button type="button" class="chip" id="add-${product.id}" data-action="add" data-target="${product.id}" data-tool="${product.id}" data-preview="${product.id}">${sourceMark(product.id)}${product.name}</button></li>`)}</ul></div>` : null}
-    ${apiPicker(API_PROVIDERS.filter(({ name }) => !addedProviders.has(name)))}</div>`;
+    ${apiPicker(API_PROVIDERS.filter(({ name }) => !addedProviders.has(name)))}${customToolForm(view)}</div>`;
 }
 
 function sampleInvitation(state) {
@@ -324,7 +340,7 @@ function compactEditors(state, drafts) {
   return html`<section class="editors" id="editors"><h2>Adjust your tools</h2>
     ${state.subscriptions.map((subscription) => {
       const product = findProduct(subscription.productId);
-      return html`<details id="editor-${product.id}"><summary>${sourceMark(product.id)}<span>${product.name} ${findPlan(subscription.planId).name}</span></summary><div class="editor-fields">${subscriptionFields(subscription, 'compact-')}${subscriptionDetails(product, subscription, drafts, 'compact-')}</div></details>`;
+      return html`<details id="editor-${product.id}"><summary>${sourceMark(product.id)}<span>${nameSubscription(subscription)}</span></summary><div class="editor-fields">${subscriptionFields(subscription, 'compact-')}${subscriptionDetails(product, subscription, drafts, 'compact-')}</div></details>`;
     })}
     ${state.apiSpending.map((entry) => {
       const sourceId = createApiSourceId(entry.provider);

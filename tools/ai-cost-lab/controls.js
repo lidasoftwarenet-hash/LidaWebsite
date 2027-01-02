@@ -4,11 +4,11 @@ import { icon } from './icons.js';
 
 export const joinAttribute = (name, value) => (value ? html` ${name}="${value}"` : null);
 
-export function segmentedControl({ id, legend, options, selected, isLegendHidden = false, hasIconsOnly = false }) {
+export function segmentedControl({ id, field = id, target, legend, options, selected, isLegendHidden = false, hasIconsOnly = false }) {
   return html`<fieldset class="segments${hasIconsOnly ? ' is-compact' : ''}" id="${id}">
     <legend class="${isLegendHidden ? 'visually-hidden' : ''}">${legend}</legend>
     <div class="segments-track">${options.map(({ value, label, iconName }) => html`<label class="segment" id="${id}-${value}-label"${hasIconsOnly ? joinAttribute('title', label) : null}>
-      <input type="radio" name="${id}" id="${id}-${value}" value="${value}" data-field="${id}"${value === selected ? html` checked` : null}>
+      <input type="radio" name="${id}" id="${id}-${value}" value="${value}" data-field="${field}"${joinAttribute('data-target', target)}${value === selected ? html` checked` : null}>
       <span>${iconName ? icon(iconName) : null}<span class="${hasIconsOnly ? 'visually-hidden' : ''}">${label}</span></span></label>`)}</div>
   </fieldset>`;
 }
@@ -34,6 +34,12 @@ export function numberField({ id, field, target, label, value, limit, draft, pre
     ${problem ? html`<p class="problem" id="${id}-problem">${problem}</p>` : null}
     ${hint ? html`<p class="hint" id="${id}-hint">${hint}</p>` : null}
   </div>`;
+}
+
+export function textField({ id, field, target, label, value, maximumLength, placeholder, problem }) {
+  return html`<div class="field" id="${id}-field"><label for="${id}">${label}</label>
+    <div class="number${problem ? ' has-problem' : ''}"><input type="text" autocomplete="off" id="${id}" data-field="${field}"${joinAttribute('data-target', target)}${joinAttribute('placeholder', placeholder)} maxlength="${maximumLength}"${problem ? html` aria-invalid="true" aria-describedby="${id}-problem"` : null} value="${value}"></div>
+    ${problem ? html`<p class="problem" id="${id}-problem">${problem}</p>` : null}</div>`;
 }
 
 export function switchField({ id, field, target, label, isOn, isDisabled = false, describedBy }) {
