@@ -1,8 +1,8 @@
-# LiDa AI Cost Lab: prototype for review
+# LiDa AI Cost Lab: design and review guide
 
-Results, checks, price maintenance and limitations are in [PHASE_4_REPORT.md](PHASE_4_REPORT.md). Export and import are in its section 12.
+The release state, checks, owner decisions, release and rollback steps are in [PHASE_5_REPORT.md](PHASE_5_REPORT.md). Calculations and price sources are in [PHASE_4_REPORT.md](PHASE_4_REPORT.md).
 
-An interactive prototype. It is not linked, not indexed and not copied to the published site.
+This branch links, indexes and publishes the tool. Production does not change until the branch is merged into `main`.
 
 ## Start it
 
@@ -157,5 +157,5 @@ Artwork is stored in `marks.js`, so a logo can replace a monogram after permissi
 
 - Currencies other than US dollars, taxes and regional prices.
 - Model prices by batch, priority or region.
-- The LiDa navigation and footer. They load analytics and share links that contain the page address, so they need a decision first.
+- The shared LiDa navigation and footer. The workspace uses its own small breadcrumb and links instead, because the shared parts load analytics and external fonts.
 - The explanatory article. It is the only place where ads are planned. No placement was added and all advertising flags remain off.

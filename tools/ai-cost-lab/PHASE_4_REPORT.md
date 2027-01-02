@@ -144,7 +144,7 @@ Before a release:
 Known limits:
 
 - Providers rarely publish fixed limits, so nothing predicts when a limit is reached.
-- The optimizer compares published support and price, not quality or capacity. It keeps API spending as entered and adds at most one new tool.
+- The optimizer compares published support and price, not quality or capacity. It keeps API spending as entered and adds at most two new tools.
 - Each kind of work has one main tool.
 - Prices are US dollars before tax. Batch, priority and regional prices are not included.
 - Six tools show letters instead of logos until permission is given.
