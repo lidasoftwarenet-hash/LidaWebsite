@@ -83,43 +83,15 @@ body {
     padding: 0 24px;
 }
 
-/* ===== Navigation Header ===== */
-.nav-header {
-    background: rgba(10, 10, 15, 0.8);
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-color);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
 
-.nav-container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 70px;
-}
 
-.nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-    color: var(--text-primary);
-    font-weight: 700;
-    font-size: 1.25rem;
-    transition: var(--transition);
-}
 
-.nav-logo:hover {
-    opacity: 0.9;
-}
 
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 24px;
-}
+
+
+
+
+
 
 .nav-link {
     color: var(--text-secondary);

@@ -33,7 +33,6 @@
     var(--rag-bg);
   line-height: 1.65;
   overflow-x: hidden;
-  padding-top: 80px; /* to account for global nav */
   padding-bottom: 60px;
 }
 
@@ -526,7 +525,7 @@
 
 #rag-tutorial-root .sticky-nav {
   position: sticky;
-  top: 80px; /* Accounts for global header */
+  top: 64px; /* Accounts for global header */
   z-index: 20;
   backdrop-filter: blur(16px);
   background: rgba(7,7,16,.72);

@@ -183,17 +183,13 @@
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 <script src="/analytics.js" defer></script>
+  <script src="/components/site-nav-v2.js" type="module"></script>
+  <script src="/components/site-footer-v2.js" defer></script>
 </head>
 
-<body>
+<body style="padding-top: 64px;">
 
-  <nav
-    style="position:fixed;top:0;left:0;right:0;background:rgba(15,15,35,0.95);backdrop-filter:blur(10px);border-bottom:1px solid rgba(102,126,234,0.2);z-index:1000;height:80px;display:flex;align-items:center;justify-content:center;">
-    <a href="/"
-      style="font-weight:700;font-size:1.3em;background:linear-gradient(135deg,#667eea,#a78bfa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-decoration:none;">
-      LiDa Software
-    </a>
-  </nav>
+  <site-nav-v2 active="guides"></site-nav-v2>
 
   <div class="container">
     <h1>How to Validate Environment Variables and Detect Secrets</h1>
@@ -348,14 +344,10 @@
 
   <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
     <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/envValidator">Environment Variable Validator</a> › <span aria-current="page">How to validate environment variables</span></nav>
-    <p class="lida-facts-related">Related: <a href="/tools/envValidator">Environment Variable Validator</a> · <a href="/tools/docker-lens">DockerLens</a> · <a href="/tools/jenkinsPipelineVisualizer">Jenkins Pipeline Visualizer</a></p>
+    <p class="lida-facts-related">Related: <a href="/tools/envValidator">Environment Variable Validator</a> · <a href="/tools/docker-lens">DockerLens</a> · <a href="/tools/jenkinsPipelineVisualizer">Jenkins Pipeline Visualizer</a> · <a href="/guides#articles">All use case articles</a></p>
   </section>
 
-  <footer>
-    © 2026 LiDa Software. All rights reserved.
-  </footer>
-
-
+  <site-footer-v2></site-footer-v2>
 </body>
 
 </html>

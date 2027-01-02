@@ -21,7 +21,7 @@
   --size-body: 0.9375rem;
   --size-small: 0.8125rem;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-height: 130px;
+  --header-height: 64px;
   color-scheme: dark;
 }
 

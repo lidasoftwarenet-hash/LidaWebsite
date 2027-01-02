@@ -142,8 +142,11 @@
         footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(148,163,184,.2); color: #7c89b2; font-size: 13px; text-align: center; }
     </style>
     <script src="/analytics.js" defer></script>
+  <script src="/components/site-nav-v2.js" type="module"></script>
+  <script src="/components/site-footer-v2.js" defer></script>
 </head>
-<body>
+<body style="padding-top: 64px;">
+  <site-nav-v2 active="guides"></site-nav-v2>
     <div class="container">
 
         <section class="hero">
@@ -262,13 +265,11 @@
 
         <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
           <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/vector-sandbox">Vector Similarity Sandbox</a> › <span aria-current="page">Vector similarity for RAG</span></nav>
-          <p class="lida-facts-related">Related: <a href="/tools/vector-sandbox">Vector Similarity Sandbox</a> · <a href="/tutorials/rag">RAG tutorial</a> · <a href="/tutorials/agent/agent">AI Agents guide</a></p>
+          <p class="lida-facts-related">Related: <a href="/tools/vector-sandbox">Vector Similarity Sandbox</a> · <a href="/tutorials/rag">RAG tutorial</a> · <a href="/tutorials/agent/agent">AI Agents guide</a> · <a href="/guides#articles">All use case articles</a></p>
         </section>
 
-        <footer>
-            © 2026 LiDa Software ·
-            <a href="/" style="color:#a78bfa;">lidasoftware.online</a>
-        </footer>
     </div>
+
+  <site-footer-v2></site-footer-v2>
 </body>
 </html>

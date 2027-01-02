@@ -18,33 +18,6 @@
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(102, 126, 234, 0.3);
 }
-.lida-page-header-wrapper {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    width: auto !important;
-    gap: 20px !important;
-}
-.lida-page-header-left {
-    display: flex !important;
-    align-items: center;
-    gap: 14px;
-}
-.lida-page-header-left h1 {
-    white-space: nowrap;
-}
-
-@media (max-width: 768px) {
-    .lida-page-header-wrapper {
-        flex-direction: column;
-        gap: 12px !important;
-    }
-    .lida-page-header-left {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-}
-
 /* DockerLens Layout */
 .dl-main {
     max-width: 1400px;

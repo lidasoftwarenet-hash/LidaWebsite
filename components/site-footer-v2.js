@@ -71,13 +71,13 @@
     <div class="sf2-brand">
       <a href="/" class="sf2-logo-link" aria-label="LiDa Software home">
         <div class="sf2-logo-icon">
-          <img src="/logo.png" alt="" width="24" height="24" loading="lazy">
+          <img src="/logo-96.png" alt="" width="24" height="24" loading="lazy">
         </div>
         <span class="sf2-logo-name">LiDa Software</span>
       </a>
 
       <p class="sf2-brand-desc">
-        Free developer tools, engineering guides, and tutorials, no paywalls, no gatekeeping.
+        Free developer tools, AI utilities and engineering guides, built by one independent developer.
       </p>
 
       <!-- Social links -->
@@ -104,59 +104,77 @@
       </nav>
     </div>
 
-    <!-- 2. Site navigation -->
-    <nav aria-label="Footer site navigation">
-      <span class="sf2-col-heading">Navigate</span>
+    <nav aria-labelledby="sf2-developer-tools">
+      <h2 class="sf2-col-heading" id="sf2-developer-tools">Developer tools</h2>
       <ul class="sf2-link-list">
-        <li><a href="/#projects">Projects</a></li>
-        <li><a href="/engineering">Engineering</a></li>
-        <li><a href="/interview-prep">Interview Prep</a></li>
-        <li><a href="/guides">Guides</a></li>
-        <li>
-          <a href="/dev-news">
-            <span class="sf2-devnews-dot" aria-hidden="true"></span>Dev-news
-          </a>
-        </li>
-        <li><a href="/powers-your-business/you-business">Payment Solutions</a></li>
-        <li><a href="/#contact">Contact</a></li>
+        <li><a href="/tools/toolSList/tools">All LiDa tools</a></li>
+        <li><a href="/tools/jsonBeautifier/json-beautifier">JSON Beautifier</a></li>
+        <li><a href="/tools/envValidator">Environment Validator</a></li>
+        <li><a href="/tools/docker-lens">DockerLens</a></li>
+        <li><a href="/tools/gitCheat/git-cheat">Git Cheat Sheet</a></li>
+        <li><a href="/palette-forge">PaletteForge</a></li>
+        <li><a href="/tools/toolSList/tools#chrome-extensions">Chrome extensions</a></li>
+        <li><a href="/tools/toolSList/tools#directory">Third-party tools directory</a></li>
       </ul>
     </nav>
 
-    <!-- 3. Tools & Resources -->
-    <nav aria-label="Tools and resources">
-      <span class="sf2-col-heading">Tools</span>
+    <nav aria-labelledby="sf2-ai-tools">
+      <h2 class="sf2-col-heading" id="sf2-ai-tools">AI tools</h2>
       <ul class="sf2-link-list">
-        <li><a href="/tools/toolSList/tools">All Tools</a></li>
-        <li><a href="/tools/jsonBeautifier/json-beautifier">JSON Beautifier</a></li>
-        <li><a href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff</a></li>
         <li><a href="/tools/ai-selector">AI Model Selector</a></li>
         <li><a href="/tools/ai-cost-lab">AI Cost Lab</a></li>
         <li><a href="/tools/ai-dev-radar">AI Dev Radar</a></li>
+        <li><a href="/tools/ai-status">AI API Status</a></li>
         <li><a href="/tools/promptPilot">PromptPilot</a></li>
-        <li><a href="/tools/gitCheat/git-cheat">Git Cheat Sheet</a></li>
-        <li><a href="/palette-forge">PaletteForge</a></li>
+        <li><a href="/tools/mcp-blueprint-generator/mcp-blueprint-generator">MCP Blueprint Generator</a></li>
+        <li><a href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff Viewer</a></li>
+        <li><a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a></li>
       </ul>
     </nav>
 
-    <!-- 4. More links -->
-    <nav aria-label="More site links">
-      <span class="sf2-col-heading">More</span>
+    <nav aria-labelledby="sf2-learning">
+      <h2 class="sf2-col-heading" id="sf2-learning">Learning</h2>
       <ul class="sf2-link-list">
-        <li><a href="/about">About LiDa</a></li>
-        <li><a href="/tools/mcp-blueprint-generator/mcp-blueprint-generator">MCP Generator</a></li>
-        <li><a href="/tools/vector-sandbox">Vector Sandbox</a></li>
-        <li><a href="/tools/architecture-compatibility-tool/architecture-compatibility">Arch&nbsp;Compatibility</a></li>
-        <li><a href="/tools/timeStampConvert/time-stamp-convert">Timestamp Converter</a></li>
-        <li><a href="/lida-mix-play">LiDa Mix Play</a></li>
-        <li><a href="/privacy">Privacy Policy</a></li>
-        <li><a href="mailto:bandel79@gmail.com">Email Us</a></li>
+        <li><a href="/guides">Learning Center</a></li>
+        <li><a href="/tutorials">Interactive tutorials</a></li>
+        <li><a href="/guides#articles">Use case articles</a></li>
+        <li><a href="/ai-learning-dashboard">AI learning roadmap</a></li>
+        <li><a href="/interview-prep">Interview preparation</a></li>
+        <li><a href="/book">Free eBook</a></li>
+        <li><a href="/dev-news">Dev News</a></li>
       </ul>
     </nav>
+
+    <div class="sf2-stack">
+      <nav aria-labelledby="sf2-company">
+        <h2 class="sf2-col-heading" id="sf2-company">Company</h2>
+        <ul class="sf2-link-list">
+          <li><a href="/about">About LiDa Software</a></li>
+          <li><a href="/engineering">Engineering</a></li>
+          <li><a href="/powers-your-business/you-business">Services</a></li>
+          <li><a href="/#contact">Contact</a></li>
+          <li><a href="mailto:bandel79@gmail.com">Email us</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="sf2-other-projects">
+        <h2 class="sf2-col-heading" id="sf2-other-projects">Other projects</h2>
+        <ul class="sf2-link-list">
+          <li><a href="/lida-mix-play">LidaMixPlay</a></li>
+          <li><a href="/benzo-tracker">Benzodiazepines Tracker</a></li>
+          <li><a href="/virtual-team-kit">Virtual Team Kit</a></li>
+        </ul>
+      </nav>
+    </div>
 
   </div><!-- /.sf2-main -->
 
   <!-- Bottom band -->
   <div class="sf2-bottom-band">
+    <ul class="sf2-legal">
+      <li><a href="/privacy">Privacy Policy</a></li>
+      <li><a href="/ai-policy">AI Usage Policy</a></li>
+    </ul>
     <span class="sf2-open-source-badge">&#10084;&#65039; Inspired by the open-source community</span>
     <p class="sf2-philosophy-text">I build tools the same way I write code: small, boring, and useful.</p>
     <p class="sf2-copyright">&copy; ${year} <strong>LiDa Software</strong>. All rights reserved.</p>

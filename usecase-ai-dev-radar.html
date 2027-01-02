@@ -253,9 +253,12 @@
     }
   </style>
 <script src="/analytics.js" defer></script>
+  <script src="/components/site-nav-v2.js" type="module"></script>
+  <script src="/components/site-footer-v2.js" defer></script>
 </head>
 
-<body>
+<body style="padding-top: 64px;">
+  <site-nav-v2 active="guides"></site-nav-v2>
   <div class="container">
 
     <div class="hero">
@@ -321,15 +324,13 @@
 
     <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
       <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/ai-dev-radar">AI Dev Radar</a> › <span aria-current="page">When to update</span></nav>
-      <p class="lida-facts-related">Related: <a href="/tools/ai-dev-radar">AI Dev Radar</a> · <a href="/tools/ai-status">AI API Status</a> · <a href="/tools/ai-selector">AI Model Selector</a> · <a href="/tools/ai-cost-lab">AI Cost Lab</a> · <a href="/dev-news">Developer news feed</a></p>
+      <p class="lida-facts-related">Related: <a href="/tools/ai-dev-radar">AI Dev Radar</a> · <a href="/tools/ai-status">AI API Status</a> · <a href="/tools/ai-selector">AI Model Selector</a> · <a href="/tools/ai-cost-lab">AI Cost Lab</a> · <a href="/dev-news">Developer news feed</a> · <a href="/guides#articles">All use case articles</a></p>
     </section>
 
-    <footer>
-      <p>© 2027 LiDa Software. All tools are 100% free.</p>
-      <p style="margin-top:10px"><a href="/">← Back to All Tools</a></p>
-    </footer>
 
   </div>
+
+  <site-footer-v2></site-footer-v2>
 </body>
 
 </html>

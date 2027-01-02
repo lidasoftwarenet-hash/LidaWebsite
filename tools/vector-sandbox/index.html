@@ -109,28 +109,13 @@
 
     <script defer src="/_vercel/insights/script.js"></script>
 <script src="/analytics.js" defer></script>
+  <script src="/components/site-nav-v2.js" type="module"></script>
+  <script src="/components/site-footer-v2.js" defer></script>
 </head>
 
-<body>
+<body style="padding-top: 64px;">
 
-    <!-- Navigation Header -->
-    <nav class="nav-header">
-        <div class="container nav-container">
-            <a href="/" class="nav-logo">
-                <img src="/tools/vector-sandbox/logo.png" alt="LiDa Logo"
-                    style="height: 32px; width: auto; filter: drop-shadow(0 2px 8px rgba(99, 102, 241, 0.3));">
-                <span
-                    style="font-weight: 800; background: linear-gradient(135deg, #667eea, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">LiDa
-                    Developer Hub</span>
-            </a>
-            <div class="nav-links">
-                <a href="/" class="btn-nav-home">
-                    <span class="material-symbols-outlined">home</span>
-                    Back to Hub
-                </a>
-            </div>
-        </div>
-    </nav>
+    <site-nav-v2 active="guides"></site-nav-v2>
 
     <!-- Premium Hero Section -->
     <header class="sandbox-hero">
@@ -1884,16 +1869,7 @@
       <p class="lida-facts-related">Related: <a href="/usecase-vector-sandbox">Why similarity scores matter in RAG</a> · <a href="/tutorials/rag">RAG tutorial</a> · <a href="/tutorials/agent/agent">AI Agents guide</a></p>
     </section>
 
-    <footer class="footer">
-        <div class="container footer-content">
-            <p class="footer-copyright">© LiDa Software Developer Hub. All rights reserved.</p>
-            <p class="footer-version">Vector Sandbox v2.0.0 | Client-side math visualization</p>
-            <a href="/" target="_blank" rel="noopener noreferrer" class="btn-discover">
-                <span class="material-symbols-outlined">explore</span>
-                Discover More Tools
-            </a>
-        </div>
-    </footer>
+    <site-footer-v2></site-footer-v2>
 
     <script src="/tools/vector-sandbox/vectorSimilarityApi.js?v=2"></script>
     <script src="/tools/vector-sandbox/script.js?v=2"></script>

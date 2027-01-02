@@ -959,7 +959,7 @@ html.light .text-gray-600 {
   .left-sidebar,
   .right-sidebar {
     position: sticky;
-    top: 112px;
+    top: 80px;
     /* header height */
     max-height: calc(100vh - 120px);
     overflow-y: auto;

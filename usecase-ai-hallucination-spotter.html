@@ -258,9 +258,12 @@
     </script>
     <script defer src="/_vercel/insights/script.js"></script>
 <script src="/analytics.js" defer></script>
+  <script src="/components/site-nav-v2.js" type="module"></script>
+  <script src="/components/site-footer-v2.js" defer></script>
 </head>
 
-<body>
+<body style="padding-top: 64px;">
+  <site-nav-v2 active="guides"></site-nav-v2>
     <div class="container">
         <div class="hero">
             <span class="badge">🕵️ Case Study</span>
@@ -400,24 +403,12 @@ function saveData(data) {
 
         <section class="lida-facts lida-facts-compact" aria-label="Page navigation">
           <nav aria-label="Breadcrumb"><a href="/">LiDa Software</a> › <a href="/tools/toolSList/tools">Tools</a> › <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a> › <span aria-current="page">Catching errors in AI-generated code</span></nav>
-          <p class="lida-facts-related">Related: <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a> · <a href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff Viewer</a> · <a href="/tutorials/prompt/guardrails">LLM guardrails guide</a></p>
+          <p class="lida-facts-related">Related: <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter">AI Hallucination Spotter</a> · <a href="/tools/aiCodeDiff/the-code-diff-viewer">AI Code Diff Viewer</a> · <a href="/tutorials/prompt/guardrails">LLM guardrails guide</a> · <a href="/guides#articles">All use case articles</a></p>
         </section>
 
-        <footer>
-            <p style="color: #9090b0;">
-                © 2026 LiDa Software. All tools are 100% free.
-            </p>
-            <p style="margin-top: 10px;">
-                <a href="/" style="color: #667eea; text-decoration: none;">← Back to All Tools</a>
-            </p>
-        </footer>
     </div>
 
-
-
-
-
-
+  <site-footer-v2></site-footer-v2>
 </body>
 
 </html>
