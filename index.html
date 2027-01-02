@@ -76,10 +76,10 @@
   <link rel="shortcut icon" type="image/x-icon" href="/favicon.png">
   <link rel="icon" href="https://www.lidasoftware.online/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png">
-  <link rel="preload" href="logo.png" as="image">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="/components/site-nav-v2.js" type="module"></script>
   <script src="/components/site-footer-v2.js" defer></script>
+  <script src="/components/site-search.js" type="module"></script>
   <style>
     * {
       margin: 0;
@@ -91,7 +91,7 @@
     html {
       scroll-behavior: smooth;
       /* Offset for the fixed navbar so hash-anchor navigation lands below it */
-      scroll-padding-top: 110px;
+      scroll-padding-top: 80px;
     }
 
 
@@ -137,36 +137,6 @@
       padding: 0 20px;
     }
 
-
-    /* Hero Section */
-    .hero {
-      background: linear-gradient(135deg, #0a0a0f 0%, #1a1a3e 100%);
-      padding: 140px 20px 100px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      min-height: 85vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background:
-        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.2) 0%, transparent 60%),
-        radial-gradient(circle at 80% 20%, rgba(167, 139, 250, 0.2) 0%, transparent 60%),
-        radial-gradient(circle at 40% 80%, rgba(118, 75, 162, 0.15) 0%, transparent 50%);
-      animation: float 20s ease-in-out infinite;
-      z-index: 0;
-    }
-
     @keyframes float {
 
       0%,
@@ -183,30 +153,6 @@
       }
     }
 
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-
-    h1 {
-      font-size: 4.2em;
-      color: #fff;
-      margin-bottom: 28px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #667eea 0%, #a78bfa 50%, #f093fb 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      animation: fadeInUp 0.8s ease-out;
-      text-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
-    }
-
     @keyframes fadeInUp {
       from {
         opacity: 0;
@@ -217,348 +163,6 @@
         opacity: 1;
         transform: translateY(0);
       }
-    }
-
-
-    .tagline {
-      font-size: 1.8em;
-      color: #d0d0f0;
-      margin-bottom: 48px;
-      font-weight: 400;
-      animation: fadeInUp 1s ease-out 0.2s both;
-      letter-spacing: -0.01em;
-      line-height: 1.4;
-      max-width: 700px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-
-    .mission {
-      font-size: 1.3em;
-      color: #b0b0d0;
-      max-width: 700px;
-      margin: 0 auto 60px;
-      line-height: 1.8;
-      animation: fadeInUp 1s ease-out 0.4s both;
-      font-weight: 300;
-    }
-
-    /* CTA Button */
-    .cta-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 16px 32px;
-      background: linear-gradient(135deg, #667eea 0%, #a78bfa 100%);
-      color: white;
-      text-decoration: none;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 1.1em;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
-      animation: fadeInUp 1s ease-out 0.6s both;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .cta-button::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      transition: left 0.5s;
-    }
-
-    .cta-button:hover::before {
-      left: 100%;
-    }
-
-    .cta-button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
-    }
-
-
-    /* Projects Section */
-    .projects-section {
-      padding: 120px 20px;
-      background: #0a0a0f;
-      position: relative;
-    }
-
-    .projects-section::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent);
-    }
-
-
-    .section-title {
-      font-size: 3em;
-      text-align: center;
-      margin-bottom: 24px;
-      color: #fff;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      position: relative;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -10px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 60px;
-      height: 4px;
-      background: linear-gradient(90deg, #667eea, #a78bfa);
-      border-radius: 2px;
-    }
-
-
-    .section-subtitle {
-      text-align: center;
-      color: #9090b0;
-      font-size: 1.1em;
-      margin-bottom: 60px;
-      max-width: 600px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 30px;
-      margin-top: 40px;
-    }
-
-
-    .project-card {
-      background: rgba(255, 255, 255, 0.02);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(102, 126, 234, 0.15);
-      border-radius: 24px;
-      padding: 48px;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-    }
-
-
-    .project-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, #667eea, #a78bfa);
-      transform: scaleX(0);
-      transition: transform 0.3s ease;
-    }
-
-
-    .project-card:hover {
-      transform: translateY(-12px) scale(1.02);
-      box-shadow: 0 25px 50px rgba(102, 126, 234, 0.25);
-      border-color: rgba(102, 126, 234, 0.4);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-
-    .project-card:hover::before {
-      transform: scaleX(1);
-    }
-
-
-    /* Community Project Card Style */
-    .project-card.community {
-      background: rgba(46, 213, 115, 0.05);
-      border: 1px solid rgba(46, 213, 115, 0.3);
-    }
-
-
-    .project-card.community::before {
-      background: linear-gradient(90deg, #b90000, #c90000);
-    }
-
-
-    .project-card.community:hover {
-      box-shadow: 0 20px 40px rgba(46, 213, 115, 0.2);
-      border-color: rgb(237, 242, 243);
-    }
-
-
-    /* Project Badges - Unified System */
-    .project-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      background: rgba(102, 126, 234, 0.15);
-      border: 1px solid rgba(102, 126, 234, 0.4);
-      border-radius: 20px;
-      font-size: 0.75em;
-      font-weight: 600;
-      color: #a78bfa;
-      margin-bottom: 15px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .project-badge-book {
-      background: rgba(46, 213, 115, 0.15);
-      border-color: rgba(46, 213, 115, 0.4);
-      color: #2ed598;
-    }
-
-    .project-badge-chrome-ex {
-      background: rgba(255, 193, 7, 0.15);
-      border-color: rgba(255, 193, 7, 0.4);
-      color: #ffc107;
-    }
-
-    .project-badge-ai {
-      background: rgba(220, 53, 69, 0.15);
-      border-color: rgba(220, 53, 69, 0.4);
-      color: #dc3545;
-    }
-
-    .project-badge-tools {
-      background: rgba(111, 66, 193, 0.15);
-      border-color: rgba(111, 66, 193, 0.4);
-      color: #6f42c1;
-    }
-
-    .project-badge-cheat {
-      background: rgba(32, 201, 151, 0.15);
-      border-color: rgba(32, 201, 151, 0.4);
-      color: #20c997;
-    }
-
-    .project-badge-community {
-      background: rgba(253, 126, 20, 0.15);
-      border-color: rgba(253, 126, 20, 0.4);
-      color: #fd7e14;
-    }
-
-
-    .project-icon {
-      font-size: 3.5em;
-      margin-bottom: 24px;
-      display: inline-block;
-      transition: all 0.3s ease;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-    }
-
-    .project-card:hover .project-icon {
-      transform: scale(1.1) rotate(5deg);
-    }
-
-
-    .project-title {
-      font-size: 2em;
-      color: #fff;
-      margin-bottom: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      line-height: 1.2;
-    }
-
-
-    .project-description {
-      color: #9090b0;
-      margin-bottom: 25px;
-      font-size: 1.05em;
-      line-height: 1.7;
-    }
-
-    .project-description-link {
-      color: #2ed598;
-      margin-bottom: 28px;
-      font-size: 1.05em;
-      line-height: 2.2;
-    }
-
-    .project-description-link:hover {
-      color: #fff;
-      gap: 12px;
-      transform: translateX(4px);
-    }
-
-
-    .project-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #a78bfa;
-      text-decoration: none;
-      font-weight: 600;
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      padding: 8px 16px;
-      border-radius: 8px;
-    }
-
-    .project-link:hover {
-      color: #fff;
-      gap: 12px;
-      transform: translateX(4px);
-    }
-
-    /* Categories & Tags */
-    .category-container {
-      margin-bottom: 70px;
-    }
-
-    .category-title {
-      font-size: 1.6em;
-      color: #fff;
-      font-weight: 700;
-      margin-bottom: 25px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      letter-spacing: -0.01em;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .category-title::before {
-      content: '';
-      display: inline-block;
-      width: 4px;
-      height: 18px;
-      background: linear-gradient(180deg, #667eea, #a78bfa);
-      border-radius: 2px;
-    }
-
-    .tool-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 24px;
-    }
-
-    .tool-tag {
-      font-size: 0.72em;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 99px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      display: inline-block;
     }
 
     .tag-local {
@@ -595,26 +199,6 @@
       background: rgba(14, 165, 233, 0.12);
       border: 1px solid rgba(14, 165, 233, 0.3);
       color: #38bdf8;
-    }
-
-    /* Project Links Container */
-    .project-links-container {
-      margin-top: 30px;
-      padding: 24px;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(102, 126, 234, 0.15);
-      border-radius: 16px;
-      backdrop-filter: blur(10px);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      transition: all 0.3s ease;
-    }
-
-    .project-links-container:hover {
-      background: rgba(255, 255, 255, 0.04);
-      border-color: rgba(102, 126, 234, 0.25);
-      transform: translateY(-2px);
     }
 
 
@@ -1335,28 +919,6 @@
         padding-top: 70px;
       }
 
-      h1 {
-        font-size: 3em;
-      }
-
-      .tagline {
-        font-size: 1.4em;
-        margin-bottom: 36px;
-      }
-
-      .hero {
-        padding: 100px 20px 70px;
-        min-height: 70vh;
-      }
-
-      .section-title {
-        font-size: 2.4em;
-      }
-
-      .projects-section {
-        padding: 90px 20px;
-      }
-
       .stats-section {
         padding: 90px 20px;
       }
@@ -1367,19 +929,6 @@
 
       .contact-section {
         padding: 90px 20px;
-      }
-
-      .projects-grid {
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-        gap: 24px;
-      }
-
-      .project-card {
-        padding: 32px;
-      }
-
-      .project-title {
-        font-size: 1.7em;
       }
 
       .about-content {
@@ -1403,81 +952,6 @@
       body {
         padding-top: 70px;
         line-height: 1.7;
-      }
-
-      .hero {
-        padding: 60px 20px 40px;
-        min-height: 50vh;
-      }
-
-      h1 {
-        font-size: 2.8em;
-        line-height: 1.15;
-        margin-bottom: 20px;
-      }
-
-      .tagline {
-        font-size: 1.2em;
-        margin-bottom: 35px;
-        line-height: 1.5;
-      }
-
-      .cta-button {
-        padding: 14px 28px;
-        font-size: 1em;
-        min-height: 50px;
-        min-width: 180px;
-      }
-
-      .section-title {
-        font-size: 2em;
-        margin-bottom: 20px;
-      }
-
-      .section-subtitle {
-        font-size: 1em;
-        margin-bottom: 40px;
-        line-height: 1.6;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-        gap: 18px;
-      }
-
-      .project-card {
-        padding: 28px;
-      }
-
-      .project-title {
-        font-size: 1.6em;
-        line-height: 1.25;
-        margin-bottom: 15px;
-      }
-
-      .project-description {
-        font-size: 0.95em;
-        line-height: 1.65;
-        margin-bottom: 20px;
-      }
-
-      .project-link {
-        padding: 12px 18px;
-        min-height: 46px;
-        display: inline-flex;
-        align-items: center;
-        font-size: 0.95em;
-      }
-
-      .project-badge {
-        font-size: 0.7em;
-        padding: 5px 12px;
-        margin-bottom: 12px;
-      }
-
-      .project-icon {
-        font-size: 2.8em;
-        margin-bottom: 20px;
       }
 
       .stats-grid {
@@ -1544,51 +1018,6 @@
     }
 
     @media (max-width: 480px) {
-      h1 {
-        font-size: 2.2em;
-        line-height: 1.25;
-        margin-bottom: 18px;
-      }
-
-      .tagline {
-        font-size: 1.1em;
-        margin-bottom: 28px;
-        line-height: 1.5;
-      }
-
-      .hero {
-        padding: 45px 18px 25px;
-        min-height: 35vh;
-      }
-
-      .cta-button {
-        padding: 13px 26px;
-        font-size: 0.95em;
-        min-height: 46px;
-        min-width: 160px;
-      }
-
-      .project-card {
-        padding: 22px 18px;
-      }
-
-      .project-title {
-        font-size: 1.45em;
-        line-height: 1.3;
-        margin-bottom: 14px;
-      }
-
-      .project-description {
-        font-size: 0.92em;
-        line-height: 1.6;
-        margin-bottom: 18px;
-      }
-
-      .project-link {
-        padding: 11px 16px;
-        min-height: 44px;
-        font-size: 0.92em;
-      }
 
       .about-content,
       .contact-container {
@@ -1622,17 +1051,6 @@
 
       .stat-label {
         font-size: 0.95em;
-      }
-
-      .section-title {
-        font-size: 1.7em;
-        margin-bottom: 18px;
-      }
-
-      .section-subtitle {
-        font-size: 0.92em;
-        margin-bottom: 32px;
-        line-height: 1.5;
       }
 
       /* Ensure touch targets are large enough */
@@ -1685,20 +1103,9 @@
 
     /* Extra small devices (360px and below) */
     @media (max-width: 360px) {
-      h1 {
-        font-size: 1.9em;
-      }
-
-      .tagline {
-        font-size: 1em;
-      }
 
       .container {
         padding: 0 15px;
-      }
-
-      .project-card {
-        padding: 20px 15px;
       }
 
       .magnet-list-item {
@@ -1722,32 +1129,6 @@
     }
 
     /* Easter Egg Toast */
-    .easter-egg-toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: rgba(10, 10, 20, 0.95);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(102, 126, 234, 0.3);
-      border-radius: 12px;
-      padding: 16px 24px;
-      color: #a78bfa;
-      font-size: 0.9em;
-      font-style: italic;
-      z-index: 9999;
-      opacity: 0;
-      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-      max-width: 300px;
-      text-align: center;
-    }
-
-    .easter-egg-toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     /* What's Next Hint */
     .whats-next-hint {
       padding: 20px 0;
@@ -1765,16 +1146,6 @@
       margin: 0 auto;
       padding: 0 20px;
       opacity: 0.8;
-    }
-
-    /* Magnet Section Styles - Quick Help Navigator */
-    .magnet-section {
-      padding: 80px 20px;
-      background: rgba(10, 10, 20, 0.7);
-      position: relative;
-      overflow: hidden;
-      border-top: 1px solid rgba(102, 126, 234, 0.1);
-      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
     }
 
     .magnet-content {
@@ -1801,14 +1172,6 @@
       margin-right: auto;
       line-height: 1.5;
       font-weight: 400;
-    }
-
-    .magnet-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-width: 600px;
-      margin: 0 auto;
     }
 
     .magnet-list-item {
@@ -1896,36 +1259,8 @@
       color: #a78bfa;
     }
 
-    /* Use-Cases-First Micro List */
-    .use-cases-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-width: 500px;
-      margin: 0 auto 30px;
-      text-align: left;
-    }
-
-    .use-case-item {
-      color: #9090b0;
-      font-size: 0.9em;
-      padding: 6px 0;
-      border-bottom: 1px solid rgba(102, 126, 234, 0.1);
-      font-style: italic;
-    }
-
-    .use-case-item:last-child {
-      border-bottom: none;
-    }
-
     /* Responsive adjustments for magnet section */
     @media (max-width: 768px) {
-      .magnet-section {
-        padding: 50px 20px;
-        background: rgba(10, 10, 20, 0.8);
-        border-top: 1px solid rgba(102, 126, 234, 0.15);
-        border-bottom: 1px solid rgba(102, 126, 234, 0.15);
-      }
 
       .magnet-title {
         font-size: 1.8em;
@@ -1936,18 +1271,6 @@
         font-size: 0.95em;
         margin-bottom: 30px;
         line-height: 1.5;
-      }
-
-      .use-cases-list {
-        margin-bottom: 25px;
-      }
-
-      .use-case-item {
-        font-size: 0.85em;
-      }
-
-      .magnet-list {
-        gap: 8px;
       }
 
       .magnet-list-item {
@@ -1976,9 +1299,6 @@
     }
 
     @media (max-width: 480px) {
-      .magnet-section {
-        padding: 40px 15px;
-      }
 
       .magnet-title {
         font-size: 1.6em;
@@ -2208,65 +1528,11 @@
       }
     }
 
-    .project-card:hover .tool-usage {
-      color: #a78bfa;
-      border-color: rgba(167, 139, 250, 0.25);
-      background: rgba(167, 139, 250, 0.08);
-    }
-
-    .project-card:hover .tool-usage .usage-dot {
-      background: #a78bfa;
-    }
-
     /* ── Mobile: Category Sections & Tool Tags ── */
     @media (max-width: 768px) {
-      .category-container {
-        margin-bottom: 48px;
-      }
-
-      .category-title {
-        font-size: 1.25em;
-        margin-bottom: 18px;
-        padding-bottom: 10px;
-      }
-
-      .tool-tags {
-        gap: 6px;
-        margin-bottom: 18px;
-      }
-
-      .tool-tag {
-        font-size: 0.68em;
-        padding: 3px 8px;
-      }
-
-      /* Projects section padding */
-      .projects-section {
-        padding-left: 16px;
-        padding-right: 16px;
-      }
-
-      /* Featured section heading */
-      .section-title {
-        font-size: 1.9em;
-      }
     }
 
     @media (max-width: 480px) {
-      .category-title {
-        font-size: 1.1em;
-      }
-
-      .tool-tag {
-        font-size: 0.65em;
-        padding: 3px 7px;
-      }
-
-      /* Stack CTA buttons */
-      .hero-buttons {
-        flex-direction: column;
-        align-items: flex-start;
-      }
     }
 
     /* ── Overflow prevention ── */
@@ -2278,63 +1544,6 @@
 
     * {
       word-break: break-word;
-    }
-
-    /* ── Command Center trigger ── */
-    .cmd-trigger-row {
-      display: flex;
-      justify-content: center;
-      margin-top: 24px;
-    }
-
-    .cmd-trigger-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 16px 10px 14px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, .05);
-      border: none;
-      cursor: pointer;
-      transition: background .2s, box-shadow .2s;
-      font-family: inherit;
-      width: 220px;
-      max-width: 90vw;
-    }
-
-    .cmd-trigger-btn:hover {
-      background: rgba(255, 255, 255, .08);
-      box-shadow: 0 0 0 1px rgba(167, 139, 250, .25);
-    }
-
-    .cmd-trigger-btn svg {
-      width: 15px;
-      height: 15px;
-      stroke: #64748b;
-      fill: none;
-      stroke-width: 2;
-      flex-shrink: 0;
-    }
-
-    .cmd-trigger-label {
-      flex: 1;
-      text-align: left;
-      font-size: 13px;
-      font-weight: 400;
-      color: #64748b;
-      letter-spacing: 0;
-    }
-
-    .cmd-trigger-kb {
-      font-size: 11px;
-      font-weight: 600;
-      color: #475569;
-      background: rgba(255, 255, 255, .07);
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-family: inherit;
-      flex-shrink: 0;
-      letter-spacing: .02em;
     }
 
     /* ── Promo Video Section ── */
@@ -2670,7 +1879,7 @@
     }
 
     #cmdInput::placeholder {
-      color: #475569;
+      color: #9090b0;
     }
 
     .cmd-close-btn {
@@ -2708,15 +1917,6 @@
       padding: 8px 0 10px;
     }
 
-    .cmd-group-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      color: #475569;
-      padding: 10px 18px 5px;
-    }
-
     .cmd-item {
       display: flex;
       align-items: flex-start;
@@ -2736,134 +1936,26 @@
       background: rgba(102, 126, 234, .1);
     }
 
-    .cmd-item-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      flex-shrink: 0;
-      background: rgba(102, 126, 234, .1);
-      border: 1px solid rgba(102, 126, 234, .2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-top: 1px;
-    }
-
-    .cmd-item-icon svg {
-      width: 15px;
-      height: 15px;
-      stroke: var(--icon-color, #667eea);
-      fill: none;
-      stroke-width: 1.8;
-    }
-
-    .cmd-item-icon.green {
-      background: rgba(34, 197, 94, .1);
-      border-color: rgba(34, 197, 94, .2);
-    }
-
-    .cmd-item-icon.green svg {
-      stroke: #4ade80;
-    }
-
-    .cmd-item-icon.amber {
-      background: rgba(251, 191, 36, .1);
-      border-color: rgba(251, 191, 36, .2);
-    }
-
-    .cmd-item-icon.amber svg {
-      stroke: #fbbf24;
-    }
-
-    .cmd-item-icon.purple {
-      background: rgba(167, 139, 250, .1);
-      border-color: rgba(167, 139, 250, .2);
-    }
-
-    .cmd-item-icon.purple svg {
-      stroke: #a78bfa;
-    }
-
     .cmd-item-body {
       flex: 1;
       min-width: 0;
     }
 
     .cmd-item-title {
-      font-size: 13.5px;
+      font-size: 15px;
       font-weight: 600;
       color: #e2e8f0;
       line-height: 1.35;
     }
 
     .cmd-item-desc {
-      font-size: 11.5px;
-      color: #64748b;
+      font-size: 13px;
+      color: #a5a5c6;
       line-height: 1.45;
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .cmd-item-tag {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 99px;
-      letter-spacing: .06em;
-      flex-shrink: 0;
-      align-self: center;
-      margin-top: 1px;
-    }
-
-    .tag-tool {
-      background: rgba(102, 126, 234, .12);
-      border: 1px solid rgba(102, 126, 234, .25);
-      color: #818cf8;
-    }
-
-    .tag-eng {
-      background: rgba(167, 139, 250, .1);
-      border: 1px solid rgba(167, 139, 250, .2);
-      color: #a78bfa;
-    }
-
-    .tag-svc {
-      background: rgba(251, 191, 36, .08);
-      border: 1px solid rgba(251, 191, 36, .2);
-      color: #fbbf24;
-    }
-
-    .tag-cta {
-      background: rgba(34, 197, 94, .1);
-      border: 1px solid rgba(34, 197, 94, .25);
-      color: #4ade80;
-    }
-
-    /* spotlight item */
-    .cmd-spotlight {
-      margin: 8px 10px 4px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(102, 126, 234, .12) 0%, rgba(167, 139, 250, .09) 100%);
-      border: 1px solid rgba(102, 126, 234, .3);
-    }
-
-    .cmd-spotlight .cmd-item-title {
-      color: #c4b5fd;
-    }
-
-    .cmd-spotlight .cmd-item-desc {
-      color: #818cf8;
-      white-space: normal;
-    }
-
-    /* empty state */
-    .cmd-empty {
-      padding: 40px 20px;
-      text-align: center;
-      font-size: 13px;
-      color: #475569;
     }
 
     /* footer hint */
@@ -2876,23 +1968,132 @@
       flex-shrink: 0;
     }
 
-    .cmd-footer-hint {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 11px;
-      color: #334155;
+    /* ── Homepage layout ── */
+    body { padding-top: 64px; }
+
+    .hero {
+      padding: 72px 20px 64px;
+      background: linear-gradient(160deg, #0a0a0f 0%, #17173a 100%);
+      text-align: center;
     }
 
-    .cmd-footer-hint kbd {
-      display: inline-block;
-      padding: 2px 5px;
-      border: 1px solid rgba(255, 255, 255, .1);
-      border-radius: 4px;
-      font-size: 10px;
-      background: rgba(255, 255, 255, .04);
-      color: #64748b;
-      font-family: inherit;
+    .hero-content { max-width: 820px; margin: 0 auto; }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #fff;
+      font-size: clamp(2rem, 5.2vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      text-wrap: balance;
+    }
+
+    .tagline {
+      max-width: 640px;
+      margin: 0 auto 32px;
+      color: #c8c8e4;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      line-height: 1.55;
+    }
+
+    .cmd-trigger-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 560px;
+      min-height: 56px;
+      margin: 0 auto;
+      padding: 0 16px;
+      background: #0d0d18;
+      border: 1px solid #6a5fd0;
+      border-radius: 12px;
+      color: #c8c8e4;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .cmd-trigger-btn:hover { background: #151527; border-color: #a78bfa; }
+    .cmd-trigger-btn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: #a78bfa; stroke-width: 2; }
+    .cmd-trigger-label { flex: 1; text-align: left; }
+    .cmd-trigger-kb { padding: 2px 8px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 6px; font: inherit; font-size: 0.8rem; white-space: nowrap; }
+
+    .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+    .hero-links a { padding: 10px 18px; border-radius: 10px; background: rgba(139, 124, 240, 0.16); color: #f1f1fa; font-weight: 600; text-decoration: none; }
+    .hero-links a:hover { background: rgba(139, 124, 240, 0.32); }
+
+    .home-sections { display: block; }
+    .projects-section { padding: 72px 20px; border-top: 1px solid rgba(102, 126, 234, 0.14); }
+    .section-continues { padding-bottom: 0; }
+    .section-continued { padding-top: 0; border-top: 0; }
+    #ai-workspace { background: #11112a; }
+    .section-title { margin-bottom: 8px; color: #fff; font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .section-subtitle { max-width: 640px; margin-bottom: 32px; color: #a5a5c6; }
+    .category-container { margin-bottom: 40px; }
+    .category-title { margin-bottom: 16px; color: #fff; font-size: 1.2rem; font-weight: 700; }
+    .section-more a { color: #b9a8ff; font-weight: 600; text-underline-offset: 3px; }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px; }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      background: #12121d;
+      border: 1px solid rgba(102, 126, 234, 0.2);
+      border-radius: 14px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .project-card:hover { background: #171728; border-color: rgba(139, 124, 240, 0.6); }
+    .project-step { margin-bottom: 10px; color: #b9a8ff; font-size: 0.9rem; font-weight: 600; }
+    .project-heading { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .project-icon { font-size: 1.4rem; line-height: 1; }
+    .project-title { color: #fff; font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
+    .project-description { margin-bottom: 14px; color: #b0b0ce; font-size: 0.95rem; line-height: 1.55; }
+    .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin-top: auto; }
+    .project-link, .project-guide { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; }
+    .project-link { color: #b9a8ff; font-weight: 600; }
+    .project-guide { color: #b0b0ce; font-size: 0.95rem; }
+    .project-link:hover, .project-guide:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+    .project-card .tool-usage { align-self: flex-start; }
+
+    .tool-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tool-tag { padding: 2px 8px; border-radius: 6px; font-size: 0.78rem; font-weight: 500; }
+
+    .learning-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+    .section-links { list-style: none; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    .section-links li { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1); color: #a5a5c6; }
+    .section-links a { display: block; color: #f1f1fa; font-size: 1.05rem; font-weight: 600; text-decoration: none; }
+    .section-links a:hover { color: #b9a8ff; }
+
+    .magnet-section { padding: 72px 20px; background: #0c0c16; border-top: 1px solid rgba(102, 126, 234, 0.14); }
+    .magnet-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+    .intro-section { padding: 24px 20px 72px; border-top: 1px solid rgba(102, 126, 234, 0.14); text-align: center; }
+    .about-text a { color: #b9a8ff; text-underline-offset: 3px; }
+
+    .cmd-item-title, .cmd-item-desc { display: block; }
+    .cmd-item-tag { align-self: center; flex: none; color: #a5a5c6; font-size: 0.78rem; }
+    .cmd-empty { display: block; padding: 24px 18px; color: #c8c8e4; }
+    .cmd-footer-hint { display: flex; align-items: center; gap: 5px; color: #9090b0; font-size: 0.78rem; }
+    .cmd-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+    a:focus-visible, button:focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; border-radius: 6px; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 48px 20px 44px; }
+      .projects-section, .magnet-section { padding: 52px 16px; }
+      .section-continues { padding-bottom: 0; }
+      .section-continued { padding-top: 0; }
+      .learning-layout { grid-template-columns: minmax(0, 1fr); }
+      .hero-links { flex-direction: column; }
+      .cmd-trigger-kb { display: none; }
+      .cmd-item-tag { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html, * { scroll-behavior: auto; }
     }
   </style>
 
@@ -2913,68 +2114,21 @@
     <div class="container">
       <div class="hero-content">
 
-        <h1>Free Developer Tools I Actually Use</h1>
-        <p class="tagline">Built by one engineer. No paywalls. Updated often.</p>
-        <a href="#projects" class="cta-button">
-          <span>Explore Projects</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 10.975-11z" />
+        <h1>Free developer tools and practical AI guides</h1>
+        <p class="tagline">Check code and configuration, compare AI models and costs, and learn how AI systems work. Built by one engineer, with no paywalls and no account.</p>
+        <button class="cmd-trigger-btn" id="cmdTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
           </svg>
-        </a>
-        <div class="cmd-trigger-row">
-          <button class="cmd-trigger-btn" id="cmdTrigger" aria-haspopup="dialog" aria-expanded="false"
-            aria-label="Open command center">
-            <svg viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8" />
-              <path d="M21 21l-4.35-4.35" />
-            </svg>
-            <span class="cmd-trigger-label">Jump to...</span>
-            <span class="cmd-trigger-kb" id="cmdKbHint">Ctrl K</span>
-          </button>
-        </div>
-
-        <!-- ── Promo Video Section ── -->
-        <div class="video-section" id="videoSection">
-          <div class="video-section-eyebrow">
-            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path d="M8 5v14l11-7z" />
-            </svg>
-            LiDa Software
-          </div>
-          <h2 class="video-section-title">Watch the LiDa Software Intro</h2>
-          <p class="video-section-sub">A quick look at the tools, engineering approach, and software solutions behind
-            LiDa Software.</p>
-
-          <div class="video-card" id="videoCard">
-            <div class="video-ratio">
-              <!-- Thumbnail preview -->
-              <img id="videoThumb" class="video-thumb"
-                src="https://img.youtube.com/vi/rGqDcWYv114/maxresdefault.jpg?t=20260620"
-                alt="LiDa Software Intro Video preview thumbnail" loading="lazy"
-                onerror="this.src='https://img.youtube.com/vi/rGqDcWYv114/hqdefault.jpg?t=20260620'" />
-              <div class="video-thumb-overlay"></div>
-
-              <!-- Play button -->
-              <button class="video-play-btn" id="videoPlayBtn" aria-label="Play LiDa Software intro video"
-                type="button">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-              </button>
-
-              <!-- Bottom label -->
-              <div class="video-card-label">
-                <span class="video-card-label-text">LiDa Software &mdash; Intro</span>
-                <span class="video-card-label-cta">Play Video</span>
-              </div>
-
-              <!-- iframe injected on play -->
-              <div class="video-iframe-wrap" id="videoIframeWrap"></div>
-            </div>
-          </div>
-        </div>
-        <!-- ── End Video Section ── -->
-
+          <span class="cmd-trigger-label">Search tools, tutorials and articles</span>
+          <kbd class="cmd-trigger-kb" id="cmdKbHint">Ctrl K</kbd>
+        </button>
+        <nav class="hero-links" aria-label="Start here">
+          <a href="#ai-workspace">AI developer workspace</a>
+          <a href="#projects">Developer tools</a>
+          <a href="/guides">Learning Center</a>
+        </nav>
       </div>
     </div>
   </section>
@@ -3005,7 +2159,7 @@
   <div class="keyboard-hint">
     <div class="container">
       <div class="hint-content">
-        <span>Tip: Press / to jump to tools</span>
+        <span>Tip: Press / to search</span>
       </div>
     </div>
   </div>
@@ -3018,92 +2172,6 @@
       </div>
     </div>
   </div>
-
-  <!-- Magnet Section - Quick Help Navigator -->
-  <section class="magnet-section">
-    <div class="container">
-      <div class="magnet-content">
-        <h2 class="magnet-title">Stuck? Start here.</h2>
-        <p class="magnet-subtitle">Pick the situation. Jump to the right tool below.</p>
-
-
-        <div class="magnet-list">
-          <a href="#tool-json-wizard" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">🧩</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">JSON won't parse</div>
-              <div class="magnet-list-hint">Clean and validate JSON</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-
-          <a href="#tool-timestamp" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">⏱️</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">Need to decode time</div>
-              <div class="magnet-list-hint">Convert timestamps</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-
-          <a href="#tool-jenkins" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">🛠️</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">Pipeline is confusing</div>
-              <div class="magnet-list-hint">Visualize Jenkins pipelines</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-
-          <a href="#tool-ai-diff" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">🐛</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">AI changed my code</div>
-              <div class="magnet-list-hint">Compare AI-generated changes</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-
-          <a href="#tool-palette-forge" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">🎨</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">UI colors look off</div>
-              <div class="magnet-list-hint">Generate and test design systems</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-
-          <a href="#tool-api-data" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">📈</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">Need to inspect API calls</div>
-              <div class="magnet-list-hint">Monitor and debug API traffic</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-
-          <a href="#tool-mcp-blueprint" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">🏗️</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">Building an MCP Server</div>
-              <div class="magnet-list-hint">Generate professional MCP architecture</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-
-          <a href="#tool-env-validator" class="magnet-list-item fade-in">
-            <div class="magnet-list-icon">🔒</div>
-            <div class="magnet-list-text">
-              <div class="magnet-list-title">Missing env variables</div>
-              <div class="magnet-list-hint">Validate .env files and detect secrets</div>
-            </div>
-            <div class="magnet-list-go">Go</div>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
 
   <!-- Saved Items Section -->
   <section class="magnet-section" id="saved-items-section" style="display: none; padding: 60px 20px; background: rgba(10,10,20,0.4);">
@@ -3186,32 +2254,38 @@
     });
   </script>
 
-  <!-- Projects Section -->
-  <!-- Projects Section -->
-  <section class="projects-section" id="projects">
-    <div class="container">
-      <h2 class="section-title">Developer Tools</h2>
-      <p class="section-subtitle">
-        Practical tools for everyday engineering tasks.
-      </p>
+  <!-- The usage badges take their values from the source order of the cards. Change the order of the slots, not of the sections. -->
+  <main class="home-sections">
+    <template shadowrootmode="open">
+      <slot name="workspace"></slot>
+      <slot name="tools"></slot>
+      <slot name="quick-help"></slot>
+      <slot name="directory"></slot>
+      <slot name="learning"></slot>
+      <slot name="extensions"></slot>
+      <slot name="other"></slot>
+    </template>
 
-      <!-- Featured Tools -->
+  <section class="projects-section section-continues" id="projects" slot="tools" aria-labelledby="projects-title">
+    <div class="container">
+      <h2 class="section-title" id="projects-title">Developer tools</h2>
+      <p class="section-subtitle">Practical tools for everyday engineering tasks. Free, with no account.</p>
       <div class="category-container">
-        <h3 class="category-title">Featured Tools</h3>
+        <h3 class="category-title">Featured tools</h3>
         <div class="projects-grid">
 
           <!-- Lida PaletteForge -->
-          <div class="project-card fade-in" id="tool-palette-forge">
-            <div class="project-icon">🎨</div>
-            <h3 class="project-title">Lida PaletteForge</h3>
-            <p class="project-description">
-              Advanced color palette generator and sandbox for user interface design.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
+          <div class="project-card" id="tool-palette-forge">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🎨</span>
+              <h4 class="project-title">PaletteForge</h4>
             </div>
-            <a href="/palette-forge" class="project-link">Open Tool →</a>
+            <p class="project-description">Generate color palettes, test their contrast and preview them on interface components.</p>
+            <div class="tool-tags"><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/palette-forge" class="project-link" aria-label="Open tool: PaletteForge">Open tool →</a>
+              <a href="/usecase-palette-forge" class="project-guide" aria-label="How to use it: PaletteForge">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="450" data-usage-max="1200"
               data-usage-label="palettes forged this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
@@ -3219,18 +2293,17 @@
           </div>
 
           <!-- Environment Variable Validator -->
-          <div class="project-card fade-in" id="tool-env-validator">
-            <div class="project-icon">🔒</div>
-            <h3 class="project-title">Environment Variable Validator</h3>
-            <p class="project-description">
-              Check environment variable configurations and check for leaked secrets.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-validator">Validator</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
+          <div class="project-card" id="tool-env-validator">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🔒</span>
+              <h4 class="project-title">Environment Variable Validator</h4>
             </div>
-            <a href="/tools/envValidator" class="project-link">Open Tool →</a>
+            <p class="project-description">Compare .env files across environments, and find missing variables and possible secrets.</p>
+            <div class="tool-tags"><span class="tool-tag tag-validator">Validator</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/envValidator" class="project-link" aria-label="Open tool: Environment Variable Validator">Open tool →</a>
+              <a href="/usecase-env-validator" class="project-guide" aria-label="How to use it: Environment Variable Validator">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="290" data-usage-max="880"
               data-usage-label=".env files validated this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
@@ -3240,24 +2313,22 @@
         </div>
       </div>
 
-      <!-- Formatting & Validation -->
       <div class="category-container">
-        <h3 class="category-title">Formatting & Validation</h3>
+        <h3 class="category-title">Formatting and validation</h3>
         <div class="projects-grid">
 
           <!-- Json to Zod Converter -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🧬</div>
-            <h3 class="project-title">Json to Zod Converter</h3>
-            <p class="project-description">
-              Generate TypeScript Zod validation schemas directly from JSON data.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-formatter">Formatter</span>
-              <span class="tool-tag tag-validator">Validator</span>
-              <span class="tool-tag tag-local">Local</span>
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🧬</span>
+              <h4 class="project-title">JSON to Zod Converter</h4>
             </div>
-            <a href="/tools/jsonToZod/json-to-zod-converter" class="project-link">Open Tool →</a>
+            <p class="project-description">Generate Zod schemas and TypeScript types directly from JSON data.</p>
+            <div class="tool-tags"><span class="tool-tag tag-formatter">Converter</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/jsonToZod/json-to-zod-converter" class="project-link" aria-label="Open tool: JSON to Zod Converter">Open tool →</a>
+              <a href="/usecase-json-to-zod-converter" class="project-guide" aria-label="How to use it: JSON to Zod Converter">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="900" data-usage-max="2200"
               data-usage-label="schemas generated this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
@@ -3265,17 +2336,17 @@
           </div>
 
           <!-- JSON to Protobuf Architect -->
-          <div class="project-card fade-in">
-            <div class="project-icon">⚡</div>
-            <h3 class="project-title">JSON to Protobuf Architect</h3>
-            <p class="project-description">
-              Convert JSON structures into production-ready Protocol Buffer schemas.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-formatter">Formatter</span>
-              <span class="tool-tag tag-local">Local</span>
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">⚡</span>
+              <h4 class="project-title">JSON to Protobuf Converter</h4>
             </div>
-            <a href="/tools/jsonToProtobuf" class="project-link">Open Tool →</a>
+            <p class="project-description">Turn sample JSON into Protocol Buffer messages, and check the types before publishing.</p>
+            <div class="tool-tags"><span class="tool-tag tag-formatter">Converter</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/jsonToProtobuf" class="project-link" aria-label="Open tool: JSON to Protobuf Converter">Open tool →</a>
+              <a href="/usecase-json-to-protobuf" class="project-guide" aria-label="How to use it: JSON to Protobuf Converter">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="200" data-usage-max="650"
               data-usage-label=".proto files built this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
@@ -3283,18 +2354,17 @@
           </div>
 
           <!-- JSON Wizard -->
-          <div class="project-card fade-in" id="tool-json-wizard">
-            <div class="project-icon">🧩</div>
-            <h3 class="project-title">JSON Wizard</h3>
-            <p class="project-description">
-              Format, clean, and validate JSON inputs with syntax error highlighting.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-formatter">Formatter</span>
-              <span class="tool-tag tag-validator">Validator</span>
-              <span class="tool-tag tag-local">Local</span>
+          <div class="project-card" id="tool-json-wizard">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🧩</span>
+              <h4 class="project-title">JSON Beautifier</h4>
             </div>
-            <a href="/tools/jsonBeautifier/json-beautifier" class="project-link">Open Tool →</a>
+            <p class="project-description">Format, clean and validate JSON with readable syntax errors.</p>
+            <div class="tool-tags"><span class="tool-tag tag-formatter">Formatter</span><span class="tool-tag tag-validator">Validator</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/jsonBeautifier/json-beautifier" class="project-link" aria-label="Open tool: JSON Beautifier">Open tool →</a>
+              <a href="/usecase-json-beautifier" class="project-guide" aria-label="How to use it: JSON Beautifier">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="1800" data-usage-max="4500"
               data-usage-label="JSONs cleaned this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
@@ -3302,18 +2372,17 @@
           </div>
 
           <!-- Environment Variable Validator -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🔒</div>
-            <h3 class="project-title">Environment Variable Validator</h3>
-            <p class="project-description">
-              Check environment variable configurations and check for leaked secrets.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-validator">Validator</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🔒</span>
+              <h4 class="project-title">Environment Variable Validator</h4>
             </div>
-            <a href="/tools/envValidator" class="project-link">Open Tool →</a>
+            <p class="project-description">Compare .env files across environments, and find missing variables and possible secrets.</p>
+            <div class="tool-tags"><span class="tool-tag tag-validator">Validator</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/envValidator" class="project-link" aria-label="Open tool: Environment Variable Validator">Open tool →</a>
+              <a href="/usecase-env-validator" class="project-guide" aria-label="How to use it: Environment Variable Validator">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="290" data-usage-max="880"
               data-usage-label=".env files validated this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
@@ -3321,41 +2390,38 @@
           </div>
 
           <!-- DockerLens -->
-          <div class="project-card fade-in" id="tool-docker-lens">
-            <div class="project-icon">🐳</div>
-            <h3 class="project-title">DockerLens</h3>
-            <p class="project-description">
-              Validate Dockerfiles and Docker Compose files, detect configuration risks, and visualize your container architecture.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-validator">Validator</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
+          <div class="project-card" id="tool-docker-lens">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🐳</span>
+              <h4 class="project-title">DockerLens</h4>
             </div>
-            <a href="/tools/docker-lens" class="project-link">Open Tool →</a>
+            <p class="project-description">Check Dockerfiles and Compose files for risks, and see the services as a diagram.</p>
+            <div class="tool-tags"><span class="tool-tag tag-validator">Validator</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/docker-lens" class="project-link" aria-label="Open tool: DockerLens">Open tool →</a>
+              <a href="/usecase-dockerfile-compose-validator" class="project-guide" aria-label="How to use it: DockerLens">How to use it</a>
+            </div>
           </div>
 
         </div>
       </div>
 
-      <!-- AI Assisted Workflows -->
       <div class="category-container">
-        <h3 class="category-title">AI Assisted Workflows</h3>
+        <h3 class="category-title">AI code review</h3>
         <div class="projects-grid">
 
           <!-- AI Code Diff Viewer -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🐛</div>
-            <h3 class="project-title">AI Code Diff Viewer</h3>
-            <p class="project-description">
-              Compare and analyze code changes generated by AI assistant models.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
+          <div class="project-card" id="tool-ai-diff">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🐛</span>
+              <h4 class="project-title">AI Code Diff Viewer</h4>
             </div>
-            <a href="/tools/aiCodeDiff/the-code-diff-viewer" class="project-link">Open Tool →</a>
+            <p class="project-description">Compare your code with what an AI assistant changed, line by line.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/aiCodeDiff/the-code-diff-viewer" class="project-link" aria-label="Open tool: AI Code Diff Viewer">Open tool →</a>
+              <a href="/usecase-ai-code-diff" class="project-guide" aria-label="How to use it: AI Code Diff Viewer">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="520" data-usage-max="1600"
               data-usage-label="diffs reviewed this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
@@ -3363,373 +2429,21 @@
           </div>
 
           <!-- AI Hallucination Spotter -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🕵️</div>
-            <h3 class="project-title">AI Hallucination Spotter</h3>
-            <p class="project-description">
-              Detect invalid imports, outdated package references, and wrong functions in AI code.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🕵️</span>
+              <h4 class="project-title">AI Hallucination Spotter</h4>
             </div>
-            <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter" class="project-link">Open Tool →</a>
+            <p class="project-description">Find suspicious imports, wrong function calls and logic errors in AI-generated code.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/ai-hallucination-spotter/ai-hallucination-spotter" class="project-link" aria-label="Open tool: AI Hallucination Spotter">Open tool →</a>
+              <a href="/usecase-ai-hallucination-spotter" class="project-guide" aria-label="How to use it: AI Hallucination Spotter">How to use it</a>
+            </div>
             <div class="tool-usage" data-usage-min="700" data-usage-max="2100"
               data-usage-label="hallucinations caught this month">
               <span class="usage-dot"></span> <span class="usage-count"></span>
             </div>
-          </div>
-
-          <!-- AI Model Selector -->
-          <div class="project-card fade-in">
-            <div class="project-icon">⚖️</div>
-            <h3 class="project-title">AI Model Selector</h3>
-            <p class="project-description">
-              Evaluate cost, speed, and capabilities of LLMs for engineering tasks.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/ai-selector" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="1200" data-usage-max="3200"
-              data-usage-label="model comparisons this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- LiDa AI Cost Lab -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🔌</div>
-            <h3 class="project-title">LiDa AI Cost Lab</h3>
-            <p class="project-description">
-              Add up your AI subscriptions and API costs, and test what stops when a tool reaches its limit.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/ai-cost-lab" class="project-link">Open Tool →</a>
-          </div>
-
-          <!-- MCP Blueprint Generator -->
-          <div class="project-card fade-in" id="tool-mcp-blueprint">
-            <div class="project-icon">🏗️</div>
-            <h3 class="project-title">MCP Blueprint Generator</h3>
-            <p class="project-description">
-              Generate Model Context Protocol server boilerplate scaffolding with clean architecture.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/mcp-blueprint-generator/mcp-blueprint-generator" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="140" data-usage-max="420"
-              data-usage-label="blueprints generated this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- PromptPilot -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🪄</div>
-            <h3 class="project-title">PromptPilot</h3>
-            <p class="project-description">
-              Standardized, developer-focused prompt templates for software engineering.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/promptPilot" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="480" data-usage-max="1300"
-              data-usage-label="prompts used this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- AI Dev Radar -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🛰️</div>
-            <h3 class="project-title">AI Dev Radar</h3>
-            <p class="project-description">
-              Track releases and known issues of AI coding tools, and decide when to update.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/ai-dev-radar" class="project-link">Open Tool →</a>
-          </div>
-
-          <!-- AI API Status Dashboard -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🟢</div>
-            <h3 class="project-title">AI API Status Dashboard</h3>
-            <p class="project-description">
-              Check status and uptime of leading AI provider endpoints in real-time.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/ai-status" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="320" data-usage-max="1100"
-              data-usage-label="status checks this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- Coding with Robots -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🤖</div>
-            <h3 class="project-title">Coding with Robots</h3>
-            <p class="project-description">
-              A practical guide to implementing AI agents and tools in development workflows.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-ai">AI</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/book" class="project-link">Open Ebook →</a>
-            <div class="tool-usage" data-usage-min="380" data-usage-max="820" data-usage-label="reads this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Productivity -->
-      <div class="category-container">
-        <h3 class="category-title">Productivity</h3>
-        <div class="projects-grid">
-
-          <!-- Advanced Link Manager -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🔗</div>
-            <h3 class="project-title">Advanced Link Manager</h3>
-            <p class="project-description">
-              Browser extension to organize, categorize, and access bookmarks efficiently.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-chrome">Chrome Extension</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Productivity</span>
-            </div>
-            <a href="https://chromewebstore.google.com/detail/advanced-link-manager/ombmhelopfgflnoiebhgpaiiaopnjpfn"
-              class="project-link">Open Extension →</a>
-          </div>
-
-          <!-- Dev Toolbox -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🧰</div>
-            <h3 class="project-title">Dev Toolbox</h3>
-            <p class="project-description">
-              A curated list of developer utilities, frameworks, and resource links.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/toolSList/tools" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="620" data-usage-max="1400" data-usage-label="visits this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- PaletteForge -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🎨</div>
-            <h3 class="project-title">Lida PaletteForge</h3>
-            <p class="project-description">
-              Advanced color palette generator and sandbox for user interface design.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/palette-forge" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="450" data-usage-max="1200"
-              data-usage-label="palettes forged this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- Jenkins Pipeline Visualizer -->
-          <div class="project-card fade-in" id="tool-jenkins">
-            <div class="project-icon">🛠️</div>
-            <h3 class="project-title">Jenkins Pipeline Visualizer</h3>
-            <p class="project-description">
-              Visualize Jenkins build pipeline flows directly from Jenkinsfile text.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-              <span class="tool-tag tag-local">Local</span>
-            </div>
-            <a href="/tools/jenkinsPipelineVisualizer" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="280" data-usage-max="780"
-              data-usage-label="pipelines visualized this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- Graph Visualizer -->
-          <div class="project-card fade-in">
-            <div class="project-icon">📊</div>
-            <h3 class="project-title">Graph Visualizer</h3>
-            <p class="project-description">
-              Render flowcharts, connection routes, and node graphs for architectural planning.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-              <span class="tool-tag tag-local">Local</span>
-            </div>
-            <a href="/tools/graphVisualizer/graph-app" class="project-link">Open Tool →</a>
-          </div>
-
-          <!-- Git Cheat Sheet -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🌿</div>
-            <h3 class="project-title">Git Cheat Sheet</h3>
-            <p class="project-description">
-              Fast reference guide for common and advanced Git version control commands.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-              <span class="tool-tag tag-local">Local</span>
-            </div>
-            <a href="/tools/gitCheat/git-cheat" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="1300" data-usage-max="3800"
-              data-usage-label="commands looked up this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- Dummy Data Generator -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🎨</div>
-            <h3 class="project-title">Dummy Data Generator</h3>
-            <p class="project-description">
-              Chrome extension to generate structured mock datasets for API and database testing.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-chrome">Chrome Extension</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Productivity</span>
-            </div>
-            <a href="https://chromewebstore.google.com/detail/dummy-data-generator/adgalnbcaecfdbbagafmgoddfnkkolfe?hl=en"
-              class="project-link">Open Extension →</a>
-          </div>
-
-          <!-- Local Storage Viewer -->
-          <div class="project-card fade-in">
-            <div class="project-icon">🔍</div>
-            <h3 class="project-title">Local Storage Viewer</h3>
-            <p class="project-description">
-              Chrome extension to inspect, manage, and edit browser storage namespaces.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-chrome">Chrome Extension</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Productivity</span>
-            </div>
-            <a href="https://chromewebstore.google.com/detail/local-storage-viewer-pro/onbcbaehcelemmnpdonchigjglokgaej"
-              class="project-link">Open Extension →</a>
-          </div>
-
-          <!-- API Data -->
-          <div class="project-card fade-in" id="tool-api-data">
-            <div class="project-icon">📈</div>
-            <h3 class="project-title">API Data</h3>
-            <p class="project-description">
-              Chrome extension to log, filter, and inspect client-side API requests.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-chrome">Chrome Extension</span>
-              <span class="tool-tag tag-local">Local</span>
-              <span class="tool-tag tag-utility">Productivity</span>
-            </div>
-            <a href="https://chromewebstore.google.com/detail/api-data/kfjknlmcnjhfmdfhdeeaopibckcnfgmh"
-              class="project-link">Open Extension →</a>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Utilities -->
-      <div class="category-container">
-        <h3 class="category-title">Utilities</h3>
-        <div class="projects-grid">
-
-          <!-- Timestamp Converter -->
-          <div class="project-card fade-in" id="tool-timestamp">
-            <div class="project-icon">⏱️</div>
-            <h3 class="project-title">Timestamp Converter</h3>
-            <p class="project-description">
-              Convert UNIX timestamps to standard calendar datetimes and UTC values.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-              <span class="tool-tag tag-local">Local</span>
-            </div>
-            <a href="/tools/timeStampConvert/time-stamp-convert" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="1100" data-usage-max="3100"
-              data-usage-label="timestamps decoded this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- Architecture Compatibility Tool -->
-          <div class="project-card fade-in">
-            <div class="project-icon">📈</div>
-            <h3 class="project-title">Architecture Compatibility</h3>
-            <p class="project-description">
-              Verify infrastructure compatibility and get stack recommendations.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-            </div>
-            <a href="/tools/architecture-compatibility-tool/architecture-compatibility" class="project-link">Open
-              Tool →</a>
-            <div class="tool-usage" data-usage-min="90" data-usage-max="340"
-              data-usage-label="stacks analyzed this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- Benzodiazepines Tracker -->
-          <div class="project-card fade-in">
-            <div class="project-icon">💊</div>
-            <h3 class="project-title">Benzodiazepines Tracker</h3>
-            <p class="project-description">
-              Private, secure application for medication log entries and dose tracking.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-              <span class="tool-tag tag-local">Local</span>
-            </div>
-            <a href="https://lidabenzotracker.onrender.com/" class="project-link">Open Tool →</a>
-            <div class="tool-usage" data-usage-min="80" data-usage-max="220"
-              data-usage-label="people tracking this month">
-              <span class="usage-dot"></span> <span class="usage-count"></span>
-            </div>
-          </div>
-
-          <!-- LidaMixPlay -->
-          <div class="project-card fade-in" id="tool-lida-mix-play">
-            <div class="project-icon">🎧</div>
-            <h3 class="project-title">LidaMixPlay</h3>
-            <p class="project-description">
-              Desktop player for Windows and macOS with lyrics, audio library, and visualizer.
-            </p>
-            <div class="tool-tags">
-              <span class="tool-tag tag-utility">Utility</span>
-              <span class="tool-tag tag-local">Local</span>
-            </div>
-            <a href="/lida-mix-play" class="project-link">Open App →</a>
           </div>
 
         </div>
@@ -3737,6 +2451,556 @@
 
     </div>
   </section>
+
+  <section class="projects-section" id="ai-workspace" slot="workspace" aria-labelledby="ai-workspace-title">
+    <div class="container">
+      <h2 class="section-title" id="ai-workspace-title">AI developer workspace</h2>
+      <p class="section-subtitle">Six tools for working with AI models and coding agents, from choosing a model to handling an outage. Each one works on its own.</p>
+        <div class="projects-grid">
+
+          <!-- AI Model Selector -->
+          <div class="project-card">
+            <p class="project-step">Choose a model</p>
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">⚖️</span>
+              <h3 class="project-title">AI Model Selector</h3>
+            </div>
+            <p class="project-description">Describe a workload and compare models by fit, context window and estimated API cost.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span></div>
+            <div class="project-actions">
+              <a href="/tools/ai-selector" class="project-link" aria-label="Open tool: AI Model Selector">Open tool →</a>
+              <a href="/usecase-ai-model-selector" class="project-guide" aria-label="How to use it: AI Model Selector">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="1200" data-usage-max="3200"
+              data-usage-label="model comparisons this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+          <!-- LiDa AI Cost Lab -->
+          <div class="project-card">
+            <p class="project-step">Plan the budget</p>
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🔌</span>
+              <h3 class="project-title">LiDa AI Cost Lab</h3>
+            </div>
+            <p class="project-description">Add up your AI subscriptions and API costs, and test what stops when a tool reaches its limit.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/ai-cost-lab" class="project-link" aria-label="Open tool: LiDa AI Cost Lab">Open tool →</a>
+              <a href="/usecase-ai-cost-lab" class="project-guide" aria-label="How to use it: LiDa AI Cost Lab">How to use it</a>
+            </div>
+          </div>
+
+          <!-- MCP Blueprint Generator -->
+          <div class="project-card" id="tool-mcp-blueprint">
+            <p class="project-step">Connect your tools</p>
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🏗️</span>
+              <h3 class="project-title">MCP Blueprint Generator</h3>
+            </div>
+            <p class="project-description">Generate a Model Context Protocol server project with tests and security defaults.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/mcp-blueprint-generator/mcp-blueprint-generator" class="project-link" aria-label="Open tool: MCP Blueprint Generator">Open tool →</a>
+              <a href="/usecase-mcp-blueprint-generator" class="project-guide" aria-label="How to use it: MCP Blueprint Generator">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="140" data-usage-max="420"
+              data-usage-label="blueprints generated this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+          <!-- PromptPilot -->
+          <div class="project-card">
+            <p class="project-step">Write the prompt</p>
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🪄</span>
+              <h3 class="project-title">PromptPilot</h3>
+            </div>
+            <p class="project-description">Build structured prompts for code review, coding agents and everyday engineering work.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/promptPilot" class="project-link" aria-label="Open tool: PromptPilot">Open tool →</a>
+              <a href="/usecase-proptPilot" class="project-guide" aria-label="How to use it: PromptPilot">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="480" data-usage-max="1300"
+              data-usage-label="prompts used this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+          <!-- AI Dev Radar -->
+          <div class="project-card">
+            <p class="project-step">Update safely</p>
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🛰️</span>
+              <h3 class="project-title">AI Dev Radar</h3>
+            </div>
+            <p class="project-description">Follow releases and known issues of AI coding tools, and decide when to update.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span></div>
+            <div class="project-actions">
+              <a href="/tools/ai-dev-radar" class="project-link" aria-label="Open tool: AI Dev Radar">Open tool →</a>
+              <a href="/usecase-ai-dev-radar" class="project-guide" aria-label="How to use it: AI Dev Radar">How to use it</a>
+            </div>
+          </div>
+
+          <!-- AI API Status Dashboard -->
+          <div class="project-card">
+            <p class="project-step">Check for incidents</p>
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🟢</span>
+              <h3 class="project-title">AI API Status Dashboard</h3>
+            </div>
+            <p class="project-description">See what AI API providers report about their services before you debug your own code.</p>
+            <div class="tool-tags"><span class="tool-tag tag-ai">AI</span></div>
+            <div class="project-actions">
+              <a href="/tools/ai-status" class="project-link" aria-label="Open tool: AI API Status Dashboard">Open tool →</a>
+              <a href="/usecase-ai-status" class="project-guide" aria-label="How to use it: AI API Status Dashboard">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="320" data-usage-max="1100"
+              data-usage-label="status checks this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+        </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="learning" slot="learning" aria-labelledby="learning-title">
+    <div class="container">
+      <h2 class="section-title" id="learning-title">Learn</h2>
+      <p class="section-subtitle">Understand how AI systems work, solve a specific task, or prepare for your next role.</p>
+      <div class="learning-layout">
+        <ul class="section-links">
+          <li><a href="/guides">Learning Center</a> Every tutorial, article and course in one place</li>
+          <li><a href="/tutorials">Interactive tutorials</a> RAG, MCP, AI agents, vector search and prompt security</li>
+          <li><a href="/guides#articles">Use case articles</a> How to solve one task with each tool</li>
+          <li><a href="/ai-learning-dashboard">AI developer learning roadmap</a> Seven stages with progress tracking</li>
+          <li><a href="/interview-prep">Interview preparation</a> Coding, system design and behavioral questions</li>
+        </ul>
+        <div class="projects-grid">
+
+          <!-- Coding with Robots -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🤖</span>
+              <h3 class="project-title">Coding with Robots</h3>
+            </div>
+            <p class="project-description">A short, free eBook about using AI tools in development work.</p>
+            <div class="tool-tags"><span class="tool-tag tag-utility">eBook</span></div>
+            <div class="project-actions">
+              <a href="/book" class="project-link" aria-label="Get the eBook: Coding with Robots">Get the eBook →</a>
+              <a href="/codding-with-robots" class="project-guide" aria-label="Details: Coding with Robots">Details</a>
+            </div>
+            <div class="tool-usage" data-usage-min="380" data-usage-max="820" data-usage-label="reads this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="directory" slot="directory" aria-labelledby="directory-title">
+    <div class="container">
+      <h2 class="section-title" id="directory-title">More tools, including from other companies</h2>
+      <p class="section-subtitle">The catalog lists every LiDa tool first, then a directory of third-party developer tools.</p>
+        <div class="projects-grid">
+
+          <!-- Dev Toolbox -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🧰</span>
+              <h3 class="project-title">Dev Toolbox</h3>
+            </div>
+            <p class="project-description">Search tools and services from other companies by category and pricing, next to every LiDa tool.</p>
+            <div class="tool-tags"><span class="tool-tag tag-utility">Directory</span></div>
+            <div class="project-actions">
+              <a href="/tools/toolSList/tools" class="project-link" aria-label="Browse the directory: Dev Toolbox">Browse the directory →</a>
+            </div>
+            <div class="tool-usage" data-usage-min="620" data-usage-max="1400" data-usage-label="visits this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+        </div>
+    </div>
+  </section>
+
+  <section class="projects-section section-continued" slot="tools" aria-label="More developer tools">
+    <div class="container">
+      <div class="category-container">
+        <h3 class="category-title">Design and visualization</h3>
+        <div class="projects-grid">
+
+          <!-- PaletteForge -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🎨</span>
+              <h4 class="project-title">PaletteForge</h4>
+            </div>
+            <p class="project-description">Generate color palettes, test their contrast and preview them on interface components.</p>
+            <div class="tool-tags"><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/palette-forge" class="project-link" aria-label="Open tool: PaletteForge">Open tool →</a>
+              <a href="/usecase-palette-forge" class="project-guide" aria-label="How to use it: PaletteForge">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="450" data-usage-max="1200"
+              data-usage-label="palettes forged this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+          <!-- Jenkins Pipeline Visualizer -->
+          <div class="project-card" id="tool-jenkins">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🛠️</span>
+              <h4 class="project-title">Jenkins Pipeline Visualizer</h4>
+            </div>
+            <p class="project-description">See the stages of a Jenkinsfile as a flowchart and simulate a run.</p>
+            <div class="tool-tags"><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/jenkinsPipelineVisualizer" class="project-link" aria-label="Open tool: Jenkins Pipeline Visualizer">Open tool →</a>
+              <a href="/usecase-jenkins-visualizer" class="project-guide" aria-label="How to use it: Jenkins Pipeline Visualizer">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="280" data-usage-max="780"
+              data-usage-label="pipelines visualized this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+          <!-- Graph Visualizer -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">📊</span>
+              <h4 class="project-title">System Graph App</h4>
+            </div>
+            <p class="project-description">Draw components and connections from JSON to plan or explain an architecture.</p>
+            <div class="tool-tags"><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/graphVisualizer/graph-app" class="project-link" aria-label="Open tool: System Graph App">Open tool →</a>
+              <a href="/usecase-system-graph-app" class="project-guide" aria-label="How to use it: System Graph App">How to use it</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="category-container">
+        <h3 class="category-title">Coding and productivity</h3>
+        <div class="projects-grid">
+
+          <!-- Git Cheat Sheet -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🌿</span>
+              <h4 class="project-title">Git Cheat Sheet</h4>
+            </div>
+            <p class="project-description">Look up Git commands, and see what they do to a commit graph.</p>
+            <div class="tool-tags"><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/gitCheat/git-cheat" class="project-link" aria-label="Open tool: Git Cheat Sheet">Open tool →</a>
+              <a href="/usecase-git-cheat" class="project-guide" aria-label="How to use it: Git Cheat Sheet">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="1300" data-usage-max="3800"
+              data-usage-label="commands looked up this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+          <!-- Timestamp Converter -->
+          <div class="project-card" id="tool-timestamp">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">⏱️</span>
+              <h4 class="project-title">Timestamp Converter</h4>
+            </div>
+            <p class="project-description">Convert Unix timestamps to dates and back, with time zones.</p>
+            <div class="tool-tags"><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/timeStampConvert/time-stamp-convert" class="project-link" aria-label="Open tool: Timestamp Converter">Open tool →</a>
+              <a href="/usecase-timestamp-converter" class="project-guide" aria-label="How to use it: Timestamp Converter">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="1100" data-usage-max="3100"
+              data-usage-label="timestamps decoded this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="category-container">
+        <h3 class="category-title">Architecture</h3>
+        <div class="projects-grid">
+
+          <!-- Architecture Compatibility Tool -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">📈</span>
+              <h4 class="project-title">Architecture Compatibility Tool</h4>
+            </div>
+            <p class="project-description">Check how a backend, database, frontend and hosting choice fit together.</p>
+            <div class="tool-tags"><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="/tools/architecture-compatibility-tool/architecture-compatibility" class="project-link" aria-label="Open tool: Architecture Compatibility Tool">Open tool →</a>
+              <a href="/usecase-architecture-compatibility" class="project-guide" aria-label="How to use it: Architecture Compatibility Tool">How to use it</a>
+            </div>
+            <div class="tool-usage" data-usage-min="90" data-usage-max="340"
+              data-usage-label="stacks analyzed this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <p class="section-more"><a href="/tools/toolSList/tools">See all LiDa tools</a></p>
+    </div>
+  </section>
+
+  <section class="projects-section" id="extensions" slot="extensions" aria-labelledby="extensions-title">
+    <div class="container">
+      <h2 class="section-title" id="extensions-title">Chrome extensions</h2>
+      <p class="section-subtitle">Free add-ons for the browser you already work in.</p>
+        <div class="projects-grid">
+
+          <!-- Advanced Link Manager -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🔗</span>
+              <h3 class="project-title">Advanced Link Manager</h3>
+            </div>
+            <p class="project-description">Organize bookmarks into categories and find them with fast search.</p>
+            <div class="tool-tags"><span class="tool-tag tag-chrome">Chrome extension</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="https://chromewebstore.google.com/detail/advanced-link-manager/ombmhelopfgflnoiebhgpaiiaopnjpfn" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Chrome Web Store: Advanced Link Manager">Chrome Web Store ↗</a>
+              <a href="/link-manager" class="project-guide" aria-label="Details: Advanced Link Manager">Details</a>
+            </div>
+          </div>
+
+          <!-- Dummy Data Generator -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🎨</span>
+              <h3 class="project-title">Dummy Data Generator</h3>
+            </div>
+            <p class="project-description">Generate test objects from Java classes and TypeScript types.</p>
+            <div class="tool-tags"><span class="tool-tag tag-chrome">Chrome extension</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="https://chromewebstore.google.com/detail/dummy-data-generator/adgalnbcaecfdbbagafmgoddfnkkolfe?hl=en" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Chrome Web Store: Dummy Data Generator">Chrome Web Store ↗</a>
+              <a href="/dummy-generate" class="project-guide" aria-label="Details: Dummy Data Generator">Details</a>
+            </div>
+          </div>
+
+          <!-- Local Storage Viewer -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🔍</span>
+              <h3 class="project-title">Local Storage Viewer</h3>
+            </div>
+            <p class="project-description">Inspect, edit and export what a site keeps in browser storage.</p>
+            <div class="tool-tags"><span class="tool-tag tag-chrome">Chrome extension</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="https://chromewebstore.google.com/detail/local-storage-viewer-pro/onbcbaehcelemmnpdonchigjglokgaej" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Chrome Web Store: Local Storage Viewer">Chrome Web Store ↗</a>
+              <a href="/local-storage" class="project-guide" aria-label="Details: Local Storage Viewer">Details</a>
+            </div>
+          </div>
+
+          <!-- API Data -->
+          <div class="project-card" id="tool-api-data">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">📈</span>
+              <h3 class="project-title">API Data</h3>
+            </div>
+            <p class="project-description">Record, filter and replay the API requests a page makes.</p>
+            <div class="tool-tags"><span class="tool-tag tag-chrome">Chrome extension</span><span class="tool-tag tag-local">Runs locally</span></div>
+            <div class="project-actions">
+              <a href="https://chromewebstore.google.com/detail/api-data/kfjknlmcnjhfmdfhdeeaopibckcnfgmh" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Chrome Web Store: API Data">Chrome Web Store ↗</a>
+              <a href="/api-Monitor" class="project-guide" aria-label="Details: API Data">Details</a>
+            </div>
+          </div>
+
+        </div>
+    </div>
+  </section>
+
+  <section class="projects-section" id="other-projects" slot="other" aria-labelledby="other-projects-title">
+    <div class="container">
+      <h2 class="section-title" id="other-projects-title">Other projects</h2>
+      <p class="section-subtitle">Apps by LiDa Software that are not developer tools.</p>
+        <div class="projects-grid">
+
+          <!-- Benzodiazepines Tracker -->
+          <div class="project-card">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">💊</span>
+              <h3 class="project-title">Benzodiazepines Tracker</h3>
+            </div>
+            <p class="project-description">Account-based web app for logging doses and viewing dosage charts.</p>
+            <div class="tool-tags"><span class="tool-tag tag-utility">Web app</span></div>
+            <div class="project-actions">
+              <a href="https://lidabenzotracker.onrender.com/" class="project-link" target="_blank" rel="noopener noreferrer" aria-label="Open app: Benzodiazepines Tracker">Open app ↗</a>
+              <a href="/benzo-tracker" class="project-guide" aria-label="Details: Benzodiazepines Tracker">Details</a>
+            </div>
+            <div class="tool-usage" data-usage-min="80" data-usage-max="220"
+              data-usage-label="people tracking this month">
+              <span class="usage-dot"></span> <span class="usage-count"></span>
+            </div>
+          </div>
+
+          <!-- LidaMixPlay -->
+          <div class="project-card" id="tool-lida-mix-play">
+            <div class="project-heading">
+              <span class="project-icon" aria-hidden="true">🎧</span>
+              <h3 class="project-title">LidaMixPlay</h3>
+            </div>
+            <p class="project-description">Desktop music manager for local MP3 files, with synced lyrics and a visualizer.</p>
+            <div class="tool-tags"><span class="tool-tag tag-utility">Desktop app</span></div>
+            <div class="project-actions">
+              <a href="/lida-mix-play" class="project-link" aria-label="View the app: LidaMixPlay">View the app →</a>
+              <a href="/usecase-lida-mix-play" class="project-guide" aria-label="How to use it: LidaMixPlay">How to use it</a>
+            </div>
+          </div>
+
+        </div>
+    </div>
+  </section>
+
+  <section class="magnet-section" id="quick-help" slot="quick-help">
+    <div class="container">
+      <div class="magnet-content">
+        <h2 class="magnet-title">Stuck? Start here.</h2>
+        <p class="magnet-subtitle">Pick the situation, and jump to the right tool.</p>
+
+
+        <div class="magnet-list">
+          <a href="#tool-json-wizard" class="magnet-list-item">
+            <div class="magnet-list-icon">🧩</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">JSON won't parse</div>
+              <div class="magnet-list-hint">Clean and validate JSON</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+
+          <a href="#tool-timestamp" class="magnet-list-item">
+            <div class="magnet-list-icon">⏱️</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">Need to decode time</div>
+              <div class="magnet-list-hint">Convert timestamps</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+
+          <a href="#tool-jenkins" class="magnet-list-item">
+            <div class="magnet-list-icon">🛠️</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">Pipeline is confusing</div>
+              <div class="magnet-list-hint">Visualize Jenkins pipelines</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+
+          <a href="#tool-ai-diff" class="magnet-list-item">
+            <div class="magnet-list-icon">🐛</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">AI changed my code</div>
+              <div class="magnet-list-hint">Compare AI-generated changes</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+
+          <a href="#tool-palette-forge" class="magnet-list-item">
+            <div class="magnet-list-icon">🎨</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">UI colors look off</div>
+              <div class="magnet-list-hint">Generate and test design systems</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+
+          <a href="#tool-api-data" class="magnet-list-item">
+            <div class="magnet-list-icon">📈</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">Need to inspect API calls</div>
+              <div class="magnet-list-hint">Monitor and debug API traffic</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+
+          <a href="#tool-mcp-blueprint" class="magnet-list-item">
+            <div class="magnet-list-icon">🏗️</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">Building an MCP Server</div>
+              <div class="magnet-list-hint">Generate professional MCP architecture</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+
+          <a href="#tool-env-validator" class="magnet-list-item">
+            <div class="magnet-list-icon">🔒</div>
+            <div class="magnet-list-text">
+              <div class="magnet-list-title">Missing env variables</div>
+              <div class="magnet-list-hint">Validate .env files and detect secrets</div>
+            </div>
+            <div class="magnet-list-go">Go</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <section class="intro-section" aria-label="Introduction video">
+    <div class="container">
+        <!-- ── Promo Video Section ── -->
+        <div class="video-section" id="videoSection">
+          <div class="video-section-eyebrow">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+            LiDa Software
+          </div>
+          <h2 class="video-section-title">Watch the LiDa Software Intro</h2>
+          <p class="video-section-sub">A quick look at the tools, engineering approach, and software solutions behind
+            LiDa Software.</p>
+
+          <div class="video-card" id="videoCard">
+            <div class="video-ratio">
+              <!-- Thumbnail preview -->
+              <img id="videoThumb" class="video-thumb"
+                src="https://img.youtube.com/vi/rGqDcWYv114/maxresdefault.jpg?t=20260620"
+                alt="LiDa Software Intro Video preview thumbnail" loading="lazy"
+                onerror="this.src='https://img.youtube.com/vi/rGqDcWYv114/hqdefault.jpg?t=20260620'" />
+              <div class="video-thumb-overlay"></div>
+
+              <!-- Play button -->
+              <button class="video-play-btn" id="videoPlayBtn" aria-label="Play LiDa Software intro video"
+                type="button">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </button>
+
+              <!-- Bottom label -->
+              <div class="video-card-label">
+                <span class="video-card-label-text">LiDa Software &mdash; Intro</span>
+                <span class="video-card-label-cta">Play Video</span>
+              </div>
+
+              <!-- iframe injected on play -->
+              <div class="video-iframe-wrap" id="videoIframeWrap"></div>
+            </div>
+          </div>
+        </div>
+        <!-- ── End Video Section ── -->
+    </div>
+  </section>
+
   <!-- Stats Section -->
   <section class="stats-section">
     <div class="container">
@@ -3792,19 +3056,12 @@
           LiDa Software is an independent developer platform by Hen Faibish, offering free developer tools, guides, tutorials, and engineering resources.
         </p>
         <p class="about-text">
-          Built to help developers work faster with practical, focused tools and clear technical content.
-        </p>
-        <p class="about-text">
           The project started from a simple idea: build practical tools that solve real problems developers face every
-          day, without unnecessary accounts, tracking, paywalls, or noise.
+          day, without unnecessary accounts, paywalls, or noise.
         </p>
         <p class="about-text">
-          The tools focus on clean workflows, fast usage, and real engineering utility, including formatting,
-          validation, automation, AI-assisted productivity, and developer experience improvements.
-        </p>
-        <p class="about-text">
-          LiDa Software is also a long-term engineering project where I explore product thinking, frontend architecture,
-          reusable components, local-first behavior, AI integrations, and continuous improvement.
+          <a href="/about">More about LiDa Software</a>, <a href="/engineering">how it is built</a>, and the
+          <a href="/powers-your-business/you-business">engineering services</a> offered by its developer.
         </p>
         <p class="about-text" style="color: #a78bfa; font-weight: 600; margin-top: 20px;">
           ⚡ Motto: build useful tools, keep them simple, and improve them over time.
@@ -3910,11 +3167,6 @@
     </div>
   </div>
 
-  <!-- Easter Egg Toast -->
-  <div id="easterEggToast" class="easter-egg-toast">
-    Yep. Still building this at night.
-  </div>
-
   <!-- Scroll to Top Button -->
   <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -3985,20 +3237,6 @@
       observer.observe(el);
     });
 
-    // Add stagger animation to project cards
-    const projectCards = document.querySelectorAll('.project-card');
-    projectCards.forEach((card, index) => {
-      card.style.animationDelay = `${index * 0.1}s`;
-      card.classList.add('fade-in');
-    });
-
-    // Add stagger animation to magnet list items
-    const magnetListItems = document.querySelectorAll('.magnet-list-item');
-    magnetListItems.forEach((item, index) => {
-      item.style.animationDelay = `${index * 0.08}s`;
-      item.classList.add('fade-in');
-    });
-
     // Add loading state to form submission
     const contactForm = document.querySelector('.contact-form');
     const submitBtn = document.querySelector('.form-submit');
@@ -4052,7 +3290,7 @@
         if (!target) return;
 
         // Explicitly scroll so we land below the sticky navbar
-        const navbarHeight = 110; // matches scroll-padding-top above
+        const navbarHeight = 80; // matches scroll-padding-top above
         const top = target.getBoundingClientRect().top + window.scrollY - navbarHeight;
         window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
 
@@ -4088,7 +3326,7 @@
         const confessions = [
           'Built after breaking things one too many times. 😄',
           'Yes, this started as a side project.',
-          'No tracking. No accounts. Just tools.',
+          'No paywalls. No accounts. Just tools.',
           'Made by someone who debugs in production.'
         ];
         const randomConfession = confessions[Math.floor(Math.random() * confessions.length)];
@@ -4102,47 +3340,6 @@
         savedMinutesElement.textContent = randomMinutes;
       }
 
-      // 4. Keyboard hint functionality (visual only for now)
-      // This is just a visual hint, no actual keyboard functionality implemented
-      // as per requirements: "It's OK for this to be only visual"
-    })();
-
-    // Easter Egg: Click logo 5 times to show toast
-    (function () {
-      const logoElement = document.querySelector('.nav-logo');
-      const toastElement = document.getElementById('easterEggToast');
-
-      if (!logoElement || !toastElement) return;
-
-      let clickCount = 0;
-      let lastClickTime = 0;
-      const clickTimeout = 2000; // Reset after 2 seconds
-
-      logoElement.addEventListener('click', function (e) {
-        e.preventDefault();
-        const currentTime = Date.now();
-
-        // Reset count if too much time has passed between clicks
-        if (currentTime - lastClickTime > clickTimeout) {
-          clickCount = 0;
-        }
-
-        clickCount++;
-        lastClickTime = currentTime;
-
-        // Show toast after 5 clicks
-        if (clickCount >= 5) {
-          toastElement.classList.add('show');
-
-          // Hide toast after 3 seconds
-          setTimeout(() => {
-            toastElement.classList.remove('show');
-          }, 3000);
-
-          // Reset count
-          clickCount = 0;
-        }
-      });
     })();
 
   </script>
@@ -4208,22 +3405,24 @@
   </script>
 
   <!-- ── LiDa Command Center ── -->
-  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="LiDa Command Center">
+  <div class="cmd-overlay" id="cmdOverlay" role="dialog" aria-modal="true" aria-label="Search LiDa Software">
     <div class="cmd-panel" id="cmdPanel">
       <div class="cmd-search-row">
         <span class="cmd-search-icon"><svg viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8" />
             <path d="M21 21l-4.35-4.35" />
           </svg></span>
-        <input id="cmdInput" type="text" placeholder="Search tools, pages, services..." autocomplete="off"
-          spellcheck="false" aria-label="Command search" />
-        <button class="cmd-close-btn" id="cmdClose" aria-label="Close command center">
+        <input id="cmdInput" type="text" placeholder="Search tools, tutorials, articles..." autocomplete="off"
+          spellcheck="false" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="cmdResults"
+          aria-label="Search LiDa Software" />
+        <button class="cmd-close-btn" id="cmdClose" aria-label="Close search">
           <svg viewBox="0 0 24 24">
             <path d="M18 6L6 18M6 6l12 12" />
           </svg>
         </button>
       </div>
-      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+      <div class="cmd-results" id="cmdResults" role="listbox" aria-label="Search results"></div>
+      <div class="cmd-status" id="cmdStatus" role="status"></div>
       <div class="cmd-footer">
         <span class="cmd-footer-hint"><kbd>&uarr;&darr;</kbd> navigate</span>
         <span class="cmd-footer-hint"><kbd>Enter</kbd> open</span>
@@ -4231,252 +3430,6 @@
       </div>
     </div>
   </div>
-
-  <script>
-    (function () {
-      'use strict';
-      var overlay = document.getElementById('cmdOverlay');
-      var trigger = document.getElementById('cmdTrigger');
-      var closeBtn = document.getElementById('cmdClose');
-      var input = document.getElementById('cmdInput');
-      var results = document.getElementById('cmdResults');
-      var lastFocus = null;
-      var activeIdx = -1;
-
-      // Detect Mac for keyboard hint
-      if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent || '')) {
-        var hint = document.getElementById('cmdKbHint');
-        if (hint) hint.textContent = '\u2318K';
-      }
-
-      // ── Data ──
-      var BASE = 'https://www.lidasoftware.online/';
-      var ITEMS = [
-        // Developer Tools ,  real paths from the live site
-        { g: 'Developer Tools', title: 'JSON Beautifier', desc: 'Format and prettify JSON with syntax highlighting.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/jsonBeautifier/json-beautifier' },
-        { g: 'Developer Tools', title: 'AI Code Diff Viewer', desc: 'Compare code changes with AI-powered insights.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/aiCodeDiff/the-code-diff-viewer' },
-        { g: 'Developer Tools', title: 'JSON to Zod Converter', desc: 'Generate Zod schemas from JSON automatically.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/jsonToZod/json-to-zod-converter' },
-        { g: 'Developer Tools', title: 'JSON to Protobuf', desc: 'Convert JSON structures to Protobuf definitions.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/jsonToProtobuf' },
-        { g: 'Developer Tools', title: 'Environment Variable Validator', desc: 'Validate .env files against a required schema.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/envValidator' },
-        { g: 'Developer Tools', title: 'AI Hallucination Spotter', desc: 'Detect inconsistencies and hallucinations in AI output.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/ai-hallucination-spotter/ai-hallucination-spotter' },
-        { g: 'Developer Tools', title: 'AI Model Selector', desc: 'Compare and choose the right AI model for your task.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/ai-selector' },
-        { g: 'Developer Tools', title: 'LiDa AI Cost Lab', desc: 'Add up AI subscriptions and API costs, and test what stops at a limit.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/ai-cost-lab', keywords: 'pricing calculator budget tokens claude chatgpt copilot' },
-        { g: 'Developer Tools', title: 'MCP Blueprint Generator', desc: 'Generate Model Context Protocol blueprints.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/mcp-blueprint-generator/mcp-blueprint-generator' },
-        { g: 'Developer Tools', title: 'PromptPilot', desc: 'Design, test, and refine AI prompts.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/promptPilot' },
-        { g: 'Tutorials', title: 'Understanding Vector Similarity', desc: 'Learn how embeddings, cosine similarity, dot product, and Euclidean distance work in RAG and semantic search.', tag: 'Tutorial', icon: 'eng', href: BASE + 'tools/vector-sandbox' },
-        { g: 'Developer Tools', title: 'PaletteForge', desc: 'Generate and export design colour palettes.', tag: 'Tool', icon: 'tool', href: BASE + 'palette-forge' },
-        { g: 'Developer Tools', title: 'Dummy Data Generator', desc: 'Generate realistic test data instantly.', tag: 'Tool', icon: 'tool', href: BASE + 'dummy-generate' },
-        { g: 'Developer Tools', title: 'Timestamp Converter', desc: 'Convert between Unix timestamps and human dates.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/timeStampConvert/time-stamp-convert' },
-        { g: 'Developer Tools', title: 'Local Storage Viewer', desc: 'Inspect and manage localStorage in the browser.', tag: 'Tool', icon: 'tool', href: BASE + 'local-storage' },
-        { g: 'Developer Tools', title: 'Jenkins Pipeline Visualizer', desc: 'Visualize Jenkins CI/CD pipeline stages.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/jenkinsPipelineVisualizer' },
-        { g: 'Developer Tools', title: 'Graph Visualizer', desc: 'Visualize system architecture as an interactive graph.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/graphVisualizer/graph-app' },
-        { g: 'Developer Tools', title: 'Architecture Compatibility Tool', desc: 'Check compatibility between system components.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/architecture-compatibility-tool/architecture-compatibility' },
-        { g: 'Developer Tools', title: 'Git Cheat Sheet', desc: 'Quick reference for common Git commands and workflows.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/gitCheat/git-cheat' },
-        { g: 'Developer Tools', title: 'AI Dev Radar', desc: 'Releases, known issues and version health of AI coding tools.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/ai-dev-radar' },
-        { g: 'Developer Tools', title: 'AI Status Dashboard', desc: 'Monitor AI API and service availability.', tag: 'Tool', icon: 'ai', href: BASE + 'tools/ai-status' },
-        { g: 'Developer Tools', title: 'Virtual Team Kit', desc: 'Templates and tools for remote engineering teams.', tag: 'Tool', icon: 'tool', href: BASE + 'virtual-team-kit' },
-        { g: 'Developer Tools', title: 'LiDa Mix Play', desc: 'Creative audio mixing and playback tool.', tag: 'Tool', icon: 'tool', href: BASE + 'lida-mix-play' },
-        { g: 'Developer Tools', title: 'Dev News', desc: 'Latest developer news and engineering updates.', tag: 'Tool', icon: 'tool', href: BASE + 'dev-news' },
-        { g: 'Developer Tools', title: 'All Tools List', desc: 'Browse the full catalogue of LiDa developer tools.', tag: 'Tool', icon: 'tool', href: BASE + 'tools/toolSList/tools' },
-        // Engineering
-        { g: 'Project & Engineering', title: 'Engineering Behind LiDa Software', desc: 'Architecture, product decisions, AI integration, and roadmap.', tag: 'Engineering', icon: 'eng', href: BASE + 'engineering', keywords: 'case study portfolio' },
-        { g: 'Project & Engineering', title: 'Review LiDa in 60 seconds', desc: 'A quick overview of what was built, why it matters, and what it demonstrates.', tag: 'Engineering', icon: 'star', href: BASE + 'engineering', special: true, keywords: 'interview recruiter cto review' },
-        { g: 'Project & Engineering', title: 'About LiDa Software', desc: 'The story, philosophy, and platform behind the tools.', tag: 'Engineering', icon: 'eng', href: BASE + 'about' },
-        { g: 'Project & Engineering', title: 'Interview Prep', desc: 'Guide for general and software developer job interviews, STAR, system design, algorithms.', tag: 'Engineering', icon: 'eng', href: BASE + 'interview-prep', keywords: 'interview prep behavioral star system design algorithms' },
-        // Services
-        { g: 'Services', title: 'Software Engineering & AI Solutions', desc: 'Freelance and contract engineering for businesses and startups.', tag: 'Services', icon: 'svc', href: BASE + 'powers-your-business/you-business' },
-        { g: 'Services', title: 'Backend Development', desc: 'APIs, microservices, integrations ,  Java, Node.js, Spring Boot.', tag: 'Services', icon: 'svc', href: BASE + 'powers-your-business/you-business#services' },
-        { g: 'Services', title: 'Frontend Development', desc: 'Angular, React, TypeScript ,  dashboards, admin panels, web apps.', tag: 'Services', icon: 'svc', href: BASE + 'powers-your-business/you-business#services' },
-        { g: 'Services', title: 'AI Integration', desc: 'LLM workflows, structured outputs, RAG, prompt engineering.', tag: 'Services', icon: 'svc', href: BASE + 'powers-your-business/you-business#services' },
-        { g: 'Services', title: 'Cloud & DevOps', desc: 'GCP, AWS, Docker, Kubernetes, CI/CD.', tag: 'Services', icon: 'svc', href: BASE + 'powers-your-business/you-business#services' },
-        { g: 'Services', title: 'Automation Solutions', desc: 'Workflow automation, data pipelines, scheduled jobs.', tag: 'Services', icon: 'svc', href: BASE + 'powers-your-business/you-business#services' },
-        // Contact
-        { g: 'Contact', title: 'Contact on WhatsApp', desc: 'Start a conversation directly.', tag: 'Contact', icon: 'contact', href: 'https://wa.me/40753358749?text=Hi%20Hen%2C%20I%27d%20like%20to%20get%20in%20touch.', ext: true },
-        { g: 'Contact', title: 'Send Email', desc: 'bandel79@gmail.com', tag: 'Contact', icon: 'contact', href: 'mailto:bandel79@gmail.com', ext: true },
-        { g: 'Contact', title: 'LinkedIn', desc: 'View professional profile.', tag: 'Contact', icon: 'contact', href: 'https://www.linkedin.com/in/hen-faibish/', ext: true }
-      ];
-
-      var RECRUITER_TERMS = ['interview', 'recruiter', 'cto', 'review', 'hire', 'hiring', 'job'];
-
-      var GROUP_ORDER = ['Developer Tools', 'Tutorials', 'Project & Engineering', 'Services', 'Contact'];
-
-      function iconSvg(type) {
-        var icons = {
-          tool: '<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>',
-          ai: '<path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
-          eng: '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
-          svc: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
-          contact: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
-          star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'
-        };
-        return '<svg viewBox="0 0 24 24">' + (icons[type] || icons.tool) + '</svg>';
-      }
-
-      function iconClass(type) {
-        if (type === 'ai' || type === 'star') return 'purple';
-        if (type === 'contact') return 'green';
-        if (type === 'svc') return 'amber';
-        return '';
-      }
-
-      function tagClass(tag) {
-        if (tag === 'Tool') return 'tag-tool';
-        if (tag === 'Engineering') return 'tag-eng';
-        if (tag === 'Services') return 'tag-svc';
-        return 'tag-cta';
-      }
-
-      function makeItem(item, spotlight) {
-        var el = document.createElement('a');
-        el.className = 'cmd-item' + (spotlight ? ' cmd-spotlight' : '');
-        el.href = item.href;
-        if (item.ext) { el.target = '_blank'; el.rel = 'noopener noreferrer'; }
-        el.setAttribute('role', 'option');
-        el.dataset.href = item.href;
-        el.dataset.ext = item.ext ? '1' : '';
-        el.innerHTML =
-          '<span class="cmd-item-icon ' + iconClass(item.icon) + '">' + iconSvg(item.icon) + '</span>' +
-          '<span class="cmd-item-body">' +
-          '<span class="cmd-item-title">' + item.title + '</span>' +
-          '<span class="cmd-item-desc">' + item.desc + '</span>' +
-          '</span>' +
-          '<span class="cmd-item-tag ' + tagClass(item.tag) + '">' + item.tag + '</span>';
-        el.addEventListener('click', function () {
-          if (item.special) {
-            // open review modal on engineering page or trigger if on same page
-            closeCmd();
-          } else {
-            closeCmd();
-          }
-        });
-        return el;
-      }
-
-      function makeGroup(label) {
-        var d = document.createElement('div');
-        d.className = 'cmd-group-label';
-        d.textContent = label;
-        return d;
-      }
-
-      function renderResults(q) {
-        results.innerHTML = '';
-        activeIdx = -1;
-        var query = (q || '').toLowerCase().trim();
-        var filtered;
-
-        // Check if recruiter-type query
-        var isRecruiter = RECRUITER_TERMS.some(function (t) { return query.indexOf(t) !== -1; });
-
-        if (!query) {
-          // Default: show all groups
-          filtered = ITEMS;
-        } else {
-          filtered = ITEMS.filter(function (item) {
-            var haystack = (item.title + ' ' + item.desc + ' ' + (item.keywords || '') + ' ' + item.g).toLowerCase();
-            return haystack.indexOf(query) !== -1;
-          });
-        }
-
-        if (isRecruiter && query) {
-          // Inject spotlight at top
-          var spotlight = ITEMS.filter(function (i) { return i.special; })[0];
-          if (spotlight) {
-            results.appendChild(makeItem(spotlight, true));
-          }
-        }
-
-        if (!filtered.length) {
-          var empty = document.createElement('div');
-          empty.className = 'cmd-empty';
-          empty.textContent = 'No results for \"' + q + '\"';
-          results.appendChild(empty);
-          return;
-        }
-
-        // Group
-        var groups = {};
-        filtered.forEach(function (item) {
-          if (!groups[item.g]) groups[item.g] = [];
-          groups[item.g].push(item);
-        });
-
-        GROUP_ORDER.forEach(function (g) {
-          if (!groups[g] || !groups[g].length) return;
-          results.appendChild(makeGroup(g));
-          groups[g].forEach(function (item) {
-            results.appendChild(makeItem(item, false));
-          });
-        });
-      }
-
-      function getItems() {
-        return Array.from(results.querySelectorAll('.cmd-item'));
-      }
-
-      function setActive(idx) {
-        var items = getItems();
-        items.forEach(function (el, i) {
-          el.classList.toggle('active', i === idx);
-          if (i === idx) el.scrollIntoView({ block: 'nearest' });
-        });
-        activeIdx = idx;
-      }
-
-      function openCmd() {
-        lastFocus = document.activeElement;
-        overlay.classList.add('open');
-        trigger.setAttribute('aria-expanded', 'true');
-        document.body.style.overflow = 'hidden';
-        renderResults('');
-        setTimeout(function () { input.focus(); }, 80);
-      }
-
-      function closeCmd() {
-        overlay.classList.remove('open');
-        trigger.setAttribute('aria-expanded', 'false');
-        document.body.style.overflow = '';
-        input.value = '';
-        if (lastFocus) lastFocus.focus();
-      }
-
-      trigger.addEventListener('click', openCmd);
-      closeBtn.addEventListener('click', closeCmd);
-
-      overlay.addEventListener('click', function (e) {
-        if (e.target === overlay) closeCmd();
-      });
-
-      input.addEventListener('input', function () {
-        renderResults(input.value);
-      });
-
-      document.addEventListener('keydown', function (e) {
-        // Ctrl+K / Cmd+K
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          overlay.classList.contains('open') ? closeCmd() : openCmd();
-          return;
-        }
-        if (!overlay.classList.contains('open')) return;
-        var items = getItems();
-        if (e.key === 'Escape') { e.preventDefault(); closeCmd(); }
-        else if (e.key === 'ArrowDown') {
-          e.preventDefault();
-          setActive(Math.min(activeIdx + 1, items.length - 1));
-        }
-        else if (e.key === 'ArrowUp') {
-          e.preventDefault();
-          setActive(Math.max(activeIdx - 1, 0));
-        }
-        else if (e.key === 'Enter' && activeIdx >= 0 && items[activeIdx]) {
-          e.preventDefault();
-          items[activeIdx].click();
-        }
-      });
-
-    })();
-  </script>
 
   <script>
     /* ── Video play handler ── */
